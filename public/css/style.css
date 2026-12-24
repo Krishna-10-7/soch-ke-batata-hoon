@@ -50,9 +50,9 @@ body[data-screen=card] .wordmark { color: #fff; }
 .words { font-size: clamp(20px, 1.7vw, 24px); font-weight: 600; line-height: 1.42; margin-top: 2px; text-wrap: pretty; }
 .en { color: var(--soft); font-size: 16px; line-height: 1.4; margin-top: 6px; }
 
-.you { position: fixed; z-index: 3; left: 50%; bottom: calc(var(--dock, 210px) + 18px); transform: translateX(-50%); max-width: min(560px, 86vw); background: var(--blue-deep); color: #fff; border-radius: 14px; padding: 9px 18px; font-size: 21px; font-weight: 600; text-align: center; animation: rise .22s ease-out; }
-.you mark { background: none; color: #ffd873; border-bottom: 3px solid #ffd873; }
-.you small { display: block; font-size: 14px; font-weight: 400; color: #cfe0ee; }
+.you { position: fixed; z-index: 3; left: 50%; bottom: calc(var(--dock, 210px) + 14px); transform: translateX(-50%); max-width: min(560px, 86vw); background: var(--blue-deep); color: #fff; border-radius: 14px; padding: 9px 18px; font-size: 21px; line-height: 1.5; font-weight: 600; text-align: center; animation: rise .22s ease-out; }
+.you mark { background: none; color: #ffd873; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.you small { display: block; font-size: 15px; font-weight: 400; color: #cfe0ee; margin-top: 3px; }
 @keyframes rise { from { opacity: 0; translate: 0 14px; } }
 
 .price { position: fixed; z-index: 2; left: 0; top: 0; background: #fff; border-radius: 9px; padding: 5px 13px 6px; box-shadow: 0 5px 16px rgba(8,30,28,.26); text-align: center; line-height: 1.12; will-change: transform; }

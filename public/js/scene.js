@@ -79,7 +79,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(0, line + 2, w, 3);
   }, [1 / 6, 1 / 3.4]);
   const wallShape = new THREE.Shape();
-  wallShape.moveTo(-3, 0); wallShape.lineTo(3, 0); wallShape.lineTo(3, 3.4); wallShape.lineTo(-3, 3.4); wallShape.closePath();
+  wallShape.moveTo(-6, 0); wallShape.lineTo(6, 0); wallShape.lineTo(6, 3.4); wallShape.lineTo(-6, 3.4); wallShape.closePath();
   const hole = new THREE.Path();
   const hw = DOOR_W / 2 + 0.02;
   hole.moveTo(-hw, 0); hole.lineTo(hw, 0); hole.lineTo(hw, DOOR_H + 0.02); hole.lineTo(-hw, DOOR_H + 0.02); hole.closePath();
@@ -106,14 +106,14 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     x.globalAlpha = 1;
     x.strokeStyle = "rgba(70,70,60,.55)"; x.lineWidth = 2;
     for (const p of [0, 256, 512]) { x.beginPath(); x.moveTo(p, 0); x.lineTo(p, w); x.moveTo(0, p); x.lineTo(w, p); x.stroke(); }
-  }, [5, 5]);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.36 }));
+  }, [10, 5]);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.36 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, 0, 2.8);
   floor.receiveShadow = true;
   scene.add(floor);
   // skirting on both sides of the doorway, and a stone sill in it
-  for (const s of [-1, 1]) box(2.38, 0.11, 0.02, std("#1b4f45", 0.45), s * 1.8, 0.055, 0.011).castShadow = false;
+  for (const s of [-1, 1]) box(5.38, 0.11, 0.02, std("#1b4f45", 0.45), s * 3.3, 0.055, 0.011).castShadow = false;
   box(DOOR_W + 0.04, 0.012, 0.24, std("#8f8a7d", 0.5), 0, 0.0, -0.1);
 
   // frame
@@ -445,6 +445,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     });
 
     sway += dt;
+    if (Math.abs(view.wantX - view.ox) + Math.abs(view.wantY - view.oy) + Math.abs(view.wantFov - view.fov) > 0.0005) frameUp(1 - Math.exp(-dt * 5));
     const sx = calm ? 0 : Math.sin(sway * 0.35) * 0.018 + (Math.random() - 0.5) * shake * 0.045;
     const sy = calm ? 0 : Math.sin(sway * 0.5) * 0.009 + (Math.random() - 0.5) * shake * 0.045;
     camera.position.set(view.x + sx, view.y + sy, view.z);
@@ -452,22 +453,35 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
 
   // ---- framing: a tall phone and a wide laptop both need the door and the stool --------------------------------------
-  const view = { x: 0.2, y: 1.46, z: 4.6, lx: 0.12, ly: 1.17 };
-  function resize(w, h, dpr = Math.min(2, window.devicePixelRatio || 1)) {
+  const view = { x: 0.2, y: 1.46, z: 4.6, lx: 0.12, ly: 1.17, w: 1, h: 1, ox: 0, oy: 0, wantX: 0, wantY: 0, fov: 36, wantFov: 36 };
+  /**
+   * @param covered how much of the bottom of the screen the controls hide, 0 to 1
+   * @param aside   true while the title sits on the left, so the door moves right
+   */
+  function resize(w, h, { covered = 0, aside = false, instant = false } = {}) {
     const aspect = w / h;
     const portrait = aspect < 0.85;
-    renderer.setPixelRatio(portrait ? Math.min(dpr, 1.75) : Math.min(dpr, 1.5));
+    const dpr = window.devicePixelRatio || 1;
+    renderer.setPixelRatio(Math.min(dpr, portrait ? 1.75 : 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = aspect;
-    view.x = portrait ? 0.1 : 0.22;
-    view.lx = portrait ? 0.06 : 0.3;
+    Object.assign(view, { w, h, x: portrait ? 0.1 : 0.22, lx: portrait ? 0.06 : 0.3 });
+    // the door and the money have to fit in what is left above the controls
     const needW = portrait ? 1.74 : 3.0;
-    const needH = 3.02;
-    const d = view.z;
-    camera.fov = (Math.atan(Math.max(needH / 2, needW / 2 / aspect) / d) * 360) / Math.PI;
+    const needH = 2.72 / Math.max(0.55, 1 - covered * (portrait ? 0.45 : 0.62));
+    view.wantFov = (Math.atan(Math.max(needH / 2, needW / 2 / aspect) / view.z) * 360) / Math.PI;
+    view.wantX = aside && !portrait ? -0.13 : 0;
+    view.wantY = portrait ? 0.03 + covered * 0.34 : 0.03 + covered * 0.3;
+    if (instant || view.fov === 36) Object.assign(view, { ox: view.wantX, oy: view.wantY, fov: view.wantFov });
     stool.position.set(portrait ? 0.52 : 1.02, 0, portrait ? 0.98 : 0.72);
-    // the controls cover the bottom of the screen, so lift the picture above them
-    camera.setViewOffset(w, h, 0, h * (portrait ? 0.15 : 0.075), w, h);
+    frameUp(instant ? 1 : 0);
+  }
+  function frameUp(k) {
+    view.ox += (view.wantX - view.ox) * k;
+    view.oy += (view.wantY - view.oy) * k;
+    view.fov += (view.wantFov - view.fov) * k;
+    camera.fov = view.fov;
+    camera.setViewOffset(view.w, view.h, view.ox * view.w, view.oy * view.h, view.w, view.h);
     camera.updateProjectionMatrix();
   }
 

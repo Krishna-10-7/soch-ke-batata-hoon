@@ -45,9 +45,13 @@ try {
 room.calm(still);
 
 function layout() {
-  room.resize(innerWidth, innerHeight);
   const dock = $("dock");
-  document.documentElement.style.setProperty("--dock", (dock.hidden ? 0 : dock.offsetHeight) + "px");
+  const high = dock.hidden ? 0 : dock.offsetHeight + 16;
+  const titled = document.body.dataset.screen === "title";
+  const narrow = innerWidth <= 860 || innerWidth / innerHeight <= 0.85;
+  const covered = high ? high / innerHeight : titled && narrow ? $("title").offsetHeight / innerHeight : 0;
+  room.resize(innerWidth, innerHeight, { covered, aside: titled });
+  document.documentElement.style.setProperty("--dock", high + "px");
 }
 addEventListener("resize", layout);
 new ResizeObserver(layout).observe($("dock"));
