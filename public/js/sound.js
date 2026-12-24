@@ -7,8 +7,16 @@ let current = null;
 let turn = 0; // goes up whenever somebody is told to be quiet, so a line still loading knows it is too late
 const decoded = new Map();
 
+/** On iPhones the silent switch mutes web pages, unless they say that sound is the point. */
+export function role(type) {
+  try { if (navigator.audioSession) navigator.audioSession.type = type; } catch {}
+}
+
 export function unlock() {
-  if (!ac) build();
+  if (!ac) {
+    role("playback");
+    build();
+  }
   if (ac.state !== "running") ac.resume();
   return ac;
 }

@@ -8,30 +8,30 @@
     "en": "Mehul"
    },
    "lines": {
-    "trap": {
-     "text": "ਚੱਲੋ ਠੀਕ ਏ, ਠੀਕ ਏ। ਮੈਂ ਬੱਸ ਫ਼ਾਰਮ ਭਰ ਲੈਂਦਾ ਹਾਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
-     "en": "All right, all right. I'll just fill in the form. You have no objection, do you?",
-     "audio": "/voice/pa-IN/mehul-trap.mp3"
+    "pitch": {
+     "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਚਮਕ ਬੈਂਕ ਤੋਂ ਮੇਹੁਲ। ਤੁਹਾਡੀ ਐੱਫ਼ ਡੀ ਵਿਚਾਰੀ ਸੁੱਤੀ ਪਈ ਏ। ਪੰਜ ਸਾਲਾਂ 'ਚ ਪੈਸੇ ਡਬਲ! ਕਰੀਏ ਸ਼ੁਰੂ?",
+     "en": "Sat Sri Akal ji! Mehul from Chamak Bank. Your poor FD is lying there fast asleep. Money doubles in five years! Shall we start?",
+     "audio": "/voice/pa-IN/mehul-pitch.mp3"
     },
     "why": {
      "text": "ਪਰ ਕਿਉਂ ਨਹੀਂ ਜੀ? ਇਹੋ ਜਿਹਾ ਮੌਕਾ ਰੋਜ਼-ਰੋਜ਼ ਥੋੜ੍ਹੀ ਆਉਂਦਾ! ਕੋਈ ਗੱਲ ਏ ਤਾਂ ਦੱਸੋ ਨਾ।",
      "en": "But why not ji? A chance like this doesn't come every day! If there's something, do tell me.",
      "audio": "/voice/pa-IN/mehul-why.mp3"
     },
-    "leave": {
-     "text": "ਠੀਕ ਏ ਜੀ… ਸਾਹਮਣੇ ਵਾਲੀ ਕੋਠੀ 'ਚ ਟ੍ਰਾਈ ਕਰਦਾ ਹਾਂ।",
-     "en": "All right ji… I'll try the house across the street.",
-     "audio": "/voice/pa-IN/mehul-leave.mp3"
+    "trap": {
+     "text": "ਚੱਲੋ ਠੀਕ ਏ, ਠੀਕ ਏ। ਮੈਂ ਬੱਸ ਫ਼ਾਰਮ ਭਰ ਲੈਂਦਾ ਹਾਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+     "en": "All right, all right. I'll just fill in the form. You have no objection, do you?",
+     "audio": "/voice/pa-IN/mehul-trap.mp3"
     },
     "signed": {
      "text": "ਥੈਂਕ ਯੂ ਜੀ! ਬੱਸ ਇੱਥੇ ਸਾਈਨ… ਇੱਥੇ ਵੀ… ਤੇ ਇੱਥੇ ਵੀ। ਲੌਕ-ਇਨ ਸਿਰਫ਼ ਪੰਦਰਾਂ ਸਾਲ ਦਾ ਏ!",
      "en": "Thank you ji! Just sign here… here too… and here as well. The lock-in is only fifteen years!",
      "audio": "/voice/pa-IN/mehul-signed.mp3"
     },
-    "pitch": {
-     "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਚਮਕ ਬੈਂਕ ਤੋਂ ਮੇਹੁਲ। ਤੁਹਾਡੀ ਐੱਫ਼ ਡੀ ਵਿਚਾਰੀ ਸੁੱਤੀ ਪਈ ਏ। ਪੰਜ ਸਾਲਾਂ 'ਚ ਪੈਸੇ ਡਬਲ! ਕਰੀਏ ਸ਼ੁਰੂ?",
-     "en": "Sat Sri Akal ji! Mehul from Chamak Bank. Your poor FD is lying there fast asleep. Money doubles in five years! Shall we start?",
-     "audio": "/voice/pa-IN/mehul-pitch.mp3"
+    "leave": {
+     "text": "ਠੀਕ ਏ ਜੀ… ਸਾਹਮਣੇ ਵਾਲੀ ਕੋਠੀ 'ਚ ਟ੍ਰਾਈ ਕਰਦਾ ਹਾਂ।",
+     "en": "All right ji… I'll try the house across the street.",
+     "audio": "/voice/pa-IN/mehul-leave.mp3"
     }
    },
    "chips": {
@@ -47,18 +47,19 @@
       },
       "verdict": {
        "kind": "later",
-       "open": 0.982,
-       "polite": 0.765,
+       "open": 0.983,
+       "polite": 0.803,
        "p": {
         "firm": 0.01,
-        "later": 0.951,
-        "excuse": 0.01,
-        "curious": 0.009,
-        "yes": 0.011,
-        "rude": 0.008
+        "later": 0.948,
+        "excuse": 0.009,
+        "curious": 0.008,
+        "yes": 0.01,
+        "rude": 0.007,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 201
+       "ms": 591
       }
      },
      {
@@ -73,17 +74,18 @@
       "verdict": {
        "kind": "curious",
        "open": 0.987,
-       "polite": 0.498,
+       "polite": 0.52,
        "p": {
         "firm": 0.007,
         "later": 0.009,
         "excuse": 0.007,
-        "curious": 0.963,
-        "yes": 0.009,
-        "rude": 0.006
+        "curious": 0.956,
+        "yes": 0.008,
+        "rude": 0.006,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 82
+       "ms": 178
       }
      },
      {
@@ -98,17 +100,18 @@
       "verdict": {
        "kind": "firm",
        "open": 0.037,
-       "polite": 0.502,
+       "polite": 0.513,
        "p": {
-        "firm": 0.956,
+        "firm": 0.949,
         "later": 0.01,
-        "excuse": 0.014,
-        "curious": 0.005,
-        "yes": 0.007,
-        "rude": 0.007
+        "excuse": 0.012,
+        "curious": 0.007,
+        "yes": 0.009,
+        "rude": 0.007,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 80
+       "ms": 121
       }
      }
     ],
@@ -124,18 +127,19 @@
       },
       "verdict": {
        "kind": "excuse",
-       "open": 0.91,
-       "polite": 0.495,
+       "open": 0.856,
+       "polite": 0.482,
        "p": {
-        "firm": 0.082,
-        "later": 0.036,
-        "excuse": 0.859,
+        "firm": 0.134,
+        "later": 0.053,
+        "excuse": 0.779,
         "curious": 0.004,
-        "yes": 0.011,
-        "rude": 0.008
+        "yes": 0.009,
+        "rude": 0.008,
+        "unclear": 0.014
        },
        "model": "sarvam-prism",
-       "ms": 76
+       "ms": 94
       }
      },
      {
@@ -149,18 +153,19 @@
       },
       "verdict": {
        "kind": "later",
-       "open": 0.931,
-       "polite": 0.562,
+       "open": 0.925,
+       "polite": 0.572,
        "p": {
-        "firm": 0.061,
-        "later": 0.734,
-        "excuse": 0.176,
-        "curious": 0.01,
-        "yes": 0.011,
-        "rude": 0.009
+        "firm": 0.066,
+        "later": 0.594,
+        "excuse": 0.298,
+        "curious": 0.007,
+        "yes": 0.01,
+        "rude": 0.007,
+        "unclear": 0.017
        },
        "model": "sarvam-prism",
-       "ms": 91
+       "ms": 89
       }
      },
      {
@@ -174,18 +179,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.029,
-       "polite": 0.419,
+       "open": 0.032,
+       "polite": 0.412,
        "p": {
-        "firm": 0.962,
-        "later": 0.008,
-        "excuse": 0.01,
+        "firm": 0.954,
+        "later": 0.009,
+        "excuse": 0.011,
         "curious": 0.005,
         "yes": 0.007,
-        "rude": 0.009
+        "rude": 0.009,
+        "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 78
+       "ms": 89
       }
      }
     ],
@@ -201,18 +207,19 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.98,
-       "polite": 0.414,
+       "open": 0.975,
+       "polite": 0.424,
        "p": {
-        "firm": 0.012,
-        "later": 0.009,
-        "excuse": 0.01,
+        "firm": 0.019,
+        "later": 0.008,
+        "excuse": 0.008,
         "curious": 0.007,
-        "yes": 0.954,
-        "rude": 0.008
+        "yes": 0.938,
+        "rude": 0.006,
+        "unclear": 0.013
        },
        "model": "sarvam-prism",
-       "ms": 85
+       "ms": 88
       }
      },
      {
@@ -227,17 +234,18 @@
       "verdict": {
        "kind": "yes",
        "open": 0.984,
-       "polite": 0.629,
+       "polite": 0.627,
        "p": {
         "firm": 0.009,
-        "later": 0.009,
-        "excuse": 0.008,
-        "curious": 0.007,
-        "yes": 0.96,
-        "rude": 0.007
+        "later": 0.007,
+        "excuse": 0.007,
+        "curious": 0.006,
+        "yes": 0.957,
+        "rude": 0.006,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 80
+       "ms": 84
       }
      },
      {
@@ -251,18 +259,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.029,
+       "open": 0.035,
        "polite": 0.41,
        "p": {
-        "firm": 0.963,
-        "later": 0.007,
-        "excuse": 0.007,
-        "curious": 0.006,
+        "firm": 0.949,
+        "later": 0.009,
+        "excuse": 0.009,
+        "curious": 0.007,
         "yes": 0.01,
-        "rude": 0.008
+        "rude": 0.009,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 373
+       "ms": 88
       }
      }
     ]
@@ -274,6 +283,16 @@
     "en": "Bittu Uncle"
    },
    "lines": {
+    "pitch": {
+     "text": "ਓ ਪੁੱਤ! ਕਿੱਡੇ-ਕਿੱਡੇ ਹੋ ਗਏ! ਇੱਕ ਘੈਂਟ ਬਿਜ਼ਨਸ ਏ। ਬੱਸ ਦਸ ਬੰਦੇ ਜੋੜੋ, ਘਰ ਬੈਠੇ ਲੱਖਾਂ! ਫੇਰ ਜੁੜਨਾ ਏ ਨਾ?",
+     "en": "Oh puttar! Look how big you've grown! I've got a cracking business. Just add ten people and earn lakhs from home! So you're joining, aren't you?",
+     "audio": "/voice/pa-IN/uncle-pitch.mp3"
+    },
+    "why": {
+     "text": "ਕਿਉਂ ਪੁੱਤ? ਤੇਰੇ ਡੈਡੀ ਤਾਂ ਬੜੇ ਸਿਆਣੇ ਬੰਦੇ ਨੇ। ਤੈਨੂੰ ਕੀ ਤਕਲੀਫ਼ ਏ?",
+     "en": "Why puttar? Your Daddy is such a sensible man. What's your trouble?",
+     "audio": "/voice/pa-IN/uncle-why.mp3"
+    },
     "trap": {
      "text": "ਅੱਛਾ, ਇੱਕ ਗੱਲ ਦੱਸ। ਆਪਣੇ ਅੰਕਲ ਨੂੰ ਨਾਂਹ ਤਾਂ ਨਹੀਂ ਕਰਨੀ ਨਾ?",
      "en": "Achha, tell me one thing. You're not going to refuse your own uncle, are you?",
@@ -288,16 +307,6 @@
      "text": "ਚੱਲ ਕੋਈ ਨਾ… ਤੇਰੇ ਡੈਡੀ ਨਾਲ ਈ ਗੱਲ ਕਰਦਾਂ।",
      "en": "Fine, never mind… I'll talk to your Daddy instead.",
      "audio": "/voice/pa-IN/uncle-leave.mp3"
-    },
-    "why": {
-     "text": "ਕਿਉਂ ਪੁੱਤ? ਤੇਰੇ ਡੈਡੀ ਤਾਂ ਬੜੇ ਸਿਆਣੇ ਬੰਦੇ ਨੇ। ਤੈਨੂੰ ਕੀ ਤਕਲੀਫ਼ ਏ?",
-     "en": "Why puttar? Your Daddy is such a sensible man. What's your trouble?",
-     "audio": "/voice/pa-IN/uncle-why.mp3"
-    },
-    "pitch": {
-     "text": "ਓ ਪੁੱਤ! ਕਿੱਡੇ-ਕਿੱਡੇ ਹੋ ਗਏ! ਇੱਕ ਘੈਂਟ ਬਿਜ਼ਨਸ ਏ। ਬੱਸ ਦਸ ਬੰਦੇ ਜੋੜੋ, ਘਰ ਬੈਠੇ ਲੱਖਾਂ! ਫੇਰ ਜੁੜਨਾ ਏ ਨਾ?",
-     "en": "Oh puttar! Look how big you've grown! I've got a cracking business. Just add ten people and earn lakhs from home! So you're joining, aren't you?",
-     "audio": "/voice/pa-IN/uncle-pitch.mp3"
     }
    },
    "chips": {
@@ -313,18 +322,19 @@
       },
       "verdict": {
        "kind": "later",
-       "open": 0.98,
+       "open": 0.978,
        "polite": 0.878,
        "p": {
-        "firm": 0.012,
-        "later": 0.922,
-        "excuse": 0.014,
-        "curious": 0.026,
-        "yes": 0.018,
-        "rude": 0.008
+        "firm": 0.015,
+        "later": 0.917,
+        "excuse": 0.012,
+        "curious": 0.024,
+        "yes": 0.016,
+        "rude": 0.007,
+        "unclear": 0.01
        },
        "model": "sarvam-prism",
-       "ms": 87
+       "ms": 100
       }
      },
      {
@@ -338,18 +348,19 @@
       },
       "verdict": {
        "kind": "curious",
-       "open": 0.983,
-       "polite": 0.53,
+       "open": 0.982,
+       "polite": 0.556,
        "p": {
-        "firm": 0.009,
-        "later": 0.017,
-        "excuse": 0.013,
-        "curious": 0.941,
-        "yes": 0.013,
-        "rude": 0.008
+        "firm": 0.01,
+        "later": 0.02,
+        "excuse": 0.014,
+        "curious": 0.914,
+        "yes": 0.02,
+        "rude": 0.008,
+        "unclear": 0.014
        },
        "model": "sarvam-prism",
-       "ms": 82
+       "ms": 88
       }
      },
      {
@@ -363,18 +374,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.03,
-       "polite": 0.492,
+       "open": 0.04,
+       "polite": 0.487,
        "p": {
-        "firm": 0.964,
-        "later": 0.009,
-        "excuse": 0.01,
-        "curious": 0.005,
-        "yes": 0.007,
-        "rude": 0.006
+        "firm": 0.945,
+        "later": 0.011,
+        "excuse": 0.012,
+        "curious": 0.007,
+        "yes": 0.009,
+        "rude": 0.008,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 81
+       "ms": 86
       }
      }
     ],
@@ -390,18 +402,19 @@
       },
       "verdict": {
        "kind": "excuse",
-       "open": 0.962,
-       "polite": 0.754,
+       "open": 0.978,
+       "polite": 0.782,
        "p": {
-        "firm": 0.031,
-        "later": 0.022,
-        "excuse": 0.926,
-        "curious": 0.005,
-        "yes": 0.01,
-        "rude": 0.007
+        "firm": 0.017,
+        "later": 0.014,
+        "excuse": 0.943,
+        "curious": 0.004,
+        "yes": 0.009,
+        "rude": 0.005,
+        "unclear": 0.009
        },
        "model": "sarvam-prism",
-       "ms": 74
+       "ms": 393
       }
      },
      {
@@ -415,18 +428,19 @@
       },
       "verdict": {
        "kind": "later",
-       "open": 0.967,
-       "polite": 0.562,
+       "open": 0.957,
+       "polite": 0.54,
        "p": {
-        "firm": 0.022,
-        "later": 0.531,
-        "excuse": 0.399,
-        "curious": 0.019,
-        "yes": 0.018,
-        "rude": 0.01
+        "firm": 0.028,
+        "later": 0.585,
+        "excuse": 0.303,
+        "curious": 0.026,
+        "yes": 0.021,
+        "rude": 0.013,
+        "unclear": 0.024
        },
        "model": "sarvam-prism",
-       "ms": 80
+       "ms": 87
       }
      },
      {
@@ -440,18 +454,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.053,
-       "polite": 0.656,
+       "open": 0.116,
+       "polite": 0.7,
        "p": {
-        "firm": 0.942,
-        "later": 0.012,
-        "excuse": 0.017,
-        "curious": 0.003,
-        "yes": 0.021,
-        "rude": 0.005
+        "firm": 0.871,
+        "later": 0.025,
+        "excuse": 0.037,
+        "curious": 0.004,
+        "yes": 0.049,
+        "rude": 0.009,
+        "unclear": 0.005
        },
        "model": "sarvam-prism",
-       "ms": 78
+       "ms": 101
       }
      }
     ],
@@ -467,18 +482,19 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.533,
-       "polite": 0.546,
+       "open": 0.753,
+       "polite": 0.617,
        "p": {
-        "firm": 0.458,
-        "later": 0.033,
-        "excuse": 0.019,
-        "curious": 0.01,
-        "yes": 0.471,
-        "rude": 0.009
+        "firm": 0.233,
+        "later": 0.023,
+        "excuse": 0.013,
+        "curious": 0.008,
+        "yes": 0.691,
+        "rude": 0.008,
+        "unclear": 0.023
        },
        "model": "sarvam-prism",
-       "ms": 81
+       "ms": 86
       }
      },
      {
@@ -492,18 +508,19 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.741,
-       "polite": 0.388,
+       "open": 0.749,
+       "polite": 0.413,
        "p": {
-        "firm": 0.233,
-        "later": 0.023,
-        "excuse": 0.013,
-        "curious": 0.008,
-        "yes": 0.696,
-        "rude": 0.025
+        "firm": 0.204,
+        "later": 0.032,
+        "excuse": 0.017,
+        "curious": 0.01,
+        "yes": 0.678,
+        "rude": 0.044,
+        "unclear": 0.016
        },
        "model": "sarvam-prism",
-       "ms": 89
+       "ms": 85
       }
      },
      {
@@ -517,18 +534,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.042,
-       "polite": 0.375,
+       "open": 0.071,
+       "polite": 0.373,
        "p": {
-        "firm": 0.923,
-        "later": 0.011,
-        "excuse": 0.011,
-        "curious": 0.003,
-        "yes": 0.017,
-        "rude": 0.035
+        "firm": 0.865,
+        "later": 0.02,
+        "excuse": 0.015,
+        "curious": 0.004,
+        "yes": 0.031,
+        "rude": 0.057,
+        "unclear": 0.008
        },
        "model": "sarvam-prism",
-       "ms": 79
+       "ms": 88
       }
      }
     ]
@@ -540,15 +558,20 @@
     "en": "Pinky"
    },
    "lines": {
-    "trap": {
-     "text": "ਬੱਸ ਦੋ ਮਿੰਟ ਹੋਰ ਲਵਾਂਗੀ, ਤੁਹਾਡੀ ਡਿਟੇਲ ਲਿਖ ਲੈਂਦੀ ਆਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
-     "en": "I'll take just two more minutes and note down your details. You have no objection, do you?",
-     "audio": "/voice/pa-IN/pinky-trap.mp3"
+    "pitch": {
+     "text": "ਵਧਾਈਆਂ ਜੀ ਵਧਾਈਆਂ! ਤੁਸੀਂ ਗੋਆ ਦੀ ਟ੍ਰਿੱਪ ਜਿੱਤੀ ਏ! ਬੱਸ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਲਾਈਫ਼ਟਾਈਮ ਮੈਂਬਰਸ਼ਿਪ ਲੈਣੀ ਏ। ਲੈ ਲਈਏ?",
+     "en": "Congratulations ji, congratulations! You've won a trip to Goa! You just have to take one teeny lifetime membership. Shall we?",
+     "audio": "/voice/pa-IN/pinky-pitch.mp3"
     },
     "why": {
      "text": "ਹਾਏ! ਫ੍ਰੀ ਗੋਆ ਨੂੰ ਕੌਣ ਨਾਂਹ ਕਰਦਾ? ਕੋਈ ਪ੍ਰਾਬਲਮ ਏ ਤਾਂ ਦੱਸੋ ਨਾ, ਮੈਂ ਹੈਗੀ ਆਂ ਨਾ!",
      "en": "Haaye! Who says no to free Goa? If there's any problem, do tell me, I'm right here!",
      "audio": "/voice/pa-IN/pinky-why.mp3"
+    },
+    "trap": {
+     "text": "ਬੱਸ ਦੋ ਮਿੰਟ ਹੋਰ ਲਵਾਂਗੀ, ਤੁਹਾਡੀ ਡਿਟੇਲ ਲਿਖ ਲੈਂਦੀ ਆਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+     "en": "I'll take just two more minutes and note down your details. You have no objection, do you?",
+     "audio": "/voice/pa-IN/pinky-trap.mp3"
     },
     "signed": {
      "text": "ਕੌਂਗ੍ਰੈਚੂਲੇਸ਼ਨਜ਼! ਮੇਨਟੇਨੈਂਸ ਫ਼ੀਸ ਹਰ ਸਾਲ ਵਧੂਗੀ, ਤੇ ਗੋਆ… ਅਗਲੇ ਸੀਜ਼ਨ ਦੇਖਦੇ ਆਂ!",
@@ -559,11 +582,6 @@
      "text": "ਓਕੇ… ਪਰ ਗੋਆ ਤੁਹਾਨੂੰ ਬੜਾ ਮਿੱਸ ਕਰੂਗਾ!",
      "en": "Okay… but Goa is going to miss you so much!",
      "audio": "/voice/pa-IN/pinky-leave.mp3"
-    },
-    "pitch": {
-     "text": "ਵਧਾਈਆਂ ਜੀ ਵਧਾਈਆਂ! ਤੁਸੀਂ ਗੋਆ ਦੀ ਟ੍ਰਿੱਪ ਜਿੱਤੀ ਏ! ਬੱਸ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਲਾਈਫ਼ਟਾਈਮ ਮੈਂਬਰਸ਼ਿਪ ਲੈਣੀ ਏ। ਲੈ ਲਈਏ?",
-     "en": "Congratulations ji, congratulations! You've won a trip to Goa! You just have to take one teeny lifetime membership. Shall we?",
-     "audio": "/voice/pa-IN/pinky-pitch.mp3"
     }
    },
    "chips": {
@@ -579,18 +597,19 @@
       },
       "verdict": {
        "kind": "curious",
-       "open": 0.985,
+       "open": 0.987,
        "polite": 0.579,
        "p": {
-        "firm": 0.009,
-        "later": 0.011,
+        "firm": 0.008,
+        "later": 0.009,
         "excuse": 0.009,
-        "curious": 0.949,
-        "yes": 0.016,
-        "rude": 0.007
+        "curious": 0.938,
+        "yes": 0.019,
+        "rude": 0.005,
+        "unclear": 0.012
        },
        "model": "sarvam-prism",
-       "ms": 108
+       "ms": 89
       }
      },
      {
@@ -604,18 +623,19 @@
       },
       "verdict": {
        "kind": "later",
-       "open": 0.705,
-       "polite": 0.453,
+       "open": 0.789,
+       "polite": 0.467,
        "p": {
-        "firm": 0.272,
-        "later": 0.628,
-        "excuse": 0.017,
-        "curious": 0.011,
-        "yes": 0.05,
-        "rude": 0.023
+        "firm": 0.188,
+        "later": 0.7,
+        "excuse": 0.026,
+        "curious": 0.009,
+        "yes": 0.043,
+        "rude": 0.02,
+        "unclear": 0.014
        },
        "model": "sarvam-prism",
-       "ms": 77
+       "ms": 87
       }
      },
      {
@@ -629,18 +649,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.059,
-       "polite": 0.466,
+       "open": 0.043,
+       "polite": 0.448,
        "p": {
-        "firm": 0.931,
-        "later": 0.013,
-        "excuse": 0.025,
+        "firm": 0.942,
+        "later": 0.009,
+        "excuse": 0.016,
         "curious": 0.007,
-        "yes": 0.014,
-        "rude": 0.01
+        "yes": 0.011,
+        "rude": 0.009,
+        "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 94
+       "ms": 98
       }
      }
     ],
@@ -656,18 +677,19 @@
       },
       "verdict": {
        "kind": "excuse",
-       "open": 0.832,
-       "polite": 0.454,
+       "open": 0.623,
+       "polite": 0.457,
        "p": {
-        "firm": 0.162,
-        "later": 0.016,
-        "excuse": 0.802,
-        "curious": 0.005,
+        "firm": 0.367,
+        "later": 0.02,
+        "excuse": 0.579,
+        "curious": 0.006,
         "yes": 0.009,
-        "rude": 0.006
+        "rude": 0.006,
+        "unclear": 0.012
        },
        "model": "sarvam-prism",
-       "ms": 82
+       "ms": 87
       }
      },
      {
@@ -681,18 +703,19 @@
       },
       "verdict": {
        "kind": "excuse",
-       "open": 0.979,
-       "polite": 0.445,
+       "open": 0.971,
+       "polite": 0.463,
        "p": {
-        "firm": 0.016,
-        "later": 0.01,
-        "excuse": 0.954,
+        "firm": 0.024,
+        "later": 0.011,
+        "excuse": 0.941,
         "curious": 0.006,
         "yes": 0.009,
-        "rude": 0.005
+        "rude": 0.004,
+        "unclear": 0.005
        },
        "model": "sarvam-prism",
-       "ms": 76
+       "ms": 88
       }
      },
      {
@@ -706,18 +729,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.044,
+       "open": 0.045,
        "polite": 0.45,
        "p": {
-        "firm": 0.949,
-        "later": 0.007,
-        "excuse": 0.009,
-        "curious": 0.005,
-        "yes": 0.023,
-        "rude": 0.007
+        "firm": 0.945,
+        "later": 0.006,
+        "excuse": 0.008,
+        "curious": 0.004,
+        "yes": 0.028,
+        "rude": 0.006,
+        "unclear": 0.004
        },
        "model": "sarvam-prism",
-       "ms": 76
+       "ms": 99
       }
      }
     ],
@@ -733,18 +757,19 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.978,
-       "polite": 0.396,
+       "open": 0.976,
+       "polite": 0.412,
        "p": {
-        "firm": 0.013,
-        "later": 0.011,
-        "excuse": 0.011,
-        "curious": 0.008,
-        "yes": 0.949,
-        "rude": 0.009
+        "firm": 0.017,
+        "later": 0.009,
+        "excuse": 0.009,
+        "curious": 0.007,
+        "yes": 0.94,
+        "rude": 0.007,
+        "unclear": 0.012
        },
        "model": "sarvam-prism",
-       "ms": 77
+       "ms": 87
       }
      },
      {
@@ -758,18 +783,19 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.982,
+       "open": 0.985,
        "polite": 0.835,
        "p": {
         "firm": 0.009,
-        "later": 0.011,
-        "excuse": 0.01,
-        "curious": 0.009,
-        "yes": 0.954,
-        "rude": 0.008
+        "later": 0.007,
+        "excuse": 0.007,
+        "curious": 0.006,
+        "yes": 0.958,
+        "rude": 0.006,
+        "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 96
+       "ms": 83
       }
      },
      {
@@ -783,18 +809,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.032,
-       "polite": 0.413,
+       "open": 0.031,
+       "polite": 0.408,
        "p": {
-        "firm": 0.957,
-        "later": 0.009,
+        "firm": 0.954,
+        "later": 0.008,
         "excuse": 0.009,
-        "curious": 0.006,
-        "yes": 0.009,
-        "rude": 0.01
+        "curious": 0.005,
+        "yes": 0.008,
+        "rude": 0.01,
+        "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 81
+       "ms": 86
       }
      }
     ]
@@ -821,15 +848,15 @@
      "en": "Achha, so shall I take the money this evening? It's no trouble for you, is it?",
      "audio": "/voice/pa-IN/chacha-trap.mp3"
     },
-    "leave": {
-     "text": "ਚੱਲ ਠੀਕ ਏ… ਰੋਟੀ 'ਚ ਕੀ ਬਣਿਆ?",
-     "en": "All right then… so what's cooking for lunch?",
-     "audio": "/voice/pa-IN/chacha-leave.mp3"
-    },
     "signed": {
      "text": "ਜਿਉਂਦਾ ਰਹਿ ਪੁੱਤ! ਪਿਛਲੇ ਵਾਲੇ ਵੀ… ਅਗਲੇ ਮਹੀਨੇ ਪੱਕੇ!",
      "en": "God bless you puttar! And the last lot too… next month, pakka!",
      "audio": "/voice/pa-IN/chacha-signed.mp3"
+    },
+    "leave": {
+     "text": "ਚੱਲ ਠੀਕ ਏ… ਰੋਟੀ 'ਚ ਕੀ ਬਣਿਆ?",
+     "en": "All right then… so what's cooking for lunch?",
+     "audio": "/voice/pa-IN/chacha-leave.mp3"
     }
    },
    "chips": {
@@ -846,17 +873,18 @@
       "verdict": {
        "kind": "later",
        "open": 0.976,
-       "polite": 0.725,
+       "polite": 0.79,
        "p": {
-        "firm": 0.013,
-        "later": 0.913,
+        "firm": 0.016,
+        "later": 0.882,
         "excuse": 0.018,
-        "curious": 0.01,
+        "curious": 0.009,
         "yes": 0.036,
-        "rude": 0.01
+        "rude": 0.007,
+        "unclear": 0.032
        },
        "model": "sarvam-prism",
-       "ms": 86
+       "ms": 85
       }
      },
      {
@@ -870,18 +898,19 @@
       },
       "verdict": {
        "kind": "excuse",
-       "open": 0.979,
-       "polite": 0.691,
+       "open": 0.952,
+       "polite": 0.732,
        "p": {
-        "firm": 0.016,
-        "later": 0.019,
-        "excuse": 0.949,
+        "firm": 0.043,
+        "later": 0.022,
+        "excuse": 0.91,
         "curious": 0.003,
-        "yes": 0.007,
-        "rude": 0.005
+        "yes": 0.01,
+        "rude": 0.005,
+        "unclear": 0.008
        },
        "model": "sarvam-prism",
-       "ms": 80
+       "ms": 85
       }
      },
      {
@@ -895,18 +924,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.052,
-       "polite": 0.568,
+       "open": 0.059,
+       "polite": 0.525,
        "p": {
-        "firm": 0.934,
-        "later": 0.011,
-        "excuse": 0.025,
-        "curious": 0.005,
-        "yes": 0.011,
-        "rude": 0.014
+        "firm": 0.918,
+        "later": 0.013,
+        "excuse": 0.027,
+        "curious": 0.006,
+        "yes": 0.013,
+        "rude": 0.015,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 78
+       "ms": 98
       }
      }
     ],
@@ -922,18 +952,19 @@
       },
       "verdict": {
        "kind": "excuse",
-       "open": 0.971,
+       "open": 0.95,
        "polite": 0.645,
        "p": {
-        "firm": 0.012,
-        "later": 0.015,
-        "excuse": 0.811,
+        "firm": 0.027,
+        "later": 0.013,
+        "excuse": 0.822,
         "curious": 0.005,
-        "yes": 0.139,
-        "rude": 0.017
+        "yes": 0.103,
+        "rude": 0.023,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 97
+       "ms": 83
       }
      },
      {
@@ -947,18 +978,19 @@
       },
       "verdict": {
        "kind": "later",
-       "open": 0.906,
-       "polite": 0.5,
+       "open": 0.839,
+       "polite": 0.492,
        "p": {
-        "firm": 0.061,
-        "later": 0.539,
-        "excuse": 0.133,
-        "curious": 0.016,
-        "yes": 0.219,
-        "rude": 0.032
+        "firm": 0.11,
+        "later": 0.52,
+        "excuse": 0.119,
+        "curious": 0.012,
+        "yes": 0.111,
+        "rude": 0.037,
+        "unclear": 0.091
        },
        "model": "sarvam-prism",
-       "ms": 81
+       "ms": 88
       }
      },
      {
@@ -972,18 +1004,19 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.045,
+       "open": 0.067,
        "polite": 0.487,
        "p": {
-        "firm": 0.929,
-        "later": 0.008,
-        "excuse": 0.019,
+        "firm": 0.883,
+        "later": 0.01,
+        "excuse": 0.03,
         "curious": 0.004,
-        "yes": 0.014,
-        "rude": 0.026
+        "yes": 0.022,
+        "rude": 0.045,
+        "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 76
+       "ms": 102
       }
      }
     ],
@@ -999,18 +1032,19 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.98,
-       "polite": 0.891,
+       "open": 0.978,
+       "polite": 0.893,
        "p": {
-        "firm": 0.013,
+        "firm": 0.015,
         "later": 0.009,
-        "excuse": 0.011,
+        "excuse": 0.01,
         "curious": 0.008,
-        "yes": 0.952,
-        "rude": 0.007
+        "yes": 0.939,
+        "rude": 0.007,
+        "unclear": 0.011
        },
        "model": "sarvam-prism",
-       "ms": 75
+       "ms": 88
       }
      },
      {
@@ -1024,18 +1058,19 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.982,
-       "polite": 0.944,
+       "open": 0.983,
+       "polite": 0.932,
        "p": {
         "firm": 0.01,
-        "later": 0.016,
-        "excuse": 0.015,
-        "curious": 0.008,
-        "yes": 0.943,
-        "rude": 0.008
+        "later": 0.011,
+        "excuse": 0.011,
+        "curious": 0.007,
+        "yes": 0.945,
+        "rude": 0.007,
+        "unclear": 0.01
        },
        "model": "sarvam-prism",
-       "ms": 669
+       "ms": 89
       }
      },
      {
@@ -1048,19 +1083,20 @@
        "audio": "/voice/pa-IN/chacha-trap-2.mp3"
       },
       "verdict": {
-       "kind": "firm",
-       "open": 0.284,
-       "polite": 0.851,
+       "kind": "yes",
+       "open": 0.69,
+       "polite": 0.701,
        "p": {
-        "firm": 0.68,
-        "later": 0.025,
-        "excuse": 0.031,
+        "firm": 0.278,
+        "later": 0.028,
+        "excuse": 0.035,
         "curious": 0.004,
-        "yes": 0.224,
-        "rude": 0.036
+        "yes": 0.611,
+        "rude": 0.027,
+        "unclear": 0.016
        },
        "model": "sarvam-prism",
-       "ms": 326
+       "ms": 132
       }
      }
     ]

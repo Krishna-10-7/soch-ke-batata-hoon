@@ -15,9 +15,9 @@ const book = new URL(`../public/voice/${lang}.json`, import.meta.url);
 const script = new URL(`../scripts/lines/${lang}.json`, import.meta.url);
 fs.mkdirSync(dir, { recursive: true });
 
-// Hindi lives in sellers.js. Other languages come from scripts/lines/<lang>.json.
+// Hindi lives in sellers.js. The other languages are in scripts/lines/<lang>.json.
 const translated = fs.existsSync(script) ? JSON.parse(fs.readFileSync(script, "utf8")) : null;
-if (lang !== "hi-IN" && !translated) throw new Error(`Run scripts/localise.mjs ${lang} first`);
+if (lang !== "hi-IN" && !translated) throw new Error(`Write scripts/lines/${lang}.json, then check it with scripts/check-lines.mjs`);
 const old = fs.existsSync(book) ? JSON.parse(fs.readFileSync(book, "utf8")) : { sellers: {} };
 const s = client();
 
@@ -72,7 +72,7 @@ await Promise.all(
             const t = Date.now();
             const v = verdict(await s.decide(promptState({ sellerSaid, customerSaid: c.text }), QUESTIONS));
             const ms = Date.now() - t;
-            // Hindi comebacks are written by hand. Where there is none, the chat model writes it, as in live play.
+            // Comebacks are scripted. Where one is missing, the chat model writes it, as in live play.
             let back = c.back ?? null;
             for (let k = 0; k < 3 && !back; k++) {
               try {

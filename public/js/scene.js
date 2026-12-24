@@ -193,7 +193,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   });
   const blue = new THREE.MeshStandardMaterial({ map: paint, roughness: 0.48 });
   const blueDark = std("#235a8a", 0.5);
-  const leafDoor = box(DOOR_W, DOOR_H, 0.045, blue, DOOR_W / 2, DOOR_H / 2 + 0.008, 0, hinge);
+  box(DOOR_W, DOOR_H, 0.045, blue, DOOR_W / 2, DOOR_H / 2 + 0.008, 0, hinge);
   for (const side of [0.026, -0.026]) {
     for (const [px, py, pw, ph] of [[0.28, 1.58, 0.35, 0.72], [0.74, 1.58, 0.35, 0.72], [0.28, 0.6, 0.35, 0.86], [0.74, 0.6, 0.35, 0.86]]) {
       box(pw, ph, 0.012, blueDark, px, py, side, hinge);

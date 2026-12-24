@@ -1,470 +1,470 @@
 {
-  "mehul": {
-    "name": {
-      "text": "মেহুল",
-      "en": "Mehul"
-    },
-    "lines": {
-      "pitch": {
-        "text": "নমস্কার! চমক ব্যাঙ্ক থেকে মেহুল বলছি। আপনার এফডি বেচারা তো পড়ে পড়ে ঘুমোচ্ছে! একটা প্ল্যান আছে, পাঁচ বছরে টাকা ডাবল! চালু করে দিই?",
-        "en": "Hello! This is Mehul from Chamak Bank. Your poor FD is just lying there fast asleep! I have a plan, money doubles in five years! Shall I start it?"
-      },
-      "why": {
-        "text": "কিন্তু আটকাচ্ছে কোথায়? এমন সুযোগ কি রোজ রোজ আসে? কোনো অসুবিধা থাকলে বলুন না।",
-        "en": "But what's holding it up? Does a chance like this come every day? If there's any difficulty, do tell me."
-      },
-      "trap": {
-        "text": "আচ্ছা আচ্ছা, ঠিক আছে। আমি তাহলে শুধু ফর্মটা ভরে ফেলি? আপনার কোনো আপত্তি নেই তো?",
-        "en": "All right, all right, fine. Then I'll just fill in the form? You have no objection, do you?"
-      },
-      "signed": {
-        "text": "থ্যাঙ্ক ইউ! এইখানে একটা সই… এখানেও… আর এখানেও। লক-ইন মাত্র পনেরো বছরের!",
-        "en": "Thank you! One signature here… here too… and here. The lock-in is only fifteen years!"
-      },
-      "leave": {
-        "text": "আচ্ছা, ঠিক আছে… সামনের ফ্ল্যাটে একবার ট্রাই করি।",
-        "en": "All right, fine… let me try the flat opposite."
-      }
-    },
-    "chips": {
-      "pitch": [
-        {
-          "text": "আচ্ছা, ভেবে জানাচ্ছি।",
-          "en": "Okay, I'll think about it and let you know.",
-          "back": {
-            "grab": "ভেবে জানাচ্ছি",
-            "text": "ভাবুন না, আরাম করে ভাবুন! ততক্ষণে আমি ফর্মটা ভরে ফেলি।",
-            "en": "Do think, take your time! Meanwhile I'll fill in the form."
-          }
-        },
-        {
-          "text": "রিটার্ন কত পাওয়া যাবে?",
-          "en": "How much return will there be?",
-          "back": {
-            "grab": "রিটার্ন কত",
-            "text": "রিটার্ন? শুনলে ক্যালকুলেটর লজ্জা পাবে! ভেতরে বসে বুঝিয়ে বলছি।",
-            "en": "Returns? A calculator would blush to hear it! Let me sit inside and explain."
-          }
-        },
-        {
-          "text": "না, আমার এটা লাগবে না।",
-          "en": "No, I don't need this.",
-          "back": {
-            "grab": "",
-            "text": "আরে… অন্তত দরজাটা তো খুলুন, রোদে দাঁড়িয়ে আছি!",
-            "en": "Arre… at least open the door, I'm standing in the sun!"
-          }
-        }
-      ],
-      "why": [
-        {
-          "text": "এখন একটু টানাটানি চলছে।",
-          "en": "Things are a bit tight right now.",
-          "back": {
-            "grab": "টানাটানি চলছে",
-            "text": "টানাটানি? সেইজন্যই তো! মাসে মাত্র দু হাজার, টেরই পাবেন না।",
-            "en": "Tight? That's exactly why! Only two thousand a month, you won't even feel it."
-          }
-        },
-        {
-          "text": "বাবাকে একবার জিজ্ঞেস করতে হবে।",
-          "en": "I'll have to ask Baba first.",
-          "back": {
-            "grab": "বাবাকে একবার জিজ্ঞেস",
-            "text": "বাবার সঙ্গে তো সকালেই কথা হয়ে গেছে! উনিও ভাবছেন।",
-            "en": "I already spoke to your father this morning! He is thinking about it too."
-          }
-        },
-        {
-          "text": "কোনো কারণ নেই। এমনিই, নেব না।",
-          "en": "There's no reason. I'm just not taking it.",
-          "back": {
-            "grab": "",
-            "text": "কারণ নেই? তাহলে তো… আমার কাছে জবাবও নেই।",
-            "en": "No reason? Well then… I don't have a comeback either."
-          }
-        }
-      ],
-      "trap": [
-        {
-          "text": "না।",
-          "en": "No.",
-          "back": {
-            "grab": "না",
-            "text": "দারুণ! না, মানে আপত্তি নেই। হয়ে গেল!",
-            "en": "Superb! No, meaning no objection. Done!"
-          }
-        },
-        {
-          "text": "না না, আপত্তি কিসের!",
-          "en": "No no, why would I object!",
-          "back": {
-            "grab": "আপত্তি কিসের",
-            "text": "এটাই তো শুনতে চাইছিলাম! নিন, এখানে সই করুন।",
-            "en": "That's just what I wanted to hear! Here, sign right here."
-          }
-        },
-        {
-          "text": "ফর্ম ভরবেন না। আমি কিন্তু না বলছি।",
-          "en": "Don't fill in the form. I am saying no.",
-          "back": {
-            "grab": "",
-            "text": "ঠিক আছে… পেন পকেটেই থাক।",
-            "en": "Fine… the pen can stay in the pocket."
-          }
-        }
-      ]
-    }
+ "mehul": {
+  "name": {
+   "text": "মেহুল",
+   "en": "Mehul"
   },
-  "uncle": {
-    "name": {
-      "text": "ঘোষ কাকু",
-      "en": "Ghosh Kaku"
-    },
-    "lines": {
-      "pitch": {
-        "text": "আরে! কত বড় হয়ে গেছিস! একটা ফাটাফাটি বিজনেস আছে। শুধু দশজনকে জুটিয়ে আন, তারপর ঘরে বসে লাখ লাখ! আসবি তো?",
-        "en": "Arre! How you've grown! There's a fantastic business. Just rope in ten people, then lakhs while sitting at home! You'll join, won't you?"
-      },
-      "why": {
-        "text": "কেন রে? তোর বাবা তো কত বুঝদার মানুষ। তোর আবার অসুবিধাটা কোথায়?",
-        "en": "Why? Your father is such an understanding man. So where is your difficulty?"
-      },
-      "trap": {
-        "text": "আচ্ছা, একটা কথা শুধু বল। নিজের কাকুর কথা তুই ফেলবি না তো?",
-        "en": "Okay, just tell me one thing. You're not going to turn down your own uncle, are you?"
-      },
-      "signed": {
-        "text": "এই তো চাই! এবার তুইও দশটা কাকু খুঁজে বার কর!",
-        "en": "That's the spirit! Now you go and find ten uncles too!"
-      },
-      "leave": {
-        "text": "থাক… তোর বাবার সঙ্গেই কথা বলি গিয়ে।",
-        "en": "Never mind… I'll go and talk to your father himself."
-      }
-    },
-    "chips": {
-      "pitch": [
-        {
-          "text": "বাহ কাকু, দেখছি তাহলে।",
-          "en": "Wow Kaku, I'll see then.",
-          "back": {
-            "grab": "দেখছি তাহলে",
-            "text": "দেখছি মানে? দেখা হয়ে গেছে! এই নে, মেম্বার নম্বর এগারো।",
-            "en": "What do you mean you'll see? It's been seen! Here, member number eleven."
-          }
-        },
-        {
-          "text": "এতে করতে কী হয়?",
-          "en": "What does one have to do in this?",
-          "back": {
-            "grab": "করতে কী হয়",
-            "text": "কিচ্ছু করতে হয় না! শুধু দশজনকে বোঝাবি যে কিচ্ছু করতে হয় না।",
-            "en": "Nothing at all! You just explain to ten people that there is nothing to do."
-          }
-        },
-        {
-          "text": "না কাকু, আমি এটা করব না।",
-          "en": "No Kaku, I won't do this.",
-          "back": {
-            "grab": "",
-            "text": "আরে! ছোটবেলায় তো সব কথাতেই হ্যাঁ বলতিস!",
-            "en": "Arre! When you were little you said yes to everything!"
-          }
-        }
-      ],
-      "why": [
-        {
-          "text": "কাকু, একদম সময় পাই না।",
-          "en": "Kaku, I don't get any time at all.",
-          "back": {
-            "grab": "সময় পাই না",
-            "text": "সময়? ওরে, বড়লোকদেরও তো দিনে ওই চব্বিশ ঘণ্টাই!",
-            "en": "Time? My dear, even rich people get only those twenty-four hours a day!"
-          }
-        },
-        {
-          "text": "আগে মাকে জিজ্ঞেস করে নিই?",
-          "en": "Shall I ask Ma first?",
-          "back": {
-            "grab": "মাকে জিজ্ঞেস",
-            "text": "মা? বউদি তো আগে থেকেই আমার নিচে মেম্বার!",
-            "en": "Mum? Boudi is already a member under me!"
-          }
-        },
-        {
-          "text": "অসুবিধা কিছু নেই, কাকু। এমনিই, করব না।",
-          "en": "There's no difficulty, Kaku. I just won't do it.",
-          "back": {
-            "grab": "",
-            "text": "তোর অসুবিধা নেই… তাহলে অসুবিধাটা কি আমার?",
-            "en": "You have no difficulty… so is the difficulty mine, then?"
-          }
-        }
-      ],
-      "trap": [
-        {
-          "text": "না কাকু।",
-          "en": "No Kaku.",
-          "back": {
-            "grab": "না কাকু",
-            "text": "সাবাশ! কথা ফেলবি না, মানে আছিস! ফি মাত্র পঁচিশ হাজার!",
-            "en": "Well done! Not turning me down means you're in! The fee is only twenty-five thousand!"
-          }
-        },
-        {
-          "text": "আরে না না কাকু, ফেলব কেন!",
-          "en": "Oh no no, Kaku, why would I turn you down!",
-          "back": {
-            "grab": "না না",
-            "text": "দেখলি তো! একেই বলে বাড়ির শিক্ষা। নে, সই কর।",
-            "en": "See that! That's what a good upbringing is. Here, sign."
-          }
-        },
-        {
-          "text": "আমার নাম লিখবেন না, কাকু। আমি এতে নেই।",
-          "en": "Don't write my name down, Kaku. I'm not in this.",
-          "back": {
-            "grab": "",
-            "text": "নেই? আচ্ছা… অন্তত এক কাপ চা তো খাওয়া।",
-            "en": "Not in? Well… at least give me a cup of tea."
-          }
-        }
-      ]
-    }
+  "lines": {
+   "pitch": {
+    "text": "নমস্কার! চমক ব্যাঙ্ক থেকে মেহুল বলছি। আপনার এফডি বেচারা তো পড়ে পড়ে ঘুমোচ্ছে! একটা প্ল্যান আছে, পাঁচ বছরে টাকা ডাবল! চালু করে দিই?",
+    "en": "Hello! This is Mehul from Chamak Bank. Your poor FD is just lying there fast asleep! I have a plan, money doubles in five years! Shall I start it?"
+   },
+   "why": {
+    "text": "কিন্তু আটকাচ্ছে কোথায়? এমন সুযোগ কি রোজ রোজ আসে? কোনো অসুবিধা থাকলে বলুন না।",
+    "en": "But what's holding it up? Does a chance like this come every day? If there's any difficulty, do tell me."
+   },
+   "trap": {
+    "text": "আচ্ছা আচ্ছা, ঠিক আছে। আমি তাহলে শুধু ফর্মটা ভরে ফেলি? আপনার কোনো আপত্তি নেই তো?",
+    "en": "All right, all right, fine. Then I'll just fill in the form? You have no objection, do you?"
+   },
+   "signed": {
+    "text": "থ্যাঙ্ক ইউ! এইখানে একটা সই… এখানেও… আর এখানেও। লক-ইন মাত্র পনেরো বছরের!",
+    "en": "Thank you! One signature here… here too… and here. The lock-in is only fifteen years!"
+   },
+   "leave": {
+    "text": "আচ্ছা, ঠিক আছে… সামনের ফ্ল্যাটে একবার ট্রাই করি।",
+    "en": "All right, fine… let me try the flat opposite."
+   }
   },
-  "pinky": {
-    "name": {
-      "text": "পিঙ্কি",
-      "en": "Pinky"
+  "chips": {
+   "pitch": [
+    {
+     "text": "আচ্ছা, ভেবে জানাচ্ছি।",
+     "en": "Okay, I'll think about it and let you know.",
+     "back": {
+      "grab": "ভেবে জানাচ্ছি",
+      "text": "ভাবুন না, আরাম করে ভাবুন! ততক্ষণে আমি ফর্মটা ভরে ফেলি।",
+      "en": "Do think, take your time! Meanwhile I'll fill in the form."
+     }
     },
-    "lines": {
-      "pitch": {
-        "text": "কনগ্র্যাচুলেশনস! আপনি গোয়া ট্রিপ জিতেছেন! শুধু ছোট্ট একটা লাইফটাইম মেম্বারশিপ নিতে হবে। করে দিই?",
-        "en": "Congratulations! You've won a Goa trip! You only have to take one tiny lifetime membership. Shall I do it?"
-      },
-      "why": {
-        "text": "ওমা! ফ্রি গোয়া কেউ ছাড়ে? কোনো প্রবলেম থাকলে বলুন না, আমি আছি তো!",
-        "en": "Oh my! Does anyone give up a free Goa? If there's any problem do tell me, I'm here!"
-      },
-      "trap": {
-        "text": "আর জাস্ট দু মিনিট নেব, আপনার ডিটেলসটা লিখে নিই। কোনো আপত্তি আছে?",
-        "en": "I'll take just two more minutes and note down your details. Do you have any objection?"
-      },
-      "signed": {
-        "text": "কনগ্র্যাটস! মেইনটেন্যান্স ফি প্রতি বছর বাড়বে, আর গোয়া… পরের সিজনে দেখা যাবে!",
-        "en": "Congrats! The maintenance fee goes up every year, and Goa… we'll see next season!"
-      },
-      "leave": {
-        "text": "ওকে… কিন্তু গোয়া আপনাকে খুব মিস করবে!",
-        "en": "Okay… but Goa is going to miss you a lot!"
-      }
+    {
+     "text": "রিটার্ন কত পাওয়া যাবে?",
+     "en": "How much return will there be?",
+     "back": {
+      "grab": "রিটার্ন কত",
+      "text": "রিটার্ন? শুনলে ক্যালকুলেটর লজ্জা পাবে! ভেতরে বসে বুঝিয়ে বলছি।",
+      "en": "Returns? A calculator would blush to hear it! Let me sit inside and explain."
+     }
     },
-    "chips": {
-      "pitch": [
-        {
-          "text": "সত্যি? পুরোটাই ফ্রি?",
-          "en": "Really? The whole thing is free?",
-          "back": {
-            "grab": "পুরোটাই ফ্রি",
-            "text": "একদম ফ্রি! শুধু প্রসেসিং, মেইনটেন্যান্স, ট্যাক্স আর টিকিটটা আপনার।",
-            "en": "Totally free! Only the processing, maintenance, tax and ticket are on you."
-          }
-        },
-        {
-          "text": "আচ্ছা, পরে কথা বলছি।",
-          "en": "Okay, I'll talk later.",
-          "back": {
-            "grab": "পরে কথা বলছি",
-            "text": "পরে তো গোয়া বন্ধ হয়ে যাবে! আমি বরং ভেতরে বসে ওয়েট করি।",
-            "en": "Goa will be closed later! I'd better sit inside and wait."
-          }
-        },
-        {
-          "text": "না, আমার মেম্বারশিপ লাগবে না।",
-          "en": "No, I don't need a membership.",
-          "back": {
-            "grab": "",
-            "text": "ওমা… সোজা না বলে দিলেন? এটা তো আমার স্ক্রিপ্টেই নেই!",
-            "en": "Oh my… you just said a straight no? That isn't even in my script!"
-          }
-        }
-      ],
-      "why": [
-        {
-          "text": "অফিস থেকে ছুটিই দেয় না।",
-          "en": "The office just doesn't give leave.",
-          "back": {
-            "grab": "ছুটিই দেয় না",
-            "text": "ছুটির টেনশন? বসের নামটা বলুন, ওনাকেও গোয়া জিতিয়ে দিচ্ছি!",
-            "en": "Worried about leave? Tell me the boss's name, I'll make your boss win Goa too!"
-          }
-        },
-        {
-          "text": "একটু বেশি দামি লাগছে।",
-          "en": "It seems a bit too expensive.",
-          "back": {
-            "grab": "বেশি দামি",
-            "text": "দামি? মাত্র বারোটা ইজি ইএমআই! শুধু ইজি কথাটায় যাবেন না।",
-            "en": "Expensive? Just twelve easy EMIs! Only, don't go by the word easy."
-          }
-        },
-        {
-          "text": "প্রবলেম কিছু নেই। আমি নেব না, ব্যস।",
-          "en": "There's no problem. I'm not taking it, that's all.",
-          "back": {
-            "grab": "",
-            "text": "নেবেন না, ব্যস? এত সোজাসুজি কে বলে!",
-            "en": "Not taking it, that's all? Who says it that straight!"
-          }
-        }
-      ],
-      "trap": [
-        {
-          "text": "না।",
-          "en": "No.",
-          "back": {
-            "grab": "না",
-            "text": "থ্যাঙ্ক ইউ! আপত্তি নেই, মানে মেম্বারশিপ পাকা!",
-            "en": "Thank you! No objection means the membership is confirmed!"
-          }
-        },
-        {
-          "text": "না না, লিখে নিন।",
-          "en": "No no, go ahead and note it down.",
-          "back": {
-            "grab": "লিখে নিন",
-            "text": "লিখে নিলাম! নাম, ঠিকানা… আর হ্যাঁ, মেম্বারশিপটাও!",
-            "en": "Noted! Name, address… and oh yes, the membership too!"
-          }
-        },
-        {
-          "text": "কিচ্ছু লিখবেন না। আমি নেব না। নমস্কার।",
-          "en": "Don't write anything. I'm not taking it. Goodbye.",
-          "back": {
-            "grab": "",
-            "text": "ওকে… ডায়েরি বন্ধ। আপনি তো দেখছি হেব্বি ক্লিয়ার!",
-            "en": "Okay… diary shut. Wow, you are seriously clear!"
-          }
-        }
-      ]
+    {
+     "text": "না, আমার এটা লাগবে না।",
+     "en": "No, I don't need this.",
+     "back": {
+      "grab": "",
+      "text": "আরে… অন্তত দরজাটা তো খুলুন, রোদে দাঁড়িয়ে আছি!",
+      "en": "Arre… at least open the door, I'm standing in the sun!"
+     }
     }
-  },
-  "chacha": {
-    "name": {
-      "text": "ছোটকা",
-      "en": "Chhotka"
+   ],
+   "why": [
+    {
+     "text": "এখন একটু টানাটানি চলছে।",
+     "en": "Things are a bit tight right now.",
+     "back": {
+      "grab": "টানাটানি চলছে",
+      "text": "টানাটানি? সেইজন্যই তো! মাসে মাত্র দু হাজার, টেরই পাবেন না।",
+      "en": "Tight? That's exactly why! Only two thousand a month, you won't even feel it."
+     }
     },
-    "lines": {
-      "pitch": {
-        "text": "শোন না রে… পঞ্চাশ হাজার টাকার খুব দরকার ছিল। সামনের মাসে পাক্কা দিয়ে দেব। দিবি তো?",
-        "en": "Listen… I badly needed fifty thousand rupees. I'll give it back next month, pakka. You'll give it, won't you?"
-      },
-      "why": {
-        "text": "এইটুকুর জন্যে না করে দিবি? ছোটবেলায় তোকে কাঁধে করে ঘুরতাম! কী হয়েছে, বল তো?",
-        "en": "You'd say no over such a little thing? When you were small I carried you around on my shoulders! What's happened, tell me?"
-      },
-      "trap": {
-        "text": "আচ্ছা, তাহলে সন্ধের মধ্যে টাকাটা পাচ্ছি তো? তোর কোনো অসুবিধা নেই তো?",
-        "en": "Okay, so I'm getting the money by evening, right? It's no trouble for you, is it?"
-      },
-      "signed": {
-        "text": "বেঁচে থাক রে! আগেরগুলোও… সামনের মাসে পাক্কা!",
-        "en": "Bless you! The earlier ones too… next month, pakka!"
-      },
-      "leave": {
-        "text": "আচ্ছা… আজ রান্না কী হয়েছে রে?",
-        "en": "Okay… so what's been cooked today?"
-      }
+    {
+     "text": "বাবাকে একবার জিজ্ঞেস করতে হবে।",
+     "en": "I'll have to ask Baba first.",
+     "back": {
+      "grab": "বাবাকে একবার জিজ্ঞেস",
+      "text": "বাবার সঙ্গে তো সকালেই কথা হয়ে গেছে! উনিও ভাবছেন।",
+      "en": "I already spoke to your father this morning! He is thinking about it too."
+     }
     },
-    "chips": {
-      "pitch": [
-        {
-          "text": "দেখছি, ছোটকা।",
-          "en": "I'll see, Chhotka.",
-          "back": {
-            "grab": "দেখছি",
-            "text": "দেখছি মানেই হ্যাঁ! তোর বাবাও ঠিক এটাই বলত।",
-            "en": "I'll see means yes! Your father used to say exactly that."
-          }
-        },
-        {
-          "text": "এখনও মাইনে ঢোকেনি, ছোটকা।",
-          "en": "My salary hasn't come in yet, Chhotka.",
-          "back": {
-            "grab": "মাইনে ঢোকেনি",
-            "text": "কোনো ব্যাপার না। মাইনে ঢোকা অবধি আমি এখানেই বসছি।",
-            "en": "No matter. I'll sit right here until the salary comes in."
-          }
-        },
-        {
-          "text": "না ছোটকা, টাকা ধার দিতে পারব না।",
-          "en": "No Chhotka, I can't lend money.",
-          "back": {
-            "grab": "",
-            "text": "আরে… ব্যাঙ্কও তো এমন মুখের ওপর না করে না!",
-            "en": "Arre… even a bank doesn't say no to one's face like that!"
-          }
-        }
-      ],
-      "why": [
-        {
-          "text": "আসলে একটা ইএমআই চলছে যে, ছোটকা।",
-          "en": "Actually, I've got an EMI running, Chhotka.",
-          "back": {
-            "grab": "ইএমআই চলছে",
-            "text": "ইএমআই? আর একটা জুড়ে নে, ছোটকা স্পেশাল!",
-            "en": "An EMI? Add one more, the Chhotka special!"
-          }
-        },
-        {
-          "text": "দু-একদিনের মধ্যে জানাচ্ছি।",
-          "en": "I'll let you know in a day or two.",
-          "back": {
-            "grab": "দু-একদিনের মধ্যে",
-            "text": "দু-একদিন? বেশ। আমার বিছানাটা কোথায় পাতবি?",
-            "en": "A day or two? Fine. Where will you lay out my bed?"
-          }
-        },
-        {
-          "text": "কিছু হয়নি, ছোটকা। এমনিই, ধার দেব না।",
-          "en": "Nothing's happened, Chhotka. I just won't lend.",
-          "back": {
-            "grab": "",
-            "text": "কিছু হয়নি? তাহলে… আমি এখন কী বলি?",
-            "en": "Nothing's happened? Then… what do I say now?"
-          }
-        }
-      ],
-      "trap": [
-        {
-          "text": "না ছোটকা।",
-          "en": "No Chhotka.",
-          "back": {
-            "grab": "না ছোটকা",
-            "text": "বেঁচে থাক! অসুবিধা নেই, তাহলে সন্ধেবেলা দেখা হচ্ছে!",
-            "en": "Bless you! No trouble, so see you this evening!"
-          }
-        },
-        {
-          "text": "আরে না ছোটকা, বোসো না।",
-          "en": "Oh no Chhotka, do sit.",
-          "back": {
-            "grab": "বোসো না",
-            "text": "এই বসলাম! এবার টাকাটা নিয়ে আয়, ধীরেসুস্থে।",
-            "en": "There, I've sat! Now go get the money, no hurry."
-          }
-        },
-        {
-          "text": "টাকা দেব না, ছোটকা। খেয়ে যেও।",
-          "en": "I won't give money, Chhotka. Eat before you go.",
-          "back": {
-            "grab": "",
-            "text": "খাওয়া? …কষা মাংস আছে নাকি?",
-            "en": "Food? …is there kosha mangsho?"
-          }
-        }
-      ]
+    {
+     "text": "কোনো কারণ নেই। এমনিই, নেব না।",
+     "en": "There's no reason. I'm just not taking it.",
+     "back": {
+      "grab": "",
+      "text": "কারণ নেই? তাহলে তো… আমার কাছে জবাবও নেই।",
+      "en": "No reason? Well then… I don't have a comeback either."
+     }
     }
+   ],
+   "trap": [
+    {
+     "text": "না।",
+     "en": "No.",
+     "back": {
+      "grab": "না",
+      "text": "দারুণ! না, মানে আপত্তি নেই। হয়ে গেল!",
+      "en": "Superb! No, meaning no objection. Done!"
+     }
+    },
+    {
+     "text": "না না, আপত্তি কিসের!",
+     "en": "No no, why would I object!",
+     "back": {
+      "grab": "আপত্তি কিসের",
+      "text": "এটাই তো শুনতে চাইছিলাম! নিন, এখানে সই করুন।",
+      "en": "That's just what I wanted to hear! Here, sign right here."
+     }
+    },
+    {
+     "text": "ফর্ম ভরবেন না। আমি কিন্তু না বলছি।",
+     "en": "Don't fill in the form. I am saying no.",
+     "back": {
+      "grab": "",
+      "text": "ঠিক আছে… পেন পকেটেই থাক।",
+      "en": "Fine… the pen can stay in the pocket."
+     }
+    }
+   ]
   }
+ },
+ "uncle": {
+  "name": {
+   "text": "ঘোষ কাকু",
+   "en": "Ghosh Kaku"
+  },
+  "lines": {
+   "pitch": {
+    "text": "আরে! কত বড় হয়ে গেছিস! একটা ফাটাফাটি বিজনেস আছে। শুধু দশজনকে জুটিয়ে আন, তারপর ঘরে বসে লাখ লাখ! আসবি তো?",
+    "en": "Arre! How you've grown! There's a fantastic business. Just rope in ten people, then lakhs while sitting at home! You'll join, won't you?"
+   },
+   "why": {
+    "text": "কেন রে? তোর বাবা তো কত বুঝদার মানুষ। তোর আবার অসুবিধাটা কোথায়?",
+    "en": "Why? Your father is such an understanding man. So where is your difficulty?"
+   },
+   "trap": {
+    "text": "আচ্ছা, তাহলে তোর নামটা লিখে নিচ্ছি। কোনো আপত্তি নেই তো?",
+    "en": "Achha, then I'm writing your name down. No objection, is there?"
+   },
+   "signed": {
+    "text": "এই তো চাই! এবার তুইও দশটা কাকু খুঁজে বার কর!",
+    "en": "That's the spirit! Now you go and find ten uncles too!"
+   },
+   "leave": {
+    "text": "থাক… তোর বাবার সঙ্গেই কথা বলি গিয়ে।",
+    "en": "Never mind… I'll go and talk to your father himself."
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "বাহ কাকু, দেখছি তাহলে।",
+     "en": "Wow Kaku, I'll see then.",
+     "back": {
+      "grab": "দেখছি তাহলে",
+      "text": "দেখছি মানে? দেখা হয়ে গেছে! এই নে, মেম্বার নম্বর এগারো।",
+      "en": "What do you mean you'll see? It's been seen! Here, member number eleven."
+     }
+    },
+    {
+     "text": "এতে করতে কী হয়?",
+     "en": "What does one have to do in this?",
+     "back": {
+      "grab": "করতে কী হয়",
+      "text": "কিচ্ছু করতে হয় না! শুধু দশজনকে বোঝাবি যে কিচ্ছু করতে হয় না।",
+      "en": "Nothing at all! You just explain to ten people that there is nothing to do."
+     }
+    },
+    {
+     "text": "না কাকু, আমি এটা করব না।",
+     "en": "No Kaku, I won't do this.",
+     "back": {
+      "grab": "",
+      "text": "আরে! ছোটবেলায় তো সব কথাতেই হ্যাঁ বলতিস!",
+      "en": "Arre! When you were little you said yes to everything!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "কাকু, একদম সময় পাই না।",
+     "en": "Kaku, I don't get any time at all.",
+     "back": {
+      "grab": "সময় পাই না",
+      "text": "সময়? ওরে, বড়লোকদেরও তো দিনে ওই চব্বিশ ঘণ্টাই!",
+      "en": "Time? My dear, even rich people get only those twenty-four hours a day!"
+     }
+    },
+    {
+     "text": "আগে মাকে জিজ্ঞেস করে নিই?",
+     "en": "Shall I ask Ma first?",
+     "back": {
+      "grab": "মাকে জিজ্ঞেস",
+      "text": "মা? বউদি তো আগে থেকেই আমার নিচে মেম্বার!",
+      "en": "Mum? Boudi is already a member under me!"
+     }
+    },
+    {
+     "text": "অসুবিধা কিছু নেই, কাকু। এমনিই, করব না।",
+     "en": "There's no difficulty, Kaku. I just won't do it.",
+     "back": {
+      "grab": "",
+      "text": "তোর অসুবিধা নেই… তাহলে অসুবিধাটা কি আমার?",
+      "en": "You have no difficulty… so is the difficulty mine, then?"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "না কাকু।",
+     "en": "No Kaku.",
+     "back": {
+      "grab": "না কাকু",
+      "text": "সাবাশ! আপত্তি নেই, মানে আছিস! ফি মাত্র পঁচিশ হাজার!",
+      "en": "Well done! No objection means you're in! The fee is only twenty-five thousand!"
+     }
+    },
+    {
+     "text": "আরে না না কাকু, আপত্তি কীসের!",
+     "en": "Oh no no, Kaku, what objection!",
+     "back": {
+      "grab": "আপত্তি কীসের",
+      "text": "দেখলি তো! একেই বলে বাড়ির শিক্ষা। নে, সই কর।",
+      "en": "See that! That's what a good upbringing is. Here, sign."
+     }
+    },
+    {
+     "text": "আমার নাম লিখবেন না, কাকু। আমি এতে নেই।",
+     "en": "Don't write my name down, Kaku. I'm not in this.",
+     "back": {
+      "grab": "",
+      "text": "নেই? আচ্ছা… অন্তত এক কাপ চা তো খাওয়া।",
+      "en": "Not in? Well… at least give me a cup of tea."
+     }
+    }
+   ]
+  }
+ },
+ "pinky": {
+  "name": {
+   "text": "পিঙ্কি",
+   "en": "Pinky"
+  },
+  "lines": {
+   "pitch": {
+    "text": "কনগ্র্যাচুলেশনস! আপনি গোয়া ট্রিপ জিতেছেন! শুধু ছোট্ট একটা লাইফটাইম মেম্বারশিপ নিতে হবে। করে দিই?",
+    "en": "Congratulations! You've won a Goa trip! You only have to take one tiny lifetime membership. Shall I do it?"
+   },
+   "why": {
+    "text": "ওমা! ফ্রি গোয়া কেউ ছাড়ে? কোনো প্রবলেম থাকলে বলুন না, আমি আছি তো!",
+    "en": "Oh my! Does anyone give up a free Goa? If there's any problem do tell me, I'm here!"
+   },
+   "trap": {
+    "text": "আর জাস্ট দু মিনিট নেব, আপনার ডিটেলসটা লিখে নিই। কোনো আপত্তি আছে?",
+    "en": "I'll take just two more minutes and note down your details. Do you have any objection?"
+   },
+   "signed": {
+    "text": "কনগ্র্যাটস! মেইনটেন্যান্স ফি প্রতি বছর বাড়বে, আর গোয়া… পরের সিজনে দেখা যাবে!",
+    "en": "Congrats! The maintenance fee goes up every year, and Goa… we'll see next season!"
+   },
+   "leave": {
+    "text": "ওকে… কিন্তু গোয়া আপনাকে খুব মিস করবে!",
+    "en": "Okay… but Goa is going to miss you a lot!"
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "সত্যি? পুরোটাই ফ্রি?",
+     "en": "Really? The whole thing is free?",
+     "back": {
+      "grab": "পুরোটাই ফ্রি",
+      "text": "একদম ফ্রি! শুধু প্রসেসিং, মেইনটেন্যান্স, ট্যাক্স আর টিকিটটা আপনার।",
+      "en": "Totally free! Only the processing, maintenance, tax and ticket are on you."
+     }
+    },
+    {
+     "text": "আচ্ছা, পরে কথা বলছি।",
+     "en": "Okay, I'll talk later.",
+     "back": {
+      "grab": "পরে কথা বলছি",
+      "text": "পরে তো গোয়া বন্ধ হয়ে যাবে! আমি বরং ভেতরে বসে ওয়েট করি।",
+      "en": "Goa will be closed later! I'd better sit inside and wait."
+     }
+    },
+    {
+     "text": "না, আমার মেম্বারশিপ লাগবে না।",
+     "en": "No, I don't need a membership.",
+     "back": {
+      "grab": "",
+      "text": "ওমা… সোজা না বলে দিলেন? এটা তো আমার স্ক্রিপ্টেই নেই!",
+      "en": "Oh my… you just said a straight no? That isn't even in my script!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "অফিস থেকে ছুটিই দেয় না।",
+     "en": "The office just doesn't give leave.",
+     "back": {
+      "grab": "ছুটিই দেয় না",
+      "text": "ছুটির টেনশন? বসের নামটা বলুন, ওনাকেও গোয়া জিতিয়ে দিচ্ছি!",
+      "en": "Worried about leave? Tell me the boss's name, I'll make your boss win Goa too!"
+     }
+    },
+    {
+     "text": "একটু বেশি দামি লাগছে।",
+     "en": "It seems a bit too expensive.",
+     "back": {
+      "grab": "বেশি দামি",
+      "text": "দামি? মাত্র বারোটা ইজি ইএমআই! শুধু ইজি কথাটায় যাবেন না।",
+      "en": "Expensive? Just twelve easy EMIs! Only, don't go by the word easy."
+     }
+    },
+    {
+     "text": "প্রবলেম কিছু নেই। আমি নেব না, ব্যস।",
+     "en": "There's no problem. I'm not taking it, that's all.",
+     "back": {
+      "grab": "",
+      "text": "নেবেন না, ব্যস? এত সোজাসুজি কে বলে!",
+      "en": "Not taking it, that's all? Who says it that straight!"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "না।",
+     "en": "No.",
+     "back": {
+      "grab": "না",
+      "text": "থ্যাঙ্ক ইউ! আপত্তি নেই, মানে মেম্বারশিপ পাকা!",
+      "en": "Thank you! No objection means the membership is confirmed!"
+     }
+    },
+    {
+     "text": "না না, লিখে নিন।",
+     "en": "No no, go ahead and note it down.",
+     "back": {
+      "grab": "লিখে নিন",
+      "text": "লিখে নিলাম! নাম, ঠিকানা… আর হ্যাঁ, মেম্বারশিপটাও!",
+      "en": "Noted! Name, address… and oh yes, the membership too!"
+     }
+    },
+    {
+     "text": "কিচ্ছু লিখবেন না। আমি নেব না। নমস্কার।",
+     "en": "Don't write anything. I'm not taking it. Goodbye.",
+     "back": {
+      "grab": "",
+      "text": "ওকে… ডায়েরি বন্ধ। আপনি তো দেখছি হেব্বি ক্লিয়ার!",
+      "en": "Okay… diary shut. Wow, you are seriously clear!"
+     }
+    }
+   ]
+  }
+ },
+ "chacha": {
+  "name": {
+   "text": "ছোটকা",
+   "en": "Chhotka"
+  },
+  "lines": {
+   "pitch": {
+    "text": "শোন না রে… পঞ্চাশ হাজার টাকার খুব দরকার ছিল। সামনের মাসে পাক্কা দিয়ে দেব। দিবি তো?",
+    "en": "Listen… I badly needed fifty thousand rupees. I'll give it back next month, pakka. You'll give it, won't you?"
+   },
+   "why": {
+    "text": "এইটুকুর জন্যে না করে দিবি? ছোটবেলায় তোকে কাঁধে করে ঘুরতাম! কী হয়েছে, বল তো?",
+    "en": "You'd say no over such a little thing? When you were small I carried you around on my shoulders! What's happened, tell me?"
+   },
+   "trap": {
+    "text": "আচ্ছা, তাহলে সন্ধের মধ্যে টাকাটা পাচ্ছি তো? তোর কোনো অসুবিধা নেই তো?",
+    "en": "Okay, so I'm getting the money by evening, right? It's no trouble for you, is it?"
+   },
+   "signed": {
+    "text": "বেঁচে থাক রে! আগেরগুলোও… সামনের মাসে পাক্কা!",
+    "en": "Bless you! The earlier ones too… next month, pakka!"
+   },
+   "leave": {
+    "text": "আচ্ছা… আজ রান্না কী হয়েছে রে?",
+    "en": "Okay… so what's been cooked today?"
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "দেখছি, ছোটকা।",
+     "en": "I'll see, Chhotka.",
+     "back": {
+      "grab": "দেখছি",
+      "text": "দেখছি মানেই হ্যাঁ! তোর বাবাও ঠিক এটাই বলত।",
+      "en": "I'll see means yes! Your father used to say exactly that."
+     }
+    },
+    {
+     "text": "এখনও মাইনে ঢোকেনি, ছোটকা।",
+     "en": "My salary hasn't come in yet, Chhotka.",
+     "back": {
+      "grab": "মাইনে ঢোকেনি",
+      "text": "কোনো ব্যাপার না। মাইনে ঢোকা অবধি আমি এখানেই বসছি।",
+      "en": "No matter. I'll sit right here until the salary comes in."
+     }
+    },
+    {
+     "text": "না ছোটকা, টাকা ধার দিতে পারব না।",
+     "en": "No Chhotka, I can't lend money.",
+     "back": {
+      "grab": "",
+      "text": "আরে… ব্যাঙ্কও তো এমন মুখের ওপর না করে না!",
+      "en": "Arre… even a bank doesn't say no to one's face like that!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "আসলে একটা ইএমআই চলছে যে, ছোটকা।",
+     "en": "Actually, I've got an EMI running, Chhotka.",
+     "back": {
+      "grab": "ইএমআই চলছে",
+      "text": "ইএমআই? আর একটা জুড়ে নে, ছোটকা স্পেশাল!",
+      "en": "An EMI? Add one more, the Chhotka special!"
+     }
+    },
+    {
+     "text": "দু-একদিনের মধ্যে জানাচ্ছি।",
+     "en": "I'll let you know in a day or two.",
+     "back": {
+      "grab": "দু-একদিনের মধ্যে",
+      "text": "দু-একদিন? বেশ। আমার বিছানাটা কোথায় পাতবি?",
+      "en": "A day or two? Fine. Where will you lay out my bed?"
+     }
+    },
+    {
+     "text": "কিছু হয়নি, ছোটকা। এমনিই, ধার দেব না।",
+     "en": "Nothing's happened, Chhotka. I just won't lend.",
+     "back": {
+      "grab": "",
+      "text": "কিছু হয়নি? তাহলে… আমি এখন কী বলি?",
+      "en": "Nothing's happened? Then… what do I say now?"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "না ছোটকা।",
+     "en": "No Chhotka.",
+     "back": {
+      "grab": "না ছোটকা",
+      "text": "বেঁচে থাক! অসুবিধা নেই, তাহলে সন্ধেবেলা দেখা হচ্ছে!",
+      "en": "Bless you! No trouble, so see you this evening!"
+     }
+    },
+    {
+     "text": "আরে না ছোটকা, বোসো না।",
+     "en": "Oh no Chhotka, do sit.",
+     "back": {
+      "grab": "বোসো না",
+      "text": "এই বসলাম! এবার টাকাটা নিয়ে আয়, ধীরেসুস্থে।",
+      "en": "There, I've sat! Now go get the money, no hurry."
+     }
+    },
+    {
+     "text": "টাকা দেব না, ছোটকা। খেয়ে যেও।",
+     "en": "I won't give money, Chhotka. Eat before you go.",
+     "back": {
+      "grab": "",
+      "text": "খাওয়া? …কষা মাংস আছে নাকি?",
+      "en": "Food? …is there kosha mangsho?"
+     }
+    }
+   ]
+  }
+ }
 }

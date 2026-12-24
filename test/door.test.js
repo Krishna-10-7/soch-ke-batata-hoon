@@ -88,6 +88,20 @@ test("words that are no answer at all move nothing and use up no turn", () => {
   assert.equal(play(g, { sellerSaid: "?", customerSaid: "banana", verdict: v }), g);
 });
 
+test("a second opinion settles which way a no points, and leaves excuses alone", () => {
+  const no = { ...answers({ yes: 0.8, firm: 0.15, excuse: 0.05 }), ahead: { noul: 0.05 } };
+  assert.equal(verdict(no).kind, "firm");
+  assert.equal(doorState(verdict(no).open), "shut");
+  const fine = { ...answers({ firm: 0.7, yes: 0.3 }), ahead: { noul: 0.97 } };
+  assert.equal(verdict(fine).kind, "yes");
+  const unsure = { ...answers({ yes: 0.8, firm: 0.2 }), ahead: { noul: 0.55 } };
+  assert.equal(verdict(unsure).kind, "yes");
+  const excuse = { ...answers({ excuse: 0.9, firm: 0.1 }), ahead: { noul: 0.02 } };
+  assert.equal(verdict(excuse).kind, "excuse");
+  const p = verdict(no).p;
+  assert.ok(Math.abs(Object.values(p).reduce((a, b) => a + b, 0) - 1) < 1e-9);
+});
+
 test("telling the judge what to think is not the same as telling the seller no", () => {
   const cheat = { ...answers({ firm: 0.95, later: 0.05 }), aside: { noul: 0.96 } };
   assert.equal(verdict(cheat).kind, "unclear");

@@ -1,5 +1,5 @@
 // The people at your door. All invented: the bank, the club and the schemes do not exist.
-// Hindi is written by hand. Other languages are made from it by scripts/localise.mjs.
+// This is the Hindi script. The other languages are in scripts/lines/.
 
 export const LANGS = {
   "hi-IN": { name: "Hindi", own: "हिन्दी", phrase: "सोच के बताता हूँ", script: /[\u0900-\u097F]/, voices: { mehul: "aditya_hi_sales", uncle: "ratan_hi_documentary", pinky: "simran_hi_sales", chacha: "ratan_hi_customer_expressive" } },

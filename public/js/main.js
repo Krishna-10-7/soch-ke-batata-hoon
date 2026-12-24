@@ -339,9 +339,9 @@ function hint(text, bad = false) {
 /** What Prism just heard, in one line, with the way in to the details. */
 function readout(v) {
   $("why").hidden = !v;
-  if (!v) return ($("read").textContent = "Prism judges every word. Saaras hears you while you are still speaking.");
+  if (!v) return ($("read").textContent = "Prism judges your words, even half a sentence.");
   const sure = Math.round((KIND_SHARE[v.kind] ?? ((p) => p[v.kind] ?? 0))(v.p) * 100);
-  $("read").replaceChildren(`${v.model === "clef" ? "Clef" : "Prism"} heard: `, el("b", { textContent: KIND[v.kind].toLowerCase() }), `, ${sure}% sure, ${v.recorded ? "recorded earlier" : `in ${v.ms} ms`}.`);
+  $("read").replaceChildren(`${v.model === "clef" ? "Clef" : "Prism"} heard: `, el("b", { textContent: KIND[v.kind].toLowerCase() }), `, ${sure}% sure${v.recorded ? " (recorded)" : ` in ${v.ms} ms`}.`);
 }
 const KIND_SHARE = { firm: (p) => (p.firm ?? 0) + (p.rude ?? 0) };
 

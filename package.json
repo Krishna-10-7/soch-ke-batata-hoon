@@ -20,6 +20,6 @@
   "description": "A voice game about refusing. Built with Sarvam AI.",
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

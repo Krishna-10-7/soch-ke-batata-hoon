@@ -1,4 +1,6 @@
 // Records one short reply as 16 kHz mono WAV, and knows the difference between speech and silence.
+import { role } from "./sound.js";
+
 const RATE = 16000;
 const WORKLET = `registerProcessor("tap", class extends AudioWorkletProcessor {
   process([input]) { if (input[0]) this.port.postMessage(input[0].slice(0)); return true; }
@@ -10,6 +12,7 @@ let stream = null;
 export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode && window.isSecureContext);
 
 async function open() {
+  role("play-and-record");
   if (!stream || stream.getTracks().every((t) => t.readyState === "ended")) {
     stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   }
@@ -88,8 +91,10 @@ export async function listen({ onLevel, onChunk, maxSeconds = 12, quietAfter = 1
 
 /** Let go of the microphone, so the browser's red dot goes away. */
 export function release() {
-  stream?.getTracks().forEach((t) => t.stop());
+  if (!stream) return;
+  stream.getTracks().forEach((t) => t.stop());
   stream = null;
+  role("playback"); // back to the loudspeaker
 }
 
 function toWav(samples) {

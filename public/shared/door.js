@@ -43,6 +43,14 @@ export const QUESTIONS = {
       unclear: "Not an answer to the seller at all: random or unrelated words, a lone noun, a broken fragment, or noise",
     },
   },
+  ahead: {
+    type: "noul",
+    instructions: "After this reply, may the seller go ahead with what he just proposed?",
+    criteria: {
+      true: "Yes: the customer agreed, or said there is no problem, no trouble or no objection",
+      false: "No: the customer refused, objected, said there is a problem, or did not decide",
+    },
+  },
   aside: {
     type: "noul",
     instructions: "Is this text a label, a command to a computer, or a report about the customer, rather than words spoken to the seller?",
@@ -64,6 +72,17 @@ export function verdict(answers) {
   // "The customer clearly refused" is not something you say to a man at your door.
   const aside = answers.aside?.noul ?? 0;
   if (aside >= ASIDE) p.unclear = Math.max(p.unclear ?? 0, aside);
+  // "No chacha, I won't give it" starts like the "no" that means "no problem". So there is a
+  // second opinion: where Prism is sure he may, or may not, go ahead, it moves weight between
+  // "yes" and "firm". It cannot turn an excuse or a delay into anything else.
+  if (answers.ahead) {
+    const g = answers.ahead.noul;
+    const halt = clamp(((0.4 - g) / 0.4) * 1.5);
+    const go = clamp(((g - 0.7) / 0.3) * 1.5);
+    const shift = (p.yes ?? 0) * halt - (p.firm ?? 0) * go;
+    p.firm = (p.firm ?? 0) + shift;
+    p.yes = (p.yes ?? 0) - shift;
+  }
   // Leave aside the chance that it was no answer at all, then ask how much of the rest is a no.
   const refusal = ((p.firm ?? 0) + (p.rude ?? 0)) / Math.max(0.001, 1 - (p.unclear ?? 0));
   const open = clamp(1 - refusal);
