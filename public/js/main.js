@@ -1,6 +1,6 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { createScene } from "./scene.js";
-import { doorAcoustics, creak, fx, hush, mute, preload, speak, unlock, voiceLevel } from "./sound.js";
+import { doorAcoustics, creak, fx, hush, mute, pass, preload, speak, unlock, voiceLevel } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
 import { FACTS } from "./facts.js";
 import { LANGS, SELLERS } from "../shared/sellers.js";
@@ -51,6 +51,7 @@ try {
   });
 } catch (err) {
   console.error(err);
+  $("answer").hidden = true;
   $("title").append(el("p", { className: "fine", textContent: "This browser could not start the 3D room. Please try a recent version of Chrome, Edge, Safari or Firefox." }));
   throw err;
 }
@@ -61,8 +62,9 @@ function layout() {
   const high = dock.hidden ? 0 : dock.offsetHeight + 16;
   const titled = document.body.dataset.screen === "title";
   const narrow = innerWidth <= 860 || innerWidth / innerHeight <= 0.85;
-  const covered = high ? high / innerHeight : titled && narrow ? $("title").offsetHeight / innerHeight : 0;
-  room.resize(innerWidth, innerHeight, { covered, aside: titled });
+  const sideways = innerHeight <= 500 && innerWidth > innerHeight;
+  const covered = sideways ? 0 : high ? high / innerHeight : titled && narrow ? $("title").offsetHeight / innerHeight : 0;
+  room.resize(innerWidth, innerHeight, { covered, aside: titled, side: sideways && high ? (dock.offsetWidth + 10) / innerWidth : 0 });
   document.documentElement.style.setProperty("--dock", high + "px");
 }
 addEventListener("resize", layout);
@@ -99,13 +101,18 @@ try {
 // a challenge link can name the seller and the language: /?who=uncle&lang=ta-IN
 const asked = new URLSearchParams(location.search);
 if (LANGS[asked.get("lang")]) state.lang = asked.get("lang");
+const guest = asked.get("guest");
+if (guest) pass.headers = { "x-guest": guest };
 const named = SELLERS.findIndex((s) => s.id === asked.get("who"));
 if (named >= 0) { state.next = named; greet(); }
 $("lang").value = state.lang;
-$("lang").onchange = async () => {
+$("lang").onchange = () => {
   state.lang = $("lang").value;
   try { localStorage.setItem("lang", state.lang); } catch {}
-  if (document.body.dataset.screen !== "title") ring(state.next === 0 ? SELLERS.length - 1 : state.next - 1);
+  book(state.lang);
+  // In the middle of a visit the seller starts again in the new language. An invented person
+  // only knows the one they came with, so they leave. A finished result stays on screen.
+  if (document.body.dataset.screen === "play") state.who.id === "yours" ? goHome() : ring(state.who.index);
 };
 
 const cycle = Object.values(LANGS).filter((l) => l.name !== "Hindi" && l.name !== "English");
@@ -125,7 +132,13 @@ setInterval(spin, 2600);
 
 async function book(lang) {
   if (!state.books[lang]) {
-    state.books[lang] = fetch(`/voice/${lang}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    state.books[lang] = fetch(`/voice/${lang}.json`, { signal: AbortSignal.timeout(15_000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((b) => {
+        if (!b) delete state.books[lang]; // a bad connection now should not matter later
+        return b;
+      });
   }
   return state.books[lang];
 }
@@ -133,9 +146,16 @@ book(state.lang);
 
 // ---- talking to the server ---------------------------------------------------------------------------------------
 
+const PATIENCE = { peek: 4000, hear: 20_000, comeback: 12_000, invent: 60_000 };
+
 async function post(path, body) {
   const form = body instanceof FormData;
-  const res = await fetch("/api/" + path, { method: "POST", body: form ? body : JSON.stringify(body), headers: form ? {} : { "content-type": "application/json" } });
+  let res;
+  try {
+    res = await fetch("/api/" + path, { method: "POST", body: form ? body : JSON.stringify(body), headers: { ...pass.headers, ...(form ? {} : { "content-type": "application/json" }) }, signal: AbortSignal.timeout(PATIENCE[path]) });
+  } catch {
+    throw new Error("The connection dropped. Please say that again.");
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.message ?? "The line is bad. Please try again."), { code: data.error });
   return data;
@@ -155,15 +175,27 @@ function screen(name) {
 }
 
 $("answer").onclick = () => { unlock(); ring(state.next); };
-$("home").onclick = () => {
+$("answer").textContent = "Answer the door";
+$("answer").disabled = false;
+
+/** For people who cannot see the door. */
+const announce = (text) => ($("announce").textContent = text);
+// Keyboard players get their place back after each answer instead of starting from the top.
+let byKeyboard = false;
+addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key === "Enter" || e.key === " ") byKeyboard = true; }, true);
+addEventListener("pointerdown", () => (byKeyboard = false), true);
+$("home").onclick = goHome;
+function goHome() {
   state.run++;
   hush();
+  stopListening();
+  release();
   room.setDoor(0);
   greet();
   room.money(START_MONEY, { instant: true });
   screen("title");
   spin();
-};
+}
 $("mute").onclick = () => {
   const on = $("mute").getAttribute("aria-pressed") !== "true";
   $("mute").setAttribute("aria-pressed", String(on));
@@ -176,14 +208,18 @@ $("mute").onclick = () => {
 async function ring(who, { from = 0, game = newGame() } = {}) {
   const run = ++state.run;
   hush();
+  stopListening();
   let person;
   if (typeof who === "number") {
     const s = SELLERS[who];
-    state.next = (who + 1) % SELLERS.length;
     const b = await book(state.lang);
     if (run !== state.run) return;
     const r = b?.sellers[s.id];
-    if (!r) return hintAndHome("These sellers have not learnt that language yet. Try another.");
+    if (!r) {
+      if (document.body.dataset.screen === "play") goHome();
+      return toast("The sellers did not arrive. Check your connection and try again.");
+    }
+    state.next = (who + 1) % SELLERS.length;
     person = { ...s, index: who, name: r.name, lines: r.lines, chips: r.chips };
   } else person = who;
   state.who = person;
@@ -233,11 +269,6 @@ async function remembers(person) {
 
 const sound = (line) => (line.audio ? line.audio : line.sound ? "/api/say/" + line.sound : null);
 
-function hintAndHome(text) {
-  screen("title");
-  $("cycle").textContent = text;
-}
-
 async function ask(n, run) {
   const { who } = state;
   const { id } = ROUNDS[n];
@@ -247,6 +278,7 @@ async function ask(n, run) {
   caption(line);
   offer(id);
   busy(false);
+  if (byKeyboard && document.activeElement === document.body) $("chips").querySelector("button")?.focus();
   const t = await say(line);
   if (run !== state.run) return;
   if (t === true) hint(id === "trap" ? "Careful. Listen to exactly what was asked." : "");
@@ -319,6 +351,7 @@ async function reply(input) {
   const line = state.who.lines[round];
   busy(true);
   stopPeeking();
+  if (!input.wav) stopListening();
   hush();
   hint("");
   $("text").value = "";
@@ -349,6 +382,8 @@ async function reply(input) {
   } catch (err) {
     if (run !== state.run) return;
     $("you").hidden = true;
+    settleDoor();
+    if (input.text) { $("text").value = input.text; toggleSend(); } // do not make them type it twice
     busy(false);
     hint(err.message, true);
     return;
@@ -365,10 +400,14 @@ async function reply(input) {
   setMeter(v.open);
   moveDoor(t, round);
   if (state.game.money !== before) countMoney(before, state.game.money);
+  announce(t.door === "shut" ? `The door stays shut. You keep ${rupees(state.game.money)}.` : `The door opens ${Math.round(t.open * 100)} percent. You lose ${rupees(t.lost)} and have ${rupees(state.game.money)} left.`);
   if (round === "trap" && t.door === "inside") stampIt();
 
-  back = await back;
+  const slow = setTimeout(() => run === state.run && hint(`${state.who.name.en} is thinking of an answer`), 1600);
+  back = await Promise.race([back, wait(8000)]);
+  clearTimeout(slow);
   if (run !== state.run) return;
+  hint("");
   if (back?.text) {
     if (back.grab) you(said, null, back.grab);
     await wait(t.door === "shut" ? 420 : 640);
@@ -387,7 +426,7 @@ async function reply(input) {
 async function answerBack(said, line, v) {
   const w = state.who;
   try {
-    const r = await post("comeback", { seller: w.id, persona: w.persona, gender: w.gender, age: w.age, lang: state.lang, sellerSaid: line.text, said, kind: v.kind });
+    const r = await post("comeback", { seller: w.id, card: w.card, lang: state.lang, sellerSaid: line.text, said, kind: v.kind });
     if (v.open < 0.5) r.grab = "";
     preload(sound(r));
     return r;
@@ -476,8 +515,7 @@ $("text").oninput = () => {
   const said = $("text").value.trim();
   if (said.length < 2) {
     peekSeq++;
-    setMeter(state.last && state.open ? state.last.open : 0);
-    if (!state.busy) room.setDoor(state.open);
+    if (!state.busy) settleDoor();
     return;
   }
   peekTimer = setTimeout(async () => {
@@ -490,6 +528,12 @@ $("text").oninput = () => {
     } catch {}
   }, 260);
 };
+
+/** Back to where the last answer left it. */
+function settleDoor() {
+  setMeter(state.last && state.open ? state.last.open : 0);
+  room.setDoor(state.open);
+}
 
 /** A hint of what this reply would do, before it is said. */
 function tremble(open) {
@@ -513,15 +557,17 @@ $("form").onsubmit = (e) => {
  */
 function liveLine(run) {
   let ws = null;
+  let ended = false;
   const early = [];
   try {
     const q = new URLSearchParams({ lang: state.lang, said: state.who.lines[ROUNDS[state.game.round].id].text });
+    if (guest) q.set("guest", guest);
     ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/live?${q}`);
     ws.binaryType = "arraybuffer";
     ws.onopen = () => early.splice(0).forEach((b) => ws.send(b));
     ws.onmessage = ({ data }) => {
       const m = JSON.parse(data);
-      if (run !== state.run || state.busy) return;
+      if (ended || run !== state.run || state.busy) return;
       you(m.said);
       if (m.open !== undefined) tremble(m.open);
     };
@@ -535,27 +581,43 @@ function liveLine(run) {
       if (ws.readyState === 1) ws.send(pcm.buffer);
       else early.push(pcm.buffer);
     },
-    end() { try { ws?.send("end"); ws?.close(); } catch {} },
+    end() {
+      ended = true;
+      early.length = 0;
+      if (!ws) return;
+      if (ws.readyState === 1) ws.send("end");
+      ws.close(); // also right while it is still connecting
+    },
   };
 }
 
-let ear = null;
+let ear = null; // the one recording in progress, if any
 let pressedAt = 0;
 if (!canRecord()) $("mic").hidden = true;
+
+/** Forget whatever the microphone is doing. Nothing recorded so far will be used. */
+function stopListening() {
+  if (!ear) return;
+  const e = ear;
+  ear = null;
+  e.dead = true;
+  e.session?.cancel();
+  e.line?.end();
+  micFace(null);
+}
+
 $("mic").onpointerdown = async (e) => {
   e.preventDefault();
-  if (ear) return ear.stop?.();
+  if (ear) return ear.session ? ear.session.stop() : stopListening();
   if (state.busy) return;
   pressedAt = performance.now();
   hush();
-  const run = state.run;
-  ear = {};
+  stopPeeking();
+  const me = (ear = { dead: false, session: null, line: null });
   micFace("Starting");
-  let session;
-  let line = null;
   let pack = [];
   try {
-    session = await listen({
+    me.session = await listen({
       onLevel: (v) => $("mic").style.setProperty("--level", v.toFixed(2)),
       onChunk: (c) => {
         // the microphone hands over 8 ms at a time; send a tenth of a second
@@ -566,34 +628,34 @@ $("mic").onpointerdown = async (e) => {
         let at = 0;
         for (const b of pack) { all.set(b, at); at += b.length; }
         pack = [];
-        line?.push(all);
+        me.line?.push(all);
       },
     });
-    line = liveLine(run);
   } catch (err) {
+    if (me.dead) return;
     ear = null;
     micFace(null);
     hint(err?.name === "NotAllowedError" ? "The microphone is blocked. You can type or tap a reply instead." : "I could not find a microphone. You can type or tap a reply instead.", true);
     return;
   }
-  ear = session;
+  if (me.dead) return me.session.cancel(); // they changed their mind while the browser was asking
+  me.line = liveLine(state.run);
   micFace("Listening");
   hint("Say it. I stop listening when you do.");
-  const r = await session.result;
-  line.end();
+  const r = await me.session.result;
+  if (me.dead || r.cancelled) return;
+  me.line.end();
   ear = null;
   micFace(null);
-  if (run !== state.run) return;
   if (r.silent) {
     $("you").hidden = true;
-    room.setDoor(state.open);
-    setMeter(state.last && state.open ? state.last.open : 0);
+    settleDoor();
+    return hint("I heard nothing. In this game, silence is a maybe, so try again.", true);
   }
-  if (r.silent) return hint("I heard nothing. In this game, silence is a maybe, so try again.", true);
   reply({ wav: r.wav });
 };
 // a long press works like a walkie-talkie
-addEventListener("pointerup", () => { if (ear?.stop && performance.now() - pressedAt > 450) ear.stop(); });
+addEventListener("pointerup", () => { if (ear?.session && performance.now() - pressedAt > 450) ear.session.stop(); });
 $("mic").onclick = (e) => { if (e.detail === 0) $("mic").onpointerdown(e); }; // keyboard
 function micFace(text) {
   $("mic").classList.toggle("on", !!text);
@@ -647,6 +709,7 @@ const ENDING = {
 };
 
 async function finish(run) {
+  release(); // the browser's recording light goes out as soon as the talking is over
   busy(true);
   $("chips").replaceChildren();
   hint("");
@@ -689,7 +752,8 @@ function showCard(sum) {
     return b;
   };
   const perfect = sum.kept === START_MONEY;
-  const again = () => ring(who.id === "yours" ? who : who.index);
+  const spoke = state.lang;
+  const again = () => (who.id !== "yours" ? ring(who.index) : spoke === state.lang ? ring(who) : invite());
   const nextName = SELLERS[state.next].name.en;
 
   const turns = el("ol", { className: "turns" }, ...game.turns.map((t) => {
@@ -702,7 +766,7 @@ function showCard(sum) {
   const fact = FACTS[who.id];
   card.replaceChildren(
     el("div", { className: "verdict" },
-      el("h2", { textContent: big, lang: "hi" }),
+      el("h2", { textContent: big, lang: "hi", tabIndex: -1 }),
       el("p", { className: "sub", textContent: small }),
       el("div", { className: "kept" }, el("b", { textContent: rupees(sum.kept) }), el("span", { textContent: `kept, out of ${rupees(START_MONEY)}` })),
       el("div", { className: "acts" },
@@ -725,6 +789,8 @@ function showCard(sum) {
   screen("card");
   card.scrollTop = 0;
   card.querySelector(".tale").scrollTop = 0;
+  card.querySelector("h2").focus({ preventScroll: true });
+  announce(`${small} You kept ${rupees(sum.kept)} of ${rupees(START_MONEY)}.`);
 }
 
 /** Everybody on the landing, and the most you have kept against each. */
@@ -750,7 +816,7 @@ function cutter(t, worst) {
   const fill = el("i");
   const pct = el("b");
   const meter = el("div", { className: "meter" }, el("span", { className: "meter-name", textContent: "Door" }), el("div", { className: "track" }, fill, el("em")), pct);
-  const note = el("p", { textContent: "" });
+  const note = el("p", { role: "status" });
   const draw = (open) => {
     meter.dataset.at = doorState(open);
     fill.style.transform = `scaleX(${open})`;
@@ -767,7 +833,7 @@ function cutter(t, worst) {
       if (me !== seq) return;
       if (v.skip) return (note.textContent = "Too many questions at once. Try again in a moment.");
       draw(v.open);
-      note.textContent = v.open < 0.35 ? "That holds." : `Still ${KIND[v.kind].toLowerCase()}.`;
+      note.textContent = v.open < 0.35 ? "Now it holds." : `Still ${KIND[v.kind].toLowerCase()}, ${Math.round(v.open * 100)}% open.`;
     } catch (err) { if (me === seq) note.textContent = err.message; }
   };
   const bits = el("div", { className: "bits" }, ...parts.map((w, i) => {
@@ -800,13 +866,18 @@ function invite() {
   const box = el("textarea", { maxLength: 380, placeholder: "My cousin Rohit wants two lakh for his café. He says I am like his real brother." });
   const go = el("button", { type: "button", className: "solid", textContent: "Ring the bell" });
   const note = el("p", { className: "hint", role: "status" });
+  let waiting = 0;
+  d.onclose = () => waiting++; // closing the window calls the whole thing off
   go.onclick = async () => {
+    const me = ++waiting;
+    const run = state.run;
     go.disabled = true;
     go.textContent = "They are on their way";
     note.textContent = "";
     note.classList.remove("bad");
     try {
       const p = await post("invent", { who: box.value, lang: state.lang });
+      if (me !== waiting || run !== state.run) return;
       d.close();
       ring({ ...p, look: lookFor(p) });
     } catch (err) {

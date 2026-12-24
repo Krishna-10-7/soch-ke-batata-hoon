@@ -1,9 +1,11 @@
 import { Sarvam, SarvamError } from "./sarvam.js";
 import { KINDS, QUESTIONS, ROUNDS, promptState, verdict } from "../public/shared/door.js";
 import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
-import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, checkInvented, comebackMessages, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
+import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, checkInvented, comebackMessages, fitToSay, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
 import { issue, open } from "./ticket.js";
 import { loudness, seconds } from "./wav.js";
+
+import { indianDay } from "./purse.js";
 
 export { Purse } from "./purse.js";
 
@@ -35,8 +37,14 @@ class Refusal extends Error {
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
+const languageOf = (v, fallback) => (typeof v === "string" && Object.hasOwn(LANGS, v) ? v : fallback);
+
 async function route(request, env, ctx, path) {
+  // Other websites may link here, but may not spend from here.
+  const origin = request.headers.get("origin");
+  if (origin && origin !== "null" && new URL(origin).host !== new URL(request.url).host) throw new Refusal("elsewhere", "Please play on the game's own page.", 403);
   if (request.method === "GET" && path === "health") return json({ ok: true });
+  if (request.method === "GET" && path === "spend") return spend(request, env);
   if (request.method === "GET" && path === "live") return live(request, env, ctx);
   if (request.method === "GET" && path.startsWith("say/")) return sayAloud(request, env, ctx, path.slice(4));
   if (request.method === "POST") {
@@ -50,31 +58,59 @@ async function route(request, env, ctx, path) {
 
 // ---- money ------------------------------------------------------------------------------
 
-/** A Sarvam client whose spending is written to the purse once the answer is out. */
-async function sarvamFor(request, env, ctx, turn = true) {
-  const who = await visitor(request);
+/** A Sarvam client with an estimate already put down for it. Call settle() exactly once. */
+async function sarvamFor(request, env, ctx, fare) {
+  const guest = !!env.GUEST_PASS && passOf(request) === env.GUEST_PASS;
+  const pool = guest ? "guest" : "public";
+  const who = `${pool}|${await visitor(request)}`;
   const purse = env.PURSE.getByName("purse");
-  const go = await purse.ask(who, { daily: Number(env.DAILY_RUPEES), visitor: Number(env.VISITOR_RUPEES) }, turn);
-  if (!go.ok) {
-    throw new Refusal(go.reason, go.reason === "too_fast" ? "One seller at a time! Take a breath and try again in a minute." : "Live talk is resting for today. The quick replies still work.", 429);
-  }
+  const go = await purse.ask({
+    who, pool, fare,
+    limits: { total: Number(env.TOTAL_RUPEES), pool: Number(guest ? env.GUEST_RUPEES : env.DAILY_RUPEES), visitor: Number(guest ? env.GUEST_RUPEES : env.VISITOR_RUPEES) },
+  });
+  if (!go.ok) throw new Refusal(go.reason, REFUSED[go.reason], 429);
   const entries = [];
-  const sarvam = new Sarvam(env.SARVAM_API_KEY, { onSpend: (e) => entries.push({ api: e.api, rupees: e.rupees }) });
+  let done = false;
   return {
-    sarvam,
+    sarvam: new Sarvam(env.SARVAM_API_KEY, { onSpend: (e) => entries.push({ api: e.api, rupees: e.rupees }) }),
     charge: (entry) => entries.push(entry),
     settle: () => {
-      const batch = entries.splice(0);
-      if (batch.length) ctx.waitUntil(purse.record(who, batch));
+      if (done) return;
+      done = true;
+      ctx.waitUntil(purse.settle({ hold: go.hold, who, pool, entries }));
     },
   };
 }
 
+const REFUSED = {
+  too_fast: "One seller at a time! Take a breath and try again in a minute.",
+  busy: "The landing is crowded. Try again in a moment.",
+  visitor_over: "You have used today's live talk. The quick replies still work.",
+  day_over: "Live talk is resting for today. The quick replies still work.",
+};
+
 /** Visitors are counted by a daily one-way hash, so no address is stored. */
 async function visitor(request) {
   const ip = request.headers.get("cf-connecting-ip") ?? "local";
-  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${new Date().toISOString().slice(0, 10)}|${ip}|door`));
+  // one household usually holds a whole IPv6 /64
+  const home = ip.includes(":") ? expand(ip).slice(0, 4).join(":") : ip;
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${indianDay()}|${home}|door`));
   return [...new Uint8Array(h).slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function expand(ip) {
+  const [head, tail = ""] = ip.split("::");
+  const a = head.split(":").filter(Boolean);
+  const b = tail.split(":").filter(Boolean);
+  return [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b];
+}
+
+const passOf = (request) => request.headers.get("x-guest") ?? new URL(request.url).searchParams.get("guest");
+
+/** What has been spent, for the owner only. */
+async function spend(request, env) {
+  if (!env.OWNER_PASS || passOf(request) !== env.OWNER_PASS) throw new Refusal("not_found", "Nobody lives at this address.", 404);
+  return json(await env.PURSE.getByName("purse").report());
 }
 
 // ---- judging a reply ---------------------------------------------------------------------
@@ -104,7 +140,7 @@ async function hear(request, env, ctx) {
     said = clean(body.said, MAX_SAID);
     sellerSaid = clean(body.sellerSaid, 400);
     if (!said) throw new Refusal("silence", "You said nothing. He takes that as a maybe.");
-    const { sarvam, settle } = await sarvamFor(request, env, ctx);
+    const { sarvam, settle } = await sarvamFor(request, env, ctx, "turn");
     try {
       return json({ said, ...(await judge(sarvam, sellerSaid, said)) });
     } finally {
@@ -115,13 +151,13 @@ async function hear(request, env, ctx) {
   const form = await request.formData();
   const file = form.get("audio");
   sellerSaid = clean(form.get("sellerSaid"), 400);
-  const lang = LANGS[form.get("lang")] ? form.get("lang") : "unknown";
+  const lang = languageOf(form.get("lang"), "unknown");
   if (!file || typeof file === "string" || file.size < 3000) throw new Refusal("silence", "I could not hear you. Hold the button while you speak.");
   if (file.size > MAX_AUDIO) throw new Refusal("too_long", "Keep it short. A no fits in three seconds.", 413);
   const bytes = new Uint8Array(await file.arrayBuffer());
   // Saaras can write "haan" for pure silence. In this game that would sign the form, so silence stops here.
   if (loudness(bytes) < 0.006) throw new Refusal("silence", "I could not hear you. Hold the button while you speak.");
-  const { sarvam, settle } = await sarvamFor(request, env, ctx);
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "turn");
   try {
     const t = Date.now();
     const h = await sarvam.listen(bytes, { mime: "audio/wav", mode: "codemix", lang: "unknown", seconds: seconds(bytes) });
@@ -141,7 +177,14 @@ async function peek(request, env, ctx) {
   const said = clean(body.said, MAX_SAID);
   const sellerSaid = clean(body.sellerSaid, 400);
   if (!said) return json({ skip: true });
-  const { sarvam, settle } = await sarvamFor(request, env, ctx, false);
+  let paid;
+  try {
+    paid = await sarvamFor(request, env, ctx, "peek");
+  } catch (err) {
+    if (err instanceof Refusal) return json({ skip: true, why: err.message }); // a glance is never worth an error
+    throw err;
+  }
+  const { sarvam, settle } = paid;
   try {
     return json({ said, ...(await judge(sarvam, sellerSaid, said)) });
   } catch (err) {
@@ -160,13 +203,16 @@ async function peek(request, env, ctx) {
 async function live(request, env, ctx) {
   if (request.headers.get("upgrade") !== "websocket") throw new Refusal("bad_request", "This address is for live audio.", 426);
   const url = new URL(request.url);
-  const lang = LANGS[url.searchParams.get("lang")] ? url.searchParams.get("lang") : "hi-IN";
+  const lang = languageOf(url.searchParams.get("lang"), "hi-IN");
   const sellerSaid = clean(url.searchParams.get("said"), 400);
-  const { sarvam, settle, charge } = await sarvamFor(request, env, ctx, false);
+  const { sarvam, settle, charge } = await sarvamFor(request, env, ctx, "live");
   const query = new URLSearchParams({ model: "saaras:v4", language_code: lang === "od-IN" ? "or-IN" : lang, stream_type: "fast", encoding: "linear16", sample_rate: "16000", silence_duration_ms: "900" });
-  const up = await fetch("https://api.sarvam.ai/speech-to-text-realtime/ws?" + query, { headers: { upgrade: "websocket", "api-subscription-key": env.SARVAM_API_KEY } });
-  const saaras = up.webSocket;
-  if (!saaras) throw new Refusal("no_live", "Live listening is not available right now.", 502);
+  const up = await fetch("https://api.sarvam.ai/speech-to-text-realtime/ws?" + query, { headers: { upgrade: "websocket", "api-subscription-key": env.SARVAM_API_KEY }, signal: AbortSignal.timeout(6000) }).catch(() => null);
+  const saaras = up?.webSocket;
+  if (!saaras) {
+    settle();
+    throw new Refusal("no_live", "Live listening is not available right now.", 502);
+  }
   const [browser, server] = Object.values(new WebSocketPair());
   server.binaryType = "arraybuffer"; // newer Workers hand over a Blob otherwise
   saaras.accept();
@@ -177,9 +223,11 @@ async function live(request, env, ctx) {
   let latest = "";
   let judged = "";
   let before = ""; // finished utterances, if they pause in the middle
+  const clock = setTimeout(() => close(), 20_000); // nobody needs longer than this to say no
   const close = () => {
     if (closed) return;
     closed = true;
+    clearTimeout(clock);
     charge({ api: "saaras:v4 realtime", rupees: (bytes / 32000) * (0.49 / 60) });
     settle();
     for (const s of [saaras, server]) try { s.close(1000); } catch {}
@@ -229,22 +277,24 @@ function base64(bytes) {
 
 async function comeback(request, env, ctx) {
   const body = await readJson(request);
-  const lang = LANGS[body.lang] ? body.lang : "hi-IN";
+  const lang = languageOf(body.lang, "hi-IN");
   const kind = KINDS.includes(body.kind) || body.kind === "returning" ? body.kind : "later";
   const said = clean(body.said, MAX_SAID);
   const sellerSaid = clean(body.sellerSaid, 400);
   const known = seller(body.seller);
-  const persona = known ? known.persona : clean(body.persona, 500);
+  // An invented person comes back as the ticket they left with, never as free text for the prompt.
+  const guest = known ? null : await open(env, "person", body.card);
+  const persona = known?.persona ?? guest?.persona;
   if (!said || !persona) throw new Refusal("bad_request", "Something is missing from that reply.");
-  const speaker = known ? LANGS[lang].voices[known.id] : voiceFor(lang, body.gender, body.age);
-  const { sarvam, settle } = await sarvamFor(request, env, ctx, false);
+  const speaker = known ? LANGS[lang].voices[known.id] : voiceFor(lang, guest.gender, guest.age);
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "comeback");
   try {
     for (let i = 0; i < 2; i++) {
       try {
         const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind }), { schema: COMEBACK_SCHEMA, temperature: 0.8, maxTokens: 260, timeoutMs: 9000 });
         const text = speakable(r.say ?? "");
-        if (!text || !LANGS[lang].script.test(text)) continue;
-        const sound = await issue(env, { t: text, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: known ? pitchOf(lang, known.id) : 0 });
+        if (!text || !LANGS[lang].script.test(text) || !fitToSay(text)) continue;
+        const sound = await issue(env, "line", { t: text, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: known ? pitchOf(lang, known.id) : 0 });
         const en = lang === "en-IN" ? text : isEnglish(r.say_en) ? clean(r.say_en, 300) : await inEnglish(sarvam, text, lang);
         return json({ grab: honestGrab(r.grab, said), text, en, sound });
       } catch (err) {
@@ -275,10 +325,10 @@ function voiceFor(lang, gender, age) {
 /** Practise on the person who is really coming: describe them, and they turn up at the door. */
 async function invent(request, env, ctx) {
   const body = await readJson(request);
-  const lang = LANGS[body.lang] ? body.lang : "hi-IN";
+  const lang = languageOf(body.lang, "hi-IN");
   const who = clean(body.who, 400);
   if (who.length < 8) throw new Refusal("too_short", "Say a little more. Who is coming, and what will they ask for?");
-  const { sarvam, settle } = await sarvamFor(request, env, ctx);
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "invent");
   try {
     for (let i = 0; i < 2; i++) {
       let c = null;
@@ -298,9 +348,11 @@ async function invent(request, env, ctx) {
       for (const id of [...ROUNDS.map((r) => r.id), "signed", "leave"]) {
         const line = id === "trap" ? trap : { text: c[id], en: c[id + "_en"] };
         const text = speakable(line.text);
-        lines[id] = { text, en: clean(line.en, 300), sound: await issue(env, { t: text, l: lang, s: speaker, p: 1 }) };
+        lines[id] = { text, en: clean(line.en, 300), sound: await issue(env, "line", { t: text, l: lang, s: speaker, p: 1 }) };
       }
-      return json({ id: "yours", name: { text: clean(c.name, 40), en: clean(c.name_en, 40) }, role: clean(c.role, 90), wants: clean(c.wants, 120), persona: clean(c.persona, 480), gender: c.gender, age: c.age, lang, lines }, 201);
+      const persona = clean(c.persona, 480);
+      const card = await issue(env, "person", { persona, gender: c.gender, age: c.age });
+      return json({ id: "yours", card, name: { text: clean(c.name, 40), en: clean(c.name_en, 40) }, role: clean(c.role, 90), wants: clean(c.wants, 120), gender: c.gender, age: c.age, lang, lines }, 201);
     }
     throw new Refusal("no_idea", "I could not picture them. Try saying it another way.", 502);
   } finally {
@@ -331,13 +383,13 @@ async function spareTrap(request, env, lang) {
 
 /** Only lines this Worker wrote and signed can be spoken, so nobody can use it as free text to speech. */
 async function sayAloud(request, env, ctx, ticket) {
-  const line = await open(env, ticket);
+  const line = await open(env, "line", ticket);
   if (!line) throw new Refusal("no_ticket", "That line was never written here.", 404);
   const cache = caches.default;
   const key = new Request(new URL(request.url).origin + "/api/say/" + ticket);
   const hit = await cache.match(key);
   if (hit) return hit;
-  const { sarvam, settle } = await sarvamFor(request, env, ctx, false);
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "say");
   try {
     const bytes = await sarvam.speak(line.t, { speaker: line.s, lang: line.l, pace: line.p, pitch: line.i ?? 0 });
     const res = new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=604800, immutable" } });
@@ -357,4 +409,4 @@ async function readJson(request) {
   return body;
 }
 
-const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const clean = (v, n) => (typeof v === "string" ? v : "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);

@@ -82,7 +82,7 @@ export const REFLEX_NO = {
 export function checkInvented(c, lang) {
   if (!c || c.ok !== true) return false;
   const lines = [c.pitch, c.why, c.signed, c.leave];
-  return lines.every((t) => typeof t === "string" && t.trim() && t.length < 260 && LANGS[lang].script.test(t));
+  return lines.every((t) => typeof t === "string" && t.trim() && t.length < 260 && LANGS[lang].script.test(t) && !/https?:|www\.|@|\d{9,}/i.test(t));
 }
 
 /** Traps worth testing: in the right script, short enough to say, and actually a question. */
@@ -95,6 +95,9 @@ export function honestGrab(grab, said) {
   const g = String(grab ?? "").trim().replace(/^["'“”]+|["'“”.,!?।]+$/g, "");
   return g && said.includes(g) ? g : "";
 }
+
+/** A seller may be silly. He may not read out a link, an account or a number to pay. */
+export const fitToSay = (t) => t.length <= 190 && !/https?:|www\.|\.(com|in|org)\b|@|\d{6,}/i.test(t);
 
 const ROMAN_HINDI = /\b(hai|hain|nahi|nahin|kya|toh|aap|aapka|mein|main|karo|kar|dijiye|lijiye|abhi|bas|ghar|baithe|lo|ho|ka|ki|ke|ko|se|yeh|woh|bhi|aur|mat|kyun|kuch)\b/gi;
 /** The model sometimes spells its line in Latin letters instead of translating it. */

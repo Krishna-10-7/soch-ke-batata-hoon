@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>सोच के बताता हूँ | India's most expensive sentence</title>
-<meta name="description" content="A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no. A voice game in 11 Indian languages, built with Sarvam AI.">
+<meta name="description" content="A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no. A voice game in 11 languages, built with Sarvam AI.">
 <meta name="theme-color" content="#24685a">
 <meta property="og:title" content="सोच के बताता हूँ: India's most expensive sentence">
 <meta property="og:description" content="A seller is at your door. All you have to do is say no. How much of your ₹50,000 will you keep?">
@@ -25,16 +25,17 @@
   <button class="wordmark" id="home" type="button" aria-label="Back to the start"><span lang="hi">सोच के बताता हूँ</span></button>
   <div class="top-right">
     <label class="lang"><span class="sr">Language the sellers speak</span><select id="lang"></select></label>
-    <button class="round" id="mute" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 8.7a4.7 4.7 0 0 1 0 6.6M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="cross" d="M16 9.5l5 5m0-5l-5 5"/></svg></button>
+    <button class="round" id="mute" type="button" aria-pressed="false" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 8.7a4.7 4.7 0 0 1 0 6.6M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="cross" d="M16 9.5l5 5m0-5l-5 5"/></svg></button>
   </div>
 </header>
 
 <main>
+  <p class="sr" id="announce" role="status"></p>
   <section class="title" id="title">
     <h1 lang="hi">सोच के<br>बताता हूँ</h1>
     <p class="aka">“I’ll think about it and tell you.” India’s most expensive sentence.</p>
     <p class="lead">A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no.</p>
-    <button class="go" id="answer" type="button">Answer the door</button>
+    <button class="go" id="answer" type="button" disabled>Hanging the door…</button>
     <p class="fine">Speak, type or tap. Sound helps. <span id="cycle" class="cycle"></span></p>
   </section>
 

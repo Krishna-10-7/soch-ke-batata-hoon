@@ -1,15 +1,24 @@
 import { DurableObject } from "cloudflare:workers";
 
 // The purse: one small object that counts rupees, so a public demo cannot empty the Sarvam
-// account. Spending is recorded after each request, and a new request is refused once the
-// day's limit, or that visitor's share of it, is used up.
+// account. Every request puts down an estimate before it may start and is charged the real
+// price when it ends, so a hundred requests at once cannot slip past the limit together.
 
-const BURST = 40; // live requests per visitor in any ten minutes
-const TEN_MINUTES = 10 * 60 * 1000;
+const MINUTE = 60_000;
+const WINDOW = 10 * MINUTE;
+const HOLD_FOR = 2 * MINUTE; // a crashed request gives its estimate back after this
 
-export function indianDay(now = Date.now()) {
-  return new Date(now + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-}
+/** What a request may cost at most, and how often one visitor may make it in ten minutes. */
+export const FARES = {
+  turn: { hold: 0.35, often: 45 },
+  peek: { hold: 0.01, often: 260, perMinute: 75 }, // keeps room under Prism's shared 120 a minute
+  comeback: { hold: 0.06, often: 90 },
+  say: { hold: 0.5, often: 160 },
+  invent: { hold: 0.6, often: 12 },
+  live: { hold: 0.15, often: 45, atOnce: 2 },
+};
+
+export const indianDay = (now = Date.now()) => new Date(now + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
 
 export class Purse extends DurableObject {
   constructor(ctx, env) {
@@ -18,54 +27,63 @@ export class Purse extends DurableObject {
       ctx.storage.sql.exec(`
         CREATE TABLE IF NOT EXISTS spend (day TEXT, who TEXT, rupees REAL NOT NULL, PRIMARY KEY (day, who));
         CREATE TABLE IF NOT EXISTS apis (day TEXT, api TEXT, calls INTEGER NOT NULL, rupees REAL NOT NULL, PRIMARY KEY (day, api));
-        CREATE TABLE IF NOT EXISTS hits (who TEXT, at INTEGER);
-        CREATE INDEX IF NOT EXISTS hits_who ON hits (who, at);
+        CREATE TABLE IF NOT EXISTS requests (who TEXT, fare TEXT, at INTEGER);
+        CREATE INDEX IF NOT EXISTS requests_at ON requests (at);
+        CREATE TABLE IF NOT EXISTS holds (id INTEGER PRIMARY KEY AUTOINCREMENT, pool TEXT, who TEXT, fare TEXT, rupees REAL, at INTEGER);
       `);
     });
   }
 
-  /** May this visitor make one more live request? Audio for a line already written does not count as a turn. */
-  ask(who, limits, turn = true) {
+  /**
+   * May this visitor make this request? Returns a hold to hand back to settle().
+   * @param {{who: string, pool: string, fare: keyof FARES, limits: {pool: number, visitor: number, total: number}}} q
+   */
+  ask({ who, pool, fare, limits }) {
     const sql = this.ctx.storage.sql;
     const now = Date.now();
     const day = indianDay(now);
-    sql.exec("DELETE FROM hits WHERE at < ?", now - TEN_MINUTES);
-    const recent = sql.exec("SELECT COUNT(*) AS n FROM hits WHERE who = ?", who).one().n;
-    if (turn && recent >= BURST) return { ok: false, reason: "too_fast" };
-    const spent = (key) => sql.exec("SELECT rupees FROM spend WHERE day = ? AND who = ?", day, key).toArray()[0]?.rupees ?? 0;
-    if (spent("*") >= limits.daily) return { ok: false, reason: "day_over" };
-    if (spent(who) >= limits.visitor) return { ok: false, reason: "visitor_over" };
-    if (turn) sql.exec("INSERT INTO hits (who, at) VALUES (?, ?)", who, now);
-    return { ok: true };
+    const f = FARES[fare];
+    const one = (q, ...a) => sql.exec(q, ...a).one().n ?? 0;
+    sql.exec("DELETE FROM requests WHERE at < ?", now - WINDOW);
+    sql.exec("DELETE FROM holds WHERE at < ?", now - HOLD_FOR);
+    if (one("SELECT COUNT(*) AS n FROM requests WHERE who = ? AND fare = ?", who, fare) >= f.often) return { ok: false, reason: "too_fast" };
+    if (f.perMinute && one("SELECT COUNT(*) AS n FROM requests WHERE fare = ? AND at > ?", fare, now - MINUTE) >= f.perMinute) return { ok: false, reason: "busy" };
+    if (f.atOnce && one("SELECT COUNT(*) AS n FROM holds WHERE who = ? AND fare = ?", who, fare) >= f.atOnce) return { ok: false, reason: "too_fast" };
+    const spent = (key) => one("SELECT SUM(rupees) AS n FROM spend WHERE day = ? AND who = ?", day, key);
+    const held = (col, key) => one(`SELECT SUM(rupees) AS n FROM holds WHERE ${col} = ?`, key);
+    if (one("SELECT SUM(rupees) AS n FROM spend WHERE who LIKE 'pool:%'") + one("SELECT SUM(rupees) AS n FROM holds") + f.hold > limits.total) return { ok: false, reason: "day_over" };
+    if (spent("pool:" + pool) + held("pool", pool) + f.hold > limits.pool) return { ok: false, reason: "day_over" };
+    if (spent(who) + held("who", who) + f.hold > limits.visitor) return { ok: false, reason: "visitor_over" };
+    sql.exec("INSERT INTO requests (who, fare, at) VALUES (?, ?, ?)", who, fare, now);
+    const hold = one("INSERT INTO holds (pool, who, fare, rupees, at) VALUES (?, ?, ?, ?, ?) RETURNING id AS n", pool, who, fare, f.hold, now);
+    return { ok: true, hold };
   }
 
-  /** @param {{api: string, rupees: number}[]} entries */
-  record(who, entries) {
+  /** Replace an estimate with what was really spent. */
+  settle({ hold, who, pool, entries }) {
     const sql = this.ctx.storage.sql;
     const day = indianDay();
+    sql.exec("DELETE FROM holds WHERE id = ?", hold);
     // One bad number must never stop the counting.
-    entries = entries.filter((e) => Number.isFinite(e.rupees) && e.rupees >= 0);
-    const total = entries.reduce((a, e) => a + e.rupees, 0);
-    for (const key of ["*", who]) {
-      sql.exec(
-        "INSERT INTO spend (day, who, rupees) VALUES (?, ?, ?) ON CONFLICT (day, who) DO UPDATE SET rupees = rupees + excluded.rupees",
-        day, key, total,
-      );
+    const good = entries.filter((e) => Number.isFinite(e.rupees) && e.rupees >= 0);
+    const total = good.reduce((a, e) => a + e.rupees, 0);
+    if (!good.length) return;
+    for (const key of ["pool:" + pool, who]) {
+      sql.exec("INSERT INTO spend (day, who, rupees) VALUES (?, ?, ?) ON CONFLICT (day, who) DO UPDATE SET rupees = rupees + excluded.rupees", day, key, total);
     }
-    for (const e of entries) {
-      sql.exec(
-        "INSERT INTO apis (day, api, calls, rupees) VALUES (?, ?, 1, ?) ON CONFLICT (day, api) DO UPDATE SET calls = calls + 1, rupees = rupees + excluded.rupees",
-        day, e.api, e.rupees,
-      );
+    for (const e of good) {
+      sql.exec("INSERT INTO apis (day, api, calls, rupees) VALUES (?, ?, 1, ?) ON CONFLICT (day, api) DO UPDATE SET calls = calls + 1, rupees = rupees + excluded.rupees", day, e.api, e.rupees);
     }
   }
 
-  today() {
-    const day = indianDay();
+  /** For the owner: what has been spent, on what. */
+  report() {
+    const sql = this.ctx.storage.sql;
     return {
-      day,
-      rupees: this.ctx.storage.sql.exec("SELECT rupees FROM spend WHERE day = ? AND who = '*'", day).toArray()[0]?.rupees ?? 0,
-      apis: this.ctx.storage.sql.exec("SELECT api, calls, rupees FROM apis WHERE day = ? ORDER BY rupees DESC", day).toArray(),
+      today: indianDay(),
+      days: sql.exec("SELECT day, who AS pool, rupees FROM spend WHERE who LIKE 'pool:%' ORDER BY day DESC LIMIT 30").toArray(),
+      visitorsToday: sql.exec("SELECT COUNT(*) AS n FROM spend WHERE day = ? AND who NOT LIKE 'pool:%'", indianDay()).one().n,
+      apis: sql.exec("SELECT api, SUM(calls) AS calls, SUM(rupees) AS rupees FROM apis GROUP BY api ORDER BY rupees DESC").toArray(),
     };
   }
 }

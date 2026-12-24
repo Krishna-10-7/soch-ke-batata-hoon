@@ -4,6 +4,7 @@ let ac = null;
 let out, voiceIn, wood, voiceGain, meter, street, streetGain, creakGain, creakTone, noiseBuf;
 let muted = false;
 let current = null;
+let turn = 0; // goes up whenever somebody is told to be quiet, so a line still loading knows it is too late
 const decoded = new Map();
 
 export function unlock() {
@@ -118,14 +119,19 @@ export function mute(v) {
   if (out) out.gain.setTargetAtTime(v ? 0 : 1, ac.currentTime, 0.02);
 }
 
+/** Set by the page when it was opened with a guest link. */
+export const pass = { headers: {} };
+
 // ---- voices ----------------------------------------------------------------------------------------
 
 export function preload(url) {
   if (!url) return Promise.resolve(null);
+  // live lines are used once or twice; do not keep a whole evening of them in memory
+  if (decoded.size > 90) for (const k of [...decoded.keys()].slice(0, 30)) decoded.delete(k);
   if (!decoded.has(url)) {
     decoded.set(
       url,
-      fetch(url)
+      fetch(url, { signal: AbortSignal.timeout(12_000), headers: url.startsWith("/api/") ? pass.headers : {} })
         .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("sound " + r.status))))
         .then((b) => unlock().decodeAudioData(b))
         .catch(() => { decoded.delete(url); return null; }),
@@ -135,6 +141,7 @@ export function preload(url) {
 }
 
 export function hush() {
+  turn++;
   if (current) {
     const c = current;
     current = null;
@@ -146,7 +153,9 @@ export function hush() {
 /** Plays a line and resolves when it ends. Resolves false if it was cut off, null if it could not play. */
 export async function speak(url) {
   hush();
+  const mine = turn;
   const buf = await preload(url);
+  if (mine !== turn) return false;
   if (!buf) return null;
   return new Promise((done) => {
     const src = ac.createBufferSource();

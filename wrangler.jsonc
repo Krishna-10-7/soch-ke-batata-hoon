@@ -11,6 +11,8 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Purse"] }],
   // Rupee limits keep a public demo from emptying the account. See src/purse.js.
-  "vars": { "DAILY_RUPEES": "150", "VISITOR_RUPEES": "12" },
+  // Optional secrets: GUEST_PASS opens a separate daily allowance for people you invite with
+  // /?guest=..., and OWNER_PASS opens /api/spend?guest=... to see what has been spent.
+  "vars": { "DAILY_RUPEES": "110", "VISITOR_RUPEES": "12", "GUEST_RUPEES": "60", "TOTAL_RUPEES": "750" },
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

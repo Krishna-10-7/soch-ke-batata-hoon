@@ -12,7 +12,7 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; box-shadow: 0 0 0 6px #fff; }
 #room { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 .shade { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s; background: linear-gradient(90deg, rgba(14,44,38,.9) 0, rgba(14,44,38,.74) 30%, rgba(14,44,38,0) 58%); }
 body[data-screen=title] .shade { opacity: 1; }
@@ -37,6 +37,7 @@ body[data-screen=card] .wordmark { color: #fff; }
 .aka { font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; line-height: 1.35; margin-top: 18px; }
 .lead { margin-top: 14px; font-size: 18px; color: #dcebe6; max-width: 26em; }
 .go { margin-top: 26px; height: 58px; padding: 0 30px; border-radius: 12px; border: 0; background: #fff; color: var(--blue-deep); font-weight: 800; font-size: 20px; box-shadow: 0 5px 0 #9fb9c9; transition: transform .08s, box-shadow .08s; }
+.go:disabled { opacity: .75; cursor: progress; }
 .go:active { transform: translateY(4px); box-shadow: 0 1px 0 #9fb9c9; }
 .fine { margin-top: 20px; font-size: 15px; color: #bcd5cc; }
 .cycle { display: block; min-height: 1.5em; transition: opacity .35s; }
@@ -205,3 +206,33 @@ textarea { width: 100%; min-height: 104px; margin-top: 12px; border-radius: 12px
   .price { padding: 3px 9px; } .price b { font-size: 16px; } .price span { font-size: 11px; }
   .title h1 { font-size: 50px; } .lead { font-size: 15.5px; } .aka { font-size: 16px; } .go { height: 50px; margin-top: 12px; } .fine { margin-top: 9px; font-size: 14px; }
 }
+
+/* very small phones: only what is needed to answer */
+@media (max-width: 345px), (max-height: 600px) and (max-width: 420px) {
+  .say .en, .chip span, .price span { display: none; }
+  .wordmark { font-size: 0; width: 42px; height: 42px; padding: 0; background: #fdfdf9 url(/img/icon.svg) center / 30px no-repeat; }
+  .chip { padding: 4px 11px 5px; }
+}
+/* a phone on its side: the door on the left, the controls on the right */
+@media (max-height: 500px) and (orientation: landscape) {
+  .dock { left: auto; right: 10px; top: 58px; bottom: 8px; transform: none; width: 46vw; overflow: auto; padding: 8px 11px 6px; border-radius: 14px; }
+  .chips { flex-direction: column; gap: 5px; margin: 6px 0; flex-wrap: nowrap; }
+  .chip { min-width: 0; padding: 3px 11px 4px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; }
+  .chip b { font-size: 15px; } .chip span { font-size: 12px; }
+  .row input, .mic, .send { height: 40px; font-size: 15px; } .hint { min-height: 0; } .hint:empty { display: none; }
+  .meter { font-size: 13px; }
+  .say { left: 10px; right: auto; top: auto; bottom: 8px; width: calc(54vw - 28px); padding: 7px 13px 8px; }
+  .say::after { left: 60%; top: -13px; bottom: auto; border: 9px solid transparent; border-width: 0 9px 14px; border-color: transparent transparent var(--paper); }
+  .say.muffled::after { border-right-color: transparent; border-bottom-color: #e9f0ec; }
+  .say .words, .say[data-size] .words { font-size: 15px; line-height: 1.34; } .say .en, .say[data-size] .en { font-size: 12.5px; line-height: 1.3; margin-top: 1px; }
+  .who i { display: none; }
+  .you { left: 10px; bottom: auto; top: 60px; transform: none; max-width: 44vw; font-size: 15px; padding: 5px 12px; } .you small { font-size: 12px; margin: 0; }
+  .price { padding: 3px 9px; } .price b { font-size: 16px; } .price span { display: none; }
+  .title { left: 20px; right: auto; top: 50%; bottom: auto; transform: translateY(-50%); width: 47vw; }
+  .title h1 { font-size: 46px; } .aka { font-size: 15px; margin-top: 6px; } .lead { font-size: 14px; margin-top: 4px; } .go { height: 44px; margin-top: 9px; font-size: 17px; width: auto; } .fine { font-size: 13px; margin-top: 7px; }
+  .shade { background: linear-gradient(90deg, rgba(14,44,38,.92) 0, rgba(14,44,38,.78) 40%, rgba(14,44,38,0) 66%); }
+  .wordmark { font-size: 16px; background: rgba(253,253,249,.9); border-radius: 10px; padding: 9px 11px; }
+  .card { max-height: calc(100dvh - 16px); top: 0; grid-template-columns: 1fr 1.3fr; overflow: hidden; } .verdict { padding: 16px; border-radius: 20px 0 0 20px; } .verdict h2 { font-size: 30px; } .kept { padding-top: 8px; } .kept b { font-size: 30px; }
+  .acts { margin-top: 9px; } .btn { min-height: 38px; padding: 0 12px; } .tale { max-height: calc(100dvh - 16px); overflow: auto; }
+}
+.verdict h2:focus { outline: none; box-shadow: none; }

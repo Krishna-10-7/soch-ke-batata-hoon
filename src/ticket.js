@@ -1,32 +1,37 @@
-// A ticket is a line of speech plus a signature. The browser gets the ticket and plays it later.
+// A ticket is something this Worker wrote, plus its signature. The browser keeps it and hands it
+// back later: a line to be spoken ("line"), or a person it invented ("person").
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 const b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 const unb64 = (s) => Uint8Array.from(atob(s.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
 
-async function key(env) {
+async function sign(env, bytes) {
   // Derived from the API key, so there is no second secret to manage.
   const raw = await crypto.subtle.digest("SHA-256", enc.encode("door-ticket|" + env.SARVAM_API_KEY));
-  return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  const key = await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, bytes)).slice(0, 16);
 }
 
-export async function issue(env, line) {
-  const body = enc.encode(JSON.stringify(line));
-  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await key(env), body)).slice(0, 16);
-  return `${b64(body)}.${b64(sig)}`;
+export async function issue(env, kind, data) {
+  const body = enc.encode(JSON.stringify({ kind, ...data }));
+  return `${b64(body)}.${b64(await sign(env, body))}`;
 }
 
-export async function open(env, ticket) {
-  const [body, sig] = String(ticket).split(".");
-  if (!body || !sig || ticket.length > 4000) return null;
+/** Returns what was signed, or null. A ticket has exactly one valid spelling. */
+export async function open(env, kind, ticket) {
+  if (typeof ticket !== "string" || ticket.length > 6000) return null;
+  const parts = ticket.split(".");
+  if (parts.length !== 2) return null;
   try {
-    const bytes = unb64(body);
-    const want = new Uint8Array(await crypto.subtle.sign("HMAC", await key(env), bytes)).slice(0, 16);
-    const got = unb64(sig);
-    if (got.length !== want.length) return null;
+    const bytes = unb64(parts[0]);
+    const want = await sign(env, bytes);
+    const got = unb64(parts[1]);
+    if (got.length !== want.length || b64(bytes) !== parts[0] || b64(got) !== parts[1]) return null;
     let diff = 0;
     for (let i = 0; i < want.length; i++) diff |= want[i] ^ got[i];
-    return diff === 0 ? JSON.parse(dec.decode(bytes)) : null;
+    if (diff) return null;
+    const data = JSON.parse(dec.decode(bytes));
+    return data.kind === kind ? data : null;
   } catch {
     return null;
   }

@@ -520,10 +520,11 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const view = { x: 0.2, y: 1.46, z: 4.6, lx: 0.12, ly: 1.17, w: 1, h: 1, ox: 0, oy: 0, wantX: 0, wantY: 0, fov: 36, wantFov: 36 };
   /**
    * @param covered how much of the bottom of the screen the controls hide, 0 to 1
+   * @param side    how much of the right of the screen they hide, on a phone held sideways
    * @param aside   true while the title sits on the left, so the door moves right
    */
   let ratio = 1;
-  function resize(w, h, { covered = 0, aside = false, instant = false } = {}) {
+  function resize(w, h, { covered = 0, aside = false, side = 0, instant = false } = {}) {
     const aspect = w / h;
     const portrait = aspect < 0.85;
     const dpr = window.devicePixelRatio || 1;
@@ -533,13 +534,13 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     camera.aspect = aspect;
     Object.assign(view, { w, h, x: portrait ? 0.1 : 0.22, lx: portrait ? 0.06 : 0.3 });
     // the door and the money have to fit in what is left above the controls
-    const needW = portrait ? 1.74 : 3.0;
+    const needW = portrait ? 1.74 : side ? 2.0 / (1 - side) : 3.0;
     const needH = 2.72 / Math.max(0.55, 1 - covered * (aside ? 0.45 : portrait ? 0.76 : 0.62));
     view.wantFov = (Math.atan(Math.max(needH / 2, needW / 2 / aspect) / view.z) * 360) / Math.PI;
-    view.wantX = aside && !portrait ? -0.13 : 0;
+    view.wantX = side ? side * 0.4 : aside && !portrait ? -0.13 : 0;
     view.wantY = 0.03 + covered * (aside ? 0.34 : portrait ? 0.15 : 0.3);
     if (instant || view.fov === 36) Object.assign(view, { ox: view.wantX, oy: view.wantY, fov: view.wantFov });
-    stool.position.set(portrait ? 0.52 : 1.02, 0, portrait ? 0.98 : 0.72);
+    stool.position.set(portrait ? 0.52 : side ? 0.82 : 1.02, 0, portrait ? 0.98 : 0.72);
     frameUp(instant ? 1 : 0);
   }
   function frameUp(k) {

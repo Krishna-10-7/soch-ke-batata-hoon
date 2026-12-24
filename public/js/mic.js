@@ -22,7 +22,7 @@ async function open() {
 
 /**
  * Listen until the speaker stops, or until stop() is called.
- * Resolves to { wav, seconds }, or { silent: true } if nobody spoke.
+ * Resolves to { wav, seconds }, { silent: true } if nobody spoke, or { cancelled: true }.
  */
 export async function listen({ onLevel, onChunk, maxSeconds = 12, quietAfter = 1.0, giveUpAfter = 6 } = {}) {
   await open();
@@ -40,13 +40,14 @@ export async function listen({ onLevel, onChunk, maxSeconds = 12, quietAfter = 1
   const done = new Promise((r) => (finish = r));
   let over = false;
 
-  const end = () => {
+  const end = (cancelled = false) => {
     if (over) return;
     over = true;
     tap.port.onmessage = null;
     src.disconnect();
     tap.disconnect();
     onLevel?.(0);
+    if (cancelled) return finish({ cancelled: true });
     if (voiced < 0.18) return finish({ silent: true });
     const all = new Float32Array(total);
     let at = 0;
@@ -82,7 +83,7 @@ export async function listen({ onLevel, onChunk, maxSeconds = 12, quietAfter = 1
     const t = total / RATE;
     if (t >= maxSeconds || (voiced >= 0.18 && quiet >= quietAfter) || (voiced < 0.18 && t >= giveUpAfter)) end();
   };
-  return { result: done, stop: end };
+  return { result: done, stop: () => end(), cancel: () => end(true) };
 }
 
 /** Let go of the microphone, so the browser's red dot goes away. */
