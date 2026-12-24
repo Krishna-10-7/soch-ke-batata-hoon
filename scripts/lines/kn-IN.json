@@ -1,0 +1,470 @@
+{
+ "mehul": {
+  "name": {
+   "text": "ಮೆಹುಲ್",
+   "en": "Mehul"
+  },
+  "lines": {
+   "pitch": {
+    "text": "ನಮಸ್ಕಾರ ರೀ! ಚಮಕ್ ಬ್ಯಾಂಕಿಂದ ಮೆಹುಲ್. ಪಾಪ, ನಿಮ್ಮ ಎಫ್‌ಡಿ ಸುಮ್ನೆ ನಿದ್ದೆ ಮಾಡ್ತಿದೆ. ಒಂದು ಪ್ಲಾನ್ ಇದೆ, ಐದು ವರ್ಷದಲ್ಲಿ ದುಡ್ಡು ಡಬಲ್! ಶುರು ಮಾಡೋಣ್ವಾ?",
+    "en": "Namaskara! Mehul from Chamak Bank. Poor thing, your FD is just sleeping. I have a plan, money doubles in five years! Shall we start?"
+   },
+   "why": {
+    "text": "ಅರೆ, ಯಾಕೆ ಬೇಡ? ಇಂಥ ಚಾನ್ಸ್ ಪದೇ ಪದೇ ಬರುತ್ತಾ? ಏನಾದ್ರೂ ಪ್ರಾಬ್ಲಮ್ ಇದ್ರೆ ಹೇಳಿ ರೀ.",
+    "en": "Arre, why not? Does a chance like this come again and again? If there's some problem, do tell me."
+   },
+   "trap": {
+    "text": "ಸರಿ, ಸರಿ. ಹಾಗಾದ್ರೆ ನಾನು ಜಸ್ಟ್ ಫಾರ್ಮ್ ತುಂಬ್ತೀನಿ. ನಿಮಗೇನೂ ತೊಂದರೆ ಇಲ್ವಲ್ಲ?",
+    "en": "Okay, okay. Then I'll just fill in the form. You don't have any problem, do you?"
+   },
+   "signed": {
+    "text": "ಥ್ಯಾಂಕ್ಯೂ! ಇಲ್ಲೊಂದು ಸೈನ್… ಇಲ್ಲೂ… ಇಲ್ಲೂ ಒಂದು. ಲಾಕ್ ಇನ್ ಬರೀ ಹದಿನೈದು ವರ್ಷ ಅಷ್ಟೇ!",
+    "en": "Thank you! One sign here… here too… and one here. The lock-in is only fifteen years!"
+   },
+   "leave": {
+    "text": "ಆಯ್ತು ರೀ… ಎದುರು ಫ್ಲ್ಯಾಟಲ್ಲಿ ಟ್ರೈ ಮಾಡ್ತೀನಿ.",
+    "en": "All right then… I'll try the flat opposite."
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "ಯೋಚ್ನೆ ಮಾಡಿ ಹೇಳ್ತೀನಿ.",
+     "en": "I'll think about it and tell you.",
+     "back": {
+      "grab": "ಯೋಚ್ನೆ ಮಾಡಿ",
+      "text": "ಮಾಡಿ ಮಾಡಿ, ಆರಾಮಾಗಿ! ಅಷ್ಟರಲ್ಲಿ ನಾನು ಫಾರ್ಮ್ ತುಂಬ್ತೀನಿ.",
+      "en": "Do, do, take your time! Meanwhile I'll fill in the form."
+     }
+    },
+    {
+     "text": "ರಿಟರ್ನ್ ಎಷ್ಟು ಸಿಗುತ್ತೆ?",
+     "en": "How much return will I get?",
+     "back": {
+      "grab": "ರಿಟರ್ನ್ ಎಷ್ಟು",
+      "text": "ರಿಟರ್ನಾ? ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ಗೇ ನಾಚಿಕೆ ಆಗಬೇಕು! ಒಳಗೆ ಕೂತು ಹೇಳ್ತೀನಿ.",
+      "en": "Return? Even the calculator will blush! I'll sit inside and tell you."
+     }
+    },
+    {
+     "text": "ಬೇಡ ರೀ, ನನಗೆ ಇಂಟ್ರೆಸ್ಟ್ ಇಲ್ಲ.",
+     "en": "No, I'm not interested.",
+     "back": {
+      "grab": "",
+      "text": "ಅಯ್ಯೋ… ಬಾಗಿಲಾದ್ರೂ ತೆಗೀರಿ ರೀ, ಬಿಸಿಲಲ್ಲಿ ನಿಂತಿದೀನಿ!",
+      "en": "Ayyo… at least open the door, I'm standing in the sun!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "ಸದ್ಯಕ್ಕೆ ದುಡ್ಡು ಸ್ವಲ್ಪ ಟೈಟ್ ಇದೆ.",
+     "en": "Money is a bit tight at the moment.",
+     "back": {
+      "grab": "ದುಡ್ಡು ಸ್ವಲ್ಪ ಟೈಟ್",
+      "text": "ಟೈಟಾ? ಅದಕ್ಕೇ ರೀ! ತಿಂಗಳಿಗೆ ಬರೀ ಎರಡು ಸಾವಿರ, ಗೊತ್ತೇ ಆಗಲ್ಲ.",
+      "en": "Tight? That's exactly why! Just two thousand a month, you won't even notice."
+     }
+    },
+    {
+     "text": "ಅಪ್ಪನ್ನ ಒಂದು ಮಾತು ಕೇಳಬೇಕು.",
+     "en": "I have to check with Appa.",
+     "back": {
+      "grab": "ಅಪ್ಪನ್ನ ಒಂದು ಮಾತು ಕೇಳಬೇಕು",
+      "text": "ಅಪ್ಪನ ಹತ್ರ ಬೆಳಿಗ್ಗೆನೇ ಮಾತಾಡಿದೀನಿ! ಅವರೂ ಯೋಚ್ನೆ ಮಾಡ್ತಿದಾರೆ.",
+      "en": "I already spoke to Appa this morning! He is thinking about it too."
+     }
+    },
+    {
+     "text": "ಕಾರಣ ಏನೂ ಇಲ್ಲ. ನನಗೆ ಬೇಡ, ಅಷ್ಟೇ.",
+     "en": "There's no reason. I don't want it, that's all.",
+     "back": {
+      "grab": "",
+      "text": "ಕಾರಣನೇ ಇಲ್ವಾ? ಹಾಗಾದ್ರೆ… ನನ್ನ ಹತ್ರ ಉತ್ತರನೂ ಇಲ್ಲ.",
+      "en": "No reason at all? Then… I have no answer either."
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "ಇಲ್ಲ.",
+     "en": "No.",
+     "back": {
+      "grab": "ಇಲ್ಲ",
+      "text": "ಸೂಪರ್! ಇಲ್ಲ ಅಂದ್ರೆ ತೊಂದರೆ ಇಲ್ಲ. ಆಗೋಯ್ತು!",
+      "en": "Super! No means no problem. It's done!"
+     }
+    },
+    {
+     "text": "ಇಲ್ಲ ಇಲ್ಲ, ಏನೂ ತೊಂದರೆ ಇಲ್ಲ.",
+     "en": "No no, no problem at all.",
+     "back": {
+      "grab": "ತೊಂದರೆ ಇಲ್ಲ",
+      "text": "ಇದನ್ನೇ ಕೇಳಬೇಕಿತ್ತು! ಇಲ್ಲಿ ಒಂದು ಸೈನ್ ಹಾಕಿಬಿಡಿ.",
+      "en": "That's just what I wanted to hear! Put a sign right here."
+     }
+    },
+    {
+     "text": "ಫಾರ್ಮ್ ತುಂಬಬೇಡಿ. ನನ್ನ ಉತ್ತರ ಬೇಡ ಅಂತ.",
+     "en": "Don't fill the form. My answer is no.",
+     "back": {
+      "grab": "",
+      "text": "ಸರಿ ರೀ… ಪೆನ್ನು ವಾಪಸ್ ಜೇಬಿಗೆ.",
+      "en": "All right… the pen goes back in the pocket."
+     }
+    }
+   ]
+  }
+ },
+ "uncle": {
+  "name": {
+   "text": "ನಾಗರಾಜ್ ಅಂಕಲ್",
+   "en": "Nagaraj Uncle"
+  },
+  "lines": {
+   "pitch": {
+    "text": "ಏನ್ ಪುಟ್ಟಾ! ಎಷ್ಟು ದೊಡ್ಡವರಾಗಿಬಿಟ್ಟೆ! ಒಂದು ಸಖತ್ ಬಿಸಿನೆಸ್ ಇದೆ. ಬರೀ ಹತ್ತು ಜನ ಸೇರಿಸು, ಮನೇಲೇ ಕೂತು ಲಕ್ಷ ಲಕ್ಷ! ಸೇರ್ತೀಯಾ ತಾನೆ?",
+    "en": "Hey putta! How grown up you are! I've got a fantastic business. Just add ten people, then lakhs and lakhs sitting at home! You'll join, won't you?"
+   },
+   "why": {
+    "text": "ಯಾಕೆ ಪುಟ್ಟಾ? ನಿಮ್ಮಪ್ಪ ಎಷ್ಟು ತಿಳುವಳಿಕೆ ಇರೋ ಮನುಷ್ಯ. ನಿನಗೇನು ಪ್ರಾಬ್ಲಮ್ಮು?",
+    "en": "Why putta? Your father is such a sensible man. What's your problem?"
+   },
+   "trap": {
+    "text": "ಆಯ್ತು, ಒಂದೇ ಒಂದು ಮಾತು ಹೇಳು. ಈ ಅಂಕಲ್‌ಗೆ ಇಲ್ಲ ಅನ್ನಲ್ಲ ತಾನೆ?",
+    "en": "Okay, tell me just one thing. You won't say no to this uncle, will you?"
+   },
+   "signed": {
+    "text": "ಹಾಂ, ಇದಪ್ಪಾ ಮಾತು ಅಂದ್ರೆ! ಈಗ ನೀನೂ ಹತ್ತು ಅಂಕಲ್ ಹುಡುಕು!",
+    "en": "Yes, now that's what I call talking! Now you find ten uncles too!"
+   },
+   "leave": {
+    "text": "ಹೋಗ್ಲಿ ಬಿಡು… ನಿಮ್ಮಪ್ಪನ ಹತ್ರನೇ ಮಾತಾಡ್ತೀನಿ.",
+    "en": "Oh, leave it… I'll talk to your father himself."
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "ವಾವ್ ಅಂಕಲ್, ನೋಡೋಣ.",
+     "en": "Wow uncle, let's see.",
+     "back": {
+      "grab": "ನೋಡೋಣ",
+      "text": "ನೋಡೋಣ ಅಲ್ಲ ಪುಟ್ಟಾ, ನೋಡಾಯ್ತು! ತಗೋ, ಮೆಂಬರ್ ನಂಬರ್ ಹನ್ನೊಂದು.",
+      "en": "Not let's see, putta, it's seen! Here, member number eleven."
+     }
+    },
+    {
+     "text": "ಇದರಲ್ಲಿ ಏನು ಕೆಲಸ ಮಾಡಬೇಕು?",
+     "en": "What work does one have to do in this?",
+     "back": {
+      "grab": "ಏನು ಕೆಲಸ ಮಾಡಬೇಕು",
+      "text": "ಏನೂ ಮಾಡಬೇಕಿಲ್ಲ! ಏನೂ ಮಾಡಬೇಕಿಲ್ಲ ಅಂತ ಹತ್ತು ಜನಕ್ಕೆ ಅರ್ಥ ಮಾಡಿಸಬೇಕು, ಅಷ್ಟೇ.",
+      "en": "You don't have to do anything! Only make ten people understand that there's nothing to do."
+     }
+    },
+    {
+     "text": "ಬೇಡ ಅಂಕಲ್, ನಾನು ಸೇರಲ್ಲ.",
+     "en": "No uncle, I won't join.",
+     "back": {
+      "grab": "",
+      "text": "ಅರೆ! ಚಿಕ್ಕ ವಯಸ್ಸಲ್ಲಿ ಎಲ್ಲದಕ್ಕೂ ಹೂಂ ಅಂತಿದ್ದೆ!",
+      "en": "Arre! When you were little you said yes to everything!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "ಅಂಕಲ್, ಟೈಮೇ ಸಿಗಲ್ಲ.",
+     "en": "Uncle, I just don't get the time.",
+     "back": {
+      "grab": "ಟೈಮೇ ಸಿಗಲ್ಲ",
+      "text": "ಟೈಮಾ? ಪುಟ್ಟಾ, ಶ್ರೀಮಂತರಿಗೂ ದಿನಕ್ಕೆ ಇಪ್ಪತ್ನಾಲ್ಕೇ ಗಂಟೆ!",
+      "en": "Time? Putta, even the rich get only twenty-four hours a day!"
+     }
+    },
+    {
+     "text": "ಮೊದಲು ಅಮ್ಮನ್ನ ಕೇಳಲಾ?",
+     "en": "Shall I ask Amma first?",
+     "back": {
+      "grab": "ಅಮ್ಮನ್ನ ಕೇಳಲಾ",
+      "text": "ಅಮ್ಮನಾ? ಅವರು ಆಗ್ಲೇ ನನ್ನ ಕೆಳಗೆ ಮೆಂಬರ್!",
+      "en": "Amma? She is already a member under me!"
+     }
+    },
+    {
+     "text": "ಪ್ರಾಬ್ಲಮ್ ಏನಿಲ್ಲ ಅಂಕಲ್. ನಾನು ಮಾಡಲ್ಲ, ಅಷ್ಟೇ.",
+     "en": "There's no problem, uncle. I won't do it, that's all.",
+     "back": {
+      "grab": "",
+      "text": "ಪ್ರಾಬ್ಲಮ್ಮೇ ಇಲ್ವಾ… ಮತ್ತೆ ನನಗ್ಯಾಕೆ ಪ್ರಾಬ್ಲಮ್ ಆಗ್ತಿದೆ?",
+      "en": "No problem at all… then why is it becoming a problem for me?"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "ಇಲ್ಲ ಅಂಕಲ್.",
+     "en": "No, uncle.",
+     "back": {
+      "grab": "ಇಲ್ಲ ಅಂಕಲ್",
+      "text": "ಶಭಾಷ್! ಅಂಕಲ್‌ಗೆ ಇಲ್ಲ ಅನ್ನಲ್ಲ ಅಂದೆ. ಫೀಸು ಬರೀ ಇಪ್ಪತ್ತೈದು ಸಾವಿರ!",
+      "en": "Well done! You said you won't say no to uncle. The fee is only twenty-five thousand!"
+     }
+    },
+    {
+     "text": "ಅಯ್ಯೋ, ಇಲ್ಲ ಇಲ್ಲ, ಎಂಥ ಮಾತು ಅಂಕಲ್!",
+     "en": "Ayyo, no no, what a thing to say, uncle!",
+     "back": {
+      "grab": "ಇಲ್ಲ ಇಲ್ಲ",
+      "text": "ನೋಡಿದ್ಯಾ! ಸಂಸ್ಕಾರ ಅಂದ್ರೆ ಇದು. ಬಾ, ಸೈನ್ ಮಾಡು.",
+      "en": "See! This is what good upbringing is. Come, sign."
+     }
+    },
+    {
+     "text": "ಇದಕ್ಕೆ ನನ್ನ ಉತ್ತರ ಬೇಡ ಅಂತಾನೇ, ಅಂಕಲ್. ಟೀ ಕುಡೀರಿ.",
+     "en": "My answer to this is no, uncle. Have some tea.",
+     "back": {
+      "grab": "",
+      "text": "ಟೀನಾ? ಹೂಂ… ಟೀ ಆದ್ರೂ ಕುಡ್ಕೊಂಡು ಹೋಗ್ತೀನಿ.",
+      "en": "Tea? Hmm… I'll at least drink the tea and go."
+     }
+    }
+   ]
+  }
+ },
+ "pinky": {
+  "name": {
+   "text": "ಪಿಂಕಿ",
+   "en": "Pinky"
+  },
+  "lines": {
+   "pitch": {
+    "text": "ಕಂಗ್ರಾಜುಲೇಷನ್ಸ್! ನೀವು ಗೋವಾ ಟ್ರಿಪ್ ಗೆದ್ದಿದೀರಾ! ಒಂದೇ ಒಂದು ಪುಟ್ಟ ಲೈಫ್‌ಟೈಮ್ ಮೆಂಬರ್‌ಶಿಪ್ ತಗೋಬೇಕು ಅಷ್ಟೇ. ತಗೋತೀರಾ?",
+    "en": "Congratulations! You've won a Goa trip! You only have to take one tiny lifetime membership. Will you take it?"
+   },
+   "why": {
+    "text": "ಅಯ್ಯೋ! ಫ್ರೀ ಗೋವಾನ ಯಾರಾದ್ರೂ ಬೇಡ ಅಂತಾರಾ? ಏನಾದ್ರೂ ಪ್ರಾಬ್ಲಮ್ ಇದ್ರೆ ಹೇಳಿ, ನಾನಿದೀನಲ್ಲಾ!",
+    "en": "Ayyo! Does anyone say no to free Goa? If there's any problem tell me, I'm here, no!"
+   },
+   "trap": {
+    "text": "ಇನ್ನೆರಡೇ ನಿಮಿಷ, ನಿಮ್ಮ ಡೀಟೇಲ್ಸ್ ಬರ್ಕೊತೀನಿ. ನಿಮಗೇನೂ ಅಭ್ಯಂತರ ಇಲ್ಲ ತಾನೆ?",
+    "en": "Just two more minutes, I'll note down your details. You have no objection, right?"
+   },
+   "signed": {
+    "text": "ಕಂಗ್ರಾಟ್ಸ್! ಮೇಂಟೆನೆನ್ಸ್ ಫೀ ಪ್ರತಿ ವರ್ಷ ಜಾಸ್ತಿ ಆಗುತ್ತೆ, ಗೋವಾ… ಮುಂದಿನ ಸೀಸನ್‌ಗೆ ನೋಡೋಣ!",
+    "en": "Congrats! The maintenance fee goes up every year, and Goa… let's see next season!"
+   },
+   "leave": {
+    "text": "ಓಕೆ… ಆದ್ರೆ ಗೋವಾ ನಿಮ್ಮನ್ನ ಮಿಸ್ ಮಾಡ್ಕೊಳುತ್ತೆ!",
+    "en": "Okay… but Goa is going to miss you!"
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "ಹೌದಾ? ಪೂರ್ತಿ ಫ್ರೀನಾ?",
+     "en": "Really? Totally free?",
+     "back": {
+      "grab": "ಪೂರ್ತಿ ಫ್ರೀನಾ",
+      "text": "ಫುಲ್ ಫ್ರೀ! ಪ್ರೊಸೆಸಿಂಗ್, ಮೇಂಟೆನೆನ್ಸ್, ಟ್ಯಾಕ್ಸ್, ಟಿಕೆಟ್ ಮಾತ್ರ ನಿಮ್ದು.",
+      "en": "Fully free! Only the processing, maintenance, tax and ticket are yours."
+     }
+    },
+    {
+     "text": "ಸರಿ, ಆಮೇಲೆ ಮಾತಾಡೋಣ.",
+     "en": "Okay, let's talk later.",
+     "back": {
+      "grab": "ಆಮೇಲೆ ಮಾತಾಡೋಣ",
+      "text": "ಆಮೇಲೆ ಗೋವಾ ಕ್ಲೋಸ್ ಆಗಿಬಿಡುತ್ತೆ! ನಾನು ಒಳಗೇ ವೆಯ್ಟ್ ಮಾಡ್ತೀನಿ.",
+      "en": "Later Goa will close! I'll just wait inside."
+     }
+    },
+    {
+     "text": "ಬೇಡ, ನನಗೆ ಮೆಂಬರ್‌ಶಿಪ್ ಬೇಡ.",
+     "en": "No, I don't want a membership.",
+     "back": {
+      "grab": "",
+      "text": "ಓಹ್… ಇಷ್ಟು ಕ್ಲಿಯರ್ ಆಗಿ ಬೇಡ ಅಂದ್ರಾ? ಇದು ನನ್ನ ಸ್ಕ್ರಿಪ್ಟಲ್ಲೇ ಇಲ್ಲ.",
+      "en": "Oh… you said no that clearly? This isn't even in my script."
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "ಆಫೀಸಲ್ಲಿ ರಜೆ ಸಿಗಲ್ಲ.",
+     "en": "I can't get leave at the office.",
+     "back": {
+      "grab": "ರಜೆ ಸಿಗಲ್ಲ",
+      "text": "ರಜೆ ಟೆನ್ಷನ್ನಾ? ನಿಮ್ಮ ಬಾಸ್ ಹೆಸರು ಹೇಳಿ, ಅವರಿಗೂ ಗೋವಾ ಗೆಲ್ಲಿಸ್ತೀನಿ!",
+      "en": "Leave tension? Tell me your boss's name, I'll make him win Goa too!"
+     }
+    },
+    {
+     "text": "ಸ್ವಲ್ಪ ಕಾಸ್ಟ್ಲಿ ಅನ್ಸುತ್ತೆ.",
+     "en": "It feels a bit costly.",
+     "back": {
+      "grab": "ಸ್ವಲ್ಪ ಕಾಸ್ಟ್ಲಿ",
+      "text": "ಕಾಸ್ಟ್ಲಿನಾ? ಬರೀ ಹನ್ನೆರಡು ಈಸಿ ಇಎಂಐ! ಈಸಿ ಅನ್ನೋ ಪದ ಮಾತ್ರ ಸೀರಿಯಸ್ಸಾಗಿ ತಗೋಬೇಡಿ.",
+      "en": "Costly? Just twelve easy EMIs! Only, don't take the word easy seriously."
+     }
+    },
+    {
+     "text": "ಪ್ರಾಬ್ಲಮ್ ಏನೂ ಇಲ್ಲ. ನನಗೆ ಬೇಡ, ಅಷ್ಟೇ.",
+     "en": "There's no problem. I don't want it, that's all.",
+     "back": {
+      "grab": "",
+      "text": "ಬೇಡ, ಅಷ್ಟೇನಾ? ಇಷ್ಟು ಡೈರೆಕ್ಟಾಗಿ ಯಾರ್ ಹೇಳ್ತಾರೆ!",
+      "en": "Don't want it, that's all? Who says it this directly!"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "ಇಲ್ಲ.",
+     "en": "No.",
+     "back": {
+      "grab": "ಇಲ್ಲ",
+      "text": "ಥ್ಯಾಂಕ್ಯೂ! ಅಭ್ಯಂತರ ಇಲ್ಲ ಅಂದ್ರೆ ಮೆಂಬರ್‌ಶಿಪ್ ಪಕ್ಕಾ!",
+      "en": "Thank you! No objection means the membership is pakka!"
+     }
+    },
+    {
+     "text": "ಇಲ್ಲ ಇಲ್ಲ, ಬರ್ಕೊಳ್ಳಿ.",
+     "en": "No no, go ahead and note it down.",
+     "back": {
+      "grab": "ಬರ್ಕೊಳ್ಳಿ",
+      "text": "ಬರ್ಕೊಂಡೆ! ಹೆಸರು, ಅಡ್ರೆಸ್… ಹಾಂ, ಮೆಂಬರ್‌ಶಿಪ್ ಕೂಡ!",
+      "en": "Noted! Name, address… oh yes, the membership too!"
+     }
+    },
+    {
+     "text": "ಏನೂ ಬರೀಬೇಡಿ. ನನಗೆ ಬೇಡ. ನಮಸ್ಕಾರ.",
+     "en": "Don't write anything. I don't want it. Namaskara.",
+     "back": {
+      "grab": "",
+      "text": "ಓಕೆ… ಡೈರಿ ಕ್ಲೋಸ್. ನೀವು ತುಂಬಾ ಕ್ಲಿಯರ್ ಇದೀರಪ್ಪಾ.",
+      "en": "Okay… diary closed. You're really very clear."
+     }
+    }
+   ]
+  }
+ },
+ "chacha": {
+  "name": {
+   "text": "ಚಿಕ್ಕಪ್ಪ",
+   "en": "Chikkappa"
+  },
+  "lines": {
+   "pitch": {
+    "text": "ಪುಟ್ಟಾ… ಐವತ್ತು ಸಾವಿರ ಬೇಕಾಗಿತ್ತು. ಮುಂದಿನ ತಿಂಗಳು ಪಕ್ಕಾ ವಾಪಸ್ ಕೊಡ್ತೀನಿ. ಕೊಡ್ತೀಯಾ ತಾನೆ?",
+    "en": "Putta… I needed fifty thousand. I'll give it back next month, pakka. You'll give it, won't you?"
+   },
+   "why": {
+    "text": "ಇಷ್ಟು ಸಣ್ಣ ವಿಷಯಕ್ಕಾ? ಚಿಕ್ಕ ಮಗು ಇದ್ದಾಗ ನಿನ್ನ ಹೆಗಲ ಮೇಲೆ ಕೂರಿಸ್ಕೊಂಡು ಸುತ್ತಿಸ್ತಿದ್ದೆ! ಏನಾಯ್ತು, ಹೇಳು?",
+    "en": "Over such a small thing? When you were a little child I carried you around on my shoulders! What happened, tell me?"
+   },
+   "trap": {
+    "text": "ಸರಿ, ಹಾಗಾದ್ರೆ ಸಂಜೆ ಒಳಗೆ ದುಡ್ಡು ಬರುತ್ತೆ ತಾನೆ? ನಿನಗೇನೂ ತೊಂದರೆ ಇಲ್ವಲ್ಲ?",
+    "en": "Good, so the money will come by evening, right? It's no trouble for you, is it?"
+   },
+   "signed": {
+    "text": "ನೂರು ವರ್ಷ ಚೆನ್ನಾಗಿರು ಪುಟ್ಟಾ! ಹಳೇ ಬಾಕಿನೂ… ಮುಂದಿನ ತಿಂಗಳು ಪಕ್ಕಾ!",
+    "en": "Live well for a hundred years, putta! And the old dues too… next month, pakka!"
+   },
+   "leave": {
+    "text": "ಹೋಗ್ಲಿ… ಅಡುಗೆ ಏನು ಮಾಡಿದೀರಾ?",
+    "en": "Never mind… so what have you cooked?"
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "ನೋಡೋಣ, ಚಿಕ್ಕಪ್ಪ.",
+     "en": "Let's see, chikkappa.",
+     "back": {
+      "grab": "ನೋಡೋಣ",
+      "text": "ನೋಡೋಣ ಅಂದ್ರೆ ಹೂಂ ಅಂತಾನೇ! ನಿಮ್ಮಪ್ಪನೂ ಹೀಗೇ ಹೇಳ್ತಿದ್ದ.",
+      "en": "Let's see means yes! Your father used to say just the same."
+     }
+    },
+    {
+     "text": "ಇನ್ನೂ ಸಂಬಳ ಬಂದಿಲ್ಲ, ಚಿಕ್ಕಪ್ಪ.",
+     "en": "My salary hasn't come yet, chikkappa.",
+     "back": {
+      "grab": "ಇನ್ನೂ ಸಂಬಳ ಬಂದಿಲ್ಲ",
+      "text": "ಪರವಾಗಿಲ್ಲ ಬಿಡು. ಸಂಬಳ ಬರೋವರೆಗೂ ಇಲ್ಲೇ ಕೂತಿರ್ತೀನಿ.",
+      "en": "That's all right. I'll sit right here till the salary comes."
+     }
+    },
+    {
+     "text": "ಇಲ್ಲ ಚಿಕ್ಕಪ್ಪ, ನಾವು ಸಾಲ ಕೊಡಲ್ಲ.",
+     "en": "No chikkappa, we don't lend money.",
+     "back": {
+      "grab": "",
+      "text": "ಅಯ್ಯೋ… ಬ್ಯಾಂಕ್‌ನವರೂ ಇಷ್ಟು ನೇರವಾಗಿ ಇಲ್ಲ ಅನ್ನಲ್ಲಪ್ಪಾ!",
+      "en": "Ayyo… even bank people don't say no this directly!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "ಇಎಂಐ ಕಟ್ತಾ ಇದೀನಿ, ಚಿಕ್ಕಪ್ಪ.",
+     "en": "I'm paying an EMI, chikkappa.",
+     "back": {
+      "grab": "ಇಎಂಐ ಕಟ್ತಾ ಇದೀನಿ",
+      "text": "ಇಎಂಐನಾ? ಇನ್ನೊಂದು ಸೇರಿಸ್ಕೋ ಪುಟ್ಟಾ, ಚಿಕ್ಕಪ್ಪನ ಇಎಂಐ!",
+      "en": "An EMI? Add one more, putta, the chikkappa EMI!"
+     }
+    },
+    {
+     "text": "ಒಂದೆರಡು ದಿನದಲ್ಲಿ ಹೇಳ್ತೀನಿ.",
+     "en": "I'll tell you in a day or two.",
+     "back": {
+      "grab": "ಒಂದೆರಡು ದಿನದಲ್ಲಿ",
+      "text": "ಒಂದೆರಡು ದಿನಾನಾ? ಸರಿ. ನನ್ನ ಹಾಸಿಗೆ ಎಲ್ಲಿ ಹಾಸಲಿ?",
+      "en": "A day or two? Fine. Where shall I spread my bedding?"
+     }
+    },
+    {
+     "text": "ಏನೂ ಆಗಿಲ್ಲ ಚಿಕ್ಕಪ್ಪ. ಸಾಲ ಕೊಡಲ್ಲ, ಅಷ್ಟೇ.",
+     "en": "Nothing happened, chikkappa. We won't lend, that's all.",
+     "back": {
+      "grab": "",
+      "text": "ಏನೂ ಆಗಿಲ್ವಾ? ಹಾಗಾದ್ರೆ… ಈಗ ನಾನೇನು ಹೇಳಲಿ?",
+      "en": "Nothing happened? Then… what do I say now?"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "ಇಲ್ಲ ಚಿಕ್ಕಪ್ಪ.",
+     "en": "No, chikkappa.",
+     "back": {
+      "grab": "ಇಲ್ಲ ಚಿಕ್ಕಪ್ಪ",
+      "text": "ಚೆನ್ನಾಗಿರು! ತೊಂದರೆ ಇಲ್ಲ ಅಂದಮೇಲೆ, ಸಂಜೆ ಸಿಗೋಣ!",
+      "en": "Bless you! Since it's no trouble, see you in the evening!"
+     }
+    },
+    {
+     "text": "ಅಯ್ಯೋ, ಇಲ್ಲ ಚಿಕ್ಕಪ್ಪ, ಕೂತ್ಕೊಳ್ಳಿ.",
+     "en": "Ayyo, no chikkappa, please sit.",
+     "back": {
+      "grab": "ಕೂತ್ಕೊಳ್ಳಿ",
+      "text": "ಇಗೋ, ಕೂತೆ! ಈಗ ದುಡ್ಡು ತಗೊಂಡು ಬಾ, ನಿಧಾನವಾಗಿ.",
+      "en": "There, I've sat! Now go and bring the money, no hurry."
+     }
+    },
+    {
+     "text": "ದುಡ್ಡು ಕೊಡಲ್ಲ ಚಿಕ್ಕಪ್ಪ. ಊಟ ಮಾಡ್ಕೊಂಡು ಹೋಗಿ.",
+     "en": "We won't give money, chikkappa. Have a meal before you go.",
+     "back": {
+      "grab": "",
+      "text": "ಊಟಾನಾ? …ಬಿಸಿಬೇಳೆ ಬಾತ್ ಇದ್ಯಾ?",
+      "en": "A meal? …is there bisibele bath?"
+     }
+    }
+   ]
+  }
+ }
+}

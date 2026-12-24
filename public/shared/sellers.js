@@ -7,7 +7,7 @@ export const LANGS = {
   "ta-IN": { name: "Tamil", own: "தமிழ்", phrase: "யோசிச்சு சொல்றேன்", script: /[\u0B80-\u0BFF]/, voices: { mehul: "aravind_ta_ads", uncle: "senthil_ta_documentary", pinky: "nila_ta_customer", chacha: "vijay_ta_narration" } },
   "te-IN": { name: "Telugu", own: "తెలుగు", phrase: "ఆలోచించి చెప్తాను", script: /[\u0C00-\u0C7F]/, voices: { mehul: "srinath_te_customer", uncle: "chiranjeevi_te_stories", pinky: "bindu_te_customer", chacha: "charan_te_companion" } },
   "kn-IN": { name: "Kannada", own: "ಕನ್ನಡ", phrase: "ಯೋಚಿಸಿ ಹೇಳ್ತೀನಿ", script: /[\u0C80-\u0CFF]/, voices: { mehul: "yashas_kn_sales", uncle: "prajwal_kn_narration", pinky: "spoorthi_kn_customer", chacha: "chetan_kn_conversation" } },
-  "ml-IN": { name: "Malayalam", own: "മലയാളം", phrase: "ആലോചിച്ചിട്ട് പറയാം", script: /[\u0D00-\u0D7F]/, voices: { mehul: "sreejith_ml_customer", uncle: "midhun_ml_companion", pinky: "nimisha_ml_companion", chacha: "midhun_ml_companion" } },
+  "ml-IN": { name: "Malayalam", own: "മലയാളം", phrase: "ആലോചിച്ചിട്ട് പറയാം", script: /[\u0D00-\u0D7F]/, voices: { mehul: "sreejith_ml_customer", uncle: "midhun_ml_companion", pinky: "anagha_ml_companion", chacha: "midhun_ml_companion" } },
   "bn-IN": { name: "Bengali", own: "বাংলা", phrase: "ভেবে জানাবো", script: /[\u0980-\u09FF]/, voices: { mehul: "arnab_bn_conversation", uncle: "bimal_bn_suspense", pinky: "roopa_bn_conversational", chacha: "arnab_bn_conversation" } },
   "mr-IN": { name: "Marathi", own: "मराठी", phrase: "विचार करून सांगतो", script: /[\u0900-\u097F]/, voices: { mehul: "nilesh_mr_conversation", uncle: "mukul_mr_stories", pinky: "ishita_mr_conversational", chacha: "soham_mr_narration" } },
   "gu-IN": { name: "Gujarati", own: "ગુજરાતી", phrase: "વિચારીને કહું", script: /[\u0A80-\u0AFF]/, voices: { mehul: "bhavik_gu_conversation", uncle: "bhavik_gu_conversation", pinky: "pooja_gu_customer", chacha: "bhavik_gu_conversation" } },
@@ -157,5 +157,14 @@ export const SELLERS = [
     look: { skin: "#a06f49", hair: "#3b3836", hairStyle: "thin", shirt: "#d9cfb6", tie: null, trousers: "#d9cfb6", prop: "tiffin", moustache: true, vest: "#4a5b46", brow: 0.75, body: 1.02, tall: 0.97 },
   },
 ];
+
+/** Some languages have only one or two men's voices, so older sellers are pitched down a little. */
+export const pitchOf = (lang, id) => {
+  const v = LANGS[lang].voices;
+  if (id === "uncle" && (v.uncle === v.mehul || v.uncle === v.chacha)) return -0.16;
+  if (id === "chacha" && v.chacha === v.mehul) return -0.08;
+  if (id === "pinky" && lang === "pa-IN") return 0.22;
+  return 0;
+};
 
 export const seller = (id) => SELLERS.find((s) => s.id === id) ?? null;

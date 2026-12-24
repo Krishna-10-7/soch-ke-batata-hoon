@@ -4,7 +4,7 @@
 //   node scripts/record.mjs hi-IN mehul      just one
 import fs from "node:fs";
 import { sarvam as client, bill, pause } from "./env.mjs";
-import { LANGS, SELLERS } from "../public/shared/sellers.js";
+import { LANGS, SELLERS, pitchOf } from "../public/shared/sellers.js";
 import { QUESTIONS, ROUNDS, promptState, verdict, doorState } from "../public/shared/door.js";
 import { COMEBACK_SCHEMA, comebackMessages, honestGrab, speakable } from "../src/voice.js";
 
@@ -29,12 +29,12 @@ for (const x of Object.values(old.sellers)) {
   for (const l of Object.values(x.lines)) spoken.set(l.audio, l.text);
   for (const c of Object.values(x.chips).flat()) if (c.back?.audio) spoken.set(c.back.audio, c.back.text);
 }
-const speak = (text, speaker, pace, file) =>
+const speak = (text, speaker, pace, file, pitch = 0) =>
   new Promise((done, fail) => {
     if (spoken.get(`/voice/${lang}/${file}`) === text && fs.existsSync(new URL(file, dir))) return done(`/voice/${lang}/${file}`);
     line.push(async () => {
       try {
-        const bytes = await s.speak(speakable(text), { speaker, lang, pace });
+        const bytes = await s.speak(speakable(text), { speaker, lang, pace, pitch });
         fs.writeFileSync(new URL(file, dir), bytes);
         done(`/voice/${lang}/${file}`);
       } catch (e) {
@@ -58,8 +58,9 @@ await Promise.all(
     const src = translated ? translated[x.id] : x;
     const speaker = LANGS[lang].voices[x.id];
     const pace = x.voice.pace;
+    const pitch = pitchOf(lang, x.id);
     const lines = {};
-    const jobs = Object.entries(src.lines).map(async ([id, l]) => (lines[id] = { ...l, audio: await speak(l.text, speaker, pace, `${x.id}-${id}.mp3`) }));
+    const jobs = Object.entries(src.lines).map(async ([id, l]) => (lines[id] = { ...l, audio: await speak(l.text, speaker, pace, `${x.id}-${id}.mp3`, pitch) }));
     const chips = {};
     for (const { id: round } of ROUNDS) {
       chips[round] = [];
@@ -79,7 +80,7 @@ await Promise.all(
                 if (LANGS[lang].script.test(r.say)) back = { grab: v.open < 0.5 ? "" : honestGrab(r.grab, c.text), text: speakable(r.say), en: r.say_en };
               } catch {}
             }
-            const audio = back ? await speak(back.text, speaker, pace, `${x.id}-${round}-${i}.mp3`) : null;
+            const audio = back ? await speak(back.text, speaker, pace, `${x.id}-${round}-${i}.mp3`, pitch) : null;
             chips[round][i] = { ...c, verdict: { kind: v.kind, open: +v.open.toFixed(3), polite: +v.polite.toFixed(3), p: Object.fromEntries(Object.entries(v.p).map(([a, b]) => [a, +b.toFixed(3)])), model: "sarvam-prism", ms }, back: back && { ...back, audio } };
           })(),
         ),

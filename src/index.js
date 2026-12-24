@@ -1,6 +1,6 @@
 import { Sarvam, SarvamError } from "./sarvam.js";
 import { KINDS, QUESTIONS, ROUNDS, promptState, verdict } from "../public/shared/door.js";
-import { LANGS, seller } from "../public/shared/sellers.js";
+import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
 import { COMEBACK_SCHEMA, INVENT_SCHEMA, checkInvented, comebackMessages, honestGrab, inventMessages, speakable } from "./voice.js";
 import { issue, open } from "./ticket.js";
 import { loudness, seconds } from "./wav.js";
@@ -244,7 +244,7 @@ async function comeback(request, env, ctx) {
         const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind }), { schema: COMEBACK_SCHEMA, temperature: 0.8, maxTokens: 260, timeoutMs: 9000 });
         const text = speakable(r.say ?? "");
         if (!text || !LANGS[lang].script.test(text)) continue;
-        const sound = await issue(env, { t: text, l: lang, s: speaker, p: known?.voice.pace ?? 1 });
+        const sound = await issue(env, { t: text, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: known ? pitchOf(lang, known.id) : 0 });
         return json({ grab: honestGrab(r.grab, said), text, en: clean(r.say_en, 300), sound });
       } catch (err) {
         console.warn(JSON.stringify({ at: "comeback", attempt: i, message: String(err?.message).slice(0, 200) }));
@@ -306,7 +306,7 @@ async function sayAloud(request, env, ctx, ticket) {
   if (hit) return hit;
   const { sarvam, settle } = await sarvamFor(request, env, ctx, false);
   try {
-    const bytes = await sarvam.speak(line.t, { speaker: line.s, lang: line.l, pace: line.p });
+    const bytes = await sarvam.speak(line.t, { speaker: line.s, lang: line.l, pace: line.p, pitch: line.i ?? 0 });
     const res = new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=604800, immutable" } });
     ctx.waitUntil(cache.put(key, res.clone()));
     return res;

@@ -96,7 +96,7 @@ export class Sarvam {
   }
 
   /** Bulbul v4 Flash. Returns encoded audio bytes. */
-  async speak(text, { speaker, lang = "hi-IN", pace = 1, codec = "mp3", rate = 24000 }) {
+  async speak(text, { speaker, lang = "hi-IN", pace = 1, pitch = 0, codec = "mp3", rate = 24000 }) {
     const { res, ms } = await this.json(
       "tts",
       "/text-to-speech",
@@ -106,6 +106,7 @@ export class Sarvam {
         language_code: lang,
         model: "bulbul:v4-flash",
         pace,
+        pitch,
         speech_sample_rate: rate,
         output_audio_codec: codec,
         enable_preprocessing: true,

@@ -1,0 +1,470 @@
+{
+ "mehul": {
+  "name": {
+   "text": "Mehul",
+   "en": "Mehul"
+  },
+  "lines": {
+   "pitch": {
+    "text": "Good morning ji! Mehul from Chamak Bank. Your poor FD is just lying there sleeping. I have a plan, money double in five years! Shall we start?",
+    "en": "Good morning ji! Mehul from Chamak Bank. Your poor FD is just lying there sleeping. I have a plan, money double in five years! Shall we start?"
+   },
+   "why": {
+    "text": "But why not, ji? Such a chance doesn't come again and again! If there's any issue, just tell me, no?",
+    "en": "But why not, ji? Such a chance doesn't come again and again! If there's any issue, just tell me, no?"
+   },
+   "trap": {
+    "text": "Okay okay, no tension. Then I'll just fill up the form. You don't have any problem, right?",
+    "en": "Okay okay, no tension. Then I'll just fill up the form. You don't have any problem, right?"
+   },
+   "signed": {
+    "text": "Thank you so much! Just sign here… here also… and here. Lock-in is only fifteen years!",
+    "en": "Thank you so much! Just sign here… here also… and here. Lock-in is only fifteen years!"
+   },
+   "leave": {
+    "text": "Okay ji… I'll try the flat opposite.",
+    "en": "Okay ji… I'll try the flat opposite."
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "Let me think and tell you.",
+     "en": "Let me think and tell you.",
+     "back": {
+      "grab": "think and tell",
+      "text": "Yes yes, think, take your time! Till then I'll fill up the form.",
+      "en": "Yes yes, think, take your time! Till then I'll fill up the form."
+     }
+    },
+    {
+     "text": "How much return will I get?",
+     "en": "How much return will I get?",
+     "back": {
+      "grab": "How much return",
+      "text": "Return? So much that your calculator will blush! Let me sit inside and explain.",
+      "en": "Return? So much that your calculator will blush! Let me sit inside and explain."
+     }
+    },
+    {
+     "text": "No ji, I don't want it.",
+     "en": "No ji, I don't want it.",
+     "back": {
+      "grab": "",
+      "text": "Arre… at least open the door, I'm standing in the sun!",
+      "en": "Arre… at least open the door, I'm standing in the sun!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "Money is a bit tight right now.",
+     "en": "Money is a bit tight right now.",
+     "back": {
+      "grab": "Money is a bit tight",
+      "text": "Tight? That's exactly why! Only two thousand a month, you won't even feel it.",
+      "en": "Tight? That's exactly why! Only two thousand a month, you won't even feel it."
+     }
+    },
+    {
+     "text": "I'll have to ask Papa.",
+     "en": "I'll have to ask Papa.",
+     "back": {
+      "grab": "ask Papa",
+      "text": "I already spoke to Papa in the morning! He's also thinking about it.",
+      "en": "I already spoke to Papa in the morning! He's also thinking about it."
+     }
+    },
+    {
+     "text": "No reason. I just don't want it.",
+     "en": "No reason. I just don't want it.",
+     "back": {
+      "grab": "",
+      "text": "No reason? Then… I don't have any answer also.",
+      "en": "No reason? Then… I don't have any answer also."
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "No.",
+     "en": "No.",
+     "back": {
+      "grab": "No",
+      "text": "Superb! No means no problem. Done!",
+      "en": "Superb! No means no problem. Done!"
+     }
+    },
+    {
+     "text": "No no, no problem at all.",
+     "en": "No no, no problem at all.",
+     "back": {
+      "grab": "no problem",
+      "text": "That's what I wanted to hear! Just sign here.",
+      "en": "That's what I wanted to hear! Just sign here."
+     }
+    },
+    {
+     "text": "Don't fill the form. My answer is no.",
+     "en": "Don't fill the form. My answer is no.",
+     "back": {
+      "grab": "",
+      "text": "Okay ji… pen is going back in the pocket.",
+      "en": "Okay ji… pen is going back in the pocket."
+     }
+    }
+   ]
+  }
+ },
+ "uncle": {
+  "name": {
+   "text": "Rao Uncle",
+   "en": "Rao Uncle"
+  },
+  "lines": {
+   "pitch": {
+    "text": "Arre beta! How big you've become! I have a solid business for you. Just add ten people, then earn lakhs from home! You'll join, no?",
+    "en": "Arre beta! How big you've become! I have a solid business for you. Just add ten people, then earn lakhs from home! You'll join, no?"
+   },
+   "why": {
+    "text": "Why, beta? Your Papa is such a sensible man. What is your problem?",
+    "en": "Why, beta? Your Papa is such a sensible man. What is your problem?"
+   },
+   "trap": {
+    "text": "Achha, just one thing. You don't have any problem joining your own uncle, no?",
+    "en": "Achha, just one thing. You don't have any problem joining your own uncle, no?"
+   },
+   "signed": {
+    "text": "That's like my good child! Now you also go and find ten uncles!",
+    "en": "That's like my good child! Now you also go and find ten uncles!"
+   },
+   "leave": {
+    "text": "Chalo… I'll talk to your Papa only.",
+    "en": "Chalo… I'll talk to your Papa only."
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "Wow uncle, let's see.",
+     "en": "Wow uncle, let's see.",
+     "back": {
+      "grab": "let's see",
+      "text": "No let's see, beta, it's already seen! Here, you're member number eleven.",
+      "en": "No let's see, beta, it's already seen! Here, you're member number eleven."
+     }
+    },
+    {
+     "text": "What exactly do we have to do in this?",
+     "en": "What exactly do we have to do in this?",
+     "back": {
+      "grab": "What exactly do we have to do",
+      "text": "Nothing to do! Only explain to ten people that there is nothing to do.",
+      "en": "Nothing to do! Only explain to ten people that there is nothing to do."
+     }
+    },
+    {
+     "text": "No uncle, I don't want to do it.",
+     "en": "No uncle, I don't want to do it.",
+     "back": {
+      "grab": "",
+      "text": "Arre! When you were small you used to say yes to everything!",
+      "en": "Arre! When you were small you used to say yes to everything!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "Uncle, I just don't get the time.",
+     "en": "Uncle, I just don't get the time.",
+     "back": {
+      "grab": "don't get the time",
+      "text": "Time? Beta, rich people also get only twenty-four hours!",
+      "en": "Time? Beta, rich people also get only twenty-four hours!"
+     }
+    },
+    {
+     "text": "Let me ask Mummy first?",
+     "en": "Let me ask Mummy first?",
+     "back": {
+      "grab": "ask Mummy",
+      "text": "Mummy? She is already a member under me!",
+      "en": "Mummy? She is already a member under me!"
+     }
+    },
+    {
+     "text": "No problem as such, uncle. I just won't do it.",
+     "en": "No problem as such, uncle. I just won't do it.",
+     "back": {
+      "grab": "",
+      "text": "No problem also… then why am I getting a problem?",
+      "en": "No problem also… then why am I getting a problem?"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "No uncle.",
+     "en": "No uncle.",
+     "back": {
+      "grab": "No uncle",
+      "text": "Shabash! No problem means you're joining! Fee is only twenty-five thousand!",
+      "en": "Shabash! No problem means you're joining! Fee is only twenty-five thousand!"
+     }
+    },
+    {
+     "text": "Arre no no uncle, how can you say that!",
+     "en": "Arre no no uncle, how can you say that!",
+     "back": {
+      "grab": "no no",
+      "text": "See! This is called good upbringing. Come, sign.",
+      "en": "See! This is called good upbringing. Come, sign."
+     }
+    },
+    {
+     "text": "Uncle, I won't join. My answer is no. Please have some tea.",
+     "en": "Uncle, I won't join. My answer is no. Please have some tea.",
+     "back": {
+      "grab": "",
+      "text": "Tea? Chalo… tea I will definitely have.",
+      "en": "Tea? Chalo… tea I will definitely have."
+     }
+    }
+   ]
+  }
+ },
+ "pinky": {
+  "name": {
+   "text": "Pinky",
+   "en": "Pinky"
+  },
+  "lines": {
+   "pitch": {
+    "text": "Congratulations! You've won a Goa trip! You only have to take one small lifetime membership from Goa Forever Club. Shall we?",
+    "en": "Congratulations! You've won a Goa trip! You only have to take one small lifetime membership from Goa Forever Club. Shall we?"
+   },
+   "why": {
+    "text": "Haww! Who says no to free Goa? If there's any problem, tell me, no, I'm there for you!",
+    "en": "Haww! Who says no to free Goa? If there's any problem, tell me, no, I'm there for you!"
+   },
+   "trap": {
+    "text": "I'll just take two more minutes and note down your details. You don't have any objection, right?",
+    "en": "I'll just take two more minutes and note down your details. You don't have any objection, right?"
+   },
+   "signed": {
+    "text": "Congratulations! Maintenance fee will go up every year, and Goa… we'll see next season!",
+    "en": "Congratulations! Maintenance fee will go up every year, and Goa… we'll see next season!"
+   },
+   "leave": {
+    "text": "Okay… but Goa is going to miss you!",
+    "en": "Okay… but Goa is going to miss you!"
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "Really? It's totally free?",
+     "en": "Really? It's totally free?",
+     "back": {
+      "grab": "totally free",
+      "text": "Totally free! Only processing, maintenance, taxes and tickets are on you.",
+      "en": "Totally free! Only processing, maintenance, taxes and tickets are on you."
+     }
+    },
+    {
+     "text": "Okay, let's talk later.",
+     "en": "Okay, let's talk later.",
+     "back": {
+      "grab": "talk later",
+      "text": "Later Goa will close! No problem, I'll wait inside.",
+      "en": "Later Goa will close! No problem, I'll wait inside."
+     }
+    },
+    {
+     "text": "No, I don't want any membership.",
+     "en": "No, I don't want any membership.",
+     "back": {
+      "grab": "",
+      "text": "Oh… such a clear no? This is not there in my script only.",
+      "en": "Oh… such a clear no? This is not there in my script only."
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "I don't get leave from office.",
+     "en": "I don't get leave from office.",
+     "back": {
+      "grab": "don't get leave",
+      "text": "Leave tension? Tell me your boss's name, I'll make him also win Goa!",
+      "en": "Leave tension? Tell me your boss's name, I'll make him also win Goa!"
+     }
+    },
+    {
+     "text": "It's sounding a bit expensive.",
+     "en": "It's sounding a bit expensive.",
+     "back": {
+      "grab": "a bit expensive",
+      "text": "Expensive? Just twelve easy EMIs! Only don't go on the word easy.",
+      "en": "Expensive? Just twelve easy EMIs! Only don't go on the word easy."
+     }
+    },
+    {
+     "text": "There's no problem. I'm just not taking it.",
+     "en": "There's no problem. I'm just not taking it.",
+     "back": {
+      "grab": "",
+      "text": "Just not taking? Who talks so straight!",
+      "en": "Just not taking? Who talks so straight!"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "No.",
+     "en": "No.",
+     "back": {
+      "grab": "No",
+      "text": "Thank you! No objection, so membership is confirmed!",
+      "en": "Thank you! No objection, so membership is confirmed!"
+     }
+    },
+    {
+     "text": "No no, you can write it down.",
+     "en": "No no, you can write it down.",
+     "back": {
+      "grab": "write it down",
+      "text": "Written! Name, address… and haan, membership also!",
+      "en": "Written! Name, address… and haan, membership also!"
+     }
+    },
+    {
+     "text": "Don't write anything. I'm not taking it. Bye.",
+     "en": "Don't write anything. I'm not taking it. Bye.",
+     "back": {
+      "grab": "",
+      "text": "Okay… diary closed. You're very clear, yaar.",
+      "en": "Okay… diary closed. You're very clear, yaar."
+     }
+    }
+   ]
+  }
+ },
+ "chacha": {
+  "name": {
+   "text": "Chachu",
+   "en": "Chachu"
+  },
+  "lines": {
+   "pitch": {
+    "text": "Beta… I was needing fifty thousand. I'll return it next month, pakka. You'll give, no?",
+    "en": "Beta… I was needing fifty thousand. I'll return it next month, pakka. You'll give, no?"
+   },
+   "why": {
+    "text": "For such a small thing? I used to carry you on my shoulders! What happened, tell me?",
+    "en": "For such a small thing? I used to carry you on my shoulders! What happened, tell me?"
+   },
+   "trap": {
+    "text": "Achha, so the money will come by evening, haan? It's not any trouble for you, is it?",
+    "en": "Achha, so the money will come by evening, haan? It's not any trouble for you, is it?"
+   },
+   "signed": {
+    "text": "God bless you, beta! And the old ones also… next month, pakka!",
+    "en": "God bless you, beta! And the old ones also… next month, pakka!"
+   },
+   "leave": {
+    "text": "Achha… what's cooking for lunch?",
+    "en": "Achha… what's cooking for lunch?"
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "Let's see, Chachu.",
+     "en": "Let's see, Chachu.",
+     "back": {
+      "grab": "Let's see",
+      "text": "Let's see means yes! Your Papa also used to say the same.",
+      "en": "Let's see means yes! Your Papa also used to say the same."
+     }
+    },
+    {
+     "text": "My salary hasn't come yet, Chachu.",
+     "en": "My salary hasn't come yet, Chachu.",
+     "back": {
+      "grab": "salary hasn't come yet",
+      "text": "No problem. I'll sit right here till the salary comes.",
+      "en": "No problem. I'll sit right here till the salary comes."
+     }
+    },
+    {
+     "text": "No Chachu, I won't lend money.",
+     "en": "No Chachu, I won't lend money.",
+     "back": {
+      "grab": "",
+      "text": "Arre… even bank people don't refuse so clearly!",
+      "en": "Arre… even bank people don't refuse so clearly!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "I've got an EMI running, Chachu.",
+     "en": "I've got an EMI running, Chachu.",
+     "back": {
+      "grab": "EMI running",
+      "text": "EMI? Add one more, beta, the Chachu EMI!",
+      "en": "EMI? Add one more, beta, the Chachu EMI!"
+     }
+    },
+    {
+     "text": "I'll tell you in a day or two.",
+     "en": "I'll tell you in a day or two.",
+     "back": {
+      "grab": "in a day or two",
+      "text": "Day or two? Fine. Where should I put my bedding?",
+      "en": "Day or two? Fine. Where should I put my bedding?"
+     }
+    },
+    {
+     "text": "Nothing happened, Chachu. I just won't lend.",
+     "en": "Nothing happened, Chachu. I just won't lend.",
+     "back": {
+      "grab": "",
+      "text": "Nothing happened? Then… what do I say now?",
+      "en": "Nothing happened? Then… what do I say now?"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "No Chachu.",
+     "en": "No Chachu.",
+     "back": {
+      "grab": "No Chachu",
+      "text": "Jeete raho! No trouble, so see you in the evening!",
+      "en": "Jeete raho! No trouble, so see you in the evening!"
+     }
+    },
+    {
+     "text": "Arre no Chachu, please sit, no.",
+     "en": "Arre no Chachu, please sit, no.",
+     "back": {
+      "grab": "please sit",
+      "text": "See, I'm sitting! Now bring the money, no hurry.",
+      "en": "See, I'm sitting! Now bring the money, no hurry."
+     }
+    },
+    {
+     "text": "I won't give the money, Chachu. Eat lunch and go.",
+     "en": "I won't give the money, Chachu. Eat lunch and go.",
+     "back": {
+      "grab": "",
+      "text": "Lunch? …is it biryani?",
+      "en": "Lunch? …is it biryani?"
+     }
+    }
+   ]
+  }
+ }
+}

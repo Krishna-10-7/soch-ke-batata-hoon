@@ -57,8 +57,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   sun.position.set(1.7, 3.3, -3.4);
   sun.target.position.set(-0.15, 0.1, 1.1);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536);
-  Object.assign(sun.shadow.camera, { left: -2.6, right: 2.6, top: 2.8, bottom: -2.4, near: 0.5, far: 9.5 });
+  sun.shadow.mapSize.set(3072, 1024);
+  Object.assign(sun.shadow.camera, { left: -6.5, right: 6.5, top: 2.8, bottom: -2.6, near: 0.5, far: 11 });
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.025;
   sun.shadow.radius = 4;
