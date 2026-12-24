@@ -6,12 +6,12 @@
   },
   "lines": {
    "pitch": {
-    "text": "नमस्कार! चमक बँकेतून मेहुल. तुमची एफडी बिचारी नुसती झोपून आहे हो. पाच वर्षांत पैसे डबल! करायचं ना सुरू?",
-    "en": "Hello! Mehul from Chamak Bank. Your poor FD is just lying there asleep. Money doubles in five years! We're starting, right?"
+    "text": "नमस्कार! मी मेहुल, चमक बँकेतून. तुमची एफडी बिचारी नुसती पडून झोपलीय हो. एक प्लॅन आहे, पाच वर्षांत पैसे डबल! करूया ना सुरू?",
+    "en": "Hello! I'm Mehul, from Chamak Bank. Your poor FD is just lying there, fast asleep. I have a plan, money doubles in five years! Let's start, yes?"
    },
    "why": {
-    "text": "पण का नाही? अशी संधी काय रोज रोज येते का! काही अडचण असेल तर सांगा ना.",
-    "en": "But why not? Does a chance like this come every day? If there's any difficulty, do tell me."
+    "text": "पण का नाही हो? अशी संधी रोज रोज थोडीच येते! काही अडचण असेल तर सांगा ना.",
+    "en": "But why not? A chance like this hardly comes every day! If there's any difficulty, do tell me."
    },
    "trap": {
     "text": "बरं बरं, ठीक आहे. मग मी फक्त फॉर्म भरून घेतो. तुमची काही हरकत नाही ना?",
@@ -42,12 +42,12 @@
      "en": "How much return will I get?",
      "back": {
       "grab": "रिटर्न किती",
-      "text": "रिटर्न? इतका की कॅल्क्युलेटर लाजेल! आत बसून समजावतो.",
-      "en": "Return? So much the calculator will blush! Let me sit inside and explain."
+      "text": "रिटर्न? एवढा की कॅल्क्युलेटर पण लाजेल! आत बसून समजावतो.",
+      "en": "Return? So much that even the calculator will blush! Let me sit inside and explain."
      }
     },
     {
-     "text": "नको, मला हा प्लॅन नको आहे.",
+     "text": "नको, मला नकोय हा प्लॅन.",
      "en": "No, I don't want this plan.",
      "back": {
       "grab": "",
@@ -76,12 +76,12 @@
      }
     },
     {
-     "text": "कारण काही नाही. फक्त, नको आहे.",
-     "en": "There's no reason. I just don't want it.",
+     "text": "कारण काही नाही हो. नकोय, एवढंच.",
+     "en": "There's no reason. I don't want it, that's all.",
      "back": {
       "grab": "",
-      "text": "कारणच नाही? म्हणजे… माझ्याकडे पण काही उत्तर नाही.",
-      "en": "No reason at all? Then… I don't have any answer either."
+      "text": "कारणच नाही? मग… माझ्याकडे पण उत्तरच नाही.",
+      "en": "No reason at all? Then… I've got no answer either."
      }
     }
    ],
@@ -105,8 +105,8 @@
      }
     },
     {
-     "text": "फॉर्म भरू नका. माझं उत्तर नाही आहे.",
-     "en": "Don't fill the form. My answer is no.",
+     "text": "फॉर्म भरू नका. माझं उत्तर आहे, नाही.",
+     "en": "Don't fill the form. My answer is, no.",
      "back": {
       "grab": "",
       "text": "ठीक आहे… पेन परत खिशात.",
@@ -123,24 +123,24 @@
   },
   "lines": {
    "pitch": {
-    "text": "अरे बाळा! केवढं मोठं झालंस! एक जबरदस्त बिझनेस आहे. फक्त दहा माणसं जोड, घरबसल्या लाखो! येणार ना?",
-    "en": "Arre child! How big you've grown! There's a terrific business. Just add ten people, lakhs from home! You're coming, right?"
+    "text": "अरे बाळा! केवढं मोठं झालंस! एक भन्नाट बिझनेस आहे. फक्त दहा माणसं जोड, घरबसल्या लाखो कमव! जॉईन होणार ना?",
+    "en": "Arre child! How big you've grown! I've got a fantastic business. Just add ten people and earn lakhs from home! You'll join, won't you?"
    },
    "why": {
-    "text": "का रे बाळा? तुझे बाबा तर किती समजूतदार माणूस. तुला काय अडचण आहे?",
-    "en": "Why, child? Your father is such a sensible man. What's your difficulty?"
+    "text": "का बरं बाळा? तुझे बाबा तर किती समजूतदार आहेत! मग तुला काय अडचण आहे?",
+    "en": "But why, child? Your father is so sensible! So what's your difficulty?"
    },
    "trap": {
     "text": "बरं, एकच सांग. आपल्या अंकलला नाही म्हणणार नाहीस ना?",
     "en": "All right, tell me just one thing. You won't say no to your own uncle, will you?"
    },
    "signed": {
-    "text": "ही झाली ना गोष्ट! आता तू पण दहा अंकल शोध!",
-    "en": "Now that's the thing! Now you go and find ten uncles too!"
+    "text": "हे बाकी झकास! आता तू पण दहा अंकल शोध!",
+    "en": "Now that's splendid! Now you go and find ten uncles too!"
    },
    "leave": {
-    "text": "चल… तुझ्या बाबांशीच बोलतो.",
-    "en": "Fine… I'll talk to your father instead."
+    "text": "बरं… मग तुझ्या बाबांशीच बोलतो.",
+    "en": "All right… then I'll just talk to your father."
    }
   },
   "chips": {
@@ -150,8 +150,8 @@
      "en": "Wow uncle, let's see.",
      "back": {
       "grab": "बघूया",
-      "text": "बघूया नाही बाळा, बघून झालं! हा घे, मेंबर नंबर अकरा.",
-      "en": "Not let's see, child, it's been seen! Here, member number eleven."
+      "text": "बघूया नाही बाळा, बघून झालं! हा घे, तुझा मेंबर नंबर अकरा.",
+      "en": "Not let's see, child, it's been seen! Here's your member number, eleven."
      }
     },
     {
@@ -164,7 +164,7 @@
      }
     },
     {
-     "text": "नाही अंकल, मला हे करायचं नाही.",
+     "text": "नको अंकल, मला नाही करायचं हे.",
      "en": "No uncle, I don't want to do this.",
      "back": {
       "grab": "",
@@ -188,13 +188,13 @@
      "en": "Shall I ask Aai first?",
      "back": {
       "grab": "आईला विचारू",
-      "text": "आईला? ती तर आधीच माझ्या खाली मेंबर आहे!",
-      "en": "Your Aai? She's already a member under me!"
+      "text": "आईला विचारणार? ती तर आधीच माझ्या खाली मेंबर आहे!",
+      "en": "Ask your Aai? She's already a member under me!"
      }
     },
     {
-     "text": "अडचण काही नाही, अंकल. पण करायचं नाही.",
-     "en": "No difficulty, uncle. But I won't do it.",
+     "text": "अडचण काही नाही, अंकल. नाही करायचं, एवढंच.",
+     "en": "No difficulty, uncle. I won't do it, that's all.",
      "back": {
       "grab": "",
       "text": "अडचण नाही… मग माझीच का पंचाईत होतेय?",
@@ -208,25 +208,25 @@
      "en": "No uncle.",
      "back": {
       "grab": "नाही अंकल",
-      "text": "शाब्बास! आपल्या अंकलला नाकारलं नाही. फी फक्त पंचवीस हजार!",
-      "en": "Well done! You didn't turn down your own uncle. The fee is only twenty-five thousand!"
+      "text": "शाब्बास! अंकलला नाही म्हणणार नाहीस, माहीतच होतं! फी फक्त पंचवीस हजार!",
+      "en": "Well done! You won't say no to uncle, I knew it! The fee is only twenty-five thousand!"
      }
     },
     {
-     "text": "अहो नाही नाही, असं कसं अंकल!",
-     "en": "Oh no no, how could that be, uncle!",
+     "text": "अहो नाही नाही अंकल, असं कसं!",
+     "en": "Oh no no uncle, how could I!",
      "back": {
       "grab": "नाही नाही",
-      "text": "बघा! याला म्हणतात संस्कार. चल, सही कर.",
-      "en": "See! This is what good upbringing is. Come, sign."
+      "text": "वा! याला म्हणतात संस्कार. चल, कर सही.",
+      "en": "Wah! Now that's good upbringing. Come on, sign."
      }
     },
     {
-     "text": "अंकल, मी जॉईन होणार नाही. चहा घ्या.",
-     "en": "Uncle, I will not join. Have some tea.",
+     "text": "अंकल, मी जॉईन होणार नाही. पण चहा घ्या ना.",
+     "en": "Uncle, I will not join. But do have some tea.",
      "back": {
       "grab": "",
-      "text": "चहा? बरं… चहा तरी घेतोच.",
+      "text": "चहा? बरं… निदान चहा तरी घेतो.",
       "en": "Tea? Well… I'll have the tea at least."
      }
     }
@@ -240,7 +240,7 @@
   },
   "lines": {
    "pitch": {
-    "text": "अभिनंदन! तुम्ही गोवा ट्रिप जिंकलीय! फक्त एक छोटीशी लाइफटाइम मेंबरशिप घ्यायची. घेऊया ना?",
+    "text": "अभिनंदन! तुम्ही गोव्याची ट्रिप जिंकलीय! फक्त एक छोटीशी लाइफटाइम मेंबरशिप घ्यायची. घेऊया ना?",
     "en": "Congratulations! You've won a Goa trip! You just have to take one tiny lifetime membership. Let's take it, yes?"
    },
    "why": {
@@ -248,8 +248,8 @@
     "en": "Oh my! Who says no to free Goa? If there's any problem do tell me, I'm here!"
    },
    "trap": {
-    "text": "फक्त दोन मिनिटं अजून, तुमचे डिटेल्स लिहून घेते. तुमची काही हरकत नाही ना?",
-    "en": "Just two more minutes, I'll note down your details. You have no objection, do you?"
+    "text": "आणखी फक्त दोन मिनिटं हं, तुमचे डिटेल्स लिहून घेते. तुमची काही हरकत नाही ना?",
+    "en": "Just two more minutes, okay, I'll note down your details. You have no objection, do you?"
    },
    "signed": {
     "text": "कॉन्ग्रॅच्युलेशन्स! मेंटेनन्स फी दरवर्षी वाढणार, आणि गोवा… पुढच्या सीझनला बघू!",
@@ -281,12 +281,12 @@
      }
     },
     {
-     "text": "नको, मला मेंबरशिप नको आहे.",
+     "text": "नको, मला नकोय मेंबरशिप.",
      "en": "No, I don't want a membership.",
      "back": {
       "grab": "",
-      "text": "ओह… इतका स्पष्ट नकार? हे तर माझ्या स्क्रिप्टमध्येच नाहीये.",
-      "en": "Oh… such a clear no? This isn't even in my script."
+      "text": "ओह… डायरेक्ट नाही? हे तर माझ्या स्क्रिप्टमध्येच नाहीये.",
+      "en": "Oh… a straight no? That isn't even in my script."
      }
     }
    ],
@@ -305,17 +305,17 @@
      "en": "It seems a bit expensive.",
      "back": {
       "grab": "जरा महाग",
-      "text": "महाग? फक्त बारा सोपे हप्ते! सोपे या शब्दावर जाऊ नका बस.",
-      "en": "Expensive? Just twelve easy instalments! Only don't go by the word easy."
+      "text": "महाग? फक्त बारा सोपे हप्ते! सोपे हा शब्द फार मनावर घेऊ नका.",
+      "en": "Expensive? Just twelve easy instalments! Don't take the word easy too seriously."
      }
     },
     {
-     "text": "प्रॉब्लेम काही नाही. फक्त घ्यायची नाही.",
-     "en": "There's no problem. I'm just not taking it.",
+     "text": "प्रॉब्लेम काही नाही. नाही घ्यायची, एवढंच.",
+     "en": "There's no problem. I'm not taking it, that's all.",
      "back": {
       "grab": "",
-      "text": "फक्त घ्यायची नाही? इतकं सरळ कोण बोलतं!",
-      "en": "Just not taking it? Who talks this straight!"
+      "text": "नाही घ्यायची, एवढंच? इतकं सरळ कोण बोलतं!",
+      "en": "Not taking it, that's all? Who talks this straight!"
      }
     }
    ],
@@ -330,21 +330,21 @@
      }
     },
     {
-     "text": "नाही नाही, घ्या लिहून.",
-     "en": "No no, go ahead and write it down.",
+     "text": "नाही नाही, घ्या ना लिहून.",
+     "en": "No no, please go ahead and write it down.",
      "back": {
-      "grab": "घ्या लिहून",
+      "grab": "घ्या ना लिहून",
       "text": "घेतलं लिहून! नाव, पत्ता… आणि हो, मेंबरशिप पण!",
       "en": "Written down! Name, address… and yes, the membership too!"
      }
     },
     {
-     "text": "काहीही लिहू नका. मला घ्यायची नाही. नमस्कार.",
-     "en": "Don't write anything. I'm not taking it. Namaskar.",
+     "text": "काही लिहू नका. मला मेंबरशिप नकोय. नमस्कार.",
+     "en": "Don't write anything. I don't want the membership. Namaskar.",
      "back": {
       "grab": "",
-      "text": "ओके… डायरी बंद. तुम्ही भलतेच क्लिअर आहात हो.",
-      "en": "Okay… diary closed. You really are very clear."
+      "text": "ओके… डायरी बंद. तुम्ही तर एकदम क्लिअर आहात हो.",
+      "en": "Okay… diary closed. You're totally clear, aren't you."
      }
     }
    ]
@@ -357,16 +357,16 @@
   },
   "lines": {
    "pitch": {
-    "text": "बाळा… पन्नास हजारांची गरज होती रे. पुढच्या महिन्यात नक्की परत करतो. देशील ना?",
-    "en": "Child… I needed fifty thousand. I'll return it next month for sure. You'll give it, won't you?"
+    "text": "बाळा… पन्नास हजारांची गरज होती बघ. पुढच्या महिन्यात नक्की परत करतो. देशील ना?",
+    "en": "Child… see, I needed fifty thousand. I'll return it next month for sure. You'll give it, won't you?"
    },
    "why": {
     "text": "एवढीशी गोष्ट? लहानपणी खांद्यावर घेऊन फिरवायचो तुला! झालंय काय, सांग?",
     "en": "Such a tiny thing? I used to carry you around on my shoulders! What's happened, tell me?"
    },
    "trap": {
-    "text": "बरं, मग संध्याकाळपर्यंत पैसे येतील ना? तुला काही अडचण नाही ना?",
-    "en": "All right, so the money will come by evening, yes? It's no trouble for you, is it?"
+    "text": "बरं, मग संध्याकाळपर्यंत पैशांची सोय होईल ना? तुला काही अडचण नाही ना?",
+    "en": "All right, so the money will be arranged by evening, yes? It's no trouble for you, is it?"
    },
    "signed": {
     "text": "सुखी राहा बाळा! आधीचे पण… पुढच्या महिन्यात नक्की!",
@@ -384,7 +384,7 @@
      "en": "Let's see, kaka.",
      "back": {
       "grab": "बघूया",
-      "text": "बघूया म्हणजे हो! तुझा बाप पण असंच म्हणायचा.",
+      "text": "बघूया म्हणजे हो! तुझे बाबा पण असंच म्हणायचे.",
       "en": "Let's see means yes! Your father used to say just the same."
      }
     },
@@ -398,12 +398,12 @@
      }
     },
     {
-     "text": "नाही काका, उधार देणार नाही.",
+     "text": "नाही काका, उसने पैसे देणार नाही.",
      "en": "No kaka, I will not lend.",
      "back": {
       "grab": "",
-      "text": "अरे… इतका स्पष्ट नकार तर बँकवाले पण देत नाहीत!",
-      "en": "Arre… even bank people don't refuse this clearly!"
+      "text": "अरे… एवढं तोंडावर नाही तर बँकवाले पण म्हणत नाहीत!",
+      "en": "Arre… even bank people don't say no to your face like that!"
      }
     }
    ],
@@ -413,8 +413,8 @@
      "en": "I have an EMI running, kaka.",
      "back": {
       "grab": "ईएमआय चालू आहे",
-      "text": "ईएमआय? अजून एक लावून घे बाळा, काकावाला!",
-      "en": "EMI? Add one more, child, the kaka one!"
+      "text": "ईएमआय? अजून एक चालू कर बाळा, काकावाला!",
+      "en": "An EMI? Start one more, child, the Kaka one!"
      }
     },
     {
@@ -442,8 +442,8 @@
      "en": "No kaka.",
      "back": {
       "grab": "नाही काका",
-      "text": "सुखी राहा! अडचण नाही ना, मग संध्याकाळी येतो!",
-      "en": "Stay happy! No trouble then, so I'll come in the evening!"
+      "text": "सुखी राहा! अडचण नाही, मग संध्याकाळी येतोच!",
+      "en": "Stay happy! No trouble, so I'll definitely come in the evening!"
      }
     },
     {
@@ -456,8 +456,8 @@
      }
     },
     {
-     "text": "पैसे देणार नाही, काका. जेवून जा.",
-     "en": "I won't give money, kaka. Eat before you go.",
+     "text": "पैसे देणार नाही, काका. पण जेवूनच जा हं.",
+     "en": "I won't give money, kaka. But do eat before you go.",
      "back": {
       "grab": "",
       "text": "जेवण? …पुरणपोळी आहे का?",

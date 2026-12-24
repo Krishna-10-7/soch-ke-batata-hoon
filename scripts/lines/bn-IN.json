@@ -131,8 +131,8 @@
     "en": "Why? Your father is such an understanding man. So where is your difficulty?"
    },
    "trap": {
-    "text": "আচ্ছা, একটা কথা শুধু বল। নিজের কাকুকে তুই নিশ্চয়ই ফিরিয়ে দিবি না, তাই তো?",
-    "en": "Okay, just tell me one thing. Surely you won't turn your own uncle away, right?"
+    "text": "আচ্ছা, একটা কথা শুধু বল। নিজের কাকুর ওপর ভরসা করতে তোর আপত্তি নেই তো?",
+    "en": "Okay, just tell me one thing. You have no objection to trusting your own uncle, do you?"
    },
    "signed": {
     "text": "এই তো চাই! এবার তুইও দশটা কাকু খুঁজে বার কর!",
@@ -208,8 +208,8 @@
      "en": "No Kaku.",
      "back": {
       "grab": "না কাকু",
-      "text": "সাবাশ! কাকুকে ফেরালি না। ফি মাত্র পঁচিশ হাজার!",
-      "en": "Well done! You didn't turn Kaku away. The fee is only twenty-five thousand!"
+      "text": "সাবাশ! আপত্তি নেই, মানে ভরসা আছে। ফি মাত্র পঁচিশ হাজার!",
+      "en": "Well done! No objection means you trust me. The fee is only twenty-five thousand!"
      }
     },
     {
@@ -222,12 +222,12 @@
      }
     },
     {
-     "text": "এতে আমার উত্তর না, কাকু। চা খান।",
-     "en": "My answer to this is no, Kaku. Have some tea.",
+     "text": "আমার নাম লিখবেন না, কাকু। আমি ঢুকব না।",
+     "en": "Don't write my name down, Kaku. I'm not joining.",
      "back": {
       "grab": "",
-      "text": "চা? আচ্ছা… চা-টা অন্তত খেয়েই যাই।",
-      "en": "Tea? Well… I'll at least have the tea before I go."
+      "text": "ঢুকবি না? আচ্ছা… অন্তত এক কাপ চা তো খাওয়া।",
+      "en": "Not joining? Well… at least give me a cup of tea."
      }
     }
    ]

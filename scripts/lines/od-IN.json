@@ -6,11 +6,11 @@
   },
   "lines": {
    "pitch": {
-    "text": "ନମସ୍କାର ଆଜ୍ଞା! ଚମକ ବ୍ୟାଙ୍କରୁ ମେହୁଲ। ଆପଣଙ୍କ ଏଫଡି ବିଚରା ଖାଲି ଶୋଇଛି। ଗୋଟେ ପ୍ଲାନ ଅଛି, ପାଞ୍ଚ ବର୍ଷରେ ପଇସା ଡବଲ! ଚାଲୁ କରିଦେବା?",
-    "en": "Namaskar ajnya! Mehul from Chamak Bank. Your poor FD is just sleeping. I have a plan, money doubles in five years! Shall we start it?"
+    "text": "ନମସ୍କାର ଆଜ୍ଞା! ଚମକ ବ୍ୟାଙ୍କରୁ ମେହୁଲ। ଆପଣଙ୍କ ଏଫ୍‌ଡି ବିଚରା ପଡ଼ି ପଡ଼ି ଶୋଇଛି। ଗୋଟେ ପ୍ଲାନ୍ ଅଛି, ପାଞ୍ଚ ବର୍ଷରେ ପଇସା ଡବଲ୍! ଚାଲୁ କରିଦେବା?",
+    "en": "Namaskar ajnya! Mehul from Chamak Bank. Your poor FD is just lying there asleep. I have a plan, money doubles in five years! Shall we start it?"
    },
    "why": {
-    "text": "କାହିଁକି ନୁହେଁ ଆଜ୍ଞା? ଏମିତି ଚାନ୍ସ କ'ଣ ବାରମ୍ବାର ଆସେ? କିଛି କଥା ଥିଲେ କୁହନ୍ତୁ ନା।",
+    "text": "ନାହିଁ କାହିଁକି ଆଜ୍ଞା? ଏମିତି ଚାନ୍ସ କ'ଣ ବାରମ୍ବାର ଆସେ? କିଛି କଥା ଥିଲେ କୁହନ୍ତୁ ନା।",
     "en": "Why not, ajnya? Does a chance like this come again and again? If there's something, do tell me."
    },
    "trap": {
@@ -18,11 +18,11 @@
     "en": "Fine, fine, ajnya. Then I'll just fill in the form. You have no problem, do you?"
    },
    "signed": {
-    "text": "ଥ୍ୟାଙ୍କ ୟୁ ଆଜ୍ଞା! ଖାଲି ଏଠି ସାଇନ୍… ଏଠି ବି… ଆଉ ଏଠି ବି। ଲକ-ଇନ୍ ମାତ୍ର ପନ୍ଦର ବର୍ଷର!",
+    "text": "ଥ୍ୟାଙ୍କ ୟୁ ଆଜ୍ଞା! ଖାଲି ଏଠି ସାଇନ୍… ଏଠି ବି… ଆଉ ଏଠି ବି। ଲକ୍-ଇନ୍ ମାତ୍ର ପନ୍ଦର ବର୍ଷର!",
     "en": "Thank you, ajnya! Just sign here… here too… and here too. The lock-in is only fifteen years!"
    },
    "leave": {
-    "text": "ହଉ ଆଜ୍ଞା… ସାମ୍ନା ଫ୍ଲାଟରେ ଟ୍ରାଏ କରୁଛି।",
+    "text": "ହଉ ଆଜ୍ଞା… ସାମ୍ନା ଫ୍ଲାଟ୍‌ରେ ଟ୍ରାଏ କରୁଛି।",
     "en": "All right, ajnya… I'll try the flat across the way."
    }
   },
@@ -33,7 +33,7 @@
      "en": "I'll think about it and tell you.",
      "back": {
       "grab": "ଭାବିକି କହିବି",
-      "text": "ଭାବନ୍ତୁ ନା ଆଜ୍ଞା, ଆରାମରେ! ସେତେବେଳ ଯାଏଁ ମୁଁ ଫର୍ମଟା ଭରି ଦେଉଛି।",
+      "text": "ଭାବନ୍ତୁ ନା ଆଜ୍ଞା, ଆରାମରେ! ସେତେବେଳକୁ ମୁଁ ଫର୍ମଟା ଭରି ଦେଉଛି।",
       "en": "Do think, ajnya, take your time! Meanwhile I'll fill in the form."
      }
     },
@@ -42,7 +42,7 @@
      "en": "How much return will I get?",
      "back": {
       "grab": "ରିଟର୍ନ କେତେ",
-      "text": "ରିଟର୍ନ? ଏତେ ଯେ କାଲକୁଲେଟର ଲାଜେଇଯିବ! ଭିତରେ ବସି ବୁଝେଇ ଦେଉଛି।",
+      "text": "ରିଟର୍ନ? ଏତେ ଯେ କ୍ୟାଲ୍‌କୁଲେଟର ଲାଜେଇଯିବ! ଭିତରେ ବସି ବୁଝେଇ ଦେଉଛି।",
       "en": "Returns? So much that the calculator will blush! Let me sit inside and explain."
      }
     },
@@ -51,8 +51,8 @@
      "en": "No ajnya, I don't need it.",
      "back": {
       "grab": "",
-      "text": "ଆରେ… ଅତି କମରେ କବାଟଟା ତ ଖୋଲନ୍ତୁ, ଖରାରେ ଠିଆ ହେଇଛି!",
-      "en": "Arre… at least open the door, I'm standing in the sun!"
+      "text": "ଆରେ… କବାଟଟା ତ ଟିକେ ଖୋଲନ୍ତୁ ଆଜ୍ଞା, ଖରାରେ ଠିଆ ହେଇଛି!",
+      "en": "Arre… do open the door a bit, ajnya, I'm standing in the sun!"
      }
     }
    ],
@@ -71,7 +71,7 @@
      "en": "I'll have to ask Bapa.",
      "back": {
       "grab": "ବାପାଙ୍କୁ ପଚାରିବାକୁ",
-      "text": "ବାପାଙ୍କ ସହ ମୁଁ ସକାଳୁ କଥା ହେଇସାରିଛି! ସେ ବି ଭାବୁଛନ୍ତି।",
+      "text": "ବାପାଙ୍କ ସାଙ୍ଗରେ ମୋର ସକାଳୁ କଥା ହେଇସାରିଛି! ସେ ବି ଭାବୁଛନ୍ତି।",
       "en": "I already spoke to Bapa this morning! He is thinking about it too."
      }
     },
@@ -80,7 +80,7 @@
      "en": "There's no reason. I just don't need it.",
      "back": {
       "grab": "",
-      "text": "କାରଣ ନାହିଁ? ମାନେ… ମୋ ପାଖରେ ବି ଆଉ ଜବାବ ନାହିଁ।",
+      "text": "କାରଣ ନାହିଁ? ତାହେଲେ… ମୋ ପାଖରେ ବି କିଛି ଜବାବ ନାହିଁ।",
       "en": "No reason? Then… I have no answer left either."
      }
     }
@@ -100,17 +100,17 @@
      "en": "No no, no problem at all.",
      "back": {
       "grab": "କିଛି ଅସୁବିଧା ନାହିଁ",
-      "text": "ଏଇଆ ତ ଶୁଣିବାକୁ ଚାହୁଁଥିଲି! ଖାଲି ଏଠି ସାଇନ୍ କରିଦିଅନ୍ତୁ।",
+      "text": "ଏଇ କଥାଟା ତ ଶୁଣିବାର ଥିଲା! ଖାଲି ଏଠି ସାଇନ୍ କରିଦିଅନ୍ତୁ।",
       "en": "That's just what I wanted to hear! Just sign here."
      }
     },
     {
-     "text": "ଫର୍ମ ଭରନ୍ତୁନି। ମୋର ସିଧା ମନା।",
-     "en": "Don't fill the form. My answer is a straight no.",
+     "text": "ଫର୍ମ ଭରନ୍ତୁନି। ମୁଁ ସିଧା ମନା କରୁଛି।",
+     "en": "Don't fill the form. I'm saying a straight no.",
      "back": {
       "grab": "",
-      "text": "ହଉ ଆଜ୍ଞା… ପେନ୍ ପୁଣି ପକେଟକୁ।",
-      "en": "Fine, ajnya… the pen goes back in the pocket."
+      "text": "ହଉ ଆଜ୍ଞା… ପେନ୍‌ଟା ପକେଟ୍‌ରେ ରଖିଦେଉଛି।",
+      "en": "Fine, ajnya… I'll put the pen back in my pocket."
      }
     }
    ]
@@ -123,12 +123,12 @@
   },
   "lines": {
    "pitch": {
-    "text": "ଆରେ ଧନ! କେତେ ବଡ଼ ହେଇଗଲଣି! ଗୋଟେ ଜବରଦସ୍ତ ବିଜନେସ ଅଛି। ଖାଲି ଦଶ ଜଣ ଯୋଡ଼, ଘରେ ବସି ଲକ୍ଷ ଲକ୍ଷ! ଜଏନ୍ କରିବ ନା?",
+    "text": "ଆରେ ଧନ! କେତେ ବଡ଼ ହେଇଗଲଣି! ଗୋଟେ ଜବରଦସ୍ତ ବିଜନେସ୍ ଅଛି। ଖାଲି ଦଶ ଜଣ ଯୋଡ଼, ଘରେ ବସି ଲକ୍ଷ ଲକ୍ଷ! ଜଏନ୍ କରିବ ନା?",
     "en": "Arre dhana! How you've grown! I have a terrific business. Just add ten people, then lakhs sitting at home! You'll join, won't you?"
    },
    "why": {
-    "text": "କାହିଁକି ଧନ? ତୁମ ବାପା ତ ଭାରି ବୁଝିବା ଲୋକ। ତୁମର ଅସୁବିଧାଟା କ'ଣ?",
-    "en": "Why, dhana? Your father is such an understanding man. What is your difficulty?"
+    "text": "ନାହିଁ କାହିଁକି ଧନ? ତୁମ ବାପା ତ ଭାରି ବୁଝିଲା ସୁଝିଲା ଲୋକ। ତୁମର ଅସୁବିଧାଟା କ'ଣ?",
+    "en": "But why not, dhana? Your father is such a sensible man. What is your difficulty?"
    },
    "trap": {
     "text": "ଆଚ୍ଛା, ଗୋଟେ କଥା କୁହ। ନିଜ ଅଙ୍କଲଙ୍କୁ ତ ମନା କରିବନି ନା?",
@@ -139,8 +139,8 @@
     "en": "Now that's the spirit! Now you too go and find ten uncles!"
    },
    "leave": {
-    "text": "ହଉ… ତୁମ ବାପାଙ୍କ ସହ ହିଁ କଥା ହେବି।",
-    "en": "All right… I'll talk to your father himself."
+    "text": "ହଉ ଥାଉ… ମୁଁ ତୁମ ବାପାଙ୍କ ସାଙ୍ଗରେ କଥା ହେବି।",
+    "en": "All right, leave it… I'll talk to your father."
    }
   },
   "chips": {
@@ -175,21 +175,21 @@
    ],
    "why": [
     {
-     "text": "ଅଙ୍କଲ, ଟାଇମ୍ ହିଁ ମିଳୁନି।",
+     "text": "ଅଙ୍କଲ, ଟାଇମ୍ ଜମା ମିଳୁନି।",
      "en": "Uncle, I just don't get the time.",
      "back": {
-      "grab": "ଟାଇମ୍ ହିଁ ମିଳୁନି",
+      "grab": "ଟାଇମ୍ ଜମା ମିଳୁନି",
       "text": "ଟାଇମ୍? ଆରେ ଧନ, ବଡ଼ଲୋକଙ୍କ ପାଖରେ ବି ସେଇ ଚବିଶ ଘଣ୍ଟା!",
       "en": "Time? Arre dhana, even the rich have the same twenty-four hours!"
      }
     },
     {
-     "text": "ଆଗ ବୋଉକୁ ପଚାରି ନିଏ?",
+     "text": "ଆଗ ବୋଉକୁ ଟିକେ ପଚାରେ?",
      "en": "Let me ask Bou first?",
      "back": {
-      "grab": "ବୋଉକୁ ପଚାରି",
-      "text": "ବୋଉ? ସେ ତ ଆଗରୁ ମୋ ତଳେ ମେମ୍ବର ହେଇସାରିଛନ୍ତି!",
-      "en": "Bou? She has already become a member under me!"
+      "grab": "ବୋଉକୁ ଟିକେ ପଚାରେ",
+      "text": "ବୋଉ? ଆରେ ସେ ତ କେବେଠୁ ମୋ ତଳେ ମେମ୍ବର!",
+      "en": "Bou? Arre, she's been a member under me for ages!"
      }
     },
     {
@@ -197,7 +197,7 @@
      "en": "There's no difficulty, uncle. I just won't do it.",
      "back": {
       "grab": "",
-      "text": "କିଛି ଅସୁବିଧା ନାହିଁ… ତାହେଲେ ମୋତେ କାହିଁକି ଅସୁବିଧା ଲାଗୁଛି?",
+      "text": "କିଛି ଅସୁବିଧା ନାହିଁ… ତାହେଲେ ମୋର କାହିଁକି ଅସୁବିଧା ହଉଛି?",
       "en": "No difficulty at all… then why am I the one feeling uneasy?"
      }
     }
@@ -217,17 +217,17 @@
      "en": "Oh no no, what are you saying!",
      "back": {
       "grab": "ନା ନା",
-      "text": "ଦେଖିଲ! ସଂସ୍କାର ଏହାକୁ କହନ୍ତି। ଆସ, ସାଇନ୍ କର।",
+      "text": "ଦେଖିଲ! ଏଇଟାକୁ କହନ୍ତି ସଂସ୍କାର। ଆସ, ସାଇନ୍ କର।",
       "en": "See! This is what good upbringing is. Come, sign."
      }
     },
     {
-     "text": "ଏଥିରେ ମୋର ସିଧା ମନା, ଅଙ୍କଲ। ଚା' ପିଅନ୍ତୁ।",
-     "en": "On this it's a straight no from me, uncle. Do have tea.",
+     "text": "ମୁଁ ସିଧା ମନା କରୁଛି ଅଙ୍କଲ। ଚା' ପିଅନ୍ତୁ।",
+     "en": "I'm saying a straight no, uncle. Do have tea.",
      "back": {
       "grab": "",
-      "text": "ଚା'? ହଉ… ଚା'ଟା ତ ପିଇଦେଉଛି।",
-      "en": "Tea? Well… I might as well drink the tea."
+      "text": "ଚା'? ହଉ… ଚା'ଟା ପିଇକି ଯାଉଛି।",
+      "en": "Tea? Well… I'll have the tea and go."
      }
     }
    ]
@@ -240,19 +240,19 @@
   },
   "lines": {
    "pitch": {
-    "text": "କନଗ୍ରାଚୁଲେସନ୍ସ! ଆପଣ ଗୋଆ ଟ୍ରିପ୍ ଜିତିଛନ୍ତି! ଖାଲି ଛୋଟିଆ ଲାଇଫଟାଇମ୍ ମେମ୍ବରସିପ୍ ଟେ ନେବାକୁ ପଡ଼ିବ। ନେଇନେବେ?",
+    "text": "କଂଗ୍ରାଚୁଲେସନ୍ସ! ଆପଣ ଗୋଆ ଟ୍ରିପ୍ ଜିତିଛନ୍ତି! ଖାଲି ଗୋଟେ ଛୋଟିଆ ଲାଇଫ୍‌ଟାଇମ୍ ମେମ୍ବରସିପ୍ ନେବାକୁ ପଡ଼ିବ। ନେଇନେବେ?",
     "en": "Congratulations! You've won a Goa trip! You just have to take one tiny lifetime membership. Will you take it?"
    },
    "why": {
-    "text": "ହାଏ! ଫ୍ରି ଗୋଆକୁ କିଏ ମନା କରେ? କିଛି ପ୍ରୋବ୍ଲେମ୍ ଥିଲେ କୁହନ୍ତୁ ନା, ମୁଁ ଅଛି ପରା!",
-    "en": "Haaye! Who says no to free Goa? If there's any problem do tell me, I'm right here!"
+    "text": "ଇସ୍! ଫ୍ରି ଗୋଆକୁ କିଏ ମନା କରେ? କିଛି ପ୍ରୋବ୍ଲେମ୍ ଥିଲେ କୁହନ୍ତୁ ନା, ମୁଁ ଅଛି ପରା!",
+    "en": "Iss! Who says no to free Goa? If there's any problem do tell me, I'm right here!"
    },
    "trap": {
     "text": "ଖାଲି ଆଉ ଦି' ମିନିଟ୍ ନେବି, ଡିଟେଲ୍ସ ଲେଖି ନେଉଛି। ଆପଣଙ୍କର କିଛି ଆପତ୍ତି ନାହିଁ ତ?",
     "en": "I'll take just two more minutes and note down your details. You have no objection, do you?"
    },
    "signed": {
-    "text": "କନଗ୍ରାଚୁଲେସନ୍ସ! ମେଣ୍ଟେନାନ୍ସ ଫିସ୍ ପ୍ରତି ବର୍ଷ ବଢ଼ିବ, ଆଉ ଗୋଆ… ଆର ସିଜନରେ ଦେଖିବା!",
+    "text": "କଂଗ୍ରାଚୁଲେସନ୍ସ! ମେଣ୍ଟେନାନ୍ସ ଫିସ୍ ପ୍ରତି ବର୍ଷ ବଢ଼ିବ, ଆଉ ଗୋଆ… ଆର ସିଜନ୍‌ରେ ଦେଖିବା!",
     "en": "Congratulations! The maintenance fee will rise every year, and Goa… let's see next season!"
    },
    "leave": {
@@ -285,7 +285,7 @@
      "en": "No, I don't need a membership.",
      "back": {
       "grab": "",
-      "text": "ଓହ୍… ଏତେ ସଫା ମନା? ଏଇଟା ତ ମୋ ସ୍କ୍ରିପ୍ଟରେ ହିଁ ନାହିଁ।",
+      "text": "ଓହ୍… ଏତେ ସଫା ମନା? ଏଇଟା ତ ମୋ ସ୍କ୍ରିପ୍ଟରେ ଜମା ନାହିଁ।",
       "en": "Oh… such a clear no? That isn't even in my script."
      }
     }
@@ -296,17 +296,17 @@
      "en": "I don't get leave from office.",
      "back": {
       "grab": "ଛୁଟି ମିଳେନି",
-      "text": "ଛୁଟି ପାଇଁ ଟେନସନ୍? ବସଙ୍କ ନାଁ କୁହନ୍ତୁ, ତାଙ୍କୁ ବି ଗୋଆ ଜିତେଇ ଦେବି!",
+      "text": "ଛୁଟି ପାଇଁ ଟେନ୍‌ସନ୍? ବସଙ୍କ ନାଁ କୁହନ୍ତୁ, ତାଙ୍କୁ ବି ଗୋଆ ଜିତେଇ ଦେବି!",
       "en": "Leave tension? Tell me your boss's name, I'll make them win Goa too!"
      }
     },
     {
-     "text": "ଟିକେ ଦାମିକା ଲାଗୁଛି।",
-     "en": "It seems a little expensive.",
+     "text": "ଦାମ୍ ଟିକେ ଅଧିକା ଲାଗୁଛି।",
+     "en": "The price seems a little high.",
      "back": {
-      "grab": "ଟିକେ ଦାମିକା",
-      "text": "ଦାମିକା? ମାତ୍ର ବାରଟା ଇଜି ଇଏମଆଇ! ଖାଲି ଇଜି କଥାଟାକୁ ଧରନ୍ତୁନି।",
-      "en": "Expensive? Just twelve easy EMIs! Only, don't hold on to the word easy."
+      "grab": "ଟିକେ ଅଧିକା",
+      "text": "ଅଧିକା? ମାତ୍ର ବାରଟା ଇଜି ଇଏମ୍‌ଆଇ! ଖାଲି ଇଜି ଶବ୍ଦଟାକୁ ସିରିଅସ୍ ନିଅନ୍ତୁନି।",
+      "en": "High? Just twelve easy EMIs! Only, don't take the word easy seriously."
      }
     },
     {
@@ -314,7 +314,7 @@
      "en": "There's no problem. I'm just not taking it.",
      "back": {
       "grab": "",
-      "text": "ବାସ୍, ନେବେନି? ଏତେ ସିଧା କିଏ କହେ!",
+      "text": "ବାସ୍, ନେବେନି? ଏତେ ସିଧାସଳଖ କିଏ କହେ!",
       "en": "Just won't take it? Who says it this straight!"
      }
     }
@@ -343,8 +343,8 @@
      "en": "Don't write anything. I won't take it. Namaskar.",
      "back": {
       "grab": "",
-      "text": "ଓକେ… ଡାଏରୀ ବନ୍ଦ। ଆପଣ ତ ପୂରା କ୍ଲିଅର ମଣିଷ।",
-      "en": "Okay… diary closed. You really are a very clear person."
+      "text": "ଓକେ… ଡାଇରୀ ବନ୍ଦ। ଆପଣଙ୍କ କଥା ତ ଏକଦମ୍ କ୍ଲିୟର୍!",
+      "en": "Okay… diary closed. You are totally clear!"
      }
     }
    ]
@@ -361,16 +361,16 @@
     "en": "Dhana… I needed fifty thousand. I'll return it next month, pakka. You'll give it, won't you?"
    },
    "why": {
-    "text": "ଏତିକି କଥାକୁ? ଛୋଟବେଳେ ତତେ କାନ୍ଧରେ ବସେଇ ବୁଲଉଥିଲି! କ'ଣ ହେଇଛି କହ?",
-    "en": "Over such a small thing? When you were little I carried you around on my shoulders! What has happened, tell me?"
+    "text": "ଏତିକି କଥାରେ ଏମିତି ହଉଛୁ? ଛୋଟବେଳେ ତତେ କାନ୍ଧରେ ବସେଇ ବୁଲଉଥିଲି! କ'ଣ ହେଇଛି କହ?",
+    "en": "Acting like this over such a small thing? When you were little I carried you around on my shoulders! What's happened, tell me?"
    },
    "trap": {
-    "text": "ଆଚ୍ଛା, ତାହେଲେ ସଞ୍ଜ ସୁଦ୍ଧା ପଇସା ଆସିଯିବ ତ? ତୋର କିଛି ଅସୁବିଧା ନାହିଁ ନା?",
+    "text": "ଆଚ୍ଛା, ତାହେଲେ ସଞ୍ଜବେଳକୁ ପଇସା ମିଳିଯିବ ତ? ତୋର କିଛି ଅସୁବିଧା ନାହିଁ ନା?",
     "en": "Achha, so the money will come by evening, right? It's no trouble for you, is it?"
    },
    "signed": {
-    "text": "ବଞ୍ଚିଥା ଧନ! ଆଗ ବାକି ପଇସା ବି… ଆର ମାସକୁ ପକ୍କା!",
-    "en": "Bless you, dhana! And the earlier money too… next month, pakka!"
+    "text": "ବଞ୍ଚିଥା ଧନ! ପୁରୁଣା ବାକି ବି… ଆର ମାସକୁ ପକ୍କା!",
+    "en": "Bless you, dhana! And the old dues too… next month, pakka!"
    },
    "leave": {
     "text": "ହଉ… ଘରେ ଆଜି କ'ଣ ରନ୍ଧା ହେଇଛି?",
@@ -384,22 +384,22 @@
      "en": "Let's see, kaka.",
      "back": {
       "grab": "ଦେଖିବା",
-      "text": "ଦେଖିବା ମାନେ ହଁ! ତୋ ବାପା ବି ଏଇଆ କହୁଥିଲା।",
+      "text": "ଦେଖିବା ମାନେ ହଁ! ତୋ ବାପା ବି ଏଇଆ କହୁଥିଲେ।",
       "en": "Let's see means yes! Your father used to say the same."
      }
     },
     {
-     "text": "ଏବେଯାଏଁ ଦରମା ଆସିନି, କକା।",
+     "text": "ଏଯାଏଁ ଦରମା ଆସିନି, କକା।",
      "en": "My salary hasn't come yet, kaka.",
      "back": {
       "grab": "ଦରମା ଆସିନି",
-      "text": "କିଛି କଥା ନାହିଁ। ଦରମା ଆସିବା ଯାଏଁ ମୁଁ ଏଇଠି ବସୁଛି।",
-      "en": "No matter. I'll sit right here until the salary comes."
+      "text": "କିଛି ଅସୁବିଧା ନାହିଁ। ଦରମା ଆସିବା ଯାଏଁ ମୁଁ ଏଇଠି ବସୁଛି।",
+      "en": "No problem. I'll sit right here until the salary comes."
      }
     },
     {
-     "text": "ନା କକା, ଉଧାର ଦେବୁନି।",
-     "en": "No kaka, we won't lend.",
+     "text": "ନା କକା, ମୁଁ ଉଧାର ଦେବିନି।",
+     "en": "No kaka, I won't lend.",
      "back": {
       "grab": "",
       "text": "ଆରେ… ବ୍ୟାଙ୍କବାଲା ବି ଏତେ ସଫା ମନା କରନ୍ତିନି!",
@@ -409,12 +409,12 @@
    ],
    "why": [
     {
-     "text": "ଇଏମଆଇ ଚାଲିଛି, କକା।",
+     "text": "ଇଏମ୍‌ଆଇ ଚାଲିଛି, କକା।",
      "en": "I have an EMI running, kaka.",
      "back": {
-      "grab": "ଇଏମଆଇ ଚାଲିଛି",
-      "text": "ଇଏମଆଇ? ଆଉ ଗୋଟେ ଯୋଡ଼ିଦେ ଧନ, କକା ଇଏମଆଇ!",
-      "en": "An EMI? Add one more, dhana, the kaka EMI!"
+      "grab": "ଇଏମ୍‌ଆଇ ଚାଲିଛି",
+      "text": "ଇଏମ୍‌ଆଇ? ଆଉ ଗୋଟେ ଯୋଡ଼ିଦେ ଧନ, କକା ବାଲା!",
+      "en": "An EMI? Add one more, dhana, the kaka one!"
      }
     },
     {
@@ -427,8 +427,8 @@
      }
     },
     {
-     "text": "କିଛି ହେଇନି କକା। ବାସ୍, ଉଧାର ଦେବୁନି।",
-     "en": "Nothing has happened, kaka. We just won't lend.",
+     "text": "କିଛି ହେଇନି କକା। ବାସ୍, ମୁଁ ଉଧାର ଦେବିନି।",
+     "en": "Nothing has happened, kaka. I just won't lend.",
      "back": {
       "grab": "",
       "text": "କିଛି ହେଇନି? ତାହେଲେ… ଏବେ ମୁଁ କ'ଣ କହିବି?",
@@ -451,13 +451,13 @@
      "en": "Oh no kaka, please sit.",
      "back": {
       "grab": "ବସନ୍ତୁ ନା",
-      "text": "ନେ, ବସିଗଲି! ଏବେ ଯା, ଆରାମରେ ପଇସା ନେଇ ଆ।",
+      "text": "ହେଇ, ବସିଗଲି! ଏବେ ଯା, ଧୀରେସୁସ୍ଥେ ପଇସା ନେଇ ଆ।",
       "en": "There, I've sat down! Now go and bring the money, no hurry."
      }
     },
     {
-     "text": "ପଇସା ଦେବୁନି କକା। ଖାଇକି ଯାଆନ୍ତୁ।",
-     "en": "We won't give money, kaka. Eat before you go.",
+     "text": "ପଇସା ଦେବିନି କକା। ଖାଇକି ଯାଆନ୍ତୁ।",
+     "en": "I won't give money, kaka. Eat before you go.",
      "back": {
       "grab": "",
       "text": "ଖାଇବା? …ମାଛ ବେସର ହେଇଛି କି?",

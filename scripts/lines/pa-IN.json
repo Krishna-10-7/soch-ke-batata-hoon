@@ -175,10 +175,10 @@
    ],
    "why": [
     {
-     "text": "ਅੰਕਲ, ਟਾਈਮ ਈ ਨਹੀਂ ਲੱਗਦਾ।",
+     "text": "ਅੰਕਲ, ਟਾਈਮ ਈ ਨਹੀਂ ਮਿਲਦਾ।",
      "en": "Uncle, there's just never any time.",
      "back": {
-      "grab": "ਟਾਈਮ ਈ ਨਹੀਂ ਲੱਗਦਾ",
+      "grab": "ਟਾਈਮ ਈ ਨਹੀਂ ਮਿਲਦਾ",
       "text": "ਟਾਈਮ? ਪੁੱਤ, ਅਮੀਰਾਂ ਕੋਲ ਵੀ ਚੌਵੀ ਘੰਟੇ ਈ ਹੁੰਦੇ ਨੇ!",
       "en": "Time? Puttar, even the rich only have twenty-four hours!"
      }
@@ -305,8 +305,8 @@
      "en": "It seems a bit expensive.",
      "back": {
       "grab": "ਥੋੜ੍ਹਾ ਮਹਿੰਗਾ",
-      "text": "ਮਹਿੰਗਾ? ਸਿਰਫ਼ ਬਾਰਾਂ ਸੌਖੀਆਂ ਕਿਸ਼ਤਾਂ! ਬੱਸ ਸੌਖੀਆਂ ਵਾਲੇ ਲਫ਼ਜ਼ 'ਤੇ ਨਾ ਜਾਇਓ।",
-      "en": "Expensive? Just twelve easy instalments! Only don't go by the word easy."
+      "text": "ਮਹਿੰਗਾ? ਸਿਰਫ਼ ਬਾਰਾਂ ਸੌਖੀਆਂ ਕਿਸ਼ਤਾਂ! ਬੱਸ ਸੌਖੀਆਂ ਸੁਣ ਕੇ ਖ਼ੁਸ਼ ਨਾ ਹੋ ਜਾਇਓ।",
+      "en": "Expensive? Just twelve easy instalments! Only don't get happy just because you heard easy."
      }
     },
     {
@@ -389,11 +389,11 @@
      }
     },
     {
-     "text": "ਹਾਲੇ ਤਨਖ਼ਾਹ ਨਹੀਂ ਆਈ, ਚਾਚਾ ਜੀ।",
+     "text": "ਹਾਲੇ ਸੈਲਰੀ ਨਹੀਂ ਆਈ, ਚਾਚਾ ਜੀ।",
      "en": "My salary hasn't come yet, chacha ji.",
      "back": {
-      "grab": "ਤਨਖ਼ਾਹ ਨਹੀਂ ਆਈ",
-      "text": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਤਨਖ਼ਾਹ ਆਉਣ ਤੱਕ ਮੈਂ ਇੱਥੇ ਈ ਬੈਠਾਂ।",
+      "grab": "ਸੈਲਰੀ ਨਹੀਂ ਆਈ",
+      "text": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਸੈਲਰੀ ਆਉਣ ਤੱਕ ਮੈਂ ਇੱਥੇ ਈ ਬੈਠਾਂ।",
       "en": "No problem. I'll just sit right here till the salary comes."
      }
     },

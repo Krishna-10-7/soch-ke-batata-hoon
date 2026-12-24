@@ -6,24 +6,24 @@
     },
     "lines": {
       "pitch": {
-        "text": "வணக்கம் சார், வணக்கம் மேடம்! சமக் பேங்க்லேந்து மெகுல். உங்க எஃப்டி பாவம், சும்மா தூங்குது. அஞ்சே வருஷத்துல பணம் டபுள்! ஆரம்பிச்சிடலாமா?",
-        "en": "Good day sir, good day madam! Mehul from Chamak Bank. Your poor FD is just sleeping. Money doubles in only five years! Shall we start?"
+        "text": "வணக்கம் சார், மேடம்! சமக் பேங்க்ல இருந்து மெகுல். உங்க எஃப்டி பாவம், சும்மா தூங்குது. ஒரு பிளான் இருக்கு, அஞ்சே வருஷத்துல பணம் டபுள்! ஆரம்பிச்சிடலாமா?",
+        "en": "Good day sir, madam! Mehul from Chamak Bank. Your poor FD is just sleeping. I have a plan, money doubles in only five years! Shall we start?"
       },
       "why": {
-        "text": "ஏன் வேண்டாம் சார்? இந்த மாதிரி சான்ஸ் சும்மா சும்மா வருமா? ஏதாவது பிரச்சனைன்னா சொல்லுங்க மேடம்.",
-        "en": "Why not, sir? Does a chance like this keep coming? If there is some problem, do tell me, madam."
+        "text": "ஏங்க வேண்டாம்? இந்த மாதிரி சான்ஸ் சும்மா சும்மா வருமா? ஏதாவது பிரச்சனைன்னா சொல்லுங்களேன்.",
+        "en": "But why not? Does a chance like this keep coming? If there is some problem, do tell me."
       },
       "trap": {
         "text": "சரி சரி, ஓகே. அப்போ நான் ஜஸ்ட் ஃபார்ம் மட்டும் ஃபில் பண்ணிடறேன். உங்களுக்கு ஒண்ணும் பிரச்சனை இல்லையே?",
         "en": "Fine, fine, okay. Then I'll just fill in the form. You have no problem, do you?"
       },
       "signed": {
-        "text": "ரொம்ப தேங்க்ஸ் சார்! இங்க ஒரு சைன்… இங்க ஒண்ணு… அப்புறம் இங்கயும். லாக்-இன் பதினஞ்சே வருஷம் தான்!",
-        "en": "Thanks so much sir! One sign here… one here… and here too. The lock-in is just fifteen years!"
+        "text": "ரொம்ப தேங்க்ஸ்ங்க! இங்க ஒரு சைன்… இங்க ஒண்ணு… அப்புறம் இங்கயும். லாக்-இன் பதினஞ்சே வருஷம் தான்!",
+        "en": "Thanks so much! One sign here… one here… and here too. The lock-in is just fifteen years!"
       },
       "leave": {
-        "text": "சரிங்க சார்… எதிர் ஃப்ளாட்ல ட்ரை பண்ணிப் பாக்கறேன்.",
-        "en": "All right sir… I'll try the flat opposite."
+        "text": "சரிங்க… எதிர் ஃப்ளாட்ல ட்ரை பண்ணிப் பாக்கறேன்.",
+        "en": "All right then… I'll try the flat opposite."
       }
     },
     "chips": {
@@ -33,8 +33,8 @@
           "en": "I'll think about it and tell you.",
           "back": {
             "grab": "யோசிச்சு சொல்றேன்",
-            "text": "தாராளமா யோசிங்க சார்! அதுக்குள்ள நான் ஃபார்ம் ஃபில் பண்ணிடறேன்.",
-            "en": "Think all you like, sir! Meanwhile I'll fill in the form."
+            "text": "தாராளமா யோசிங்க! அதுக்குள்ள நான் ஃபார்ம் ஃபில் பண்ணிடறேன்.",
+            "en": "Think all you like! Meanwhile I'll fill in the form."
           }
         },
         {
@@ -42,8 +42,8 @@
           "en": "How much return will it give?",
           "back": {
             "grab": "ரிட்டர்ன் எவ்ளோ",
-            "text": "ரிட்டர்னா? கால்குலேட்டரே வெக்கப்படும் சார்! உள்ள உக்காந்து சொல்றேன்.",
-            "en": "Returns? Even a calculator would blush, sir! I'll sit inside and tell you."
+            "text": "ரிட்டர்னா? கால்குலேட்டரே வெக்கப்படற அளவுக்கு! உள்ள உக்காந்து சொல்றேன்.",
+            "en": "Returns? So much that even a calculator would blush! I'll sit inside and tell you."
           }
         },
         {
@@ -51,8 +51,8 @@
           "en": "No, I don't want it.",
           "back": {
             "grab": "",
-            "text": "ஐயோ… கதவையாச்சும் திறங்க சார், வெயில்ல நிக்கறேன்!",
-            "en": "Aiyo… at least open the door sir, I'm standing in the sun!"
+            "text": "ஐயோ… கதவையாச்சும் திறங்க, வெயில்ல நிக்கறேன்!",
+            "en": "Aiyo… at least open the door, I'm standing in the sun!"
           }
         }
       ],
@@ -62,8 +62,8 @@
           "en": "Money is a bit tight just now.",
           "back": {
             "grab": "பணம் டைட்டா",
-            "text": "டைட்டா? அதுக்குத் தான் சார் இது! மாசம் ரெண்டாயிரம் தான், தெரியவே தெரியாது.",
-            "en": "Tight? That's exactly what this is for, sir! Only two thousand a month, you won't even notice."
+            "text": "டைட்டா? அதுக்குத் தானே இது! மாசம் ரெண்டாயிரம் தான், தெரியவே தெரியாது.",
+            "en": "Tight? That's exactly what this is for! Only two thousand a month, you won't even notice."
           }
         },
         {
@@ -91,8 +91,8 @@
           "en": "No.",
           "back": {
             "grab": "இல்ல",
-            "text": "சூப்பர் சார்! இல்லன்னா, பிரச்சனை இல்லன்னு அர்த்தம். முடிஞ்சுது!",
-            "en": "Super, sir! No means there is no problem. All done!"
+            "text": "சூப்பர்! இல்லன்னு சொல்லிட்டீங்க, அப்போ பிரச்சனையே இல்ல. முடிஞ்சுது!",
+            "en": "Super! You said no, so there's no problem at all. All done!"
           }
         },
         {
@@ -100,8 +100,8 @@
           "en": "No no, no problem at all.",
           "back": {
             "grab": "ஒரு பிரச்சனையும் இல்ல",
-            "text": "இதத் தான் கேக்கணும்னு இருந்தேன்! இங்க ஒரு சைன் போடுங்க.",
-            "en": "That's just what I was waiting to hear! Put a sign here."
+            "text": "இதத் தான் எதிர்பாத்தேன்! இங்க ஒரு சைன் போடுங்க.",
+            "en": "That's just what I was hoping for! Put a sign here."
           }
         },
         {
@@ -132,11 +132,11 @@
       },
       "trap": {
         "text": "சரி, ஒரே ஒரு விஷயம் சொல்லு. இந்த அங்கிள் பேச்சத் தட்டற ஐடியா எதுவும் இல்லையே?",
-        "en": "Okay, tell me just one thing. You have no idea of turning this uncle down, do you?"
+        "en": "Okay, tell me just one thing. You've no idea of turning this uncle down, have you?"
       },
       "signed": {
-        "text": "அது! அப்படிப் போடு! இனிமே நீயும் பத்து அங்கிள்ஸத் தேடு!",
-        "en": "That's it! That's the way! Now you go find ten uncles too!"
+        "text": "அது! அப்படிப் போடு! இப்போ நீயும் போய் பத்து அங்கிளப் புடி!",
+        "en": "That's it! That's the way! Now you go and catch ten uncles too!"
       },
       "leave": {
         "text": "சரி விடு… உங்க அப்பா கிட்டயே பேசிக்கறேன்.",
@@ -222,8 +222,8 @@
           }
         },
         {
-          "text": "இதுக்கு என் பதில் நோ தான் அங்கிள். டீ குடிங்க.",
-          "en": "My answer to this is no, uncle. Have some tea.",
+          "text": "இதுல நான் சேர மாட்டேன் அங்கிள். டீ குடிங்க.",
+          "en": "I won't be joining this, uncle. Have some tea.",
           "back": {
             "grab": "",
             "text": "டீயா? சரி… டீயாவது குடிச்சிட்டுப் போறேன்.",
@@ -285,8 +285,8 @@
           "en": "No, I don't want a membership.",
           "back": {
             "grab": "",
-            "text": "ஓ… இவ்ளோ க்ளியரா நோவா? இது என் ஸ்கிரிப்ட்லயே இல்லையே.",
-            "en": "Oh… such a clear no? That isn't even in my script."
+            "text": "ஓ… இவ்ளோ க்ளியரா முடியாதுங்கறீங்களா? இது என் ஸ்கிரிப்ட்லயே இல்லையே.",
+            "en": "Oh… saying no that clearly? That isn't even in my script."
           }
         }
       ],
@@ -296,7 +296,7 @@
           "en": "I won't get leave at the office.",
           "back": {
             "grab": "லீவு கிடைக்காது",
-            "text": "லீவு டென்ஷனா? பாஸ் பேரச் சொல்லுங்க, அவருக்கும் கோவா ஜெயிக்க வெச்சிடறேன்!",
+            "text": "லீவு டென்ஷனா? பாஸ் பேரச் சொல்லுங்க, அவரையும் கோவா ஜெயிக்க வெச்சிடறேன்!",
             "en": "Leave tension? Tell me your boss's name, I'll make him win Goa too!"
           }
         },
@@ -305,8 +305,8 @@
           "en": "It looks a bit costly.",
           "back": {
             "grab": "கொஞ்சம் காஸ்ட்லியா",
-            "text": "காஸ்ட்லியா? பன்னெண்டே ஈஸி இஎம்ஐ! அந்த ஈஸிங்கற வார்த்தைய மட்டும் நோண்டாதீங்க.",
-            "en": "Costly? Just twelve easy EMIs! Only, don't poke at that word easy."
+            "text": "காஸ்ட்லியா? பன்னெண்டே ஈஸி இஎம்ஐ! அந்த ஈஸிங்கற வார்த்தைய மட்டும் கண்டுக்காதீங்க.",
+            "en": "Costly? Just twelve easy EMIs! Only, pay no attention to that word easy."
           }
         },
         {
@@ -384,7 +384,7 @@
           "en": "Let's see, chithappa.",
           "back": {
             "grab": "பாக்கலாம்",
-            "text": "பாக்கலாம்னா சரின்னு தானே! உங்க அப்பாவும் இப்படித் தான் சொல்லுவான்.",
+            "text": "பாக்கலாம்னா சரின்னு தானே! உங்க அப்பாவும் இப்படித் தான் சொல்லுவாரு.",
             "en": "Let's see means yes, doesn't it! Your father says it just the same way."
           }
         },
@@ -422,7 +422,7 @@
           "en": "I'll tell you in two days, chithappa.",
           "back": {
             "grab": "ரெண்டு நாள்ல",
-            "text": "ரெண்டு நாளா? சரி. எனக்குப் பாய எங்க விரிக்கட்டும்?",
+            "text": "ரெண்டு நாளா? சரி. நான் பாய எங்க விரிக்கட்டும்?",
             "en": "Two days? Fine. Where shall I spread my sleeping mat?"
           }
         },
@@ -442,7 +442,7 @@
           "en": "No chithappa.",
           "back": {
             "grab": "இல்ல சித்தப்பா",
-            "text": "நல்லா இரு! சிரமம் இல்லல, அப்போ சாயங்காலம் பாக்கலாம்!",
+            "text": "நல்லா இரு! சிரமம் இல்லல்ல? அப்போ சாயங்காலம் பாக்கலாம்!",
             "en": "Bless you! No trouble then, so see you this evening!"
           }
         },

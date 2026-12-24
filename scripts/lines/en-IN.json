@@ -6,8 +6,8 @@
   },
   "lines": {
    "pitch": {
-    "text": "Good morning ji! Mehul from Chamak Bank. Your poor FD is just lying there sleeping. I have a plan, money double in five years! Shall we start?",
-    "en": "Good morning ji! Mehul from Chamak Bank. Your poor FD is just lying there sleeping. I have a plan, money double in five years! Shall we start?"
+    "text": "Namaste ji! Mehul from Chamak Bank. Your poor FD is just lying there, fast asleep. I have a plan, money doubles in five years! Shall we start?",
+    "en": "Namaste ji! Mehul from Chamak Bank. Your poor FD is just lying there, fast asleep. I have a plan, money doubles in five years! Shall we start?"
    },
    "why": {
     "text": "But why not, ji? Such a chance doesn't come again and again! If there's any issue, just tell me, no?",
@@ -42,8 +42,8 @@
      "en": "How much return will I get?",
      "back": {
       "grab": "How much return",
-      "text": "Return? So much that your calculator will blush! Let me sit inside and explain.",
-      "en": "Return? So much that your calculator will blush! Let me sit inside and explain."
+      "text": "Return? So much that your calculator will blush! Let me come in and explain.",
+      "en": "Return? So much that your calculator will blush! Let me come in and explain."
      }
     },
     {
@@ -71,8 +71,8 @@
      "en": "I'll have to ask Papa.",
      "back": {
       "grab": "ask Papa",
-      "text": "I already spoke to Papa in the morning! He's also thinking about it.",
-      "en": "I already spoke to Papa in the morning! He's also thinking about it."
+      "text": "I spoke to Papa this morning only! Even he is thinking about it.",
+      "en": "I spoke to Papa this morning only! Even he is thinking about it."
      }
     },
     {
@@ -80,8 +80,8 @@
      "en": "No reason. I just don't want it.",
      "back": {
       "grab": "",
-      "text": "No reason? Then… I don't have any answer also.",
-      "en": "No reason? Then… I don't have any answer also."
+      "text": "No reason? Then… even I don't have an answer.",
+      "en": "No reason? Then… even I don't have an answer."
      }
     }
    ],
@@ -127,16 +127,16 @@
     "en": "Arre beta! How big you've become! I have a solid business for you. Just add ten people, then earn lakhs from home! You'll join, no?"
    },
    "why": {
-    "text": "Why, beta? Your Papa is such a sensible man. What is your problem?",
-    "en": "Why, beta? Your Papa is such a sensible man. What is your problem?"
+    "text": "Why not, beta? Your Papa is such a sensible man. Where is the difficulty?",
+    "en": "Why not, beta? Your Papa is such a sensible man. Where is the difficulty?"
    },
    "trap": {
-    "text": "Achha, just one thing. You don't have any problem joining your own uncle, no?",
-    "en": "Achha, just one thing. You don't have any problem joining your own uncle, no?"
+    "text": "Achha, tell me just one thing. You don't have anything against your own uncle, no?",
+    "en": "Achha, tell me just one thing. You don't have anything against your own uncle, no?"
    },
    "signed": {
-    "text": "That's like my good child! Now you also go and find ten uncles!",
-    "en": "That's like my good child! Now you also go and find ten uncles!"
+    "text": "That's my good beta! Now you also go and find ten uncles!",
+    "en": "That's my good beta! Now you also go and find ten uncles!"
    },
    "leave": {
     "text": "Chalo… I'll talk to your Papa only.",
@@ -150,8 +150,8 @@
      "en": "Wow uncle, let's see.",
      "back": {
       "grab": "let's see",
-      "text": "No let's see, beta, it's already seen! Here, you're member number eleven.",
-      "en": "No let's see, beta, it's already seen! Here, you're member number eleven."
+      "text": "What let's see, beta? Seen and done! Here, you're member number eleven.",
+      "en": "What let's see, beta? Seen and done! Here, you're member number eleven."
      }
     },
     {
@@ -159,8 +159,8 @@
      "en": "What exactly do we have to do in this?",
      "back": {
       "grab": "What exactly do we have to do",
-      "text": "Nothing to do! Only explain to ten people that there is nothing to do.",
-      "en": "Nothing to do! Only explain to ten people that there is nothing to do."
+      "text": "Nothing to do! Just explain to ten people that there is nothing to do.",
+      "en": "Nothing to do! Just explain to ten people that there is nothing to do."
      }
     },
     {
@@ -179,13 +179,13 @@
      "en": "Uncle, I just don't get the time.",
      "back": {
       "grab": "don't get the time",
-      "text": "Time? Beta, rich people also get only twenty-four hours!",
-      "en": "Time? Beta, rich people also get only twenty-four hours!"
+      "text": "Time? Beta, even rich people get only twenty-four hours!",
+      "en": "Time? Beta, even rich people get only twenty-four hours!"
      }
     },
     {
-     "text": "Let me ask Mummy first?",
-     "en": "Let me ask Mummy first?",
+     "text": "Let me ask Mummy first.",
+     "en": "Let me ask Mummy first.",
      "back": {
       "grab": "ask Mummy",
       "text": "Mummy? She is already a member under me!",
@@ -193,12 +193,12 @@
      }
     },
     {
-     "text": "No problem as such, uncle. I just won't do it.",
-     "en": "No problem as such, uncle. I just won't do it.",
+     "text": "No difficulty, uncle. I just won't do it.",
+     "en": "No difficulty, uncle. I just won't do it.",
      "back": {
       "grab": "",
-      "text": "No problem also… then why am I getting a problem?",
-      "en": "No problem also… then why am I getting a problem?"
+      "text": "No difficulty? Then why am I finding this so difficult?",
+      "en": "No difficulty? Then why am I finding this so difficult?"
      }
     }
    ],
@@ -208,8 +208,8 @@
      "en": "No uncle.",
      "back": {
       "grab": "No uncle",
-      "text": "Shabash! No problem means you're joining! Fee is only twenty-five thousand!",
-      "en": "Shabash! No problem means you're joining! Fee is only twenty-five thousand!"
+      "text": "Shabash! Nothing against uncle, so you're joining! Fee is only twenty-five thousand!",
+      "en": "Shabash! Nothing against uncle, so you're joining! Fee is only twenty-five thousand!"
      }
     },
     {
@@ -244,8 +244,8 @@
     "en": "Congratulations! You've won a Goa trip! You only have to take one small lifetime membership from Goa Forever Club. Shall we?"
    },
    "why": {
-    "text": "Haww! Who says no to free Goa? If there's any problem, tell me, no, I'm there for you!",
-    "en": "Haww! Who says no to free Goa? If there's any problem, tell me, no, I'm there for you!"
+    "text": "Haww! Who says no to free Goa? If there's any problem, tell me, no? I'm there for you!",
+    "en": "Haww! Who says no to free Goa? If there's any problem, tell me, no? I'm there for you!"
    },
    "trap": {
     "text": "I'll just take two more minutes and note down your details. You don't have any objection, right?",
@@ -276,8 +276,8 @@
      "en": "Okay, let's talk later.",
      "back": {
       "grab": "talk later",
-      "text": "Later Goa will close! No problem, I'll wait inside.",
-      "en": "Later Goa will close! No problem, I'll wait inside."
+      "text": "Later, Goa will be closed! No problem, I'll wait inside.",
+      "en": "Later, Goa will be closed! No problem, I'll wait inside."
      }
     },
     {
@@ -285,8 +285,8 @@
      "en": "No, I don't want any membership.",
      "back": {
       "grab": "",
-      "text": "Oh… such a clear no? This is not there in my script only.",
-      "en": "Oh… such a clear no? This is not there in my script only."
+      "text": "Oh… such a clear no? That's not even in my script!",
+      "en": "Oh… such a clear no? That's not even in my script!"
      }
     }
    ],
@@ -296,8 +296,8 @@
      "en": "I don't get leave from office.",
      "back": {
       "grab": "don't get leave",
-      "text": "Leave tension? Tell me your boss's name, I'll make him also win Goa!",
-      "en": "Leave tension? Tell me your boss's name, I'll make him also win Goa!"
+      "text": "Tension about leave? Tell me your boss's name, I'll make him win Goa also!",
+      "en": "Tension about leave? Tell me your boss's name, I'll make him win Goa also!"
      }
     },
     {
@@ -305,8 +305,8 @@
      "en": "It's sounding a bit expensive.",
      "back": {
       "grab": "a bit expensive",
-      "text": "Expensive? Just twelve easy EMIs! Only don't go on the word easy.",
-      "en": "Expensive? Just twelve easy EMIs! Only don't go on the word easy."
+      "text": "Expensive? Just twelve easy EMIs! Only, don't go by the word easy.",
+      "en": "Expensive? Just twelve easy EMIs! Only, don't go by the word easy."
      }
     },
     {
@@ -314,8 +314,8 @@
      "en": "There's no problem. I'm just not taking it.",
      "back": {
       "grab": "",
-      "text": "Just not taking? Who talks so straight!",
-      "en": "Just not taking? Who talks so straight!"
+      "text": "Just not taking it? Who talks this straight!",
+      "en": "Just not taking it? Who talks this straight!"
      }
     }
    ],
@@ -339,8 +339,8 @@
      }
     },
     {
-     "text": "Don't write anything. I'm not taking it. Bye.",
-     "en": "Don't write anything. I'm not taking it. Bye.",
+     "text": "Don't write anything. I'm not taking it. Namaste.",
+     "en": "Don't write anything. I'm not taking it. Namaste.",
      "back": {
       "grab": "",
       "text": "Okay… diary closed. You're very clear, yaar.",
@@ -357,20 +357,20 @@
   },
   "lines": {
    "pitch": {
-    "text": "Beta… I was needing fifty thousand. I'll return it next month, pakka. You'll give, no?",
-    "en": "Beta… I was needing fifty thousand. I'll return it next month, pakka. You'll give, no?"
+    "text": "Beta… I needed fifty thousand rupees. I'll return it next month, pakka. You'll give, no?",
+    "en": "Beta… I needed fifty thousand rupees. I'll return it next month, pakka. You'll give, no?"
    },
    "why": {
-    "text": "For such a small thing? I used to carry you on my shoulders! What happened, tell me?",
-    "en": "For such a small thing? I used to carry you on my shoulders! What happened, tell me?"
+    "text": "Such a small thing, beta? I used to carry you on my shoulders! What happened, tell me?",
+    "en": "Such a small thing, beta? I used to carry you on my shoulders! What happened, tell me?"
    },
    "trap": {
-    "text": "Achha, so the money will come by evening, haan? It's not any trouble for you, is it?",
-    "en": "Achha, so the money will come by evening, haan? It's not any trouble for you, is it?"
+    "text": "Achha, so the money will come by evening, haan? It's no trouble for you, is it?",
+    "en": "Achha, so the money will come by evening, haan? It's no trouble for you, is it?"
    },
    "signed": {
-    "text": "God bless you, beta! And the old ones also… next month, pakka!",
-    "en": "God bless you, beta! And the old ones also… next month, pakka!"
+    "text": "God bless you, beta! And the earlier money also… next month, pakka!",
+    "en": "God bless you, beta! And the earlier money also… next month, pakka!"
    },
    "leave": {
     "text": "Achha… what's cooking for lunch?",
@@ -442,8 +442,8 @@
      "en": "No Chachu.",
      "back": {
       "grab": "No Chachu",
-      "text": "Jeete raho! No trouble, so see you in the evening!",
-      "en": "Jeete raho! No trouble, so see you in the evening!"
+      "text": "Bless you, beta! No trouble, so see you in the evening!",
+      "en": "Bless you, beta! No trouble, so see you in the evening!"
      }
     },
     {

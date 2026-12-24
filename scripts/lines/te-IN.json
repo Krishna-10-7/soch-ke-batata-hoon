@@ -6,8 +6,8 @@
   },
   "lines": {
    "pitch": {
-    "text": "నమస్తే అండీ! చమక్ బ్యాంక్ నుంచి మెహుల్‌ని. మీ ఎఫ్‌డీ పాపం నిద్రపోతోంది. ఐదేళ్లలో డబ్బు డబుల్ చేసే ప్లాన్! స్టార్ట్ చేద్దామా?",
-    "en": "Namaste! I'm Mehul from Chamak Bank. Your poor FD is fast asleep. A plan that doubles your money in five years! Shall we start?"
+    "text": "నమస్తే అండీ! చమక్ బ్యాంక్ నుంచి వచ్చాను, నా పేరు మెహుల్. మీ ఎఫ్‌డీ పాపం నిద్రపోతోంది. ఒక ప్లాన్ ఉంది, ఐదేళ్లలో డబ్బు డబుల్! స్టార్ట్ చేసేద్దామా?",
+    "en": "Namaste! I've come from Chamak Bank, my name is Mehul. Your poor FD is fast asleep. I have a plan: your money doubles in five years! Shall we start?"
    },
    "why": {
     "text": "అదేంటండీ, ఎందుకు వద్దు? ఇలాంటి ఛాన్స్ మళ్లీ మళ్లీ రాదు! ఏమైనా ప్రాబ్లం ఉంటే చెప్పండి.",
@@ -18,8 +18,8 @@
     "en": "Okay okay. Then I'll just fill in the form. You have no problem, right?"
    },
    "signed": {
-    "text": "థాంక్యూ అండీ! ఇక్కడ సంతకం… ఇక్కడ కూడా… ఇంకా ఇక్కడ. లాక్-ఇన్ జస్ట్ పదిహేనేళ్లే!",
-    "en": "Thank you! Sign here… here too… and here. The lock-in is just fifteen years!"
+    "text": "థాంక్యూ అండీ! ఇక్కడ సంతకం… ఇక్కడ కూడా… ఇంకా ఇక్కడొకటి. లాక్-ఇన్ జస్ట్ పదిహేనేళ్లే!",
+    "en": "Thank you! Sign here… here too… and one more here. The lock-in is just fifteen years!"
    },
    "leave": {
     "text": "సరే అండీ… ఎదురు ఫ్లాట్‌లో ట్రై చేస్తాను.",
@@ -33,7 +33,7 @@
      "en": "I'll think about it and tell you.",
      "back": {
       "grab": "ఆలోచించి చెప్తాను",
-      "text": "ఆలోచించండి, తీరిగ్గా! ఆలోపు నేను ఫారం నింపేస్తాను.",
+      "text": "ఆలోచించండి, తీరిగ్గా! ఈలోపు నేను ఫారం నింపేస్తాను.",
       "en": "Think it over, no hurry! Meanwhile I'll fill in the form."
      }
     },
@@ -42,7 +42,7 @@
      "en": "How much return will I get?",
      "back": {
       "grab": "రిటర్న్ ఎంత",
-      "text": "రిటర్నా? క్యాలిక్యులేటర్ సిగ్గుపడేంత! లోపల కూర్చుని చెప్తాను.",
+      "text": "రిటర్నా? కాలిక్యులేటర్ సిగ్గుపడేంత! లోపల కూర్చుని చెప్తాను.",
       "en": "Returns? Enough to make a calculator blush! Let me sit inside and explain."
      }
     },
@@ -51,19 +51,19 @@
      "en": "No, I don't need it.",
      "back": {
       "grab": "",
-      "text": "అయ్యో… కనీసం తలుపైనా తీయండి, ఎండలో నిలబడ్డాను!",
+      "text": "అయ్యో… కనీసం తలుపన్నా తీయండి, ఎండలో నిలబడ్డాను!",
       "en": "Oh no… at least open the door, I'm standing in the sun!"
      }
     }
    ],
    "why": [
     {
-     "text": "ప్రస్తుతం డబ్బులు కొంచెం టైట్‌గా ఉన్నాయి.",
+     "text": "ఇప్పుడు డబ్బులు కొంచెం టైట్‌గా ఉన్నాయండీ.",
      "en": "Money is a bit tight right now.",
      "back": {
       "grab": "కొంచెం టైట్‌గా",
-      "text": "టైట్‌గా ఉందా? అందుకే కదా! నెలకి రెండు వేలే, తెలియను కూడా తెలియదు.",
-      "en": "Tight? That's exactly why! Just two thousand a month, you won't even notice."
+      "text": "టైట్‌గా ఉన్నాయా? అందుకే కదా! నెలకి రెండు వేలే, పోయినట్టు కూడా తెలియదు.",
+      "en": "Tight? That's exactly why! Just two thousand a month, you won't even feel it go."
      }
     },
     {
@@ -80,7 +80,7 @@
      "en": "There's no reason. I don't want it, that's all.",
      "back": {
       "grab": "",
-      "text": "కారణం లేదా? అంటే… నా దగ్గర జవాబు కూడా లేదు.",
+      "text": "కారణం లేదా? అయితే… నా దగ్గర కూడా జవాబు లేదు.",
       "en": "No reason? That means… I have no answer either."
      }
     }
@@ -91,22 +91,22 @@
      "en": "No.",
      "back": {
       "grab": "లేదు",
-      "text": "సూపర్! లేదు అంటే ప్రాబ్లం లేదు. అయిపోయింది!",
-      "en": "Super! No means there's no problem. Done!"
+      "text": "సూపర్! లేదన్నారంటే ప్రాబ్లం లేనట్టే. అయిపోయింది!",
+      "en": "Super! You said no, so there's no problem. Done!"
      }
     },
     {
-     "text": "లేదు లేదు, ఏం ప్రాబ్లం లేదండీ.",
-     "en": "No no, no problem at all.",
+     "text": "అబ్బే, ఏం ప్రాబ్లం లేదండీ.",
+     "en": "Oh no, no problem at all.",
      "back": {
       "grab": "ఏం ప్రాబ్లం లేదండీ",
-      "text": "అదే కదా నాకు కావాల్సింది! ఇక్కడ ఒక్క సంతకం పెట్టేయండి.",
+      "text": "ఆ మాటే కదా నాకు కావాల్సింది! ఇక్కడ ఒక్క సంతకం పెట్టేయండి.",
       "en": "That's just what I needed! Put one signature here."
      }
     },
     {
-     "text": "ఫారం నింపొద్దు. నా జవాబు వద్దు అనే.",
-     "en": "Don't fill the form. My answer is no.",
+     "text": "ఫారం నింపకండి అండీ. నాకు వద్దు.",
+     "en": "Please don't fill in the form. I don't want it.",
      "back": {
       "grab": "",
       "text": "సరే అండీ… పెన్ను మళ్లీ జేబులోకి.",
@@ -123,16 +123,16 @@
   },
   "lines": {
    "pitch": {
-    "text": "ఒరేయ్ నాన్నా! ఎంత పెద్దయిపోయావ్! అదిరిపోయే బిజినెస్ ఉంది. పదిమందిని చేర్పిస్తే ఇంట్లో కూర్చునే లక్షలు! చేరతావ్ కదా?",
-    "en": "Arre child! How you've grown! I've got a fantastic business. Bring in ten people and earn lakhs sitting at home! You'll join, won't you?"
+    "text": "అరెరే, నాన్నా! ఎంత పెద్దయిపోయావ్! అదిరిపోయే బిజినెస్ ఉంది. పదిమందిని చేర్పిస్తే చాలు, ఇంట్లో కూర్చునే లక్షలు! చేరతావ్ కదా?",
+    "en": "Well, well, child! How you've grown! I've got a fantastic business. Just bring in ten people and earn lakhs sitting at home! You'll join, won't you?"
    },
    "why": {
-    "text": "ఎందుకు నాన్నా? మీ నాన్న ఎంత తెలివైనవాడు! నీకేంటి ఇబ్బంది?",
-    "en": "Why, child? Your dad is such a smart man! What's your difficulty?"
+    "text": "ఎందుకొద్దు నాన్నా? మీ నాన్న ఎంత తెలివైనవాడు! నీకేంటి ఇబ్బంది?",
+    "en": "Why not, child? Your dad is such a smart man! What's your difficulty?"
    },
    "trap": {
-    "text": "సరే, ఒక్క మాట చెప్పు. నీ అంకుల్‌ని కాదనవు కదా?",
-    "en": "Okay, tell me one thing. You won't say no to your own uncle, will you?"
+    "text": "సరే, ఒక్క మాట చెప్పు. ఈ అంకుల్ మాట కాదనవు కదా?",
+    "en": "Okay, tell me one thing. You won't turn down your uncle's word, will you?"
    },
    "signed": {
     "text": "అదీ మాటంటే! ఇప్పుడు నువ్వు కూడా పదిమంది అంకుళ్లని వెతుక్కో!",
@@ -150,8 +150,8 @@
      "en": "Wow uncle, let's see.",
      "back": {
       "grab": "చూద్దాం",
-      "text": "చూద్దాం కాదు నాన్నా, చూసేశాం! ఇదిగో, మెంబర్ నంబర్ పదకొండు.",
-      "en": "Not let's see, child, we've seen! Here, member number eleven."
+      "text": "చూద్దాం ఏంటి నాన్నా, చూసేశాం! ఇదిగో, నీ మెంబర్ నంబర్ పదకొండు.",
+      "en": "What let's see, child, it's already seen! Here, your member number is eleven."
      }
     },
     {
@@ -159,8 +159,8 @@
      "en": "What does one have to do in this, uncle?",
      "back": {
       "grab": "ఏం చేయాలి",
-      "text": "ఏం చేయక్కర్లేదు! ఏం చేయక్కర్లేదని పదిమందికి చెప్పడమే.",
-      "en": "Nothing at all! You just tell ten people there's nothing to do."
+      "text": "ఏం చేయక్కర్లేదు! ఏం చేయక్కర్లేదని పదిమందికి చెప్పడమే పని.",
+      "en": "Nothing at all! The only job is telling ten people there is nothing to do."
      }
     },
     {
@@ -168,8 +168,8 @@
      "en": "No uncle, I won't join.",
      "back": {
       "grab": "",
-      "text": "అరే! చిన్నప్పుడు ఏది అడిగినా సరే అనేవాళ్లు కదా!",
-      "en": "Arre! As a little one you said okay to anything I asked!"
+      "text": "అరే! చిన్నప్పుడు ఏది చెప్పినా నీ నోట్లోంచి సరే తప్ప ఇంకో మాట వచ్చేది కాదు!",
+      "en": "Arre! When you were little, whatever I said, nothing but okay ever came out of your mouth!"
      }
     }
    ],
@@ -188,13 +188,13 @@
      "en": "Shall I ask Mum first?",
      "back": {
       "grab": "అమ్మని అడగనా",
-      "text": "అమ్మా? ఆవిడ ఆల్రెడీ నా కింద మెంబర్!",
-      "en": "Mum? She's already a member under me!"
+      "text": "మీ అమ్మా? ఆవిడ ఆల్రెడీ నా కింద మెంబర్!",
+      "en": "Your mum? She is already a member under me!"
      }
     },
     {
-     "text": "ఇబ్బంది ఏమీ లేదు అంకుల్. చేరను, అంతే.",
-     "en": "There's no difficulty, uncle. I just won't join.",
+     "text": "ఇబ్బంది ఏమీ లేదు అంకుల్. కానీ నేను చేరను.",
+     "en": "There's no difficulty, uncle. But I won't join.",
      "back": {
       "grab": "",
       "text": "ఇబ్బంది లేదా… మరి నేనెందుకు ఇబ్బంది పడుతున్నా?",
@@ -208,8 +208,8 @@
      "en": "No uncle.",
      "back": {
       "grab": "లేదు అంకుల్",
-      "text": "శభాష్! అంకుల్‌ని కాదనలేదు. ఫీజు జస్ట్ పాతిక వేలు!",
-      "en": "Well done! You didn't say no to uncle. The fee is just twenty-five thousand!"
+      "text": "శభాష్! అంకుల్ మాట కాదనలేదు. ఫీజు జస్ట్ పాతిక వేలు!",
+      "en": "Well done! You didn't turn uncle down. The fee is just twenty-five thousand!"
      }
     },
     {
@@ -222,12 +222,12 @@
      }
     },
     {
-     "text": "దీనికి నా జవాబు నో అంకుల్. టీ తాగండి.",
-     "en": "My answer to this is no, uncle. Have some tea.",
+     "text": "నన్ను ఇందులో చేర్చకండి అంకుల్. టీ తాగండి.",
+     "en": "Don't sign me up for this, uncle. Have some tea.",
      "back": {
       "grab": "",
-      "text": "టీనా? సర్లే… కనీసం టీ అయినా తాగుతా.",
-      "en": "Tea? All right… I'll at least have the tea."
+      "text": "టీయా? సర్లే… కనీసం అదైనా తాగి పోతా.",
+      "en": "Tea? All right… I'll at least drink that before I go."
      }
     }
    ]
@@ -276,7 +276,7 @@
      "en": "Okay, let's talk later.",
      "back": {
       "grab": "తర్వాత మాట్లాడదాం",
-      "text": "తర్వాత అయితే గోవా క్లోజ్! నేను లోపల వెయిట్ చేస్తా.",
+      "text": "తర్వాతంటే గోవా క్లోజ్ అయిపోతుంది! నేను లోపల వెయిట్ చేస్తా.",
       "en": "Later, Goa will be closed! I'll wait inside."
      }
     },
@@ -305,8 +305,8 @@
      "en": "It feels a bit costly.",
      "back": {
       "grab": "కొంచెం కాస్ట్లీగా",
-      "text": "కాస్ట్లీనా? జస్ట్ పన్నెండు ఈజీ వాయిదాలు! ఈజీ అనే మాట పట్టించుకోకండి.",
-      "en": "Costly? Just twelve easy instalments! Don't pay attention to the word easy."
+      "text": "కాస్ట్లీనా? జస్ట్ పన్నెండు ఈజీ వాయిదాలు! ఆ ఈజీ అనే మాట మాత్రం పట్టించుకోకండి.",
+      "en": "Costly? Just twelve easy instalments! Only don't pay attention to that word easy."
      }
     },
     {
@@ -334,17 +334,17 @@
      "en": "No no, go ahead and write.",
      "back": {
       "grab": "రాసుకోండి",
-      "text": "రాసేసుకున్నా! పేరు, అడ్రస్… ఆ, మెంబర్‌షిప్ కూడా!",
-      "en": "All written! Name, address… ah, and the membership too!"
+      "text": "రాసేసుకున్నా! పేరు, అడ్రస్… అన్నట్టు, మెంబర్‌షిప్ కూడా!",
+      "en": "All written! Name, address… oh, and the membership too!"
      }
     },
     {
-     "text": "ఏమీ రాయొద్దు. నాకు వద్దు. నమస్తే.",
+     "text": "ఏమీ రాయకండి. నాకు వద్దు. నమస్తే.",
      "en": "Don't write anything. I don't want it. Namaste.",
      "back": {
       "grab": "",
-      "text": "ఓకే… డైరీ క్లోజ్. మీరు చాలా క్లియర్ అండీ బాబూ.",
-      "en": "Okay… diary closed. You're very clear, I must say."
+      "text": "ఓకే… డైరీ క్లోజ్. అబ్బో, మీరు మరీ క్లియర్ అండీ!",
+      "en": "Okay… diary closed. Wow, you really are clear!"
      }
     }
    ]
@@ -361,7 +361,7 @@
     "en": "Child… I've come to need fifty thousand. I'll return it next month, pakka. You'll give it, won't you?"
    },
    "why": {
-    "text": "ఇంత చిన్న విషయానికా? చిన్నప్పుడు నిన్ను భుజాల మీద తిప్పాను! ఏమైందో చెప్పు?",
+    "text": "ఇంత చిన్న విషయానికా? చిన్నప్పుడు నిన్ను భుజాల మీద ఎక్కించుకుని తిప్పాను! ఏమైందో చెప్పు.",
     "en": "Over such a small thing? I carried you around on my shoulders when you were little! What happened, tell me?"
    },
    "trap": {
@@ -384,7 +384,7 @@
      "en": "Let's see, babai.",
      "back": {
       "grab": "చూద్దాం",
-      "text": "చూద్దాం అంటే సరే అనే! మీ నాన్న కూడా ఇలాగే అనేవాడు.",
+      "text": "చూద్దాం అంటే సరే అన్నట్టే! మీ నాన్న కూడా ఇలాగే అనేవాడు.",
       "en": "Let's see means yes! Your dad used to say it just like that."
      }
     },
@@ -413,8 +413,8 @@
      "en": "I'm paying an EMI, babai.",
      "back": {
       "grab": "ఈఎంఐ కడుతున్నాను",
-      "text": "ఈఎంఐనా? ఇంకోటి కలుపుకో నాన్నా, బాబాయ్‌ది!",
-      "en": "An EMI? Add one more, child, the babai one!"
+      "text": "ఈఎంఐనా? ఇంకోటి కలుపుకో నాన్నా, బాబాయ్ ఈఎంఐ!",
+      "en": "An EMI? Add one more, child, the babai EMI!"
      }
     },
     {
@@ -422,8 +422,8 @@
      "en": "I'll tell you in a day or two.",
      "back": {
       "grab": "ఒకటి రెండు రోజుల్లో",
-      "text": "ఒకటి రెండు రోజులా? సరే. నా పక్క ఎక్కడ వేయమంటావ్?",
-      "en": "A day or two? Fine. Where do you want me to lay my bedding?"
+      "text": "ఒకటి రెండు రోజులా? సరే. మరి నాకు పక్క ఎక్కడ వేస్తావ్?",
+      "en": "A day or two? Fine. So where will you make up my bed?"
      }
     },
     {
@@ -442,8 +442,8 @@
      "en": "No babai.",
      "back": {
       "grab": "లేదు బాబాయ్",
-      "text": "మా నాన్నే! ఇబ్బంది లేదుగా, అయితే సాయంత్రం కలుద్దాం!",
-      "en": "That's my child! No trouble, so let's meet this evening!"
+      "text": "మా బంగారం! ఇబ్బంది లేదుగా, అయితే సాయంత్రం కలుద్దాం!",
+      "en": "That's my darling! No trouble, so let's meet this evening!"
      }
     },
     {

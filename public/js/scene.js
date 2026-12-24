@@ -503,17 +503,32 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     camera.lookAt(view.lx, view.ly, 0);
   }
 
+  // slower phones get fewer pixels rather than fewer frames
+  let quality = 1;
+  let slow = 0;
+  function pace(ms) {
+    slow = Math.max(0, slow + (ms > 30 ? 1 : -0.5));
+    if (slow > 45 && quality > 0.5) {
+      quality -= 0.25;
+      slow = 0;
+      renderer.setPixelRatio(ratio * quality);
+      renderer.setSize(view.w, view.h, false);
+    }
+  }
+
   // ---- framing: a tall phone and a wide laptop both need the door and the stool --------------------------------------
   const view = { x: 0.2, y: 1.46, z: 4.6, lx: 0.12, ly: 1.17, w: 1, h: 1, ox: 0, oy: 0, wantX: 0, wantY: 0, fov: 36, wantFov: 36 };
   /**
    * @param covered how much of the bottom of the screen the controls hide, 0 to 1
    * @param aside   true while the title sits on the left, so the door moves right
    */
+  let ratio = 1;
   function resize(w, h, { covered = 0, aside = false, instant = false } = {}) {
     const aspect = w / h;
     const portrait = aspect < 0.85;
     const dpr = window.devicePixelRatio || 1;
-    renderer.setPixelRatio(Math.min(dpr, portrait ? 1.75 : 1.5));
+    ratio = Math.min(dpr, portrait ? 1.75 : 1.5);
+    renderer.setPixelRatio(ratio * quality);
     renderer.setSize(w, h, false);
     camera.aspect = aspect;
     Object.assign(view, { w, h, x: portrait ? 0.1 : 0.22, lx: portrait ? 0.06 : 0.3 });
@@ -543,6 +558,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   function frame() {
     raf = requestAnimationFrame(frame);
     const now = performance.now();
+    if (now - last < 500) pace(now - last);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     elapsed += dt;

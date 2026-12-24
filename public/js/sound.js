@@ -15,11 +15,21 @@ export function unlock() {
 function build() {
   ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
   const squash = ac.createDynamicsCompressor();
-  squash.threshold.value = -14;
-  squash.ratio.value = 4;
+  squash.threshold.value = -16;
+  squash.ratio.value = 5;
+  squash.attack.value = 0.004;
+  squash.release.value = 0.18;
   out = ac.createGain();
   out.gain.value = muted ? 0 : 1;
-  out.connect(squash).connect(ac.destination);
+  const ceiling = ac.createDynamicsCompressor();
+  ceiling.threshold.value = -5;
+  ceiling.knee.value = 0;
+  ceiling.ratio.value = 20;
+  ceiling.attack.value = 0.001;
+  ceiling.release.value = 0.08;
+  const trim = ac.createGain();
+  trim.gain.value = 0.72;
+  out.connect(squash).connect(ceiling).connect(trim).connect(ac.destination);
 
   noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
   const d = noiseBuf.getChannelData(0);
@@ -28,7 +38,7 @@ function build() {
   voiceIn = ac.createGain();
   wood = ac.createBiquadFilter();
   wood.type = "lowpass";
-  wood.frequency.value = 900;
+  wood.frequency.value = 1700;
   wood.Q.value = 0.4;
   voiceGain = ac.createGain();
   meter = ac.createAnalyser();
@@ -89,8 +99,9 @@ export function doorAcoustics(open) {
   if (!ac) return;
   const t = ac.currentTime;
   const o = Math.min(1, open * 2.2);
-  wood.frequency.setTargetAtTime(850 * Math.pow(18, o), t, 0.05);
-  voiceGain.gain.setTargetAtTime(0.95 + (1 - o) * 0.35, t, 0.05);
+  wood.frequency.setTargetAtTime(1700 * Math.pow(9.5, o), t, 0.05);
+  // a shut door takes the sharpness out of a voice, but he makes up for it by speaking louder
+  voiceGain.gain.setTargetAtTime(0.9 + (1 - o) * 0.45, t, 0.05);
   streetGain.gain.setTargetAtTime(0.006 + o * 0.03, t, 0.1);
 }
 

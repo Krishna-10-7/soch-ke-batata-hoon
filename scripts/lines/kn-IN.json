@@ -6,20 +6,20 @@
   },
   "lines": {
    "pitch": {
-    "text": "ನಮಸ್ಕಾರ ರೀ! ಚಮಕ್ ಬ್ಯಾಂಕಿಂದ ಮೆಹುಲ್. ಪಾಪ, ನಿಮ್ಮ ಎಫ್‌ಡಿ ಸುಮ್ನೆ ನಿದ್ದೆ ಮಾಡ್ತಿದೆ. ಒಂದು ಪ್ಲಾನ್ ಇದೆ, ಐದು ವರ್ಷದಲ್ಲಿ ದುಡ್ಡು ಡಬಲ್! ಶುರು ಮಾಡೋಣ್ವಾ?",
-    "en": "Namaskara! Mehul from Chamak Bank. Poor thing, your FD is just sleeping. I have a plan, money doubles in five years! Shall we start?"
+    "text": "ನಮಸ್ಕಾರ ರೀ! ಚಮಕ್ ಬ್ಯಾಂಕಿಂದ ಮೆಹುಲ್. ಪಾಪ, ನಿಮ್ಮ ಎಫ್‌ಡಿ ಸುಮ್ನೆ ಮಲ್ಕೊಂಡು ನಿದ್ದೆ ಹೊಡೀತಿದೆ. ಒಂದು ಪ್ಲಾನ್ ಇದೆ, ಐದು ವರ್ಷದಲ್ಲಿ ದುಡ್ಡು ಡಬಲ್! ಶುರು ಮಾಡೋಣಾ?",
+    "en": "Namaskara! Mehul from Chamak Bank. Poor thing, your FD is just lying there snoozing. I have a plan, money doubles in five years! Shall we start?"
    },
    "why": {
     "text": "ಅರೆ, ಯಾಕೆ ಬೇಡ? ಇಂಥ ಚಾನ್ಸ್ ಪದೇ ಪದೇ ಬರುತ್ತಾ? ಏನಾದ್ರೂ ಪ್ರಾಬ್ಲಮ್ ಇದ್ರೆ ಹೇಳಿ ರೀ.",
     "en": "Arre, why not? Does a chance like this come again and again? If there's some problem, do tell me."
    },
    "trap": {
-    "text": "ಸರಿ, ಸರಿ. ಹಾಗಾದ್ರೆ ನಾನು ಜಸ್ಟ್ ಫಾರ್ಮ್ ತುಂಬ್ತೀನಿ. ನಿಮಗೇನೂ ತೊಂದರೆ ಇಲ್ವಲ್ಲ?",
+    "text": "ಸರಿ, ಸರಿ. ಹಾಗಾದ್ರೆ ನಾನು ಸುಮ್ನೆ ಫಾರ್ಮ್ ತುಂಬಿಬಿಡ್ತೀನಿ. ನಿಮಗೇನೂ ತೊಂದರೆ ಇಲ್ವಲ್ಲ?",
     "en": "Okay, okay. Then I'll just fill in the form. You don't have any problem, do you?"
    },
    "signed": {
-    "text": "ಥ್ಯಾಂಕ್ಯೂ! ಇಲ್ಲೊಂದು ಸೈನ್… ಇಲ್ಲೂ… ಇಲ್ಲೂ ಒಂದು. ಲಾಕ್ ಇನ್ ಬರೀ ಹದಿನೈದು ವರ್ಷ ಅಷ್ಟೇ!",
-    "en": "Thank you! One sign here… here too… and one here. The lock-in is only fifteen years!"
+    "text": "ಥ್ಯಾಂಕ್ಯೂ! ಇಲ್ಲೊಂದು ಸೈನ್… ಇಲ್ಲೊಂದು… ಇಲ್ಲೂ ಒಂದು. ಲಾಕ್ ಇನ್ ಬರೀ ಹದಿನೈದು ವರ್ಷ ಅಷ್ಟೇ!",
+    "en": "Thank you! One sign here… one here… and one here too. The lock-in is only fifteen years!"
    },
    "leave": {
     "text": "ಆಯ್ತು ರೀ… ಎದುರು ಫ್ಲ್ಯಾಟಲ್ಲಿ ಟ್ರೈ ಮಾಡ್ತೀನಿ.",
@@ -42,8 +42,8 @@
      "en": "How much return will I get?",
      "back": {
       "grab": "ರಿಟರ್ನ್ ಎಷ್ಟು",
-      "text": "ರಿಟರ್ನಾ? ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ಗೇ ನಾಚಿಕೆ ಆಗಬೇಕು! ಒಳಗೆ ಕೂತು ಹೇಳ್ತೀನಿ.",
-      "en": "Return? Even the calculator will blush! I'll sit inside and tell you."
+      "text": "ರಿಟರ್ನಾ? ಕೇಳಿದ್ರೆ ಕ್ಯಾಲ್ಕುಲೇಟರೇ ನಾಚ್ಕೊಳುತ್ತೆ! ಒಳಗೆ ಕೂತು ಹೇಳ್ತೀನಿ.",
+      "en": "Return? One mention and even the calculator blushes! I'll sit inside and tell you."
      }
     },
     {
@@ -71,8 +71,8 @@
      "en": "I have to check with Appa.",
      "back": {
       "grab": "ಅಪ್ಪನ್ನ ಒಂದು ಮಾತು ಕೇಳಬೇಕು",
-      "text": "ಅಪ್ಪನ ಹತ್ರ ಬೆಳಿಗ್ಗೆನೇ ಮಾತಾಡಿದೀನಿ! ಅವರೂ ಯೋಚ್ನೆ ಮಾಡ್ತಿದಾರೆ.",
-      "en": "I already spoke to Appa this morning! He is thinking about it too."
+      "text": "ನಿಮ್ಮ ತಂದೆ ಹತ್ರ ಬೆಳಿಗ್ಗೆನೇ ಮಾತಾಡಿದೀನಿ! ಅವರೂ ಯೋಚ್ನೆ ಮಾಡ್ತಿದಾರೆ.",
+      "en": "I already spoke to your father this morning! He is thinking about it too."
      }
     },
     {
@@ -100,13 +100,13 @@
      "en": "No no, no problem at all.",
      "back": {
       "grab": "ತೊಂದರೆ ಇಲ್ಲ",
-      "text": "ಇದನ್ನೇ ಕೇಳಬೇಕಿತ್ತು! ಇಲ್ಲಿ ಒಂದು ಸೈನ್ ಹಾಕಿಬಿಡಿ.",
-      "en": "That's just what I wanted to hear! Put a sign right here."
+      "text": "ಇದನ್ನ ಕೇಳೋಕೇ ಕಾಯ್ತಿದ್ದೆ! ಇಲ್ಲಿ ಒಂದು ಸೈನ್ ಹಾಕಿಬಿಡಿ.",
+      "en": "That's just what I was waiting to hear! Put a sign right here."
      }
     },
     {
-     "text": "ಫಾರ್ಮ್ ತುಂಬಬೇಡಿ. ನನ್ನ ಉತ್ತರ ಬೇಡ ಅಂತ.",
-     "en": "Don't fill the form. My answer is no.",
+     "text": "ಫಾರ್ಮ್ ತುಂಬಬೇಡಿ ರೀ. ನನಗೆ ಈ ಪ್ಲಾನ್ ಬೇಡ.",
+     "en": "Please don't fill the form. I don't want this plan.",
      "back": {
       "grab": "",
       "text": "ಸರಿ ರೀ… ಪೆನ್ನು ವಾಪಸ್ ಜೇಬಿಗೆ.",
@@ -123,7 +123,7 @@
   },
   "lines": {
    "pitch": {
-    "text": "ಏನ್ ಪುಟ್ಟಾ! ಎಷ್ಟು ದೊಡ್ಡವರಾಗಿಬಿಟ್ಟೆ! ಒಂದು ಸಖತ್ ಬಿಸಿನೆಸ್ ಇದೆ. ಬರೀ ಹತ್ತು ಜನ ಸೇರಿಸು, ಮನೇಲೇ ಕೂತು ಲಕ್ಷ ಲಕ್ಷ! ಸೇರ್ತೀಯಾ ತಾನೆ?",
+    "text": "ಏನ್ ಪುಟ್ಟಾ! ಎಷ್ಟು ಎತ್ತರ ಬೆಳೆದುಬಿಟ್ಟಿದೀಯ! ಒಂದು ಸಖತ್ ಬಿಸಿನೆಸ್ ಇದೆ. ಬರೀ ಹತ್ತು ಜನ ಸೇರಿಸು, ಮನೇಲೇ ಕೂತು ಲಕ್ಷ ಲಕ್ಷ! ಸೇರ್ತೀಯಾ ತಾನೆ?",
     "en": "Hey putta! How grown up you are! I've got a fantastic business. Just add ten people, then lakhs and lakhs sitting at home! You'll join, won't you?"
    },
    "why": {
@@ -135,7 +135,7 @@
     "en": "Okay, tell me just one thing. You won't say no to this uncle, will you?"
    },
    "signed": {
-    "text": "ಹಾಂ, ಇದಪ್ಪಾ ಮಾತು ಅಂದ್ರೆ! ಈಗ ನೀನೂ ಹತ್ತು ಅಂಕಲ್ ಹುಡುಕು!",
+    "text": "ಹಾಂ, ಅದಪ್ಪಾ ಮಾತು ಅಂದ್ರೆ! ಈಗ ನೀನೂ ಹತ್ತು ಅಂಕಲ್ ಹುಡುಕು!",
     "en": "Yes, now that's what I call talking! Now you find ten uncles too!"
    },
    "leave": {
@@ -151,7 +151,7 @@
      "back": {
       "grab": "ನೋಡೋಣ",
       "text": "ನೋಡೋಣ ಅಲ್ಲ ಪುಟ್ಟಾ, ನೋಡಾಯ್ತು! ತಗೋ, ಮೆಂಬರ್ ನಂಬರ್ ಹನ್ನೊಂದು.",
-      "en": "Not let's see, putta, it's seen! Here, member number eleven."
+      "en": "No more 'let's see', putta, it's seen and done! Here, member number eleven."
      }
     },
     {
@@ -208,8 +208,8 @@
      "en": "No, uncle.",
      "back": {
       "grab": "ಇಲ್ಲ ಅಂಕಲ್",
-      "text": "ಶಭಾಷ್! ಅಂಕಲ್‌ಗೆ ಇಲ್ಲ ಅನ್ನಲ್ಲ ಅಂದೆ. ಫೀಸು ಬರೀ ಇಪ್ಪತ್ತೈದು ಸಾವಿರ!",
-      "en": "Well done! You said you won't say no to uncle. The fee is only twenty-five thousand!"
+      "text": "ಶಭಾಷ್! ಅಂಕಲ್‌ಗೆ ಇಲ್ಲ ಅನ್ನಲ್ಲ ಅಂತ ಗೊತ್ತಿತ್ತು. ಫೀಸು ಬರೀ ಇಪ್ಪತ್ತೈದು ಸಾವಿರ!",
+      "en": "Well done! I knew you wouldn't say no to uncle. The fee is only twenty-five thousand!"
      }
     },
     {
@@ -222,8 +222,8 @@
      }
     },
     {
-     "text": "ಇದಕ್ಕೆ ನನ್ನ ಉತ್ತರ ಬೇಡ ಅಂತಾನೇ, ಅಂಕಲ್. ಟೀ ಕುಡೀರಿ.",
-     "en": "My answer to this is no, uncle. Have some tea.",
+     "text": "ಇದು ಮಾತ್ರ ಬೇಡ ಅಂಕಲ್. ಟೀ ಕುಡ್ಕೊಂಡು ಹೋಗಿ.",
+     "en": "Not this, uncle. Have some tea before you go.",
      "back": {
       "grab": "",
       "text": "ಟೀನಾ? ಹೂಂ… ಟೀ ಆದ್ರೂ ಕುಡ್ಕೊಂಡು ಹೋಗ್ತೀನಿ.",
@@ -240,7 +240,7 @@
   },
   "lines": {
    "pitch": {
-    "text": "ಕಂಗ್ರಾಜುಲೇಷನ್ಸ್! ನೀವು ಗೋವಾ ಟ್ರಿಪ್ ಗೆದ್ದಿದೀರಾ! ಒಂದೇ ಒಂದು ಪುಟ್ಟ ಲೈಫ್‌ಟೈಮ್ ಮೆಂಬರ್‌ಶಿಪ್ ತಗೋಬೇಕು ಅಷ್ಟೇ. ತಗೋತೀರಾ?",
+    "text": "ಕಂಗ್ರಾಜುಲೇಷನ್ಸ್! ನೀವು ಗೋವಾ ಟ್ರಿಪ್ ಗೆದ್ದಿದೀರಿ! ಒಂದೇ ಒಂದು ಪುಟ್ಟ ಲೈಫ್‌ಟೈಮ್ ಮೆಂಬರ್‌ಶಿಪ್ ತಗೋಬೇಕು ಅಷ್ಟೇ. ತಗೋತೀರಾ?",
     "en": "Congratulations! You've won a Goa trip! You only have to take one tiny lifetime membership. Will you take it?"
    },
    "why": {
@@ -305,7 +305,7 @@
      "en": "It feels a bit costly.",
      "back": {
       "grab": "ಸ್ವಲ್ಪ ಕಾಸ್ಟ್ಲಿ",
-      "text": "ಕಾಸ್ಟ್ಲಿನಾ? ಬರೀ ಹನ್ನೆರಡು ಈಸಿ ಇಎಂಐ! ಈಸಿ ಅನ್ನೋ ಪದ ಮಾತ್ರ ಸೀರಿಯಸ್ಸಾಗಿ ತಗೋಬೇಡಿ.",
+      "text": "ಕಾಸ್ಟ್ಲಿನಾ? ಬರೀ ಹನ್ನೆರಡು ಈಸಿ ಇಎಂಐ! ಈಸಿ ಅನ್ನೋದನ್ನ ಮಾತ್ರ ಸೀರಿಯಸ್ಸಾಗಿ ತಗೋಬೇಡಿ.",
       "en": "Costly? Just twelve easy EMIs! Only, don't take the word easy seriously."
      }
     },
@@ -361,12 +361,12 @@
     "en": "Putta… I needed fifty thousand. I'll give it back next month, pakka. You'll give it, won't you?"
    },
    "why": {
-    "text": "ಇಷ್ಟು ಸಣ್ಣ ವಿಷಯಕ್ಕಾ? ಚಿಕ್ಕ ಮಗು ಇದ್ದಾಗ ನಿನ್ನ ಹೆಗಲ ಮೇಲೆ ಕೂರಿಸ್ಕೊಂಡು ಸುತ್ತಿಸ್ತಿದ್ದೆ! ಏನಾಯ್ತು, ಹೇಳು?",
+    "text": "ಇಷ್ಟು ಸಣ್ಣ ವಿಷಯಕ್ಕಾ? ನೀನು ಚಿಕ್ಕ ಮಗು ಇದ್ದಾಗ ಹೆಗಲ ಮೇಲೆ ಕೂರಿಸ್ಕೊಂಡು ಸುತ್ತಾಡಿಸ್ತಿದ್ದೆ! ಏನಾಯ್ತು, ಹೇಳು?",
     "en": "Over such a small thing? When you were a little child I carried you around on my shoulders! What happened, tell me?"
    },
    "trap": {
-    "text": "ಸರಿ, ಹಾಗಾದ್ರೆ ಸಂಜೆ ಒಳಗೆ ದುಡ್ಡು ಬರುತ್ತೆ ತಾನೆ? ನಿನಗೇನೂ ತೊಂದರೆ ಇಲ್ವಲ್ಲ?",
-    "en": "Good, so the money will come by evening, right? It's no trouble for you, is it?"
+    "text": "ಸರಿ, ಹಾಗಾದ್ರೆ ಸಂಜೆ ಬಂದು ದುಡ್ಡು ತಗೋತೀನಿ. ನಿನಗೇನೂ ತೊಂದರೆ ಇಲ್ವಲ್ಲ?",
+    "en": "Good, then I'll come in the evening and collect the money. It's no trouble for you, is it?"
    },
    "signed": {
     "text": "ನೂರು ವರ್ಷ ಚೆನ್ನಾಗಿರು ಪುಟ್ಟಾ! ಹಳೇ ಬಾಕಿನೂ… ಮುಂದಿನ ತಿಂಗಳು ಪಕ್ಕಾ!",
@@ -384,8 +384,8 @@
      "en": "Let's see, chikkappa.",
      "back": {
       "grab": "ನೋಡೋಣ",
-      "text": "ನೋಡೋಣ ಅಂದ್ರೆ ಹೂಂ ಅಂತಾನೇ! ನಿಮ್ಮಪ್ಪನೂ ಹೀಗೇ ಹೇಳ್ತಿದ್ದ.",
-      "en": "Let's see means yes! Your father used to say just the same."
+      "text": "ನೋಡೋಣ ಅಂದ್ರೆ ಹೂಂ ಅಂತಾನೇ! ನಮ್ಮಣ್ಣನೂ ಹೀಗೇ ಹೇಳ್ತಿದ್ರು.",
+      "en": "Let's see means yes! My brother used to say just the same."
      }
     },
     {
@@ -413,8 +413,8 @@
      "en": "I'm paying an EMI, chikkappa.",
      "back": {
       "grab": "ಇಎಂಐ ಕಟ್ತಾ ಇದೀನಿ",
-      "text": "ಇಎಂಐನಾ? ಇನ್ನೊಂದು ಸೇರಿಸ್ಕೋ ಪುಟ್ಟಾ, ಚಿಕ್ಕಪ್ಪನ ಇಎಂಐ!",
-      "en": "An EMI? Add one more, putta, the chikkappa EMI!"
+      "text": "ಇಎಂಐನಾ? ಇನ್ನೊಂದು ಸೇರಿಸ್ಕೋ ಪುಟ್ಟಾ, ಚಿಕ್ಕಪ್ಪನ ಹೆಸರಲ್ಲಿ!",
+      "en": "An EMI? Add one more, putta, in your chikkappa's name!"
      }
     },
     {
@@ -422,7 +422,7 @@
      "en": "I'll tell you in a day or two.",
      "back": {
       "grab": "ಒಂದೆರಡು ದಿನದಲ್ಲಿ",
-      "text": "ಒಂದೆರಡು ದಿನಾನಾ? ಸರಿ. ನನ್ನ ಹಾಸಿಗೆ ಎಲ್ಲಿ ಹಾಸಲಿ?",
+      "text": "ಒಂದೆರಡು ದಿನಾನಾ? ಸರಿ. ನನ್ನ ಹಾಸಿಗೆ ಎಲ್ಲಿ ಹಾಸ್ಕೊಳ್ಳಲಿ?",
       "en": "A day or two? Fine. Where shall I spread my bedding?"
      }
     },
@@ -451,8 +451,8 @@
      "en": "Ayyo, no chikkappa, please sit.",
      "back": {
       "grab": "ಕೂತ್ಕೊಳ್ಳಿ",
-      "text": "ಇಗೋ, ಕೂತೆ! ಈಗ ದುಡ್ಡು ತಗೊಂಡು ಬಾ, ನಿಧಾನವಾಗಿ.",
-      "en": "There, I've sat! Now go and bring the money, no hurry."
+      "text": "ನೋಡು, ಕೂತೇಬಿಟ್ಟೆ! ಈಗ ದುಡ್ಡು ತಗೊಂಡು ಬಾ, ನಿಧಾನವಾಗಿ.",
+      "en": "Look, I've sat right down! Now go and bring the money, no hurry."
      }
     },
     {

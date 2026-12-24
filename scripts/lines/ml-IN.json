@@ -6,19 +6,19 @@
   },
   "lines": {
    "pitch": {
-    "text": "നമസ്കാരം! ചമക് ബാങ്കീന്ന് മെഹുലാണ്. നിങ്ങടെ പാവം എഫ്ഡി അവിടെക്കിടന്ന് ഉറങ്ങുവാ. അഞ്ചു കൊല്ലം കൊണ്ട് പൈസ ഡബിൾ! തുടങ്ങിയാലോ?",
-    "en": "Hello! I'm Mehul from Chamak Bank. Your poor FD is just lying there asleep. Money doubles in five years! Shall we start?"
+    "text": "നമസ്കാരം! ചമക് ബാങ്കീന്ന് മെഹുലാണ്. നിങ്ങടെ പാവം എഫ്ഡി അവിടെക്കിടന്ന് ഉറങ്ങുവാ. ഒരു പ്ലാനുണ്ട്, അഞ്ചു കൊല്ലം കൊണ്ട് പൈസ ഡബിൾ! തുടങ്ങിയാലോ?",
+    "en": "Hello! I'm Mehul from Chamak Bank. Your poor FD is just lying there asleep. I've got a plan, money doubles in five years! Shall we start?"
    },
    "why": {
-    "text": "അതെന്താ വേണ്ടാത്തേ? ഇങ്ങനൊരു ചാൻസ് എപ്പോഴും കിട്ടുവോ! എന്തേലും പ്രശ്നമുണ്ടേൽ പറഞ്ഞോന്നേ.",
-    "en": "But why don't you want it? Does a chance like this come all the time? If there's a problem, just tell me."
+    "text": "അതെന്താ വേണ്ടാത്തേ? ഇങ്ങനൊരു ചാൻസ് എപ്പോഴും കിട്ടുവോ! എന്തേലും പ്രശ്നമുണ്ടേൽ പറഞ്ഞോളൂട്ടോ.",
+    "en": "But why don't you want it? Does a chance like this come all the time? If there's any problem, do tell me."
    },
    "trap": {
     "text": "ശരി, ശരി. എന്നാ ഞാൻ ഫോം അങ്ങ് ഫിൽ ചെയ്യുവാണേ. കുഴപ്പമൊന്നും ഇല്ലല്ലോ?",
     "en": "Fine, fine. Then I'll just go ahead and fill in the form. No problem, right?"
    },
    "signed": {
-    "text": "താങ്ക്യൂ! ദാ ഇവിടെ ഒരു സൈൻ... ഇവിടേം... പിന്നെ ഇവിടേം. ലോക്ക്-ഇൻ വെറും പതിനഞ്ചു കൊല്ലമേ ഉള്ളൂ!",
+    "text": "താങ്ക്യൂ! ദാ ഇവിടെ ഒരു സൈൻ... ഇവിടേം... പിന്നെ ഇവിടേം. ലോക്ക്-ഇൻ ആകെ പതിനഞ്ചു കൊല്ലമേ ഉള്ളൂ!",
     "en": "Thank you! One sign here... here too... and here. The lock-in is only fifteen years!"
    },
    "leave": {
@@ -33,7 +33,7 @@
      "en": "I'll think about it and tell you.",
      "back": {
       "grab": "ആലോചിച്ചിട്ട് പറയാം",
-      "text": "ആലോചിച്ചോ, ഒരു ധൃതിയുമില്ല! അതുവരെ ഞാൻ ഫോം ഫിൽ ചെയ്തോളാം.",
+      "text": "ആലോചിച്ചോളൂ, ഒരു ധൃതിയുമില്ല! അത്രേം നേരം ഞാൻ ഫോം ഫിൽ ചെയ്തോളാം.",
       "en": "Think away, no hurry at all! I'll fill in the form meanwhile."
      }
     },
@@ -62,7 +62,7 @@
      "en": "Money is a bit tight right now.",
      "back": {
       "grab": "പൈസ കുറച്ച് ടൈറ്റാണ്",
-      "text": "ടൈറ്റാണോ? അതുകൊണ്ടാണല്ലോ! മാസം വെറും രണ്ടായിരം, പോണത് അറിയുക പോലുമില്ല.",
+      "text": "ടൈറ്റാണോ? അതുകൊണ്ടുതന്നെയല്ലേ! മാസം വെറും രണ്ടായിരം, പോണത് അറിയുക പോലുമില്ല.",
       "en": "Tight? That's exactly why! Just two thousand a month, you won't even feel it go."
      }
     },
@@ -105,8 +105,8 @@
      }
     },
     {
-     "text": "ഫോം ഫിൽ ചെയ്യരുത്. എനിക്ക് വേണ്ട.",
-     "en": "Don't fill the form. I don't want it.",
+     "text": "ഫോം ഫിൽ ചെയ്യണ്ട. എനിക്ക് വേണ്ട.",
+     "en": "Don't fill in the form. I don't want it.",
      "back": {
       "grab": "",
       "text": "ശരി... പേന തിരിച്ചു പോക്കറ്റിലേക്ക്.",
@@ -123,8 +123,8 @@
   },
   "lines": {
    "pitch": {
-    "text": "ആഹാ! അങ്ങ് വളർന്നുപോയല്ലോ! അങ്കിളിന്റെ കയ്യിൽ ഒരു കിടിലൻ ബിസിനസ്സുണ്ട്. പത്തു പേരെ ചേർത്താ മതി, വീട്ടിലിരുന്ന് ലക്ഷങ്ങൾ! ചേരില്ലേ?",
-    "en": "Aha! How you've grown! Uncle has a cracking business. Just add ten people, then lakhs while sitting at home! You'll join, won't you?"
+    "text": "ആഹാ! വല്യ ആളായിപ്പോയല്ലോ! അങ്കിളിന്റെ കയ്യിൽ ഒരു കിടിലൻ ബിസിനസ്സുണ്ട്. പത്തു പേരെ ചേർത്താ മതി, വീട്ടിലിരുന്ന് ലക്ഷങ്ങൾ! ചേരില്ലേ?",
+    "en": "Aha! Look how grown up you are! Uncle has a cracking business. Just add ten people, then lakhs while sitting at home! You'll join, won't you?"
    },
    "why": {
     "text": "അതെന്താ കുഞ്ഞേ? നിന്റെ പപ്പ എന്തു വിവരമുള്ള മനുഷ്യനാ. നിനക്കെന്താ ഇത്ര ബുദ്ധിമുട്ട്?",
@@ -208,7 +208,7 @@
      "en": "No uncle.",
      "back": {
       "grab": "ഇല്ല അങ്കിൾ",
-      "text": "മിടുക്ക്! അങ്കിളിനോട് പറ്റില്ലെന്ന് പറഞ്ഞില്ല. ഫീസ് വെറും ഇരുപത്തയ്യായിരം!",
+      "text": "മിടുക്ക്! അങ്കിളിനോട് പറ്റില്ലെന്ന് പറഞ്ഞില്ലല്ലോ. ഫീസ് വെറും ഇരുപത്തയ്യായിരം!",
       "en": "Good one! You didn't say no to uncle. The fee is only twenty-five thousand!"
      }
     },
@@ -222,8 +222,8 @@
      }
     },
     {
-     "text": "ഇതിൽ ഞാൻ ചേരില്ല അങ്കിൾ. ചായ എടുക്കാം.",
-     "en": "I won't join this, uncle. Let me get you tea.",
+     "text": "ഇതിൽ ഞാൻ ചേരില്ല അങ്കിൾ. ചായ എടുക്കട്ടെ?",
+     "en": "I won't join this, uncle. Shall I get you some tea?",
      "back": {
       "grab": "",
       "text": "ചായയോ? എന്നാപ്പിന്നെ... ഒരു ചായ കുടിച്ചേക്കാം.",
@@ -244,11 +244,11 @@
     "en": "Congrats! You've won a Goa trip! All you need is one little lifetime membership. You're taking it, right?"
    },
    "why": {
-    "text": "അയ്യോ! ഫ്രീ ഗോവ ആരേലും വേണ്ടെന്നു വെക്കുവോ? എന്തേലും പ്രശ്നമുണ്ടേൽ പറ, ഞാനില്ലേ ഇവിടെ!",
+    "text": "അയ്യോ! ഫ്രീ ഗോവ ആരേലും വേണ്ടെന്നു വെക്കുവോ? എന്തേലും പ്രശ്നമുണ്ടേൽ പറയൂന്നേ, ഞാനില്ലേ ഇവിടെ!",
     "en": "Oh! Does anyone turn down free Goa? If there's any problem, tell me, I'm right here!"
    },
    "trap": {
-    "text": "രണ്ടേ രണ്ടു മിനിറ്റ്, ഞാൻ ഡീറ്റെയിൽസ് ഒന്ന് എഴുതി എടുക്കുവാണേ. വിരോധമൊന്നും ഇല്ലല്ലോ?",
+    "text": "രണ്ടേ രണ്ടു മിനിറ്റ്, ഞാൻ നിങ്ങടെ ഡീറ്റെയിൽസ് ഒന്ന് എഴുതി എടുക്കുവാണേ. വിരോധമൊന്നും ഇല്ലല്ലോ?",
     "en": "Just two tiny minutes, I'm going to note down your details. No objection, right?"
    },
    "signed": {
@@ -276,8 +276,8 @@
      "en": "Okay, let's talk later.",
      "back": {
       "grab": "പിന്നെ സംസാരിക്കാം",
-      "text": "പിന്നെയാണേൽ ഗോവ അടയ്ക്കും! ഞാൻ അകത്ത് വെയിറ്റ് ചെയ്തോളാം.",
-      "en": "Later, Goa will be shut! I'll wait inside."
+      "text": "പിന്നെയാവുമ്പോഴേക്കും ഗോവ അടയ്ക്കും! ഞാൻ അകത്ത് വെയിറ്റ് ചെയ്തോളാം.",
+      "en": "By later, Goa will have shut! I'll wait inside."
      }
     },
     {
@@ -296,7 +296,7 @@
      "en": "It is hard to get leave from office just now.",
      "back": {
       "grab": "ലീവ് കിട്ടാൻ പാടാ",
-      "text": "ലീവാണോ ടെൻഷൻ? ബോസിന്റെ പേരു പറ, പുള്ളിക്കും ഒരു ഗോവ അടിപ്പിക്കാം!",
+      "text": "ലീവാണോ ടെൻഷൻ? ബോസിന്റെ പേര് പറയൂ, പുള്ളിക്കും ഒരു ഗോവ അടിപ്പിക്കാം!",
       "en": "Is leave the worry? Give me your boss's name, we'll have him win Goa too!"
      }
     },
@@ -305,8 +305,8 @@
      "en": "That is a bit expensive.",
      "back": {
       "grab": "കുറച്ച് എക്സ്പെൻസീവ്",
-      "text": "എക്സ്പെൻസീവോ? വെറും പന്ത്രണ്ട് ഈസി ഇഎംഐ! ആ ഈസി എന്ന വാക്ക് വിട്ടേക്ക്.",
-      "en": "Expensive? Just twelve easy EMIs! Only, never mind the word easy."
+      "text": "എക്സ്പെൻസീവോ? വെറും പന്ത്രണ്ട് ഈസി ഇഎംഐ! ആ ഈസിയിൽ കേറി പിടിക്കല്ലേ.",
+      "en": "Expensive? Just twelve easy EMIs! Only, don't go holding me to the easy."
      }
     },
     {
@@ -352,8 +352,8 @@
  },
  "chacha": {
   "name": {
-   "text": "കൊച്ചച്ചൻ",
-   "en": "Kochachan"
+   "text": "ചിറ്റപ്പൻ",
+   "en": "Chittappan"
   },
   "lines": {
    "pitch": {
@@ -380,8 +380,8 @@
   "chips": {
    "pitch": [
     {
-     "text": "നോക്കാം, കൊച്ചച്ചാ.",
-     "en": "Let's see, Kochacha.",
+     "text": "നോക്കാം, ചിറ്റപ്പാ.",
+     "en": "Let's see, Chittappa.",
      "back": {
       "grab": "നോക്കാം",
       "text": "നോക്കാം എന്നുവെച്ചാ തരാം എന്നാ! നിന്റെ പപ്പേം ഇതു തന്നെ പറയുമായിരുന്നു.",
@@ -389,8 +389,8 @@
      }
     },
     {
-     "text": "സാലറി വന്നിട്ടില്ല, കൊച്ചച്ചാ.",
-     "en": "My salary hasn't come, Kochacha.",
+     "text": "സാലറി വന്നിട്ടില്ല, ചിറ്റപ്പാ.",
+     "en": "My salary hasn't come, Chittappa.",
      "back": {
       "grab": "സാലറി വന്നിട്ടില്ല",
       "text": "അതിനെന്താ? സാലറി വരുന്നതു വരെ ഞാൻ ഇവിടെ ഇരുന്നോളാം.",
@@ -398,8 +398,8 @@
      }
     },
     {
-     "text": "ഇല്ല കൊച്ചച്ചാ, ഞാൻ കടം തരില്ല.",
-     "en": "No Kochacha, I won't lend.",
+     "text": "ഇല്ല ചിറ്റപ്പാ, ഞാൻ കടം തരില്ല.",
+     "en": "No Chittappa, I won't lend.",
      "back": {
       "grab": "",
       "text": "എന്റമ്മേ... ബാങ്കുകാരു പോലും ഇത്ര തെളിച്ച് പറ്റില്ലെന്ന് പറയില്ല!",
@@ -409,55 +409,55 @@
    ],
    "why": [
     {
-     "text": "ഇഎംഐ ഓടുന്നുണ്ട്, കൊച്ചച്ചാ.",
-     "en": "I have an EMI running, Kochacha.",
+     "text": "ഇഎംഐ ഓടുന്നുണ്ട്, ചിറ്റപ്പാ.",
+     "en": "I have an EMI running, Chittappa.",
      "back": {
       "grab": "ഇഎംഐ ഓടുന്നുണ്ട്",
-      "text": "ഇഎംഐയോ? ഒരെണ്ണം കൂടെ ചേർത്തോ കുഞ്ഞേ, കൊച്ചച്ചന്റെ വക!",
-      "en": "An EMI? Add one more, child, courtesy of Kochachan!"
+      "text": "ഇഎംഐയോ? ഒരെണ്ണം കൂടെ ചേർത്തോ കുഞ്ഞേ, ചിറ്റപ്പന്റെ വക!",
+      "en": "An EMI? Add one more, child, courtesy of Chittappan!"
      }
     },
     {
-     "text": "ഒന്നുരണ്ടു ദിവസത്തിനുള്ളിൽ പറയാം.",
-     "en": "I'll tell you in a day or two.",
+     "text": "ഒന്നുരണ്ടു ദിവസം കഴിഞ്ഞ് പറയാം.",
+     "en": "I'll tell you after a day or two.",
      "back": {
-      "grab": "ഒന്നുരണ്ടു ദിവസത്തിനുള്ളിൽ",
+      "grab": "ഒന്നുരണ്ടു ദിവസം",
       "text": "ഒന്നുരണ്ടു ദിവസമോ? ശരി. എന്റെ പായ എവിടെ വിരിക്കണം?",
       "en": "A day or two? Fine. Where do I spread my mat?"
      }
     },
     {
-     "text": "ഒന്നും പറ്റിയില്ല കൊച്ചച്ചാ. കടം തരില്ല, അത്രേയുള്ളൂ.",
-     "en": "Nothing's happened, Kochacha. I won't lend, that's all.",
+     "text": "ഒന്നും പറ്റിയിട്ടില്ല ചിറ്റപ്പാ. കടം തരില്ല, അത്രേയുള്ളൂ.",
+     "en": "Nothing's happened, Chittappa. I won't lend, that's all.",
      "back": {
       "grab": "",
-      "text": "ഒന്നും പറ്റിയില്ലേ? അപ്പൊ... ഇനി ഞാൻ എന്തു പറയാനാ?",
+      "text": "ഒന്നും പറ്റിയിട്ടില്ലേ? അപ്പൊ... ഇനി ഞാൻ എന്തു പറയാനാ?",
       "en": "Nothing happened? Then... what am I supposed to say now?"
      }
     }
    ],
    "trap": [
     {
-     "text": "ഇല്ല കൊച്ചച്ചാ.",
-     "en": "No Kochacha.",
+     "text": "ഇല്ല ചിറ്റപ്പാ.",
+     "en": "No Chittappa.",
      "back": {
-      "grab": "ഇല്ല കൊച്ചച്ചാ",
+      "grab": "ഇല്ല ചിറ്റപ്പാ",
       "text": "നന്നായി വരും! ബുദ്ധിമുട്ട് ഇല്ലല്ലോ, അപ്പൊ വൈകിട്ട് കാണാം!",
       "en": "Bless you! It's no trouble, so see you this evening!"
      }
     },
     {
-     "text": "അയ്യോ ഇല്ല കൊച്ചച്ചാ, ഇരിക്കന്നേ.",
-     "en": "Oh no Kochacha, do sit down.",
+     "text": "അയ്യോ ഇല്ല ചിറ്റപ്പാ, ഇരിക്കൂന്നേ.",
+     "en": "Oh no Chittappa, do sit down.",
      "back": {
-      "grab": "ഇരിക്കന്നേ",
+      "grab": "ഇരിക്കൂന്നേ",
       "text": "ദാ, ഇരുന്നു! ഇനി പോയി പൈസ എടുത്തോണ്ട് വാ, പതുക്കെ മതി.",
       "en": "There, I'm sitting! Now go and bring the money, take your time."
      }
     },
     {
-     "text": "പൈസ തരില്ല കൊച്ചച്ചാ. ഊണ് കഴിച്ചിട്ടു പോകാം.",
-     "en": "I won't give money, Kochacha. Have lunch before you go.",
+     "text": "പൈസ തരില്ല ചിറ്റപ്പാ. ഊണ് കഴിച്ചിട്ടു പോകാം.",
+     "en": "I won't give money, Chittappa. Have lunch before you go.",
      "back": {
       "grab": "",
       "text": "ഊണോ? ... കരിമീൻ പൊള്ളിച്ചത് ഉണ്ടോ?",
