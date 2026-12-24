@@ -131,8 +131,8 @@
     "en": "Why not, beta? Your Papa is such a sensible man. Where is the difficulty?"
    },
    "trap": {
-    "text": "Achha, tell me just one thing. You don't have anything against your own uncle, no?",
-    "en": "Achha, tell me just one thing. You don't have anything against your own uncle, no?"
+    "text": "Achha, just one thing. Your own uncle is putting your name down. You don't have any problem, right?",
+    "en": "Achha, just one thing. Your own uncle is putting your name down. You don't have any problem, right?"
    },
    "signed": {
     "text": "That's my good beta! Now you also go and find ten uncles!",
@@ -208,8 +208,8 @@
      "en": "No uncle.",
      "back": {
       "grab": "No uncle",
-      "text": "Shabash! Nothing against uncle, so you're joining! Fee is only twenty-five thousand!",
-      "en": "Shabash! Nothing against uncle, so you're joining! Fee is only twenty-five thousand!"
+      "text": "Shabash! No problem, so your name is in! Fee is only twenty-five thousand!",
+      "en": "Shabash! No problem, so your name is in! Fee is only twenty-five thousand!"
      }
     },
     {

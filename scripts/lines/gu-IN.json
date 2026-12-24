@@ -10,16 +10,16 @@
     "en": "Hello ji! Mehul from Chamak Bank. Your poor FD is just lying there sleeping. I have a plan, money doubles in five years! Shall we start it?"
    },
    "why": {
-    "text": "પણ કેમ નહીં? આવો ચાન્સ કંઈ વારે વારે થોડો આવે! કંઈ વાંધો હોય તો કહો ને.",
-    "en": "But why not? A chance like this hardly comes again and again! If something's bothering you, do tell me."
+    "text": "પણ કેમ નહીં? આવો ચાન્સ વારે ઘડીએ થોડો મળે છે! કંઈ વાંધો હોય તો કહો ને.",
+    "en": "But why not? You don't get a chance like this every other day! If something's bothering you, do tell me."
    },
    "trap": {
     "text": "સારું, સારું. તો હું ખાલી ફોર્મ ભરી દઉં છું. તમને કંઈ વાંધો તો નથી ને?",
     "en": "Okay, okay. Then I'll just fill in the form. You don't have any problem, do you?"
    },
    "signed": {
-    "text": "થેંક યુ! બસ અહીં સાઇન… અહીં પણ… અને અહીં પણ. લોક-ઇન ખાલી પંદર વર્ષનો જ છે!",
-    "en": "Thank you! Just sign here… here too… and here too. The lock-in is only fifteen years!"
+    "text": "થેંક યુ! બસ અહીં સાઇન… અહીં પણ… અને અહીં પણ. લોક-ઇન પિરિયડ ખાલી પંદર વર્ષનો જ છે!",
+    "en": "Thank you! Just sign here… here too… and here too. The lock-in period is only fifteen years!"
    },
    "leave": {
     "text": "સારું ત્યારે… સામેવાળા ફ્લેટમાં ટ્રાય કરું.",
@@ -47,11 +47,11 @@
      }
     },
     {
-     "text": "ના જી, મારે નથી જોઈતું.",
-     "en": "No ji, I don't want it.",
+     "text": "ના ભાઈ, મારે નથી જોઈતું.",
+     "en": "No bhai, I don't want it.",
      "back": {
       "grab": "",
-      "text": "અરે… દરવાજો તો ખોલો જી, તડકામાં ઊભો છું!",
+      "text": "અરે… દરવાજો તો ખોલો, તડકામાં ઊભો છું!",
       "en": "Arre… at least open the door, I'm standing in the sun!"
      }
     }
@@ -146,12 +146,12 @@
   "chips": {
    "pitch": [
     {
-     "text": "વાહ અંકલ, જોઈએ.",
-     "en": "Wow uncle, let's see.",
+     "text": "વાહ અંકલ, જોઈશું.",
+     "en": "Wow uncle, we'll see.",
      "back": {
-      "grab": "જોઈએ",
-      "text": "જોઈએ નહીં બેટા, જોઈ લીધું! આ લે, મેમ્બર નંબર અગિયાર.",
-      "en": "Not let's see, beta, it's seen! Here, member number eleven."
+      "grab": "જોઈશું",
+      "text": "જોઈશું નહીં બેટા, જોઈ લીધું! આ લે, મેમ્બર નંબર અગિયાર.",
+      "en": "Not 'we'll see', beta, it's seen! Here, member number eleven."
      }
     },
     {
@@ -168,7 +168,7 @@
      "en": "No uncle, I don't want to do it.",
      "back": {
       "grab": "",
-      "text": "અરે! નાનું હતું ત્યારે તો દરેક વાતમાં હા પાડતું'તું!",
+      "text": "અરે! નાનું હતું ત્યારે તો દરેક વાતમાં હા પાડતું હતું!",
       "en": "Arre! When you were little you said yes to everything!"
      }
     }
@@ -197,8 +197,8 @@
      "en": "No difficulty, uncle. I just won't do it.",
      "back": {
       "grab": "",
-      "text": "કંઈ તકલીફ નથી… તો પછી મને કેમ તકલીફ પડે છે?",
-      "en": "No difficulty… then why am I the one having difficulty?"
+      "text": "તકલીફ નથી? તો પછી… આ મને કેમ થવા લાગી?",
+      "en": "No difficulty? Then… why have I started having one?"
      }
     }
    ],
@@ -244,8 +244,8 @@
     "en": "Congrats! You've won a trip to Goa! You just have to take one tiny lifetime membership. Shall we take it?"
    },
    "why": {
-    "text": "હાય હાય! ફ્રી ગોવાની કોણ ના પાડે? કંઈ પ્રોબ્લેમ હોય તો કહો ને, હું છું ને!",
-    "en": "Oh my! Who says no to free Goa? If there's any problem, tell me, I'm here!"
+    "text": "ઓહો! ફ્રી ગોવાને કોણ ના પાડે? કંઈ પ્રોબ્લેમ હોય તો કહો ને, હું છું ને!",
+    "en": "Ooh! Who says no to free Goa? If there's any problem, tell me, I'm here!"
    },
    "trap": {
     "text": "બસ બે મિનિટ વધારે લઈશ, તમારી ડિટેલ્સ લખી લઉં. તમને કંઈ વાંધો તો નથી ને?",
@@ -361,7 +361,7 @@
     "en": "Beta… I need fifty thousand. I'll give it back next month, for sure. You'll give it, won't you?"
    },
    "why": {
-    "text": "આટલી અમથી વાત? નાનપણમાં તને ખભે બેસાડીને ફેરવતો'તો! થયું છે શું, કહે તો?",
+    "text": "આટલી અમથી વાત? નાનપણમાં તને ખભે બેસાડીને ફેરવતો હતો! થયું છે શું, કહે તો?",
     "en": "Such a tiny thing? I used to carry you around on my shoulders when you were small! What's happened, tell me?"
    },
    "trap": {
@@ -380,12 +380,12 @@
   "chips": {
    "pitch": [
     {
-     "text": "જોઈએ, કાકા.",
-     "en": "Let's see, kaka.",
+     "text": "જોઈશું, કાકા.",
+     "en": "We'll see, kaka.",
      "back": {
-      "grab": "જોઈએ",
-      "text": "જોઈએ, એટલે હા! તારા પપ્પા પણ આવું જ બોલતા.",
-      "en": "Let's see means yes! Your pappa used to say just the same."
+      "grab": "જોઈશું",
+      "text": "જોઈશું, એટલે હા! તારા પપ્પા પણ આવું જ બોલતા.",
+      "en": "'We'll see' means yes! Your pappa used to say just the same."
      }
     },
     {
@@ -460,8 +460,8 @@
      "en": "We won't give money, kaka. Eat before you go.",
      "back": {
       "grab": "",
-      "text": "જમીને? …ઊંધિયું છે?",
-      "en": "Eat? …is there undhiyu?"
+      "text": "જમવાનું? …ઊંધિયું છે?",
+      "en": "Food? …is there undhiyu?"
      }
     }
    ]
