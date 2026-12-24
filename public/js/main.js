@@ -28,6 +28,18 @@ const state = {
   last: null,
 };
 
+// What this browser remembers: the best result against each seller, and the soft thing you said last time.
+const memory = {
+  read() { try { return JSON.parse(localStorage.getItem("door") ?? "{}"); } catch { return {}; } },
+  write(id, entry) {
+    try {
+      const all = memory.read();
+      all[id] = { ...all[id], ...entry };
+      localStorage.setItem("door", JSON.stringify(all));
+    } catch {}
+  },
+};
+
 // ---- the room -----------------------------------------------------------------------------------------
 
 let room;
@@ -84,6 +96,11 @@ try {
   const saved = localStorage.getItem("lang");
   if (LANGS[saved]) state.lang = saved;
 } catch {}
+// a challenge link can name the seller and the language: /?who=uncle&lang=ta-IN
+const asked = new URLSearchParams(location.search);
+if (LANGS[asked.get("lang")]) state.lang = asked.get("lang");
+const named = SELLERS.findIndex((s) => s.id === asked.get("who"));
+if (named >= 0) { state.next = named; greet(); }
 $("lang").value = state.lang;
 $("lang").onchange = async () => {
   state.lang = $("lang").value;
@@ -186,10 +203,32 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   room.person.mood("smile");
   room.peephole(true);
   ROUNDS.forEach((r) => preload(sound(person.lines[r.id])));
+  const back = remembers(person);
   fx.bell();
   await wait(1150);
   if (run !== state.run) return;
+  const line = await Promise.race([back, wait(1800)]);
+  if (run !== state.run) return;
+  if (line?.text) {
+    room.person.mood("greedy");
+    room.person.pose({ reach: 0.7, nod: 0.6 });
+    caption(line, "back again");
+    await say(line);
+    if (run !== state.run) return;
+    await wait(200);
+  }
   ask(from, run);
+}
+
+/** "So… have you finished thinking?" A seller you were soft with opens with your own words. */
+async function remembers(person) {
+  const m = memory.read()[person.id];
+  if (!m?.said || m.lang !== state.lang || person.id === "yours") return null;
+  try {
+    const r = await post("comeback", { seller: person.id, lang: state.lang, sellerSaid: m.asked, said: m.said, kind: "returning" });
+    await preload(sound(r));
+    return r;
+  } catch { return null; }
 }
 
 const sound = (line) => (line.audio ? line.audio : line.sound ? "/api/say/" + line.sound : null);
@@ -635,6 +674,9 @@ async function finish(run) {
 
 function showCard(sum) {
   const { who, game } = state;
+  const soft = game.turns.filter((t) => t.door === "inside" && t.round !== "trap").at(-1);
+  const best = Math.max(sum.kept, memory.read()[who.id]?.best ?? 0);
+  if (who.id !== "yours") memory.write(who.id, { best, said: soft?.customerSaid ?? null, asked: soft?.sellerSaid ?? null, lang: state.lang });
   const [big, small] = ENDING[sum.title];
   const card = $("card");
   card.className = "card " + (sum.kept === START_MONEY ? "won" : sum.trapped || sum.kept < START_MONEY / 2 ? "lost" : "part");
@@ -669,6 +711,7 @@ function showCard(sum) {
     el("div", { className: "tale" },
       turns,
       sum.worst ? cutter(game.turns.filter((t) => t.lost && phrases(t.customerSaid).length > 1).sort((a, b) => b.lost - a.lost)[0] ?? sum.worst, sum.worst) : null,
+      street(),
       el("div", { className: "cut" },
         el("h3", { textContent: "Is somebody real coming this week?" }),
         el("p", {}, "Describe them, and practise on them first. ", (() => { const b = el("button", { type: "button", className: "link", textContent: "Invite them" }); b.onclick = invite; return b; })()),
@@ -678,6 +721,23 @@ function showCard(sum) {
   );
   screen("card");
   card.scrollTop = 0;
+  card.querySelector(".tale").scrollTop = 0;
+}
+
+/** Everybody on the landing, and the most you have kept against each. */
+function street() {
+  const m = memory.read();
+  const kept = SELLERS.reduce((a, s) => a + (m[s.id]?.best ?? 0), 0);
+  const met = SELLERS.filter((s) => m[s.id]?.best !== undefined).length;
+  return el("div", { className: "street" },
+    el("p", { textContent: met === SELLERS.length ? `Best so far: ${rupees(kept)} of ${rupees(START_MONEY * SELLERS.length)} kept` : "Who should ring next?" }),
+    el("div", {}, ...SELLERS.map((s, i) => {
+      const b = el("button", { type: "button" }, el("b", { textContent: s.name.en }), el("span", { textContent: m[s.id]?.best !== undefined ? rupees(m[s.id].best) : "not met" }));
+      if (m[s.id]?.best === START_MONEY) b.className = "all";
+      b.onclick = () => ring(i);
+      return b;
+    })),
+  );
 }
 
 /** Cross out your own words and watch the door. Nothing here is scripted: every tap asks Prism again. */
@@ -776,7 +836,7 @@ async function share(sum) {
   const text = sum.kept === START_MONEY
     ? `${state.who.name.en} rang my bell and left with nothing. I kept all ${rupees(START_MONEY)}. Can you say no?`
     : `“${sum.worst.customerSaid}” cost me ${rupees(sum.worst.lost)}. I kept ${rupees(sum.kept)} of ${rupees(START_MONEY)}. Can you say no?`;
-  const url = location.origin + "/";
+  const url = `${location.origin}/${state.who.id === "yours" ? "" : `?who=${state.who.id}&lang=${state.lang}`}`;
   try {
     const file = new File([await picture(sum)], "soch-ke-batata-hoon.jpg", { type: "image/jpeg" });
     if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: `${text} ${url}` });

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { INSIDE, KINDS, LATCH, QUESTIONS, ROUNDS, START_MONEY, doorState, moneyLost, newGame, phrases, play, promptState, summary, verdict } from "../public/shared/door.js";
 import { LANGS, SELLERS, pitchOf } from "../public/shared/sellers.js";
-import { REFLEX_NO, checkInvented, comebackMessages, honestGrab, speakable, usableTraps } from "../src/voice.js";
+import { REFLEX_NO, checkInvented, comebackMessages, honestGrab, isEnglish, speakable, usableTraps } from "../src/voice.js";
 
 const answers = (p, polite = 1.5) => ({ kind: { probabilities: { firm: 0, rude: 0, later: 0, excuse: 0, curious: 0, yes: 0, ...p } }, polite: { score: polite } });
 const say = (game, p, said = "x") => play(game, { sellerSaid: "?", customerSaid: said, verdict: verdict(answers(p)) });
@@ -114,6 +114,13 @@ test("the seller cannot be credited with words you never said", () => {
 
 test("nothing unspeakable is read aloud", () => {
   assert.equal(speakable("*अरे!* (laughs) sir 😀 [pause] सुनिए"), "अरे! sir सुनिए");
+});
+
+test("a subtitle spelt in Latin letters is not mistaken for English", () => {
+  assert.equal(isEnglish("Time hi nahin milta? Ab time nikaal lo beta, ghar baithe lakhs!"), false);
+  assert.equal(isEnglish("No time? Then make some now, beta, and earn lakhs from home!"), true);
+  assert.equal(isEnglish("अभी नहीं"), false);
+  assert.equal(isEnglish(""), false);
 });
 
 test("your reply is data in the prompt, never an instruction", () => {

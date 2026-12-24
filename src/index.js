@@ -1,7 +1,7 @@
 import { Sarvam, SarvamError } from "./sarvam.js";
 import { KINDS, QUESTIONS, ROUNDS, promptState, verdict } from "../public/shared/door.js";
 import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
-import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, checkInvented, comebackMessages, honestGrab, inventMessages, speakable, usableTraps } from "./voice.js";
+import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, checkInvented, comebackMessages, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
 import { issue, open } from "./ticket.js";
 import { loudness, seconds } from "./wav.js";
 
@@ -230,7 +230,7 @@ function base64(bytes) {
 async function comeback(request, env, ctx) {
   const body = await readJson(request);
   const lang = LANGS[body.lang] ? body.lang : "hi-IN";
-  const kind = KINDS.includes(body.kind) ? body.kind : "later";
+  const kind = KINDS.includes(body.kind) || body.kind === "returning" ? body.kind : "later";
   const said = clean(body.said, MAX_SAID);
   const sellerSaid = clean(body.sellerSaid, 400);
   const known = seller(body.seller);
@@ -245,7 +245,8 @@ async function comeback(request, env, ctx) {
         const text = speakable(r.say ?? "");
         if (!text || !LANGS[lang].script.test(text)) continue;
         const sound = await issue(env, { t: text, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: known ? pitchOf(lang, known.id) : 0 });
-        return json({ grab: honestGrab(r.grab, said), text, en: clean(r.say_en, 300), sound });
+        const en = lang === "en-IN" ? text : isEnglish(r.say_en) ? clean(r.say_en, 300) : await inEnglish(sarvam, text, lang);
+        return json({ grab: honestGrab(r.grab, said), text, en, sound });
       } catch (err) {
         console.warn(JSON.stringify({ at: "comeback", attempt: i, message: String(err?.message).slice(0, 200) }));
       }
@@ -253,6 +254,15 @@ async function comeback(request, env, ctx) {
     return json({ grab: "", text: "", en: "", sound: null }); // the game goes straight to his next question
   } finally {
     settle();
+  }
+}
+
+async function inEnglish(sarvam, text, lang) {
+  try {
+    const en = await sarvam.chat([{ role: "system", content: `Translate this line of ${LANGS[lang].name} comedy dialogue into natural spoken English. Reply with the English only.` }, { role: "user", content: text }], { temperature: 0.2, maxTokens: 120, timeoutMs: 4000 });
+    return isEnglish(en) ? clean(en, 300) : "";
+  } catch {
+    return "";
   }
 }
 
