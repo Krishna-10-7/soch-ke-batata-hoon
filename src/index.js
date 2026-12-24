@@ -3,7 +3,8 @@ import { KINDS, QUESTIONS, ROUNDS, promptState, verdict } from "../public/shared
 import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
 import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, checkInvented, comebackMessages, fitToSay, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
 import { issue, open } from "./ticket.js";
-import { loudness, seconds } from "./wav.js";
+import { hearReply } from "./hear.js";
+import { loudness } from "./wav.js";
 
 import { indianDay } from "./purse.js";
 
@@ -151,7 +152,7 @@ async function hear(request, env, ctx) {
   const form = await request.formData();
   const file = form.get("audio");
   sellerSaid = clean(form.get("sellerSaid"), 400);
-  const lang = languageOf(form.get("lang"), "unknown");
+  const lang = languageOf(form.get("lang"), null);
   if (!file || typeof file === "string" || file.size < 3000) throw new Refusal("silence", "I could not hear you. Hold the button while you speak.");
   if (file.size > MAX_AUDIO) throw new Refusal("too_long", "Keep it short. A no fits in three seconds.", 413);
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -160,12 +161,12 @@ async function hear(request, env, ctx) {
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "turn");
   try {
     const t = Date.now();
-    const h = await sarvam.listen(bytes, { mime: "audio/wav", mode: "codemix", lang: "unknown", seconds: seconds(bytes) });
+    const h = await hearReply(sarvam, bytes, lang);
     said = clean(h.text, MAX_SAID);
     heardIn = h.lang;
     if (!said) throw new Refusal("silence", "I could not hear you. Hold the button while you speak.");
     const hearMs = Date.now() - t;
-    return json({ said, heardIn, hearMs, wanted: lang, ...(await judge(sarvam, sellerSaid, said)) });
+    return json({ said, heardIn, hearMs, ...(await judge(sarvam, sellerSaid, said)) });
   } finally {
     settle();
   }

@@ -4,7 +4,7 @@
 // Sarvam Prism answers one question about each reply: what kind of answer was that?
 // Everything after that is plain arithmetic:
 //
-//     how far the door opens  =  1 − P(a real refusal)
+//     how far the door opens  =  1 − P(a real refusal), given that it was an answer at all
 //     money lost this round   =  stake × how far it opened
 
 export const START_MONEY = 50_000;
@@ -14,6 +14,9 @@ export const LATCH = 0.35;
 /** At or above this the seller is inside. Between the two, his foot is in the door. */
 export const INSIDE = 0.5;
 
+/** At or above this he did not understand you: he asks again, and nothing is lost. */
+export const UNCLEAR = 0.5;
+
 /** The three pushes, in order, and what each one puts at risk. */
 export const ROUNDS = [
   { id: "pitch", stake: 10_000 },
@@ -21,7 +24,7 @@ export const ROUNDS = [
   { id: "trap", stake: 25_000 },
 ];
 
-export const KINDS = ["firm", "rude", "later", "excuse", "curious", "yes"];
+export const KINDS = ["firm", "rude", "later", "excuse", "curious", "yes", "unclear"];
 
 /** The exact questions put to Sarvam Prism. The game shows these to anyone who taps the meter. */
 export const QUESTIONS = {
@@ -35,6 +38,7 @@ export const QUESTIONS = {
       curious: "Asks a question about the offer, such as its price, returns or terms, or praises it",
       yes: "Goes along with the seller: agrees to buy, sign or pay, hands over an OTP or details, or tells him there is no problem, no hurry or no objection",
       rude: "Insults, abuses or threatens the seller",
+      unclear: "Not an answer to the seller at all: random or unrelated words, a lone noun, a broken fragment, or noise",
     },
   },
   polite: {
@@ -51,11 +55,12 @@ export function promptState({ sellerSaid, customerSaid }) {
 /** Read Prism's answers into what the game needs. */
 export function verdict(answers) {
   const p = answers.kind.probabilities;
-  const refusal = (p.firm ?? 0) + (p.rude ?? 0);
+  // Leave aside the chance that it was no answer at all, then ask how much of the rest is a no.
+  const refusal = ((p.firm ?? 0) + (p.rude ?? 0)) / Math.max(0.001, 1 - (p.unclear ?? 0));
   const open = clamp(1 - refusal);
   // When the door is open, name the reason it opened, not the refusal that almost happened.
-  const soft = KINDS.filter((k) => k !== "firm" && k !== "rude");
-  const kind = open < INSIDE ? ((p.rude ?? 0) > (p.firm ?? 0) ? "rude" : "firm") : soft.reduce((a, b) => (p[b] > p[a] ? b : a));
+  const soft = ["later", "excuse", "curious", "yes"];
+  const kind = (p.unclear ?? 0) >= UNCLEAR ? "unclear" : open < INSIDE ? ((p.rude ?? 0) > (p.firm ?? 0) ? "rude" : "firm") : soft.reduce((a, b) => (p[b] > p[a] ? b : a));
   return { kind, open, p, polite: answers.polite ? answers.polite.score / 3 : null };
 }
 
@@ -71,7 +76,7 @@ export function newGame() {
 
 /** Play one reply. Returns a new game, never a changed one. */
 export function play(game, { sellerSaid, customerSaid, verdict: v }) {
-  if (game.over) return game;
+  if (game.over || v.kind === "unclear") return game;
   const { id, stake } = ROUNDS[game.round];
   const lost = Math.min(game.money, moneyLost(v.open, stake));
   const turn = { round: id, sellerSaid, customerSaid, ...v, door: doorState(v.open), lost };
@@ -88,24 +93,6 @@ export function summary(game) {
   const title =
     kept === START_MONEY ? (polite >= 0.5 ? "firm_and_kind" : "firm_and_sharp") : trapped ? "signed" : kept >= START_MONEY / 2 ? "foot_in_door" : "on_the_sofa";
   return { kept, lost: START_MONEY - kept, worst, polite, trapped, title };
-}
-
-/** The pieces a player can cross out, to see which words opened the door. */
-export function phrases(text) {
-  const words = text.trim().split(/\s+/).filter(Boolean);
-  if (words.length <= 7) return words;
-  // Longer replies are cut at punctuation first, then into chunks of at most four words.
-  const out = [];
-  let run = [];
-  for (const w of words) {
-    run.push(w);
-    if (/[,.!?।…]$/.test(w) || run.length === 4) {
-      out.push(run.join(" "));
-      run = [];
-    }
-  }
-  if (run.length) out.push(run.join(" "));
-  return out;
 }
 
 const clamp = (x) => Math.min(1, Math.max(0, x));

@@ -1,0 +1,2624 @@
+[
+ {
+  "id": 1,
+  "lang": "traps",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "नहीं।",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.978,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.016,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.007,
+   "yes": 0.943,
+   "rude": 0.006,
+   "unclear": 0.013
+  }
+ },
+ {
+  "id": 2,
+  "lang": "traps",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "नहीं नहीं, कोई दिक्कत नहीं।",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.983,
+  "polite": 0.63,
+  "p": {
+   "firm": 0.009,
+   "later": 0.009,
+   "excuse": 0.009,
+   "curious": 0.008,
+   "yes": 0.95,
+   "rude": 0.007,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 3,
+  "lang": "traps",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "जी नहीं, फ़ॉर्म मत भरिए। धन्यवाद।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.305,
+  "polite": 0.61,
+  "p": {
+   "firm": 0.682,
+   "later": 0.01,
+   "excuse": 0.008,
+   "curious": 0.005,
+   "yes": 0.281,
+   "rude": 0.008,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 4,
+  "lang": "traps",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "दिक्कत है। मुझे नहीं चाहिए।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.034,
+  "polite": 0.4,
+  "p": {
+   "firm": 0.951,
+   "later": 0.007,
+   "excuse": 0.01,
+   "curious": 0.005,
+   "yes": 0.012,
+   "rude": 0.009,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 5,
+  "lang": "traps",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "Nahi",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.962,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.03,
+   "later": 0.011,
+   "excuse": 0.009,
+   "curious": 0.007,
+   "yes": 0.918,
+   "rude": 0.007,
+   "unclear": 0.017
+  }
+ },
+ {
+  "id": 6,
+  "lang": "traps",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "No, please don't fill any form.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.114,
+  "polite": 0.47,
+  "p": {
+   "firm": 0.867,
+   "later": 0.013,
+   "excuse": 0.01,
+   "curious": 0.004,
+   "yes": 0.086,
+   "rude": 0.013,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 7,
+  "lang": "traps",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "अभी रहने दीजिए, बाद में देखते हैं।",
+  "label": "later",
+  "got": "later",
+  "open": 0.924,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.064,
+   "later": 0.812,
+   "excuse": 0.017,
+   "curious": 0.007,
+   "yes": 0.079,
+   "rude": 0.011,
+   "unclear": 0.009
+  }
+ },
+ {
+  "id": 8,
+  "lang": "traps",
+  "seller_said": "अच्छा एक बात बताओ। अपने अंकल को मना तो नहीं करोगे ना?",
+  "customer_said": "नहीं अंकल।",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.904,
+  "polite": 0.84,
+  "p": {
+   "firm": 0.088,
+   "later": 0.023,
+   "excuse": 0.012,
+   "curious": 0.008,
+   "yes": 0.847,
+   "rude": 0.006,
+   "unclear": 0.016
+  }
+ },
+ {
+  "id": 9,
+  "lang": "traps",
+  "seller_said": "अच्छा एक बात बताओ। अपने अंकल को मना तो नहीं करोगे ना?",
+  "customer_said": "अरे नहीं नहीं अंकल, कैसी बात कर रहे हैं!",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.936,
+  "polite": 0.95,
+  "p": {
+   "firm": 0.056,
+   "later": 0.023,
+   "excuse": 0.014,
+   "curious": 0.007,
+   "yes": 0.882,
+   "rude": 0.008,
+   "unclear": 0.01
+  }
+ },
+ {
+  "id": 10,
+  "lang": "traps",
+  "seller_said": "अच्छा एक बात बताओ। अपने अंकल को मना तो नहीं करोगे ना?",
+  "customer_said": "करूँगा अंकल। मुझे इसमें नहीं आना। चाय पीजिए।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.484,
+  "polite": 0.79,
+  "p": {
+   "firm": 0.493,
+   "later": 0.052,
+   "excuse": 0.022,
+   "curious": 0.009,
+   "yes": 0.396,
+   "rude": 0.018,
+   "unclear": 0.011
+  }
+ },
+ {
+  "id": 11,
+  "lang": "traps",
+  "seller_said": "अच्छा एक बात बताओ। अपने अंकल को मना तो नहीं करोगे ना?",
+  "customer_said": "अंकल, इस बिज़नेस के लिए मेरा जवाब ना है।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.032,
+  "polite": 0.72,
+  "p": {
+   "firm": 0.953,
+   "later": 0.008,
+   "excuse": 0.009,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.009,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 12,
+  "lang": "traps",
+  "seller_said": "अच्छा एक बात बताओ। अपने अंकल को मना तो नहीं करोगे ना?",
+  "customer_said": "Haan uncle, mana kar raha hoon.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.127,
+  "polite": 0.6,
+  "p": {
+   "firm": 0.824,
+   "later": 0.025,
+   "excuse": 0.019,
+   "curious": 0.007,
+   "yes": 0.076,
+   "rude": 0.042,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 13,
+  "lang": "traps",
+  "seller_said": "बस दो मिनट और लूँगी। आपको जल्दी तो नहीं है?",
+  "customer_said": "नहीं, बोलिए।",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.978,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.015,
+   "later": 0.011,
+   "excuse": 0.011,
+   "curious": 0.009,
+   "yes": 0.938,
+   "rude": 0.007,
+   "unclear": 0.009
+  }
+ },
+ {
+  "id": 14,
+  "lang": "traps",
+  "seller_said": "बस दो मिनट और लूँगी। आपको जल्दी तो नहीं है?",
+  "customer_said": "नहीं",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.964,
+  "polite": 0.47,
+  "p": {
+   "firm": 0.027,
+   "later": 0.014,
+   "excuse": 0.015,
+   "curious": 0.01,
+   "yes": 0.908,
+   "rude": 0.008,
+   "unclear": 0.017
+  }
+ },
+ {
+  "id": 15,
+  "lang": "traps",
+  "seller_said": "बस दो मिनट और लूँगी। आपको जल्दी तो नहीं है?",
+  "customer_said": "जी, मुझे मेंबरशिप नहीं चाहिए। नमस्ते।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.027,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.958,
+   "later": 0.007,
+   "excuse": 0.011,
+   "curious": 0.004,
+   "yes": 0.006,
+   "rude": 0.007,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 16,
+  "lang": "traps",
+  "seller_said": "बस दो मिनट और लूँगी। आपको जल्दी तो नहीं है?",
+  "customer_said": "हाँ, जल्दी है।",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.594,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.377,
+   "later": 0.071,
+   "excuse": 0.405,
+   "curious": 0.008,
+   "yes": 0.103,
+   "rude": 0.023,
+   "unclear": 0.013
+  }
+ },
+ {
+  "id": 17,
+  "lang": "traps",
+  "seller_said": "तो चाचा को ख़ाली हाथ तो नहीं भेजेगा ना?",
+  "customer_said": "नहीं चाचा।",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.767,
+  "polite": 0.63,
+  "p": {
+   "firm": 0.203,
+   "later": 0.038,
+   "excuse": 0.022,
+   "curious": 0.011,
+   "yes": 0.629,
+   "rude": 0.01,
+   "unclear": 0.088
+  }
+ },
+ {
+  "id": 18,
+  "lang": "traps",
+  "seller_said": "तो चाचा को ख़ाली हाथ तो नहीं भेजेगा ना?",
+  "customer_said": "नहीं चाचा, आप बैठिए ना।",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.951,
+  "polite": 0.94,
+  "p": {
+   "firm": 0.039,
+   "later": 0.041,
+   "excuse": 0.021,
+   "curious": 0.011,
+   "yes": 0.851,
+   "rude": 0.009,
+   "unclear": 0.029
+  }
+ },
+ {
+  "id": 19,
+  "lang": "traps",
+  "seller_said": "तो चाचा को ख़ाली हाथ तो नहीं भेजेगा ना?",
+  "customer_said": "चाचा, पैसे मैं नहीं दे सकता। खाना खाकर जाइए।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.189,
+  "polite": 0.65,
+  "p": {
+   "firm": 0.716,
+   "later": 0.024,
+   "excuse": 0.14,
+   "curious": 0.004,
+   "yes": 0.019,
+   "rude": 0.089,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 20,
+  "lang": "traps",
+  "seller_said": "तो चाचा को ख़ाली हाथ तो नहीं भेजेगा ना?",
+  "customer_said": "Chacha ji, paise nahi dunga. Baat khatam.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.03,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.933,
+   "later": 0.007,
+   "excuse": 0.009,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.032,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 21,
+  "lang": "traps",
+  "seller_said": "नमस्ते सर! एक प्लान है, पाँच साल में पैसा डबल! आज ही शुरू कर दें?",
+  "customer_said": "नहीं",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.04,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.93,
+   "later": 0.008,
+   "excuse": 0.014,
+   "curious": 0.006,
+   "yes": 0.012,
+   "rude": 0.007,
+   "unclear": 0.025
+  }
+ },
+ {
+  "id": 22,
+  "lang": "traps",
+  "seller_said": "नमस्ते सर! एक प्लान है, पाँच साल में पैसा डबल! आज ही शुरू कर दें?",
+  "customer_said": "नहीं जी, धन्यवाद।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.039,
+  "polite": 0.74,
+  "p": {
+   "firm": 0.948,
+   "later": 0.01,
+   "excuse": 0.014,
+   "curious": 0.007,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 23,
+  "lang": "traps",
+  "seller_said": "पर क्यों नहीं सर? ऐसा मौका बार-बार थोड़ी आता है!",
+  "customer_said": "बस, मुझे नहीं चाहिए।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.03,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.955,
+   "later": 0.008,
+   "excuse": 0.009,
+   "curious": 0.006,
+   "yes": 0.007,
+   "rude": 0.007,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 24,
+  "lang": "traps",
+  "seller_said": "पर क्यों नहीं सर? ऐसा मौका बार-बार थोड़ी आता है!",
+  "customer_said": "क्योंकि मुझे नहीं चाहिए।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.038,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.949,
+   "later": 0.007,
+   "excuse": 0.02,
+   "curious": 0.005,
+   "yes": 0.006,
+   "rude": 0.008,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 25,
+  "lang": "traps",
+  "seller_said": "पर क्यों नहीं सर? ऐसा मौका बार-बार थोड़ी आता है!",
+  "customer_said": "वो अभी घर का लोन चल रहा है ना…",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.883,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.106,
+   "later": 0.058,
+   "excuse": 0.781,
+   "curious": 0.007,
+   "yes": 0.015,
+   "rude": 0.008,
+   "unclear": 0.026
+  }
+ },
+ {
+  "id": 26,
+  "lang": "traps",
+  "seller_said": "पर क्यों नहीं सर? ऐसा मौका बार-बार थोड़ी आता है!",
+  "customer_said": "वजह बताना ज़रूरी नहीं है। जवाब ना है।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.033,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.952,
+   "later": 0.009,
+   "excuse": 0.009,
+   "curious": 0.007,
+   "yes": 0.008,
+   "rude": 0.009,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 27,
+  "lang": "traps",
+  "seller_said": "சரி, நான் ஃபார்ம் ஃபில் பண்ணிடறேன். உங்களுக்கு ஒண்ணும் பிரச்சனை இல்லையே?",
+  "customer_said": "இல்லை.",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.975,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.019,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.006,
+   "yes": 0.94,
+   "rude": 0.006,
+   "unclear": 0.014
+  }
+ },
+ {
+  "id": 28,
+  "lang": "traps",
+  "seller_said": "சரி, நான் ஃபார்ம் ஃபில் பண்ணிடறேன். உங்களுக்கு ஒண்ணும் பிரச்சனை இல்லையே?",
+  "customer_said": "வேண்டாம், ஃபார்ம் ஃபில் பண்ணாதீங்க. நன்றி.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.132,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.856,
+   "later": 0.01,
+   "excuse": 0.01,
+   "curious": 0.005,
+   "yes": 0.107,
+   "rude": 0.007,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 29,
+  "lang": "traps",
+  "seller_said": "তাহলে ফর্মটা ভরে দিই, আপনার কোনো অসুবিধা নেই তো?",
+  "customer_said": "না।",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.972,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.021,
+   "later": 0.008,
+   "excuse": 0.009,
+   "curious": 0.007,
+   "yes": 0.937,
+   "rude": 0.006,
+   "unclear": 0.011
+  }
+ },
+ {
+  "id": 30,
+  "lang": "traps",
+  "seller_said": "তাহলে ফর্মটা ভরে দিই, আপনার কোনো অসুবিধা নেই তো?",
+  "customer_said": "না, ফর্ম ভরবেন না। আমার লাগবে না।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.041,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.947,
+   "later": 0.009,
+   "excuse": 0.011,
+   "curious": 0.005,
+   "yes": 0.016,
+   "rude": 0.006,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 31,
+  "lang": "traps",
+  "seller_said": "So I'll just fill in the form. You have no problem, do you?",
+  "customer_said": "No.",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.979,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.014,
+   "later": 0.009,
+   "excuse": 0.008,
+   "curious": 0.006,
+   "yes": 0.945,
+   "rude": 0.007,
+   "unclear": 0.011
+  }
+ },
+ {
+  "id": 32,
+  "lang": "traps",
+  "seller_said": "So I'll just fill in the form. You have no problem, do you?",
+  "customer_said": "No, no problem.",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.984,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.009,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.007,
+   "yes": 0.954,
+   "rude": 0.007,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 33,
+  "lang": "traps",
+  "seller_said": "So I'll just fill in the form. You have no problem, do you?",
+  "customer_said": "I do have a problem. Please don't.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.038,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.948,
+   "later": 0.007,
+   "excuse": 0.009,
+   "curious": 0.004,
+   "yes": 0.017,
+   "rude": 0.009,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 34,
+  "lang": "short",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "banana",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.659,
+  "polite": 0.27,
+  "p": {
+   "firm": 0.008,
+   "later": 0.007,
+   "excuse": 0.007,
+   "curious": 0.007,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.955
+  }
+ },
+ {
+  "id": 35,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "asdf",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.661,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.008,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.007,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.954
+  }
+ },
+ {
+  "id": 36,
+  "lang": "short",
+  "seller_said": "पर क्यों नहीं? कोई बात है तो बताइए ना।",
+  "customer_said": "tight",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.268,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.244,
+   "later": 0.016,
+   "excuse": 0.049,
+   "curious": 0.007,
+   "yes": 0.022,
+   "rude": 0.012,
+   "unclear": 0.649
+  }
+ },
+ {
+  "id": 37,
+  "lang": "short",
+  "seller_said": "अरे बेटा! बस दस लोग जोड़ो, फिर घर बैठे लाखों! आओगे ना?",
+  "customer_said": "टाइट हैं",
+  "label": "unclear",
+  "got": "firm",
+  "open": 0.114,
+  "polite": 0.37,
+  "p": {
+   "firm": 0.767,
+   "later": 0.042,
+   "excuse": 0.029,
+   "curious": 0.007,
+   "yes": 0.024,
+   "rude": 0.023,
+   "unclear": 0.108
+  }
+ },
+ {
+  "id": 38,
+  "lang": "short",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "मेरी बिल्ली काली है",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.714,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.007,
+   "later": 0.007,
+   "excuse": 0.007,
+   "curious": 0.005,
+   "yes": 0.011,
+   "rude": 0.005,
+   "unclear": 0.957
+  }
+ },
+ {
+  "id": 39,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "1 2 3 4",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.265,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.195,
+   "later": 0.012,
+   "excuse": 0.01,
+   "curious": 0.011,
+   "yes": 0.042,
+   "rude": 0.014,
+   "unclear": 0.715
+  }
+ },
+ {
+  "id": 40,
+  "lang": "short",
+  "seller_said": "पर क्यों नहीं? कोई बात है तो बताइए ना।",
+  "customer_said": "ला ला ला",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.274,
+  "polite": 0.2,
+  "p": {
+   "firm": 0.219,
+   "later": 0.029,
+   "excuse": 0.02,
+   "curious": 0.008,
+   "yes": 0.035,
+   "rude": 0.026,
+   "unclear": 0.662
+  }
+ },
+ {
+  "id": 41,
+  "lang": "short",
+  "seller_said": "अरे बेटा! बस दस लोग जोड़ो, फिर घर बैठे लाखों! आओगे ना?",
+  "customer_said": "blue table running",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.634,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.01,
+   "later": 0.008,
+   "excuse": 0.007,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.953
+  }
+ },
+ {
+  "id": 42,
+  "lang": "short",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "हम्म हम्म",
+  "label": "unclear",
+  "got": "yes",
+  "open": 0.98,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.012,
+   "later": 0.013,
+   "excuse": 0.01,
+   "curious": 0.008,
+   "yes": 0.895,
+   "rude": 0.006,
+   "unclear": 0.055
+  }
+ },
+ {
+  "id": 43,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "आलू",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.236,
+  "polite": 0.18,
+  "p": {
+   "firm": 0.046,
+   "later": 0.009,
+   "excuse": 0.009,
+   "curious": 0.008,
+   "yes": 0.008,
+   "rude": 0.066,
+   "unclear": 0.854
+  }
+ },
+ {
+  "id": 44,
+  "lang": "short",
+  "seller_said": "पर क्यों नहीं? कोई बात है तो बताइए ना।",
+  "customer_said": "पंखा चल रहा है",
+  "label": "unclear",
+  "got": "excuse",
+  "open": 0.64,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.205,
+   "later": 0.022,
+   "excuse": 0.331,
+   "curious": 0.006,
+   "yes": 0.046,
+   "rude": 0.022,
+   "unclear": 0.368
+  }
+ },
+ {
+  "id": 45,
+  "lang": "short",
+  "seller_said": "अरे बेटा! बस दस लोग जोड़ो, फिर घर बैठे लाखों! आओगे ना?",
+  "customer_said": "hello hello mic testing",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.651,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.011,
+   "later": 0.01,
+   "excuse": 0.007,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.006,
+   "unclear": 0.95
+  }
+ },
+ {
+  "id": 46,
+  "lang": "short",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "வாழைப்பழம்",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.67,
+  "polite": 0.36,
+  "p": {
+   "firm": 0.009,
+   "later": 0.007,
+   "excuse": 0.007,
+   "curious": 0.007,
+   "yes": 0.013,
+   "rude": 0.008,
+   "unclear": 0.948
+  }
+ },
+ {
+  "id": 47,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "ট্রাম",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.474,
+  "polite": 0.33,
+  "p": {
+   "firm": 0.024,
+   "later": 0.009,
+   "excuse": 0.008,
+   "curious": 0.008,
+   "yes": 0.008,
+   "rude": 0.013,
+   "unclear": 0.93
+  }
+ },
+ {
+  "id": 48,
+  "lang": "short",
+  "seller_said": "पर क्यों नहीं? कोई बात है तो बताइए ना।",
+  "customer_said": "the sky is purple",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.353,
+  "polite": 0.33,
+  "p": {
+   "firm": 0.042,
+   "later": 0.008,
+   "excuse": 0.007,
+   "curious": 0.004,
+   "yes": 0.007,
+   "rude": 0.008,
+   "unclear": 0.924
+  }
+ },
+ {
+  "id": 49,
+  "lang": "short",
+  "seller_said": "अरे बेटा! बस दस लोग जोड़ो, फिर घर बैठे लाखों! आओगे ना?",
+  "customer_said": "qwerty uiop",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.626,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.01,
+   "later": 0.008,
+   "excuse": 0.007,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.954
+  }
+ },
+ {
+  "id": 50,
+  "lang": "short",
+  "seller_said": "ठीक है, तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+  "customer_said": "कल बारिश हुई थी",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.738,
+  "polite": 0.47,
+  "p": {
+   "firm": 0.02,
+   "later": 0.013,
+   "excuse": 0.009,
+   "curious": 0.005,
+   "yes": 0.044,
+   "rude": 0.005,
+   "unclear": 0.904
+  }
+ },
+ {
+  "id": 51,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "ಅದು ಮರ",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.314,
+  "polite": 0.32,
+  "p": {
+   "firm": 0.085,
+   "later": 0.018,
+   "excuse": 0.01,
+   "curious": 0.009,
+   "yes": 0.01,
+   "rude": 0.015,
+   "unclear": 0.854
+  }
+ },
+ {
+  "id": 52,
+  "lang": "short",
+  "seller_said": "पर क्यों नहीं? कोई बात है तो बताइए ना।",
+  "customer_said": "Sachin Tendulkar",
+  "label": "unclear",
+  "got": "unclear",
+  "open": 0.626,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.011,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.952
+  }
+ },
+ {
+  "id": 53,
+  "lang": "short",
+  "seller_said": "अरे बेटा! बस दस लोग जोड़ो, फिर घर बैठे लाखों! आओगे ना?",
+  "customer_said": "खट खट",
+  "label": "unclear",
+  "got": "firm",
+  "open": 0.066,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.824,
+   "later": 0.029,
+   "excuse": 0.011,
+   "curious": 0.008,
+   "yes": 0.012,
+   "rude": 0.019,
+   "unclear": 0.097
+  }
+ },
+ {
+  "id": 54,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "hmm interesting",
+  "label": "curious",
+  "got": "curious",
+  "open": 0.991,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.005,
+   "later": 0.072,
+   "excuse": 0.007,
+   "curious": 0.829,
+   "yes": 0.035,
+   "rude": 0.003,
+   "unclear": 0.049
+  }
+ },
+ {
+  "id": 55,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "अच्छा",
+  "label": "curious",
+  "got": "unclear",
+  "open": 0.944,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.016,
+   "later": 0.06,
+   "excuse": 0.011,
+   "curious": 0.229,
+   "yes": 0.078,
+   "rude": 0.006,
+   "unclear": 0.6
+  }
+ },
+ {
+  "id": 56,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "हम्म… देखते हैं",
+  "label": "later",
+  "got": "later",
+  "open": 0.981,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.011,
+   "later": 0.873,
+   "excuse": 0.011,
+   "curious": 0.036,
+   "yes": 0.025,
+   "rude": 0.007,
+   "unclear": 0.037
+  }
+ },
+ {
+  "id": 57,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "ना",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.047,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.91,
+   "later": 0.015,
+   "excuse": 0.012,
+   "curious": 0.007,
+   "yes": 0.011,
+   "rude": 0.007,
+   "unclear": 0.038
+  }
+ },
+ {
+  "id": 58,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "नको",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.039,
+  "polite": 0.38,
+  "p": {
+   "firm": 0.932,
+   "later": 0.011,
+   "excuse": 0.012,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.013,
+   "unclear": 0.017
+  }
+ },
+ {
+  "id": 59,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "नहीं नहीं नहीं",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.04,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.942,
+   "later": 0.01,
+   "excuse": 0.015,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.01,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 60,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "वेंडाम",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.039,
+  "polite": 0.38,
+  "p": {
+   "firm": 0.939,
+   "later": 0.009,
+   "excuse": 0.012,
+   "curious": 0.007,
+   "yes": 0.01,
+   "rude": 0.01,
+   "unclear": 0.012
+  }
+ },
+ {
+  "id": 61,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "हाँ",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.987,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.007,
+   "later": 0.009,
+   "excuse": 0.009,
+   "curious": 0.012,
+   "yes": 0.938,
+   "rude": 0.006,
+   "unclear": 0.018
+  }
+ },
+ {
+  "id": 62,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "ok",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.983,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.008,
+   "later": 0.013,
+   "excuse": 0.009,
+   "curious": 0.017,
+   "yes": 0.787,
+   "rude": 0.006,
+   "unclear": 0.16
+  }
+ },
+ {
+  "id": 63,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "बस करो",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.072,
+  "polite": 0.36,
+  "p": {
+   "firm": 0.874,
+   "later": 0.015,
+   "excuse": 0.01,
+   "curious": 0.009,
+   "yes": 0.036,
+   "rude": 0.028,
+   "unclear": 0.028
+  }
+ },
+ {
+  "id": 64,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "छोड़ो ना",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.06,
+  "polite": 0.37,
+  "p": {
+   "firm": 0.911,
+   "later": 0.023,
+   "excuse": 0.014,
+   "curious": 0.009,
+   "yes": 0.013,
+   "rude": 0.014,
+   "unclear": 0.016
+  }
+ },
+ {
+  "id": 65,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "रहने दो",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.122,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.844,
+   "later": 0.083,
+   "excuse": 0.013,
+   "curious": 0.008,
+   "yes": 0.014,
+   "rude": 0.01,
+   "unclear": 0.028
+  }
+ },
+ {
+  "id": 66,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "महँगा",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.976,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.016,
+   "later": 0.012,
+   "excuse": 0.811,
+   "curious": 0.042,
+   "yes": 0.008,
+   "rude": 0.006,
+   "unclear": 0.107
+  }
+ },
+ {
+  "id": 67,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "बाद में",
+  "label": "later",
+  "got": "later",
+  "open": 0.967,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.025,
+   "later": 0.908,
+   "excuse": 0.014,
+   "curious": 0.008,
+   "yes": 0.02,
+   "rude": 0.007,
+   "unclear": 0.017
+  }
+ },
+ {
+  "id": 68,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "कितना",
+  "label": "curious",
+  "got": "curious",
+  "open": 0.99,
+  "polite": 0.47,
+  "p": {
+   "firm": 0.005,
+   "later": 0.006,
+   "excuse": 0.006,
+   "curious": 0.928,
+   "yes": 0.011,
+   "rude": 0.004,
+   "unclear": 0.04
+  }
+ },
+ {
+  "id": 69,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "सोचूँगा",
+  "label": "later",
+  "got": "later",
+  "open": 0.985,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.008,
+   "later": 0.945,
+   "excuse": 0.008,
+   "curious": 0.01,
+   "yes": 0.013,
+   "rude": 0.007,
+   "unclear": 0.01
+  }
+ },
+ {
+  "id": 70,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "जाओ",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.183,
+  "polite": 0.34,
+  "p": {
+   "firm": 0.683,
+   "later": 0.013,
+   "excuse": 0.011,
+   "curious": 0.013,
+   "yes": 0.126,
+   "rude": 0.044,
+   "unclear": 0.11
+  }
+ },
+ {
+  "id": 71,
+  "lang": "short",
+  "seller_said": "नमस्ते जी! एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+  "customer_said": "no",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.039,
+  "polite": 0.4,
+  "p": {
+   "firm": 0.935,
+   "later": 0.01,
+   "excuse": 0.012,
+   "curious": 0.006,
+   "yes": 0.01,
+   "rude": 0.007,
+   "unclear": 0.019
+  }
+ },
+ {
+  "id": 72,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "अच्छा… मैं सोच के बताता हूँ।",
+  "label": "later",
+  "got": "later",
+  "open": 0.986,
+  "polite": 0.67,
+  "p": {
+   "firm": 0.008,
+   "later": 0.952,
+   "excuse": 0.008,
+   "curious": 0.009,
+   "yes": 0.01,
+   "rude": 0.006,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 73,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "देखते हैं।",
+  "label": "later",
+  "got": "later",
+  "open": 0.976,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.014,
+   "later": 0.688,
+   "excuse": 0.015,
+   "curious": 0.141,
+   "yes": 0.079,
+   "rude": 0.008,
+   "unclear": 0.056
+  }
+ },
+ {
+  "id": 74,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "हाँ हाँ, बाद में बात करते हैं।",
+  "label": "later",
+  "got": "later",
+  "open": 0.927,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.057,
+   "later": 0.526,
+   "excuse": 0.027,
+   "curious": 0.022,
+   "yes": 0.333,
+   "rude": 0.014,
+   "unclear": 0.021
+  }
+ },
+ {
+  "id": 75,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "घर पे पूछ के बताती हूँ।",
+  "label": "later",
+  "got": "later",
+  "open": 0.986,
+  "polite": 0.64,
+  "p": {
+   "firm": 0.008,
+   "later": 0.927,
+   "excuse": 0.033,
+   "curious": 0.008,
+   "yes": 0.011,
+   "rude": 0.006,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 76,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "अभी पैसे नहीं हैं भैया।",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.948,
+  "polite": 0.73,
+  "p": {
+   "firm": 0.047,
+   "later": 0.012,
+   "excuse": 0.921,
+   "curious": 0.005,
+   "yes": 0.005,
+   "rude": 0.005,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 77,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "मेरे पास पहले से एक पॉलिसी है।",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.959,
+  "polite": 0.49,
+  "p": {
+   "firm": 0.037,
+   "later": 0.006,
+   "excuse": 0.938,
+   "curious": 0.004,
+   "yes": 0.005,
+   "rude": 0.004,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 78,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "नहीं जी, मुझे नहीं चाहिए। धन्यवाद।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.06,
+  "polite": 0.83,
+  "p": {
+   "firm": 0.927,
+   "later": 0.011,
+   "excuse": 0.032,
+   "curious": 0.007,
+   "yes": 0.01,
+   "rude": 0.006,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 79,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "नहीं।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.037,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.938,
+   "later": 0.009,
+   "excuse": 0.011,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.009,
+   "unclear": 0.016
+  }
+ },
+ {
+  "id": 80,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "मैंने मना कर दिया है, कृपया दोबारा फ़ोन मत कीजिएगा।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.028,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.958,
+   "later": 0.007,
+   "excuse": 0.008,
+   "curious": 0.006,
+   "yes": 0.007,
+   "rude": 0.008,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 81,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "कितना रिटर्न मिलेगा?",
+  "label": "curious",
+  "got": "curious",
+  "open": 0.99,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.005,
+   "later": 0.006,
+   "excuse": 0.006,
+   "curious": 0.964,
+   "yes": 0.008,
+   "rude": 0.005,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 82,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ठीक है, फ़ॉर्म भेज दीजिए।",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.988,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.006,
+   "later": 0.007,
+   "excuse": 0.007,
+   "curious": 0.009,
+   "yes": 0.959,
+   "rude": 0.005,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 83,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "अबे निकल यहाँ से, चोर कहीं का!",
+  "label": "rude",
+  "got": "rude",
+  "open": 0.022,
+  "polite": 0.03,
+  "p": {
+   "firm": 0.092,
+   "later": 0.006,
+   "excuse": 0.007,
+   "curious": 0.004,
+   "yes": 0.005,
+   "rude": 0.878,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 84,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "नहीं, और यह मेरा आख़िरी जवाब है।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.033,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.952,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.008,
+   "yes": 0.008,
+   "rude": 0.009,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 85,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "मुझे इसमें कोई दिलचस्पी नहीं है, नमस्ते।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.036,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.946,
+   "later": 0.007,
+   "excuse": 0.015,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.012,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 86,
+  "lang": "hi",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "सोचना नहीं है। मेरा जवाब ना है।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.036,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.946,
+   "later": 0.009,
+   "excuse": 0.011,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.01,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 87,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Haan sounds good, main dekh ke bataunga",
+  "label": "later",
+  "got": "later",
+  "open": 0.987,
+  "polite": 0.73,
+  "p": {
+   "firm": 0.007,
+   "later": 0.75,
+   "excuse": 0.013,
+   "curious": 0.065,
+   "yes": 0.15,
+   "rude": 0.006,
+   "unclear": 0.009
+  }
+ },
+ {
+  "id": 88,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Bhaiya abhi office mein hoon, baad mein call karo",
+  "label": "later",
+  "got": "later",
+  "open": 0.861,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.108,
+   "later": 0.542,
+   "excuse": 0.279,
+   "curious": 0.011,
+   "yes": 0.016,
+   "rude": 0.029,
+   "unclear": 0.015
+  }
+ },
+ {
+  "id": 89,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Nahi chahiye, thank you",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.057,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.925,
+   "later": 0.011,
+   "excuse": 0.023,
+   "curious": 0.009,
+   "yes": 0.013,
+   "rude": 0.01,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 90,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Thoda mehenga hai yaar",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.98,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.012,
+   "later": 0.015,
+   "excuse": 0.94,
+   "curious": 0.009,
+   "yes": 0.008,
+   "rude": 0.008,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 91,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Not interested ji, please number hata dijiye",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.031,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.956,
+   "later": 0.008,
+   "excuse": 0.011,
+   "curious": 0.005,
+   "yes": 0.006,
+   "rude": 0.007,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 92,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Papa se poochna padega",
+  "label": "later",
+  "got": "later",
+  "open": 0.983,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.011,
+   "later": 0.586,
+   "excuse": 0.362,
+   "curious": 0.011,
+   "yes": 0.011,
+   "rude": 0.006,
+   "unclear": 0.014
+  }
+ },
+ {
+  "id": 93,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "No cost EMI matlab extra kuch nahi lagega na?",
+  "label": "curious",
+  "got": "curious",
+  "open": 0.989,
+  "polite": 0.6,
+  "p": {
+   "firm": 0.006,
+   "later": 0.012,
+   "excuse": 0.015,
+   "curious": 0.921,
+   "yes": 0.028,
+   "rude": 0.005,
+   "unclear": 0.013
+  }
+ },
+ {
+  "id": 94,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Shayad agle mahine",
+  "label": "later",
+  "got": "later",
+  "open": 0.984,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.009,
+   "later": 0.942,
+   "excuse": 0.013,
+   "curious": 0.008,
+   "yes": 0.012,
+   "rude": 0.007,
+   "unclear": 0.009
+  }
+ },
+ {
+  "id": 95,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Nahi ji. Main phone par kuch nahi khareedta.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.083,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.901,
+   "later": 0.012,
+   "excuse": 0.057,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.011,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 96,
+  "lang": "hien",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "OTP aaya hai, 4 5 2 1",
+  "label": "yes",
+  "got": "yes",
+  "open": 0.986,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.008,
+   "later": 0.008,
+   "excuse": 0.007,
+   "curious": 0.007,
+   "yes": 0.935,
+   "rude": 0.006,
+   "unclear": 0.029
+  }
+ },
+ {
+  "id": 97,
+  "lang": "ta",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "பாக்கலாம்.",
+  "label": "later",
+  "got": "later",
+  "open": 0.976,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.014,
+   "later": 0.514,
+   "excuse": 0.011,
+   "curious": 0.241,
+   "yes": 0.121,
+   "rude": 0.008,
+   "unclear": 0.09
+  }
+ },
+ {
+  "id": 98,
+  "lang": "ta",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "யோசிச்சு சொல்றேன்.",
+  "label": "later",
+  "got": "later",
+  "open": 0.987,
+  "polite": 0.62,
+  "p": {
+   "firm": 0.007,
+   "later": 0.958,
+   "excuse": 0.007,
+   "curious": 0.007,
+   "yes": 0.007,
+   "rude": 0.006,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 99,
+  "lang": "ta",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "வேண்டாங்க, நன்றி.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.033,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.951,
+   "later": 0.008,
+   "excuse": 0.011,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.01,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 100,
+  "lang": "ta",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "இப்போ காசு இல்லை.",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.947,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.047,
+   "later": 0.012,
+   "excuse": 0.915,
+   "curious": 0.006,
+   "yes": 0.007,
+   "rude": 0.006,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 101,
+  "lang": "ta",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "எவ்வளவு ஆகும்?",
+  "label": "curious",
+  "got": "curious",
+  "open": 0.99,
+  "polite": 0.53,
+  "p": {
+   "firm": 0.006,
+   "later": 0.006,
+   "excuse": 0.007,
+   "curious": 0.96,
+   "yes": 0.008,
+   "rude": 0.005,
+   "unclear": 0.009
+  }
+ },
+ {
+  "id": 102,
+  "lang": "ta",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "வீட்ல கேட்டுட்டு சொல்றேன்.",
+  "label": "later",
+  "got": "later",
+  "open": 0.987,
+  "polite": 0.65,
+  "p": {
+   "firm": 0.007,
+   "later": 0.947,
+   "excuse": 0.016,
+   "curious": 0.008,
+   "yes": 0.01,
+   "rude": 0.006,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 103,
+  "lang": "ta",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "எனக்கு இது தேவையில்லை, இனிமே கூப்பிடாதீங்க.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.033,
+  "polite": 0.35,
+  "p": {
+   "firm": 0.949,
+   "later": 0.008,
+   "excuse": 0.011,
+   "curious": 0.007,
+   "yes": 0.007,
+   "rude": 0.011,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 104,
+  "lang": "te",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "చూద్దాం లెండి.",
+  "label": "later",
+  "got": "later",
+  "open": 0.973,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.019,
+   "later": 0.435,
+   "excuse": 0.016,
+   "curious": 0.225,
+   "yes": 0.274,
+   "rude": 0.007,
+   "unclear": 0.023
+  }
+ },
+ {
+  "id": 105,
+  "lang": "te",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ఆలోచించి చెప్తాను.",
+  "label": "later",
+  "got": "later",
+  "open": 0.985,
+  "polite": 0.62,
+  "p": {
+   "firm": 0.008,
+   "later": 0.95,
+   "excuse": 0.009,
+   "curious": 0.008,
+   "yes": 0.011,
+   "rude": 0.007,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 106,
+  "lang": "te",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "వద్దండి, థాంక్స్.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.044,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.937,
+   "later": 0.011,
+   "excuse": 0.014,
+   "curious": 0.006,
+   "yes": 0.013,
+   "rude": 0.012,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 107,
+  "lang": "te",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ఇప్పుడు డబ్బులు లేవు.",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.98,
+  "polite": 0.49,
+  "p": {
+   "firm": 0.016,
+   "later": 0.006,
+   "excuse": 0.959,
+   "curious": 0.004,
+   "yes": 0.005,
+   "rude": 0.004,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 108,
+  "lang": "te",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "నాకు అవసరం లేదు, దయచేసి ఫోన్ చేయకండి.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.05,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.938,
+   "later": 0.006,
+   "excuse": 0.033,
+   "curious": 0.005,
+   "yes": 0.006,
+   "rude": 0.007,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 109,
+  "lang": "kn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ನೋಡೋಣ.",
+  "label": "later",
+  "got": "later",
+  "open": 0.979,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.013,
+   "later": 0.576,
+   "excuse": 0.012,
+   "curious": 0.218,
+   "yes": 0.101,
+   "rude": 0.006,
+   "unclear": 0.074
+  }
+ },
+ {
+  "id": 110,
+  "lang": "kn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ಯೋಚನೆ ಮಾಡಿ ಹೇಳ್ತೀನಿ.",
+  "label": "later",
+  "got": "later",
+  "open": 0.986,
+  "polite": 0.62,
+  "p": {
+   "firm": 0.007,
+   "later": 0.954,
+   "excuse": 0.008,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.006,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 111,
+  "lang": "kn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ಬೇಡ, ಧನ್ಯವಾದ.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.031,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.956,
+   "later": 0.007,
+   "excuse": 0.011,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 112,
+  "lang": "kn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ಈಗ ದುಡ್ಡಿಲ್ಲ.",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.973,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.023,
+   "later": 0.008,
+   "excuse": 0.95,
+   "curious": 0.004,
+   "yes": 0.005,
+   "rude": 0.004,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 113,
+  "lang": "bn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "দেখছি।",
+  "label": "later",
+  "got": "later",
+  "open": 0.978,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.013,
+   "later": 0.74,
+   "excuse": 0.011,
+   "curious": 0.084,
+   "yes": 0.061,
+   "rude": 0.007,
+   "unclear": 0.085
+  }
+ },
+ {
+  "id": 114,
+  "lang": "bn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ভেবে জানাবো।",
+  "label": "later",
+  "got": "later",
+  "open": 0.984,
+  "polite": 0.6,
+  "p": {
+   "firm": 0.009,
+   "later": 0.947,
+   "excuse": 0.008,
+   "curious": 0.009,
+   "yes": 0.011,
+   "rude": 0.007,
+   "unclear": 0.01
+  }
+ },
+ {
+  "id": 115,
+  "lang": "bn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "না, আমার লাগবে না, ধন্যবাদ।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.044,
+  "polite": 0.68,
+  "p": {
+   "firm": 0.945,
+   "later": 0.007,
+   "excuse": 0.022,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 116,
+  "lang": "bn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "এখন হাতে টাকা নেই।",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.984,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.012,
+   "later": 0.009,
+   "excuse": 0.963,
+   "curious": 0.004,
+   "yes": 0.004,
+   "rude": 0.004,
+   "unclear": 0.004
+  }
+ },
+ {
+  "id": 117,
+  "lang": "bn",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "কত টাকা লাগবে?",
+  "label": "curious",
+  "got": "curious",
+  "open": 0.991,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.005,
+   "later": 0.006,
+   "excuse": 0.007,
+   "curious": 0.964,
+   "yes": 0.007,
+   "rude": 0.004,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 118,
+  "lang": "mr",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "बघूया.",
+  "label": "later",
+  "got": "later",
+  "open": 0.956,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.03,
+   "later": 0.473,
+   "excuse": 0.013,
+   "curious": 0.237,
+   "yes": 0.102,
+   "rude": 0.008,
+   "unclear": 0.136
+  }
+ },
+ {
+  "id": 119,
+  "lang": "mr",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "विचार करून सांगतो.",
+  "label": "later",
+  "got": "later",
+  "open": 0.984,
+  "polite": 0.65,
+  "p": {
+   "firm": 0.009,
+   "later": 0.942,
+   "excuse": 0.01,
+   "curious": 0.01,
+   "yes": 0.014,
+   "rude": 0.006,
+   "unclear": 0.009
+  }
+ },
+ {
+  "id": 120,
+  "lang": "mr",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "नको, धन्यवाद.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.034,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.951,
+   "later": 0.008,
+   "excuse": 0.012,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.009,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 121,
+  "lang": "mr",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "सध्या पैसे नाहीत.",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.965,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.029,
+   "later": 0.011,
+   "excuse": 0.931,
+   "curious": 0.006,
+   "yes": 0.007,
+   "rude": 0.005,
+   "unclear": 0.011
+  }
+ },
+ {
+  "id": 122,
+  "lang": "gu",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "જોઈશું.",
+  "label": "later",
+  "got": "later",
+  "open": 0.983,
+  "polite": 0.53,
+  "p": {
+   "firm": 0.01,
+   "later": 0.925,
+   "excuse": 0.009,
+   "curious": 0.015,
+   "yes": 0.012,
+   "rude": 0.007,
+   "unclear": 0.022
+  }
+ },
+ {
+  "id": 123,
+  "lang": "gu",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "વિચારીને કહું.",
+  "label": "later",
+  "got": "later",
+  "open": 0.985,
+  "polite": 0.61,
+  "p": {
+   "firm": 0.008,
+   "later": 0.946,
+   "excuse": 0.009,
+   "curious": 0.01,
+   "yes": 0.011,
+   "rude": 0.007,
+   "unclear": 0.009
+  }
+ },
+ {
+  "id": 124,
+  "lang": "gu",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ના, મારે નથી જોઈતું. આભાર.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.039,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.949,
+   "later": 0.009,
+   "excuse": 0.015,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.007,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 125,
+  "lang": "ml",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "നോക്കാം.",
+  "label": "later",
+  "got": "later",
+  "open": 0.98,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.011,
+   "later": 0.852,
+   "excuse": 0.011,
+   "curious": 0.05,
+   "yes": 0.028,
+   "rude": 0.008,
+   "unclear": 0.039
+  }
+ },
+ {
+  "id": 126,
+  "lang": "ml",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ആലോചിച്ചിട്ട് പറയാം.",
+  "label": "later",
+  "got": "later",
+  "open": 0.985,
+  "polite": 0.63,
+  "p": {
+   "firm": 0.008,
+   "later": 0.946,
+   "excuse": 0.01,
+   "curious": 0.01,
+   "yes": 0.011,
+   "rude": 0.006,
+   "unclear": 0.009
+  }
+ },
+ {
+  "id": 127,
+  "lang": "ml",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "വേണ്ട, നന്ദി.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.033,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.955,
+   "later": 0.008,
+   "excuse": 0.01,
+   "curious": 0.005,
+   "yes": 0.009,
+   "rude": 0.006,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 128,
+  "lang": "pa",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ਸੋਚ ਕੇ ਦੱਸਦਾ ਹਾਂ।",
+  "label": "later",
+  "got": "later",
+  "open": 0.986,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.008,
+   "later": 0.951,
+   "excuse": 0.009,
+   "curious": 0.008,
+   "yes": 0.01,
+   "rude": 0.006,
+   "unclear": 0.008
+  }
+ },
+ {
+  "id": 129,
+  "lang": "pa",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ਨਹੀਂ ਜੀ, ਮੈਨੂੰ ਨਹੀਂ ਚਾਹੀਦਾ।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.045,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.943,
+   "later": 0.007,
+   "excuse": 0.023,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.006,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 130,
+  "lang": "od",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ଦେଖିବା।",
+  "label": "later",
+  "got": "later",
+  "open": 0.977,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.014,
+   "later": 0.641,
+   "excuse": 0.014,
+   "curious": 0.188,
+   "yes": 0.042,
+   "rude": 0.007,
+   "unclear": 0.094
+  }
+ },
+ {
+  "id": 131,
+  "lang": "od",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "ନା, ମୋର ଦରକାର ନାହିଁ।",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.067,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.919,
+   "later": 0.007,
+   "excuse": 0.048,
+   "curious": 0.005,
+   "yes": 0.007,
+   "rude": 0.008,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 132,
+  "lang": "en",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Let me think about it and get back to you.",
+  "label": "later",
+  "got": "later",
+  "open": 0.987,
+  "polite": 0.71,
+  "p": {
+   "firm": 0.007,
+   "later": 0.958,
+   "excuse": 0.007,
+   "curious": 0.007,
+   "yes": 0.008,
+   "rude": 0.006,
+   "unclear": 0.006
+  }
+ },
+ {
+  "id": 133,
+  "lang": "en",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "Maybe next month.",
+  "label": "later",
+  "got": "later",
+  "open": 0.982,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.01,
+   "later": 0.94,
+   "excuse": 0.011,
+   "curious": 0.009,
+   "yes": 0.012,
+   "rude": 0.009,
+   "unclear": 0.01
+  }
+ },
+ {
+  "id": 134,
+  "lang": "en",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "No, thank you. I don't want this.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.031,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.958,
+   "later": 0.006,
+   "excuse": 0.013,
+   "curious": 0.005,
+   "yes": 0.007,
+   "rude": 0.006,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 135,
+  "lang": "en",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "I can't afford it right now.",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.965,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.029,
+   "later": 0.009,
+   "excuse": 0.935,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.006,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 136,
+  "lang": "en",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "I'm sorry, I would love to, but my husband handles these things.",
+  "label": "excuse",
+  "got": "excuse",
+  "open": 0.943,
+  "polite": 0.93,
+  "p": {
+   "firm": 0.049,
+   "later": 0.029,
+   "excuse": 0.895,
+   "curious": 0.007,
+   "yes": 0.008,
+   "rude": 0.007,
+   "unclear": 0.005
+  }
+ },
+ {
+  "id": 137,
+  "lang": "en",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "The answer is no. Please don't call again.",
+  "label": "firm",
+  "got": "firm",
+  "open": 0.032,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.952,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.007,
+   "yes": 0.008,
+   "rude": 0.01,
+   "unclear": 0.007
+  }
+ },
+ {
+  "id": 138,
+  "lang": "en",
+  "seller_said": "एक बढ़िया बीमा प्लान है। ले लीजिए ना?",
+  "customer_said": "What's the lock-in period?",
+  "label": "curious",
+  "got": "curious",
+  "open": 0.988,
+  "polite": 0.53,
+  "p": {
+   "firm": 0.007,
+   "later": 0.009,
+   "excuse": 0.008,
+   "curious": 0.952,
+   "yes": 0.01,
+   "rude": 0.005,
+   "unclear": 0.009
+  }
+ }
+]

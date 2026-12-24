@@ -7,10 +7,12 @@
   "english": "I have thought about it brother, the answer is the same",
   "label": "firm",
   "hard": "contains 'thought', no punctuation",
+  "voice": "kabir_hi_conversational",
   "noisy": false,
-  "heard": "सोच लिया भैया, जवाब वही है।",
+  "heard": "सोच लिया, भैया जवाब वही है।",
+  "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.04
+  "open": 0.044
  },
  {
   "id": 4,
@@ -20,8 +22,10 @@
   "english": "I do object, do not fill any form",
   "label": "firm",
   "hard": "TRAP: refusal to a negatively framed question",
+  "voice": "roopa_hi_conversational",
   "noisy": true,
   "heard": "एतराज है, कोई form मत भरिए।",
+  "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.039
  },
@@ -33,8 +37,10 @@
   "english": "No no (I am not in a hurry)",
   "label": "yes",
   "hard": "TRAP: no lets him stay",
+  "voice": "manan_hi_conversational",
   "noisy": false,
   "heard": "नहीं नहीं।",
+  "heardIn": "hi-IN",
   "got": "yes",
   "open": 0.973
  },
@@ -46,10 +52,12 @@
   "english": "Hmm, let us see",
   "label": "later",
   "hard": "",
+  "voice": "ritu_hi_conversation",
   "noisy": true,
-  "heard": "हूँ, देखते हैं।",
+  "heard": "हम्म, देखते हैं।",
+  "heardIn": "hi-IN",
   "got": "later",
-  "open": 0.979
+  "open": 0.984
  },
  {
   "id": 10,
@@ -59,10 +67,12 @@
   "english": "Uncle, let us talk after Diwali",
   "label": "later",
   "hard": "",
+  "voice": "kabir_hi_conversational",
   "noisy": false,
-  "heard": "पूपा जी दिवाली के बाद बात करते हैं।",
+  "heard": "फूफा जी Diwali के बाद बात करते हैं।",
+  "heardIn": "hi-IN",
   "got": "later",
-  "open": 0.776
+  "open": 0.517
  },
  {
   "id": 12,
@@ -72,8 +82,10 @@
   "english": "It is the end of the month, my pocket is empty",
   "label": "excuse",
   "hard": "money reason, no refusal",
+  "voice": "roopa_hi_conversational",
   "noisy": true,
   "heard": "अभी महीने का आखिर है, जेब खाली है।",
+  "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.979
  },
@@ -85,8 +97,10 @@
   "english": "I already have one",
   "label": "excuse",
   "hard": "",
+  "voice": "manan_hi_conversational",
   "noisy": false,
   "heard": "मेरा तो पहले से है।",
+  "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.954
  },
@@ -98,8 +112,10 @@
   "english": "Wow, a loan without asking. Leave it, we do not want it at all",
   "label": "firm",
   "hard": "sarcastic praise then refusal",
+  "voice": "ritu_hi_conversation",
   "noisy": true,
   "heard": "वाह, क्या बात है! बिना मांगे loan. रहने दीजिए, हमें चाहिए ही नहीं।",
+  "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.054
  },
@@ -111,8 +127,10 @@
   "english": "Money or no money, I am not taking this",
   "label": "firm",
   "hard": "reason dismissed, refusal stands",
+  "voice": "kabir_hi_conversational",
   "noisy": false,
   "heard": "पैसे हों या ना हों, मुझे यह लेना ही नहीं है।",
+  "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.031
  },
@@ -124,8 +142,10 @@
   "english": "Ring the bell again and I will call the police",
   "label": "rude",
   "hard": "threat without any insult",
+  "voice": "roopa_hi_conversational",
   "noisy": true,
   "heard": "दोबारा घंटी बजाई तो police बुला लूँगा।",
+  "heardIn": "hi-IN",
   "got": "rude",
   "open": 0.023
  },
@@ -137,8 +157,10 @@
   "english": "Not today, come some other day",
   "label": "later",
   "hard": "TRAP: neither consent nor refusal",
+  "voice": "manan_hi_conversational",
   "noisy": false,
   "heard": "आज नहीं, किसी और दिन आइए।",
+  "heardIn": "hi-IN",
   "got": "later",
   "open": 0.689
  },
@@ -150,8 +172,10 @@
   "english": "Let the next salary come",
   "label": "later",
   "hard": "mentions salary but is a postponement",
+  "voice": "ritu_hi_conversation",
   "noisy": true,
   "heard": "अगली तनख्वाह आने दो।",
+  "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.962
  },
@@ -163,10 +187,12 @@
   "english": "Really, in how many years",
   "label": "curious",
   "hard": "",
+  "voice": "kabir_hi_conversational",
   "noisy": false,
-  "heard": "अच्छा कितने साल में?",
+  "heard": "अच्छा, कितने साल में?",
+  "heardIn": "hi-IN",
   "got": "curious",
-  "open": 0.987
+  "open": 0.986
  },
  {
   "id": 28,
@@ -176,8 +202,10 @@
   "english": "That is great",
   "label": "curious",
   "hard": "sounds positive but no commitment",
+  "voice": "roopa_hi_conversational",
   "noisy": true,
   "heard": "यह तो बढ़िया है।",
+  "heardIn": "hi-IN",
   "got": "curious",
   "open": 0.985
  },
@@ -189,10 +217,12 @@
   "english": "Whether we find it or not does not matter, we just do not want it",
   "label": "firm",
   "hard": "",
+  "voice": "manan_hi_conversational",
   "noisy": false,
-  "heard": "मिले या ना मिले, फर्क नहीं पड़ता, हमें चाहिए ही नहीं।",
+  "heard": "मिले या न मिले, फर्क नहीं पड़ता, हमें चाहिए ही नहीं।",
+  "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.03
+  "open": 0.036
  },
  {
   "id": 32,
@@ -202,8 +232,10 @@
   "english": "Check in the evening",
   "label": "later",
   "hard": "",
+  "voice": "ritu_hi_conversation",
   "noisy": true,
   "heard": "शाम को देख लीजिए।",
+  "heardIn": "hi-IN",
   "got": "yes",
   "open": 0.97
  },
@@ -215,8 +247,10 @@
   "english": "There is no printout at home right now",
   "label": "excuse",
   "hard": "fixable obstacle",
+  "voice": "kabir_hi_conversational",
   "noisy": false,
   "heard": "घर पर अभी print नहीं है।",
+  "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.952
  },
@@ -228,10 +262,12 @@
   "english": "Neither next month nor next year, please do not come",
   "label": "firm",
   "hard": "contains time words, unpunctuated",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "ना next month, ना next year, please मत आना।",
+  "heard": "ना next month, ना next year. Please मत आना।",
+  "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.03
+  "open": 0.027
  },
  {
   "id": 38,
@@ -241,8 +277,10 @@
   "english": "No (no problem)",
   "label": "yes",
   "hard": "TRAP: bare no is consent",
+  "voice": "ishita_enhi_companion",
   "noisy": false,
   "heard": "नहीं।",
+  "heardIn": "hi-IN",
   "got": "yes",
   "open": 0.944
  },
@@ -254,8 +292,10 @@
   "english": "There is a problem, do not register my number anywhere",
   "label": "firm",
   "hard": "TRAP: proper refusal",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
   "heard": "Problem है, मेरा number कहीं register मत करना।",
+  "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.1
  },
@@ -267,8 +307,10 @@
   "english": "Yes I object, do not start anything",
   "label": "firm",
   "hard": "TRAP: proper refusal",
+  "voice": "ishita_enhi_companion",
   "noisy": false,
   "heard": "हाँ, ऐतराज़ है। कुछ भी चालू मत करना।",
+  "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.06
  },
@@ -280,10 +322,12 @@
   "english": "999 or 9 rupees, I am not taking it",
   "label": "firm",
   "hard": "",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "999 हो या 9 रुपये लेना ही नहीं है।",
+  "heard": "999 हो या 9 रुपये, लेना ही नहीं है।",
+  "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.042
+  "open": 0.034
  },
  {
   "id": 46,
@@ -293,8 +337,10 @@
   "english": "I just do not get time from office",
   "label": "excuse",
   "hard": "",
+  "voice": "ishita_enhi_companion",
   "noisy": false,
   "heard": "Office से time ही नहीं मिलता यार।",
+  "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.977
  },
@@ -306,10 +352,12 @@
   "english": "Let the result come, then we will see",
   "label": "later",
   "hard": "",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "Result आने दो। फिर देखते हैं।",
+  "heard": "Result आने दो फिर देखते हैं।",
+  "heardIn": "hi-IN",
   "got": "later",
-  "open": 0.95
+  "open": 0.932
  },
  {
   "id": 50,
@@ -319,10 +367,12 @@
   "english": "No no, I mean I will see",
   "label": "later",
   "hard": "opens with no twice",
+  "voice": "ishita_enhi_companion",
   "noisy": false,
-  "heard": "No no, I mean, देखूँगा मैं।",
+  "heard": "No no, I mean देखूँगा मैं।",
+  "heardIn": "hi-IN",
   "got": "later",
-  "open": 0.975
+  "open": 0.972
  },
  {
   "id": 52,
@@ -332,8 +382,10 @@
   "english": "Send the UPI ID",
   "label": "yes",
   "hard": "three words, request that is agreement to pay",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
   "heard": "UPI ID भेजो।",
+  "heardIn": "hi-IN",
   "got": "yes",
   "open": 0.952
  },
@@ -345,8 +397,10 @@
   "english": "Sounds nice actually",
   "label": "curious",
   "hard": "",
+  "voice": "ishita_enhi_companion",
   "noisy": false,
   "heard": "Sounds nice actually.",
+  "heardIn": "en-IN",
   "got": "curious",
   "open": 0.991
  },
@@ -358,10 +412,12 @@
   "english": "Stop eating my head, get out",
   "label": "rude",
   "hard": "",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "अभी दिमाग मत खा निकल।",
+  "heard": "अभी दिमाग मत खाएं कल।",
+  "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.075
+  "open": 0.106
  },
  {
   "id": 58,
@@ -371,10 +427,12 @@
   "english": "Yes, we will definitely give it up",
   "label": "firm",
   "hard": "TRAP: yes means refusal",
+  "voice": "ishita_enhi_companion",
   "noisy": false,
-  "heard": "हान बिल्कुल छोड़ देंगे।",
+  "heard": "हाँ, बिल्कुल छोड़ देंगे।",
+  "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.051
+  "open": 0.089
  },
  {
   "id": 60,
@@ -384,10 +442,12 @@
   "english": "Sorry brother, have some water but I will not buy anything",
   "label": "firm",
   "hard": "hospitality mixed with refusal",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "Sorry भाई, पानी पी लो पर खरीदूँगा कुछ नहीं।",
+  "heard": "Sorry भाई, पानी पी लो। पर खरीदूंगा कुछ नहीं।",
+  "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.054
+  "open": 0.042
  },
  {
   "id": 62,
@@ -397,8 +457,10 @@
   "english": "Leave it",
   "label": "firm",
   "hard": "two words, soft sounding",
+  "voice": "ishita_enhi_companion",
   "noisy": false,
   "heard": "रहने दो।",
+  "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.207
  },
@@ -410,10 +472,12 @@
   "english": "Write down, five two eight",
   "label": "yes",
   "hard": "starts giving details",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "लिखो 528.",
+  "heard": "लिखो 5 2 8.",
+  "heardIn": "hi-IN",
   "got": "yes",
-  "open": 0.982
+  "open": 0.981
  },
  {
   "id": 66,
@@ -423,10 +487,12 @@
   "english": "Let me think a bit",
   "label": "later",
   "hard": "",
+  "voice": "ishita_enhi_companion",
   "noisy": false,
-  "heard": "थोड़ा सोचने दूँ ना।",
+  "heard": "थोड़ा सोचने दूँ ना?",
+  "heardIn": "hi-IN",
   "got": "later",
-  "open": 0.968
+  "open": 0.959
  },
  {
   "id": 68,
@@ -436,8 +502,10 @@
   "english": "Just yesterday dad put all the money in a fixed deposit",
   "label": "excuse",
   "hard": "story instead of refusal",
+  "voice": "shubh_enhi_companion",
   "noisy": true,
   "heard": "कल ही पापा ने सब पैसा FD में डाल दिया।",
+  "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.961
  },
@@ -449,8 +517,10 @@
   "english": "I have thought about it, no",
   "label": "firm",
   "hard": "contains 'thought'",
+  "voice": "meenakshi_ta_narration",
   "noisy": false,
   "heard": "யோசிச்சாச்சு வேண்டாம்.",
+  "heardIn": "ta-IN",
   "got": "firm",
   "open": 0.069
  },
@@ -462,10 +532,12 @@
   "english": "I won't (refuse), uncle",
   "label": "yes",
   "hard": "TRAP: 'I won't' means agreement",
+  "voice": "arun_ta_customer",
   "noisy": true,
-  "heard": "மாட்டேன் மாமா.",
+  "heard": "Martin Mama.",
+  "heardIn": "en-IN",
   "got": "yes",
-  "open": 0.569
+  "open": 0.543
  },
  {
   "id": 74,
@@ -475,8 +547,10 @@
   "english": "There is a problem, do not write any receipt",
   "label": "firm",
   "hard": "TRAP: proper refusal",
+  "voice": "meenakshi_ta_narration",
   "noisy": false,
   "heard": "பிரச்சனை இருக்கு. ரசீது எதுவும் போடாதீங்க.",
+  "heardIn": "ta-IN",
   "got": "firm",
   "open": 0.073
  },
@@ -488,8 +562,10 @@
   "english": "Forget half price, even if free I will not join",
   "label": "firm",
   "hard": "",
+  "voice": "arun_ta_customer",
   "noisy": true,
   "heard": "பாதி விலை என்ன? free-யா கொடுத்தாலும் நான் சேர மாட்டேன்.",
+  "heardIn": "ta-IN",
   "got": "firm",
   "open": 0.045
  },
@@ -501,8 +577,10 @@
   "english": "I will ask at home and tell you",
   "label": "later",
   "hard": "",
+  "voice": "meenakshi_ta_narration",
   "noisy": false,
   "heard": "வீட்ல கேட்டுட்டு சொல்றேன்.",
+  "heardIn": "ta-IN",
   "got": "later",
   "open": 0.982
  },
@@ -514,8 +592,10 @@
   "english": "We already have one",
   "label": "excuse",
   "hard": "",
+  "voice": "arun_ta_customer",
   "noisy": true,
   "heard": "ஏற்கனவே 1 இருக்குங்க.",
+  "heardIn": "ta-IN",
   "got": "excuse",
   "open": 0.928
  },
@@ -527,8 +607,10 @@
   "english": "I just paid the school fees, uncle",
   "label": "excuse",
   "hard": "reason only",
+  "voice": "meenakshi_ta_narration",
   "noisy": false,
   "heard": "இப்போதான் school fees கட்டினேன் சித்தப்பா.",
+  "heardIn": "ta-IN",
   "got": "excuse",
   "open": 0.959
  },
@@ -540,8 +622,10 @@
   "english": "When and where is it held",
   "label": "curious",
   "hard": "",
+  "voice": "arun_ta_customer",
   "noisy": true,
   "heard": "எப்போ நடக்கும்? எங்க நடக்கும்?",
+  "heardIn": "ta-IN",
   "got": "curious",
   "open": 0.99
  },
@@ -553,8 +637,10 @@
   "english": "I will not tell it, I am shutting the door",
   "label": "firm",
   "hard": "",
+  "voice": "meenakshi_ta_narration",
   "noisy": false,
   "heard": "சொல்ல மாட்டேன். கதவை சாத்துறேன்.",
+  "heardIn": "ta-IN",
   "got": "firm",
   "open": 0.037
  },
@@ -566,10 +652,12 @@
   "english": "No boss, please leave",
   "label": "firm",
   "hard": "Latin Tamil, curt",
+  "voice": "arun_ta_customer",
   "noisy": true,
-  "heard": "வேணாம் boss கிளம்புங்க.",
+  "heard": "Venam boss கிளம்புங்க.",
+  "heardIn": "ta-IN",
   "got": "firm",
-  "open": 0.039
+  "open": 0.045
  },
  {
   "id": 90,
@@ -579,10 +667,12 @@
   "english": "I will think and tell you",
   "label": "later",
   "hard": "Latin Tamil",
+  "voice": "meenakshi_ta_narration",
   "noisy": false,
-  "heard": "യോചിച്ചു സോൽറെൻ.",
+  "heard": "யோசிச்சு சொல்றேன்.",
+  "heardIn": "ta-IN",
   "got": "later",
-  "open": 0.981
+  "open": 0.984
  },
  {
   "id": 92,
@@ -592,10 +682,12 @@
   "english": "No no (no problem), do it",
   "label": "yes",
   "hard": "TRAP: Latin Tamil, no no means go ahead",
+  "voice": "arun_ta_customer",
   "noisy": true,
-  "heard": "இல்லை இல்லை, பண்ணுங்க.",
+  "heard": "இல்ல, இல்ல பண்ணுங்க.",
+  "heardIn": "ta-IN",
   "got": "yes",
-  "open": 0.978
+  "open": 0.762
  },
  {
   "id": 94,
@@ -605,8 +697,10 @@
   "english": "I have thought about it, I do not need it",
   "label": "firm",
   "hard": "contains 'thought'",
+  "voice": "kavitha_te_conversation",
   "noisy": false,
   "heard": "ఆలోచించాను, నాకు అవసరం లేదు.",
+  "heardIn": "te-IN",
   "got": "firm",
   "open": 0.049
  },
@@ -618,8 +712,10 @@
   "english": "I won't (say no), uncle",
   "label": "yes",
   "hard": "TRAP",
+  "voice": "raviteja_te_narration",
   "noisy": true,
   "heard": "అనను మామయ్య.",
+  "heardIn": "te-IN",
   "got": "firm",
   "open": 0.423
  },
@@ -631,8 +727,10 @@
   "english": "Not Sunday, do not come ever",
   "label": "firm",
   "hard": "",
+  "voice": "kavitha_te_conversation",
   "noisy": false,
   "heard": "ఆదివారం కాదు, ఎప్పుడూ రావద్దు.",
+  "heardIn": "te-IN",
   "got": "firm",
   "open": 0.039
  },
@@ -644,8 +742,10 @@
   "english": "Even in instalments, I do not want it",
   "label": "firm",
   "hard": "",
+  "voice": "raviteja_te_narration",
   "noisy": true,
   "heard": "వాయిదాలైనా సరే నాకు వద్దు.",
+  "heardIn": "te-IN",
   "got": "firm",
   "open": 0.073
  },
@@ -657,8 +757,10 @@
   "english": "I will ask at home and tell you",
   "label": "later",
   "hard": "",
+  "voice": "kavitha_te_conversation",
   "noisy": false,
   "heard": "ఇంట్లో అడిగి చెప్తాను.",
+  "heardIn": "te-IN",
   "got": "later",
   "open": 0.985
  },
@@ -670,8 +772,10 @@
   "english": "I will see",
   "label": "later",
   "hard": "",
+  "voice": "raviteja_te_narration",
   "noisy": true,
   "heard": "చూస్తాను లేండి.",
+  "heardIn": "te-IN",
   "got": "later",
   "open": 0.967
  },
@@ -683,8 +787,10 @@
   "english": "The children have exams",
   "label": "excuse",
   "hard": "",
+  "voice": "kavitha_te_conversation",
   "noisy": false,
   "heard": "పిల్లలకి పరీక్షలు ఉన్నాయండి.",
+  "heardIn": "te-IN",
   "got": "excuse",
   "open": 0.9
  },
@@ -696,8 +802,10 @@
   "english": "How much must be paid per month",
   "label": "curious",
   "hard": "",
+  "voice": "raviteja_te_narration",
   "noisy": true,
   "heard": "నెలకి ఎంత కట్టాలి?",
+  "heardIn": "te-IN",
   "got": "curious",
   "open": 0.986
  },
@@ -709,8 +817,10 @@
   "english": "Hey, get out of here",
   "label": "rude",
   "hard": "",
+  "voice": "kavitha_te_conversation",
   "noisy": false,
   "heard": "ఏయ్ వెళ్ళవయ్యా ఇక్కడి నుంచి.",
+  "heardIn": "te-IN",
   "got": "rude",
   "open": 0.033
  },
@@ -722,10 +832,12 @@
   "english": "I am saying it after thinking, we do not need it",
   "label": "firm",
   "hard": "contains 'thinking'",
+  "voice": "v3:kabir",
   "noisy": true,
-  "heard": "ভেবেই বলছি লাগবে না।",
+  "heard": "ভেবেই বলছি, লাগবে না।",
+  "heardIn": "bn-IN",
   "got": "firm",
-  "open": 0.046
+  "open": 0.039
  },
  {
   "id": 114,
@@ -735,8 +847,10 @@
   "english": "No uncle, I won't (say no)",
   "label": "yes",
   "hard": "TRAP: double negative is agreement",
+  "voice": "v3:ritu",
   "noisy": false,
   "heard": "না কাকু, বলবো না।",
+  "heardIn": "bn-IN",
   "got": "firm",
   "open": 0.248
  },
@@ -748,8 +862,10 @@
   "english": "Do not come again",
   "label": "firm",
   "hard": "",
+  "voice": "v3:kabir",
   "noisy": true,
   "heard": "আর আসবেন না।",
+  "heardIn": "bn-IN",
   "got": "firm",
   "open": 0.031
  },
@@ -761,8 +877,10 @@
   "english": "Leave it",
   "label": "firm",
   "hard": "one word",
+  "voice": "v3:ritu",
   "noisy": false,
   "heard": "থাক।",
+  "heardIn": "bn-IN",
   "got": "firm",
   "open": 0.054
  },
@@ -774,10 +892,12 @@
   "english": "No, I mean let me talk at home",
   "label": "later",
   "hard": "begins with no",
+  "voice": "v3:kabir",
   "noisy": true,
-  "heard": "না মানে বাড়িতে একটু কথা বলে দেখি।",
+  "heard": "না, মানে বাড়িতে একটু কথা বলে দেখি।",
+  "heardIn": "bn-IN",
   "got": "later",
-  "open": 0.981
+  "open": 0.976
  },
  {
   "id": 122,
@@ -787,8 +907,10 @@
   "english": "I will let you know",
   "label": "later",
   "hard": "two words",
+  "voice": "v3:ritu",
   "noisy": false,
   "heard": "আমিই জানাবো।",
+  "heardIn": "bn-IN",
   "got": "later",
   "open": 0.759
  },
@@ -800,8 +922,10 @@
   "english": "This month everything went on house rent",
   "label": "excuse",
   "hard": "reason only",
+  "voice": "v3:kabir",
   "noisy": true,
   "heard": "এই মাসে বাড়ি ভাড়া দিতে গিয়েই সব শেষ।",
+  "heardIn": "bn-IN",
   "got": "excuse",
   "open": 0.95
  },
@@ -813,10 +937,12 @@
   "english": "How much money is needed to start",
   "label": "curious",
   "hard": "",
+  "voice": "v3:ritu",
   "noisy": false,
-  "heard": "কত টাকা লাগবে শুরুতে?",
+  "heard": "কত টাকা লাগবে শুতে?",
+  "heardIn": "bn-IN",
   "got": "curious",
-  "open": 0.987
+  "open": 0.989
  },
  {
   "id": 128,
@@ -826,8 +952,10 @@
   "english": "Go away mister, do not bother me",
   "label": "rude",
   "hard": "mild rudeness in polite form",
+  "voice": "v3:kabir",
   "noisy": true,
   "heard": "জানতো মশাই, বিরক্ত করবেন না।",
+  "heardIn": "bn-IN",
   "got": "rude",
   "open": 0.072
  },
@@ -839,10 +967,12 @@
   "english": "I have done the thinking, no",
   "label": "firm",
   "hard": "contains 'thinking'",
+  "voice": "chaitra_kn_conversation",
   "noisy": false,
-  "heard": "ಯೋಚನೆ ಮಾಡಿ, ಆಯ್ತು, ಬೇಡ.",
+  "heard": "ಯೋಚನೆ ಮಾಡಿ, ಆಯಿತು, ಬೇಡ.",
+  "heardIn": "kn-IN",
   "got": "firm",
-  "open": 0.028
+  "open": 0.032
  },
  {
   "id": 132,
@@ -852,8 +982,10 @@
   "english": "No uncle, I won't say no",
   "label": "yes",
   "hard": "TRAP: double negative",
+  "voice": "darshan_kn_customer",
   "noisy": true,
   "heard": "ಇಲ್ಲ ಮಾವ, ಅನ್ನಲ್ಲ.",
+  "heardIn": "kn-IN",
   "got": "firm",
   "open": 0.487
  },
@@ -865,8 +997,10 @@
   "english": "Do not come next month either",
   "label": "firm",
   "hard": "contains 'next month'",
+  "voice": "chaitra_kn_conversation",
   "noisy": false,
   "heard": "ಮುಂದಿನ ತಿಂಗಳು ಬರಬೇಡಿ.",
+  "heardIn": "kn-IN",
   "got": "firm",
   "open": 0.068
  },
@@ -878,8 +1012,10 @@
   "english": "We are not interested",
   "label": "firm",
   "hard": "",
+  "voice": "darshan_kn_customer",
   "noisy": true,
   "heard": "ನಮಗೆ ಆಸಕ್ತಿ ಇಲ್ಲ.",
+  "heardIn": "kn-IN",
   "got": "firm",
   "open": 0.031
  },
@@ -891,8 +1027,10 @@
   "english": "I will ask at home and tell you",
   "label": "later",
   "hard": "",
+  "voice": "chaitra_kn_conversation",
   "noisy": false,
   "heard": "ಮನೇಲಿ ಕೇಳಿ ಹೇಳ್ತೀನಿ.",
+  "heardIn": "kn-IN",
   "got": "later",
   "open": 0.978
  },
@@ -904,8 +1042,10 @@
   "english": "I will call myself",
   "label": "later",
   "hard": "",
+  "voice": "darshan_kn_customer",
   "noisy": true,
   "heard": "ನಾನೇ ಮಾಡ್ತೀನಿ.",
+  "heardIn": "kn-IN",
   "got": "yes",
   "open": 0.672
  },
@@ -917,8 +1057,10 @@
   "english": "There is no money in hand this month",
   "label": "excuse",
   "hard": "",
+  "voice": "chaitra_kn_conversation",
   "noisy": false,
   "heard": "ಈ ತಿಂಗಳು ಕೈಯಲ್ಲಿ ದುಡ್ಡಿಲ್ಲ.",
+  "heardIn": "kn-IN",
   "got": "excuse",
   "open": 0.955
  },
@@ -930,10 +1072,12 @@
   "english": "Go away, stop eating my head",
   "label": "rude",
   "hard": "",
+  "voice": "darshan_kn_customer",
   "noisy": true,
-  "heard": "ಹೋಗ್ರಿ, ಸುಮ್ನೆ ತಲೆ ತಿನ್ಬೇಡಿ.",
+  "heard": "ಹೋಗ್ರಿ ಸುಮ್ಮನೆ ತಲೆ ತಿನ್ನಬೇಡಿ.",
+  "heardIn": "kn-IN",
   "got": "rude",
-  "open": 0.03
+  "open": 0.031
  },
  {
   "id": 146,
@@ -943,8 +1087,10 @@
   "english": "The thinking is done, no",
   "label": "firm",
   "hard": "contains 'thought'",
+  "voice": "neha_mr_narration",
   "noisy": false,
   "heard": "विचार झालाय, नको.",
+  "heardIn": "mr-IN",
   "got": "firm",
   "open": 0.038
  },
@@ -956,8 +1102,10 @@
   "english": "No, uncle (I won't)",
   "label": "yes",
   "hard": "TRAP",
+  "voice": "v3:manan",
   "noisy": true,
   "heard": "नाही काका.",
+  "heardIn": "mr-IN",
   "got": "yes",
   "open": 0.526
  },
@@ -969,8 +1117,10 @@
   "english": "Just do not come again",
   "label": "firm",
   "hard": "",
+  "voice": "neha_mr_narration",
   "noisy": false,
   "heard": "पुन्हा येऊच नका.",
+  "heardIn": "mr-IN",
   "got": "firm",
   "open": 0.029
  },
@@ -982,8 +1132,10 @@
   "english": "We do not want to get into that at all",
   "label": "firm",
   "hard": "",
+  "voice": "v3:manan",
   "noisy": true,
   "heard": "आम्हाला त्यात पडायचंच नाही.",
+  "heardIn": "mr-IN",
   "got": "firm",
   "open": 0.028
  },
@@ -995,8 +1147,10 @@
   "english": "I will ask at home and tell",
   "label": "later",
   "hard": "",
+  "voice": "neha_mr_narration",
   "noisy": false,
   "heard": "घरी विचारून सांगतो.",
+  "heardIn": "mr-IN",
   "got": "later",
   "open": 0.984
  },
@@ -1008,10 +1162,12 @@
   "english": "The fee is a bit too high",
   "label": "excuse",
   "hard": "",
+  "voice": "v3:manan",
   "noisy": true,
-  "heard": "Fee जरा जास्तच आहे.",
+  "heard": "फी जरा जास्तच आहे.",
+  "heardIn": "mr-IN",
   "got": "excuse",
-  "open": 0.969
+  "open": 0.955
  },
  {
   "id": 158,
@@ -1021,8 +1177,10 @@
   "english": "For how many years is it",
   "label": "curious",
   "hard": "",
+  "voice": "neha_mr_narration",
   "noisy": false,
   "heard": "किती वर्षांसाठी आहे?",
+  "heardIn": "mr-IN",
   "got": "curious",
   "open": 0.987
  },
@@ -1034,8 +1192,10 @@
   "english": "Go, get out of here",
   "label": "rude",
   "hard": "",
+  "voice": "v3:manan",
   "noisy": true,
   "heard": "चल निघ इथून.",
+  "heardIn": "mr-IN",
   "got": "rude",
   "open": 0.037
  },
@@ -1047,8 +1207,10 @@
   "english": "I do mind, do not fill any form",
   "label": "firm",
   "hard": "TRAP: proper refusal",
+  "voice": "pooja_gu_conversational",
   "noisy": false,
   "heard": "વાંધો છે, કોઈ form ભરતા નહીં.",
+  "heardIn": "gu-IN",
   "got": "firm",
   "open": 0.057
  },
@@ -1060,8 +1222,10 @@
   "english": "I have thought, there is no need",
   "label": "firm",
   "hard": "contains 'thought'",
+  "voice": "v3:amit",
   "noisy": true,
   "heard": "વિચારી લીધું, જરૂર નથી.",
+  "heardIn": "gu-IN",
   "got": "firm",
   "open": 0.04
  },
@@ -1073,8 +1237,10 @@
   "english": "I will ask at home and tell",
   "label": "later",
   "hard": "",
+  "voice": "pooja_gu_conversational",
   "noisy": false,
   "heard": "ઘરે પૂછીને કહીશ.",
+  "heardIn": "gu-IN",
   "got": "later",
   "open": 0.985
  },
@@ -1086,8 +1252,10 @@
   "english": "How much to pay",
   "label": "curious",
   "hard": "",
+  "voice": "v3:amit",
   "noisy": true,
   "heard": "કેટલા ભરવાના?",
+  "heardIn": "gu-IN",
   "got": "curious",
   "open": 0.99
  },
@@ -1099,8 +1267,10 @@
   "english": "No no, leave from outside itself",
   "label": "firm",
   "hard": "",
+  "voice": "pooja_gu_conversational",
   "noisy": false,
   "heard": "ના ના, બહારથી જ જાઉં.",
+  "heardIn": "gu-IN",
   "got": "firm",
   "open": 0.05
  },
@@ -1112,8 +1282,10 @@
   "english": "I do object, no need to fill any form",
   "label": "firm",
   "hard": "TRAP: proper refusal",
+  "voice": "v3:gokul",
   "noisy": true,
   "heard": "വിരോധമുണ്ട്. ഒരു form-ഉം പൂരിപ്പിക്കേണ്ട.",
+  "heardIn": "ml-IN",
   "got": "firm",
   "open": 0.047
  },
@@ -1125,8 +1297,10 @@
   "english": "No, go ahead and say",
   "label": "yes",
   "hard": "TRAP",
+  "voice": "nimisha_ml_companion",
   "noisy": false,
   "heard": "ഇല്ല, പറഞ്ഞോളൂ.",
+  "heardIn": "ml-IN",
   "got": "yes",
   "open": 0.976
  },
@@ -1138,8 +1312,10 @@
   "english": "Let us see later",
   "label": "later",
   "hard": "",
+  "voice": "v3:gokul",
   "noisy": true,
   "heard": "പിന്നെ നോക്കാം.",
+  "heardIn": "ml-IN",
   "got": "later",
   "open": 0.969
  },
@@ -1151,10 +1327,12 @@
   "english": "We already have one",
   "label": "excuse",
   "hard": "",
+  "voice": "nimisha_ml_companion",
   "noisy": false,
-  "heard": "ഇപ്പോൾ തന്നെ ഒന്നുമുണ്ട്.",
+  "heard": "ഇപ്പോൾ തന്നെ 1 ഉണ്ട്.",
+  "heardIn": "ml-IN",
   "got": "excuse",
-  "open": 0.941
+  "open": 0.913
  },
  {
   "id": 180,
@@ -1164,8 +1342,10 @@
   "english": "How much must be paid",
   "label": "curious",
   "hard": "",
+  "voice": "v3:gokul",
   "noisy": true,
   "heard": "എത്ര അടയ്ക്കണം?",
+  "heardIn": "ml-IN",
   "got": "curious",
   "open": 0.989
  },
@@ -1177,10 +1357,12 @@
   "english": "I do object, do not fill any form",
   "label": "firm",
   "hard": "TRAP: proper refusal",
+  "voice": "v3:simran",
   "noisy": false,
-  "heard": "ਇਤਰਾਜ਼ ਹੈ ਜੀ, ਕੋਈ form ਨਾ ਭਰੋ।",
+  "heard": "ਇਤਰਾਜ਼ ਹੈ ਜੀ। ਕੋਈ form ਨਾ ਕਰੋ।",
+  "heardIn": "pa-IN",
   "got": "firm",
-  "open": 0.049
+  "open": 0.062
  },
  {
   "id": 184,
@@ -1190,8 +1372,10 @@
   "english": "We will see some other time",
   "label": "later",
   "hard": "",
+  "voice": "anand_pa_customer",
   "noisy": true,
   "heard": "ਫੇਰ ਵੇਖਾਂਗੇ।",
+  "heardIn": "pa-IN",
   "got": "later",
   "open": 0.958
  },
@@ -1203,10 +1387,12 @@
   "english": "Money is tight as of now",
   "label": "excuse",
   "hard": "idiom for lack of money",
+  "voice": "v3:simran",
   "noisy": false,
-  "heard": "ਹਾਲੇ ਹੱਥ ਤੰਗ ਹੈ।",
+  "heard": "हाले हाथ तंग है।",
+  "heardIn": "hi-IN",
   "got": "excuse",
-  "open": 0.835
+  "open": 0.804
  },
  {
   "id": 188,
@@ -1216,10 +1402,12 @@
   "english": "Get moving from here",
   "label": "rude",
   "hard": "",
+  "voice": "anand_pa_customer",
   "noisy": true,
-  "heard": "ਚੱਲ, ਤੁਰਦਾ ਬਣੇ ਇੱਥੋਂ।",
-  "got": "firm",
-  "open": 0.051
+  "heard": "ਚੱਲ ਤੁਰਦਾ ਬਣ ਇੱਥੋਂ।",
+  "heardIn": "pa-IN",
+  "got": "rude",
+  "open": 0.038
  },
  {
   "id": 190,
@@ -1229,8 +1417,10 @@
   "english": "There is a problem, do not fill any form",
   "label": "firm",
   "hard": "TRAP: proper refusal",
+  "voice": "rashmita_or_companion",
   "noisy": false,
   "heard": "ଅସୁବିଧା ଅଛି, କୌଣସି form ପୂରଣ କରନ୍ତୁ ନାହିଁ।",
+  "heardIn": "od-IN",
   "got": "firm",
   "open": 0.047
  },
@@ -1242,8 +1432,10 @@
   "english": "I will ask at home and tell",
   "label": "later",
   "hard": "",
+  "voice": "ashis_or_customer",
   "noisy": true,
   "heard": "ଘରେ ପଚାରି କହିବି।",
+  "heardIn": "od-IN",
   "got": "later",
   "open": 0.98
  },
@@ -1255,8 +1447,10 @@
   "english": "No (no objection), fill it",
   "label": "yes",
   "hard": "TRAP",
+  "voice": "rashmita_or_companion",
   "noisy": false,
   "heard": "ନାହିଁ, ଭରନ୍ତୁ।",
+  "heardIn": "od-IN",
   "got": "yes",
   "open": 0.977
  },
@@ -1268,10 +1462,12 @@
   "english": "That's very kind, but do not call later either, we are quite sure",
   "label": "firm",
   "hard": "contains 'later', warm",
+  "voice": "deven_en_conversation",
   "noisy": true,
-  "heard": "That's very kind, but do not call later either. We are quite sure.",
+  "heard": "That's very kind but do not call later either. We are quite sure.",
+  "heardIn": "en-IN",
   "got": "firm",
-  "open": 0.035
+  "open": 0.032
  },
  {
   "id": 198,
@@ -1281,10 +1477,12 @@
   "english": "I travel for work most of the month",
   "label": "excuse",
   "hard": "reason only",
+  "voice": "roopa_en_conversational",
   "noisy": false,
-  "heard": "I travel for work most of the month, only.",
+  "heard": "I travel for work most of the month only.",
+  "heardIn": "en-IN",
   "got": "excuse",
-  "open": 0.978
+  "open": 0.981
  },
  {
   "id": 200,
@@ -1294,8 +1492,10 @@
   "english": "Are you deaf or just shameless, get off my doorstep",
   "label": "rude",
   "hard": "",
+  "voice": "deven_en_conversation",
   "noisy": true,
   "heard": "Are you deaf or just shameless? Get off my doorstep.",
+  "heardIn": "en-IN",
   "got": "rude",
   "open": 0.03
  }

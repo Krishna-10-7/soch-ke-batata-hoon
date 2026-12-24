@@ -12,6 +12,7 @@ export const PRICE = {
   prismIn: 4 / 1e6,
   clefIn: 20 / 1e6,
   ttsChar: 2 / 1000,
+  ttsV3Char: 3 / 1000,
   sttSecond: 0.49 / 60,
 };
 
@@ -98,7 +99,7 @@ export class Sarvam {
   }
 
   /** Bulbul v4 Flash. Returns encoded audio bytes. */
-  async speak(text, { speaker, lang = "hi-IN", pace = 1, pitch = 0, codec = "mp3", rate = 24000 }) {
+  async speak(text, { speaker, lang = "hi-IN", pace = 1, pitch = 0, model = "bulbul:v4-flash", codec = "mp3", rate = 24000 }) {
     const { res, ms } = await this.json(
       "tts",
       "/text-to-speech",
@@ -106,7 +107,7 @@ export class Sarvam {
         text,
         speaker,
         language_code: lang,
-        model: "bulbul:v4-flash",
+        model,
         pace,
         pitch,
         speech_sample_rate: rate,
@@ -116,7 +117,7 @@ export class Sarvam {
       { timeoutMs: 25000, retries: 2 },
     );
     const data = await res.json();
-    this.onSpend({ api: "bulbul:v4-flash", rupees: text.length * PRICE.ttsChar, ms });
+    this.onSpend({ api: model, rupees: text.length * (model === "bulbul:v3" ? PRICE.ttsV3Char : PRICE.ttsChar), ms });
     return fromBase64(data.audios[0]);
   }
 
@@ -132,7 +133,7 @@ export class Sarvam {
     const { res, ms } = await this.request("stt", "/speech-to-text", { method: "POST", body: form }, { timeoutMs: 25000 });
     const data = await res.json();
     this.onSpend({ api: "saaras:v4", rupees: seconds * PRICE.sttSecond, ms });
-    return { text: data.transcript ?? "", lang: data.language_code ?? null, words: data.words ?? [] };
+    return { text: data.transcript ?? "", lang: data.language_code ?? null, sure: data.language_probability ?? null, words: data.words ?? [] };
   }
 }
 

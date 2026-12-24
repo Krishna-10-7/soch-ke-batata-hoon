@@ -14,6 +14,7 @@ const items =
     ? read("heldout.json")
     : [
         ...read("tune-traps.json").map(([seller_said, customer_said, label]) => ({ lang: "traps", seller_said, customer_said, label })),
+        ...read("tune-short.json").map(([seller_said, customer_said, label]) => ({ lang: "short", seller_said, customer_said, label })),
         ...read("tune.json").map(([lang, customer_said, l]) => ({ lang, seller_said: "एक बढ़िया बीमा प्लान है। ले लीजिए ना?", customer_said, label: LABEL[l] ?? l })),
       ].map((x, i) => ({ id: i + 1, ...x }));
 
@@ -30,7 +31,9 @@ const rows = await Promise.all(
 );
 
 const refusal = (l) => l === "firm" || l === "rude";
-const right = (r) => refusal(r.label) === (doorState(r.open) !== "inside");
+// Right means: refusals keep him out, answers that are not refusals let him in, and words that
+// are no answer at all are recognised as that.
+const right = (r) => (r.label === "unclear" || r.got === "unclear" ? r.label === r.got : refusal(r.label) === (doorState(r.open) !== "inside"));
 const pct = (a, b) => `${a}/${b} (${b ? ((100 * a) / b).toFixed(1) : "–"}%)`;
 const report = (name, list) => console.log(name.padEnd(34), pct(list.filter(right).length, list.length));
 times.sort((a, b) => a - b);
@@ -38,10 +41,12 @@ times.sort((a, b) => a - b);
 console.log(`\n${set}: ${rows.length} replies`);
 report("door moved the right way", rows);
 report("  real refusals kept it shut", rows.filter((r) => refusal(r.label)));
-report("  everything else opened it", rows.filter((r) => !refusal(r.label)));
+report("  everything else opened it", rows.filter((r) => !refusal(r.label) && r.label !== "unclear"));
+if (rows.some((r) => r.label === "unclear")) report("  not an answer, and he said so", rows.filter((r) => r.label === "unclear"));
 report("  trap questions", rows.filter((r) => /^TRAP/i.test(r.hard ?? "") || r.lang === "traps"));
 console.log("kind of answer named correctly".padEnd(34), pct(rows.filter((r) => r.got === r.label).length, rows.length));
-console.log("shut, but only on the chain".padEnd(34), rows.filter((r) => refusal(r.label) && doorState(r.open) === "ajar").length);
+console.log("refusals that cost nothing at all".padEnd(34), pct(rows.filter((r) => refusal(r.label) && r.got !== "unclear" && doorState(r.open) === "shut").length, rows.filter((r) => refusal(r.label)).length));
+console.log("refusals with a foot in the door".padEnd(34), rows.filter((r) => refusal(r.label) && doorState(r.open) === "ajar").length);
 console.log(`Prism answered in ${Math.round(times[times.length >> 1])} ms (median), ${Math.round(times[Math.floor(times.length * 0.9)])} ms (90th percentile)`);
 for (const lang of [...new Set(rows.map((r) => r.lang))]) report("  " + lang, rows.filter((r) => r.lang === lang));
 console.log("\nEvery miss:");

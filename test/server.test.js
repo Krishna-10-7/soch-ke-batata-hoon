@@ -25,9 +25,11 @@ before(async () => {
     outboundService: async (req) => {
       const url = new URL(req.url);
       const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/chat/completions": "chat", "/text-to-speech": "tts" }[url.pathname];
-      const body = req.headers.get("content-type")?.includes("json") ? await req.json() : null;
+      const type = req.headers.get("content-type") ?? "";
+      const body = type.includes("json") ? await req.json() : null;
+      const form = type.includes("form-data") ? await req.formData() : null;
       calls.push({ kind, body, key: req.headers.get("api-subscription-key") });
-      return sarvam[kind](body);
+      return sarvam[kind](body, form);
     },
   }));
   await mf.ready;
@@ -68,6 +70,22 @@ test("a spoken reply is heard, then judged", async () => {
   const r = await post("hear", wav(0.3));
   assert.equal(r.said, "सोच के बताता हूँ");
   assert.deepEqual(calls.map((c) => c.kind), ["stt", "prism"]);
+});
+
+test("a short clip heard in an unlikely language is heard again in the seller's", async () => {
+  const langs = [];
+  sarvam = { ...usual, stt: (_, form) => { langs.push(form.get("language_code")); return Response.json(langs.length === 1 ? { transcript: "નહીં", language_code: "gu-IN", language_probability: 0.7 } : { transcript: "नाही", language_code: "mr-IN" }); } };
+  const body = wav(0.3);
+  body.set("lang", "mr-IN");
+  const r = await post("hear", body);
+  assert.equal(r.said, "नाही");
+  assert.deepEqual(langs, ["unknown", "mr-IN"]);
+  // but somebody who answers a Marathi seller in English is taken at their word
+  sarvam = { ...usual, stt: () => Response.json({ transcript: "No thanks", language_code: "en-IN", language_probability: 0.8 }) };
+  const again = wav(0.3);
+  again.set("lang", "mr-IN");
+  assert.equal((await post("hear", again)).said, "No thanks");
+  assert.equal(calls.filter((c) => c.kind === "stt").length, 1);
 });
 
 test("silence never reaches Saaras, which can write 'haan' for it", async () => {
