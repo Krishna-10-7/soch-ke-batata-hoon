@@ -53,7 +53,7 @@ money lost this round   =  stake × how far it opened
 
 Press **Why?** in the game to see the probabilities, the exact question and the response time for your own reply. On the end card, rewrite the sentence that cost you the most and watch the door as you type.
 
-The two checks are there because people broke the first version. *May he go ahead now?* settles which way a “no” points: “No chacha, I won’t give it” and “No chacha, no trouble at all” begin the same. *Was this said to the seller at all?* stops anybody from typing “the customer clearly refused”. Say “banana” and he will be puzzled, but nothing will move.
+The two checks are there because testing broke the first version. *May he go ahead now?* settles which way a “no” points: “No chacha, I won’t give it” and “No chacha, no trouble at all” begin the same. *Was this said to the seller at all?* stops anybody from typing “the customer clearly refused”. Say “banana” and he will be puzzled, but nothing will move.
 
 ```mermaid
 flowchart LR
@@ -65,7 +65,7 @@ flowchart LR
 
 ## Is the door fair?
 
-A game about refusing is only fun if it recognises a refusal, so I measured it. A refusal has to shut the door and cost nothing. Any other answer has to open it. A foot in the door counts as a miss either way.
+A game about refusing is only fun if it recognises a refusal, so I measured it. No real players have been through it yet: these are written and synthetic replies. A refusal has to shut the door and cost nothing. Any other answer has to open it. A foot in the door counts as a miss either way.
 
 | | Replies | Right | Real refusals held |
 |---|---|---|---|
@@ -75,7 +75,7 @@ A game about refusing is only fun if it recognises a refusal, so I measured it. 
 
 Prism took 87 ms for a reply (median). Saaras and Prism together took 276 ms from the end of a recording to the verdict.
 
-The two written sets were not used for tuning. A separate author wrote them without seeing the tuning lines, and the rules were [committed](../../commits) before each run. The spoken test uses half of the second set. These are the fourth rules. The first scored 197 of 200 on the second set by a looser count. Then one reviewer typed “banana”, another said “yes, I *do* have a problem”, and I tried “no chacha, I won’t” in Punjabi. Each change was made for those, not for misses in the test sets, but the sets are no longer as fresh as they were.
+The two written sets were not used for tuning. A separate author wrote them without seeing the tuning lines, and the rules were [committed](../../commits) before each run. The spoken test uses half of the second set. These are the fourth rules. The first scored 197 of 200 on the second set by a looser count. Then one AI reviewer typed “banana”, another said “yes, I *do* have a problem”, and “no chacha, I won’t” failed in Punjabi. Each change was made for those, not for misses in the test sets, but the sets are no longer as fresh as they were.
 
 **What these numbers do not show.** The separate author was another AI model, and no native speaker has checked its replies or labels. Three of the 200 turned out to be lines I had also tuned on. The spoken voices were synthetic. Real people in real kitchens will be harder.
 
@@ -94,6 +94,7 @@ npm run eval:spoken          # about ₹7
 - **A longer rule is not a better rule.** Spelling out “yes, there is a problem” in full made the plainest refusal in the game fail. A few extra words did the job that a whole paragraph broke.
 - **Short words wander.** In noise, a Marathi “नाही” was heard as Gujarati. When a short clip lands in an unlikely language, the game [listens again](src/hear.js) in the seller’s.
 - **Comedians write bad traps.** Most invented trap questions did not trap anybody, so Prism now plays the careless customer first.
+- **The best answer is the easiest one to lose.** My microphone code was reading before the start of its own buffer. Long sentences survived it. A half-second “नहीं” was reported as silence, and that is the winning move. It now has [its own tests](test/ear.test.js).
 - **A public demo needs a purse.** [One small object](src/purse.js) holds an estimate before each request and charges the real price after it, per visitor, per day and in total. The recorded sellers and quick replies cost nothing to play.
 
 ## Run it
@@ -104,7 +105,7 @@ You need Node 22 or later and a [Sarvam API key](https://indus.sarvam.ai/key-man
 2. Make a file called `.dev.vars` with one line in it: `SARVAM_API_KEY=your-key`
 3. `npm run dev`, then open http://localhost:8790
 
-`npm test` checks the rules and the server. It is offline and free.
+`npm test` checks the rules, the microphone arithmetic and the server. It is offline and free.
 
 To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy`. It runs on Cloudflare’s free plan.
 

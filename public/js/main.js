@@ -893,13 +893,15 @@ function sayAgain(t) {
   };
   draw(t);
   const box = el("input", { className: "again", type: "text", value: t.customerSaid, maxLength: 200, autocomplete: "off", spellcheck: false, ariaLabel: "Say it another way" });
+  const nothing = "Say nothing, and he takes it as a maybe.";
   let timer = 0;
   let seq = 0;
   box.oninput = () => {
     clearTimeout(timer);
     const me = ++seq;
     const said = box.value.trim();
-    if (!said) return (note.textContent = "Say nothing, and he takes it as a maybe.");
+    if (!said) return (note.textContent = nothing);
+    if (note.textContent === nothing) note.textContent = "\u00a0"; // they are saying something now
     timer = setTimeout(async () => {
       try {
         const v = await post("peek", { said, sellerSaid: t.sellerSaid });
