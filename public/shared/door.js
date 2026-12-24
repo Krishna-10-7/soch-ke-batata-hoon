@@ -91,7 +91,7 @@ export function verdict(answers) {
   // When the door is open, name the reason it opened, not the refusal that almost happened.
   const soft = ["later", "excuse", "curious", "yes"];
   const kind = p.unclear >= UNCLEAR ? "unclear" : open < INSIDE ? (p.rude > p.firm ? "rude" : "firm") : soft.reduce((a, b) => (p[b] > p[a] ? b : a));
-  return { kind, open, p, polite: answers.polite ? answers.polite.score / 3 : null };
+  return { kind, open, p, ahead: answers.ahead?.noul ?? null, polite: answers.polite ? answers.polite.score / 3 : null };
 }
 
 export const doorState = (open) => (open < LATCH ? "shut" : open < INSIDE ? "ajar" : "inside");

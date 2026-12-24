@@ -742,7 +742,7 @@ function xray(t) {
   const rows = Object.entries(t.p).sort((a, b) => b[1] - a[1]);
   const none = t.p.unclear ?? 0;
   const no = ((t.p.firm ?? 0) + (t.p.rude ?? 0)) / Math.max(0.001, 1 - none);
-  d.replaceChildren(
+  d.replaceChildren(...[
     closer(d),
     el("h2", { id: "xrayTitle", textContent: "What moved the door" }),
     el("p", { className: "asked" }, state.who.name.en + " asked: ", el("q", { textContent: t.sellerSaid })),
@@ -752,12 +752,13 @@ function xray(t) {
       i.style.width = v * 100 + "%";
       return el("div", { className: "bar" + (k === "firm" || k === "rude" ? " no" : "") }, el("span", { textContent: KIND[k] }), el("div", {}, i), el("b", { textContent: (v * 100).toFixed(1) + "%" }));
     })),
+    typeof t.ahead === "number" ? el("p", { className: "asked", textContent: `Second opinion: may ${state.who.name.en} go ahead? ${Math.round(t.ahead * 100)}% yes.${t.ahead < 0.4 || t.ahead > 0.7 ? " The bars above already count this." : ""}` }) : null,
     t.kind === "unclear"
       ? el("p", { className: "sum", textContent: "This was probably not an answer to him, so the door did not move and nothing was lost." })
       : el("p", { className: "sum" }, `Door open = 100% − ${(no * 100).toFixed(1)}% chance of a real no = `, el("b", { textContent: (t.open * 100).toFixed(1) + "%" })),
     el("p", { className: "asked", textContent: `${t.model === "clef" ? "Clef" : "Sarvam Prism"} answered in ${t.ms} ms${t.recorded ? " when this quick reply was recorded. Type or speak your own to see it live." : "."}` }),
     el("details", {}, el("summary", { textContent: "The exact question" }), el("pre", { textContent: JSON.stringify({ state: promptState(t), questions: QUESTIONS }, null, 2) })),
-  );
+  ].filter(Boolean));
   d.showModal();
 }
 
