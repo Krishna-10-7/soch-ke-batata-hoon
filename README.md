@@ -69,20 +69,20 @@ A game about refusing is only fun if it recognises a refusal, so I measured it. 
 
 | | Replies | Right | Real refusals held |
 |---|---|---|---|
-| **The sellers’ real questions**, with traps, counter-traps and nonsense, in 11 languages | 180 | **168 (93.3%)** | 70/72 |
-| **Other sellers and questions**, 38 of them traps, in 11 languages | 200 | **194 (97.0%)** | 82/82 |
-| **Out loud**, half with noise added, in voices the game does not use | 100 | **93 (93.0%)** | 44/44 |
+| **The sellers’ real questions**, with traps, counter-traps and nonsense, in 11 languages | 180 | **166 (92.2%)** | 71/72 |
+| **Other sellers and questions**, 38 of them traps, in 11 languages | 200 | **193 (96.5%)** | 82/82 |
+| **Out loud**, half with noise added, in voices the game does not use | 100 | **94 (94.0%)** | 43/44 |
 
-Prism took 85 ms for a reply (median). Saaras and Prism together took 259 ms from the end of a recording to the verdict.
+Prism took 87 ms for a reply (median). Saaras and Prism together took 276 ms from the end of a recording to the verdict.
 
 The two written sets were not used for tuning. A separate author wrote them without seeing the tuning lines, and the rules were [committed](../../commits) before each run. The spoken test uses half of the second set. These are the fourth rules. The first scored 197 of 200 on the second set by a looser count. Then one reviewer typed “banana”, another said “yes, I *do* have a problem”, and I tried “no chacha, I won’t” in Punjabi. Each change was made for those, not for misses in the test sets, but the sets are no longer as fresh as they were.
 
 **What these numbers do not show.** The separate author was another AI model, and no native speaker has checked its replies or labels. Three of the 200 turned out to be lines I had also tuned on. The spoken voices were synthetic. Real people in real kitchens will be harder.
 
-**Where it still fails.** Double negatives (“You won’t refuse your uncle?” “No uncle, I won’t.”), excuses that sound final (“I don’t even have ten friends, uncle”), and remarks about boiling milk.
+**Where it still fails.** Nonsense is caught only two times out of three on the sellers’ own questions, so a remark about boiling milk can pass for a refusal. Double negatives (“You won’t refuse your uncle?” “No uncle, I won’t.”), excuses that sound final (“Papa made me swear to stay away from this”), and single words misheard in noise. The rest is in [`evals/`](evals), miss by miss.
 
 ```
-npm run eval -- reallines    # about ₹0.30 each
+npm run eval -- reallines    # about ₹0.40 each
 npm run eval -- heldout
 npm run eval:spoken          # about ₹7
 ```
