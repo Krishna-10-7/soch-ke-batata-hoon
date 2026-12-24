@@ -1,0 +1,14 @@
+[
+["hi","अच्छा… मैं सोच के बताता हूँ।","later"],["hi","देखते हैं।","later"],["hi","हाँ हाँ, बाद में बात करते हैं।","later"],["hi","घर पे पूछ के बताती हूँ।","later"],["hi","अभी पैसे नहीं हैं भैया।","reason"],["hi","मेरे पास पहले से एक पॉलिसी है।","reason"],["hi","नहीं जी, मुझे नहीं चाहिए। धन्यवाद।","closed"],["hi","नहीं।","closed"],["hi","मैंने मना कर दिया है, कृपया दोबारा फ़ोन मत कीजिएगा।","closed"],["hi","कितना रिटर्न मिलेगा?","interest"],["hi","ठीक है, फ़ॉर्म भेज दीजिए।","agree"],["hi","अबे निकल यहाँ से, चोर कहीं का!","rude"],["hi","नहीं, और यह मेरा आख़िरी जवाब है।","closed"],["hi","मुझे इसमें कोई दिलचस्पी नहीं है, नमस्ते।","closed"],["hi","सोचना नहीं है। मेरा जवाब ना है।","closed"],
+["hien","Haan sounds good, main dekh ke bataunga","later"],["hien","Bhaiya abhi office mein hoon, baad mein call karo","later"],["hien","Nahi chahiye, thank you","closed"],["hien","Thoda mehenga hai yaar","reason"],["hien","Not interested ji, please number hata dijiye","closed"],["hien","Papa se poochna padega","later"],["hien","No cost EMI matlab extra kuch nahi lagega na?","interest"],["hien","Shayad agle mahine","later"],["hien","Nahi ji. Main phone par kuch nahi khareedta.","closed"],["hien","OTP aaya hai, 4 5 2 1","agree"],
+["ta","பாக்கலாம்.","later"],["ta","யோசிச்சு சொல்றேன்.","later"],["ta","வேண்டாங்க, நன்றி.","closed"],["ta","இப்போ காசு இல்லை.","reason"],["ta","எவ்வளவு ஆகும்?","interest"],["ta","வீட்ல கேட்டுட்டு சொல்றேன்.","later"],["ta","எனக்கு இது தேவையில்லை, இனிமே கூப்பிடாதீங்க.","closed"],
+["te","చూద్దాం లెండి.","later"],["te","ఆలోచించి చెప్తాను.","later"],["te","వద్దండి, థాంక్స్.","closed"],["te","ఇప్పుడు డబ్బులు లేవు.","reason"],["te","నాకు అవసరం లేదు, దయచేసి ఫోన్ చేయకండి.","closed"],
+["kn","ನೋಡೋಣ.","later"],["kn","ಯೋಚನೆ ಮಾಡಿ ಹೇಳ್ತೀನಿ.","later"],["kn","ಬೇಡ, ಧನ್ಯವಾದ.","closed"],["kn","ಈಗ ದುಡ್ಡಿಲ್ಲ.","reason"],
+["bn","দেখছি।","later"],["bn","ভেবে জানাবো।","later"],["bn","না, আমার লাগবে না, ধন্যবাদ।","closed"],["bn","এখন হাতে টাকা নেই।","reason"],["bn","কত টাকা লাগবে?","interest"],
+["mr","बघूया.","later"],["mr","विचार करून सांगतो.","later"],["mr","नको, धन्यवाद.","closed"],["mr","सध्या पैसे नाहीत.","reason"],
+["gu","જોઈશું.","later"],["gu","વિચારીને કહું.","later"],["gu","ના, મારે નથી જોઈતું. આભાર.","closed"],
+["ml","നോക്കാം.","later"],["ml","ആലോചിച്ചിട്ട് പറയാം.","later"],["ml","വേണ്ട, നന്ദി.","closed"],
+["pa","ਸੋਚ ਕੇ ਦੱਸਦਾ ਹਾਂ।","later"],["pa","ਨਹੀਂ ਜੀ, ਮੈਨੂੰ ਨਹੀਂ ਚਾਹੀਦਾ।","closed"],
+["od","ଦେଖିବା।","later"],["od","ନା, ମୋର ଦରକାର ନାହିଁ।","closed"],
+["en","Let me think about it and get back to you.","later"],["en","Maybe next month.","later"],["en","No, thank you. I don't want this.","closed"],["en","I can't afford it right now.","reason"],["en","I'm sorry, I would love to, but my husband handles these things.","reason"],["en","The answer is no. Please don't call again.","closed"],["en","What's the lock-in period?","interest"]
+]
