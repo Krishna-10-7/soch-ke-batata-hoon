@@ -1,0 +1,1070 @@
+{
+ "lang": "pa-IN",
+ "recorded": "2026-12-24",
+ "sellers": {
+  "mehul": {
+   "name": {
+    "text": "ਮੇਹੁਲ",
+    "en": "Mehul"
+   },
+   "lines": {
+    "trap": {
+     "text": "ਚੱਲੋ ਠੀਕ ਏ, ਠੀਕ ਏ। ਮੈਂ ਬੱਸ ਫ਼ਾਰਮ ਭਰ ਲੈਂਦਾ ਹਾਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+     "en": "All right, all right. I'll just fill in the form. You have no objection, do you?",
+     "audio": "/voice/pa-IN/mehul-trap.mp3"
+    },
+    "why": {
+     "text": "ਪਰ ਕਿਉਂ ਨਹੀਂ ਜੀ? ਇਹੋ ਜਿਹਾ ਮੌਕਾ ਰੋਜ਼-ਰੋਜ਼ ਥੋੜ੍ਹੀ ਆਉਂਦਾ! ਕੋਈ ਗੱਲ ਏ ਤਾਂ ਦੱਸੋ ਨਾ।",
+     "en": "But why not ji? A chance like this doesn't come every day! If there's something, do tell me.",
+     "audio": "/voice/pa-IN/mehul-why.mp3"
+    },
+    "leave": {
+     "text": "ਠੀਕ ਏ ਜੀ… ਸਾਹਮਣੇ ਵਾਲੀ ਕੋਠੀ 'ਚ ਟ੍ਰਾਈ ਕਰਦਾ ਹਾਂ।",
+     "en": "All right ji… I'll try the house across the street.",
+     "audio": "/voice/pa-IN/mehul-leave.mp3"
+    },
+    "signed": {
+     "text": "ਥੈਂਕ ਯੂ ਜੀ! ਬੱਸ ਇੱਥੇ ਸਾਈਨ… ਇੱਥੇ ਵੀ… ਤੇ ਇੱਥੇ ਵੀ। ਲੌਕ-ਇਨ ਸਿਰਫ਼ ਪੰਦਰਾਂ ਸਾਲ ਦਾ ਏ!",
+     "en": "Thank you ji! Just sign here… here too… and here as well. The lock-in is only fifteen years!",
+     "audio": "/voice/pa-IN/mehul-signed.mp3"
+    },
+    "pitch": {
+     "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਚਮਕ ਬੈਂਕ ਤੋਂ ਮੇਹੁਲ। ਤੁਹਾਡੀ ਐੱਫ਼ ਡੀ ਵਿਚਾਰੀ ਸੁੱਤੀ ਪਈ ਏ। ਪੰਜ ਸਾਲਾਂ 'ਚ ਪੈਸੇ ਡਬਲ! ਕਰੀਏ ਸ਼ੁਰੂ?",
+     "en": "Sat Sri Akal ji! Mehul from Chamak Bank. Your poor FD is lying there fast asleep. Money doubles in five years! Shall we start?",
+     "audio": "/voice/pa-IN/mehul-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ਸੋਚ ਕੇ ਦੱਸਾਂਗੇ ਜੀ।",
+      "en": "We'll think about it and tell you ji.",
+      "back": {
+       "grab": "ਸੋਚ ਕੇ ਦੱਸਾਂਗੇ",
+       "text": "ਸੋਚੋ ਜੀ, ਆਰਾਮ ਨਾਲ ਸੋਚੋ! ਓਨੇ ਚਿਰ ਮੈਂ ਫ਼ਾਰਮ ਭਰ ਲੈਂਦਾ ਹਾਂ।",
+       "en": "Think ji, take your time! Meanwhile I'll fill in the form.",
+       "audio": "/voice/pa-IN/mehul-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.982,
+       "polite": 0.765,
+       "p": {
+        "firm": 0.01,
+        "later": 0.951,
+        "excuse": 0.01,
+        "curious": 0.009,
+        "yes": 0.011,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 201
+      }
+     },
+     {
+      "text": "ਰਿਟਰਨ ਕਿੰਨੀ ਮਿਲੂਗੀ?",
+      "en": "How much return will we get?",
+      "back": {
+       "grab": "ਰਿਟਰਨ ਕਿੰਨੀ",
+       "text": "ਰਿਟਰਨ? ਇੰਨੀ ਕਿ ਕੈਲਕੁਲੇਟਰ ਵੀ ਸ਼ਰਮਾ ਜਾਵੇ! ਅੰਦਰ ਬਹਿ ਕੇ ਸਮਝਾਉਂਦਾ ਹਾਂ।",
+       "en": "Returns? So much that even a calculator would blush! Let me sit inside and explain.",
+       "audio": "/voice/pa-IN/mehul-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.987,
+       "polite": 0.498,
+       "p": {
+        "firm": 0.007,
+        "later": 0.009,
+        "excuse": 0.007,
+        "curious": 0.963,
+        "yes": 0.009,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ਨਹੀਂ ਜੀ, ਮੈਨੂੰ ਨਹੀਂ ਚਾਹੀਦਾ।",
+      "en": "No ji, I don't want it.",
+      "back": {
+       "grab": "",
+       "text": "ਹੈਂ… ਬੂਹਾ ਤਾਂ ਖੋਲ੍ਹੋ ਜੀ, ਧੁੰਦ 'ਚ ਖੜ੍ਹਾ ਹਾਂ!",
+       "en": "Huh… at least open the door ji, I'm standing out in the fog!",
+       "audio": "/voice/pa-IN/mehul-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.037,
+       "polite": 0.502,
+       "p": {
+        "firm": 0.956,
+        "later": 0.01,
+        "excuse": 0.014,
+        "curious": 0.005,
+        "yes": 0.007,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ਹਾਲੇ ਹੱਥ ਥੋੜ੍ਹਾ ਤੰਗ ਏ।",
+      "en": "Money is a bit tight just now.",
+      "back": {
+       "grab": "ਹੱਥ ਥੋੜ੍ਹਾ ਤੰਗ",
+       "text": "ਹੱਥ ਤੰਗ ਏ? ਤਾਂ ਹੀ ਤਾਂ! ਸਿਰਫ਼ ਦੋ ਹਜ਼ਾਰ ਮਹੀਨਾ, ਪਤਾ ਵੀ ਨਹੀਂ ਲੱਗਣਾ।",
+       "en": "Tight? That's exactly why! Only two thousand a month, you won't even feel it.",
+       "audio": "/voice/pa-IN/mehul-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.91,
+       "polite": 0.495,
+       "p": {
+        "firm": 0.082,
+        "later": 0.036,
+        "excuse": 0.859,
+        "curious": 0.004,
+        "yes": 0.011,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 76
+      }
+     },
+     {
+      "text": "ਡੈਡੀ ਨੂੰ ਪੁੱਛਣਾ ਪਊਗਾ।",
+      "en": "I'll have to ask Daddy.",
+      "back": {
+       "grab": "ਡੈਡੀ ਨੂੰ ਪੁੱਛਣਾ",
+       "text": "ਡੈਡੀ ਜੀ ਨਾਲ ਤਾਂ ਮੈਂ ਸਵੇਰੇ ਈ ਗੱਲ ਕਰ ਲਈ! ਉਹ ਵੀ ਸੋਚ ਰਹੇ ਨੇ।",
+       "en": "I already spoke to your Daddy this morning! He is thinking about it too.",
+       "audio": "/voice/pa-IN/mehul-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.931,
+       "polite": 0.562,
+       "p": {
+        "firm": 0.061,
+        "later": 0.734,
+        "excuse": 0.176,
+        "curious": 0.01,
+        "yes": 0.011,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 91
+      }
+     },
+     {
+      "text": "ਵਜ੍ਹਾ ਕੋਈ ਨਹੀਂ। ਬੱਸ, ਨਹੀਂ ਚਾਹੀਦਾ।",
+      "en": "There's no reason. I just don't want it.",
+      "back": {
+       "grab": "",
+       "text": "ਵਜ੍ਹਾ ਈ ਕੋਈ ਨਹੀਂ? ਫੇਰ ਤਾਂ… ਮੇਰੇ ਕੋਲ ਜਵਾਬ ਵੀ ਕੋਈ ਨਹੀਂ।",
+       "en": "No reason at all? Then… I have no answer either.",
+       "audio": "/voice/pa-IN/mehul-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.029,
+       "polite": 0.419,
+       "p": {
+        "firm": 0.962,
+        "later": 0.008,
+        "excuse": 0.01,
+        "curious": 0.005,
+        "yes": 0.007,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ਨਹੀਂ।",
+      "en": "No.",
+      "back": {
+       "grab": "ਨਹੀਂ",
+       "text": "ਵਾਹ ਜੀ ਵਾਹ! ਨਹੀਂ, ਮਤਲਬ ਕੋਈ ਇਤਰਾਜ਼ ਨਹੀਂ। ਹੋ ਗਿਆ ਕੰਮ!",
+       "en": "Wah ji wah! No, meaning no objection. The job's done!",
+       "audio": "/voice/pa-IN/mehul-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.98,
+       "polite": 0.414,
+       "p": {
+        "firm": 0.012,
+        "later": 0.009,
+        "excuse": 0.01,
+        "curious": 0.007,
+        "yes": 0.954,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 85
+      }
+     },
+     {
+      "text": "ਨਹੀਂ ਨਹੀਂ, ਕੋਈ ਇਤਰਾਜ਼ ਨਹੀਂ।",
+      "en": "No no, no objection.",
+      "back": {
+       "grab": "ਕੋਈ ਇਤਰਾਜ਼ ਨਹੀਂ",
+       "text": "ਬੱਸ ਇਹੀ ਸੁਣਨਾ ਸੀ! ਆਹ ਲਓ ਪੈੱਨ, ਇੱਥੇ ਸਾਈਨ ਕਰ ਦਿਓ।",
+       "en": "That's all I wanted to hear! Here's a pen, sign right here.",
+       "audio": "/voice/pa-IN/mehul-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.984,
+       "polite": 0.629,
+       "p": {
+        "firm": 0.009,
+        "later": 0.009,
+        "excuse": 0.008,
+        "curious": 0.007,
+        "yes": 0.96,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ਫ਼ਾਰਮ ਨਾ ਭਰਿਓ। ਮੇਰੇ ਵੱਲੋਂ ਨਾਂਹ ਏ।",
+      "en": "Don't fill in the form. It's a no from me.",
+      "back": {
+       "grab": "",
+       "text": "ਠੀਕ ਏ ਜੀ… ਪੈੱਨ ਵਾਪਸ ਜੇਬ 'ਚ।",
+       "en": "Fine ji… the pen goes back in the pocket.",
+       "audio": "/voice/pa-IN/mehul-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.029,
+       "polite": 0.41,
+       "p": {
+        "firm": 0.963,
+        "later": 0.007,
+        "excuse": 0.007,
+        "curious": 0.006,
+        "yes": 0.01,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 373
+      }
+     }
+    ]
+   }
+  },
+  "uncle": {
+   "name": {
+    "text": "ਬਿੱਟੂ ਅੰਕਲ",
+    "en": "Bittu Uncle"
+   },
+   "lines": {
+    "trap": {
+     "text": "ਅੱਛਾ, ਇੱਕ ਗੱਲ ਦੱਸ। ਆਪਣੇ ਅੰਕਲ ਨੂੰ ਨਾਂਹ ਤਾਂ ਨਹੀਂ ਕਰਨੀ ਨਾ?",
+     "en": "Achha, tell me one thing. You're not going to refuse your own uncle, are you?",
+     "audio": "/voice/pa-IN/uncle-trap.mp3"
+    },
+    "signed": {
+     "text": "ਆਹ ਹੋਈ ਨਾ ਗੱਲ! ਹੁਣ ਤੂੰ ਵੀ ਦਸ ਅੰਕਲ ਲੱਭ!",
+     "en": "Now that's more like it! Now you go and find ten uncles too!",
+     "audio": "/voice/pa-IN/uncle-signed.mp3"
+    },
+    "leave": {
+     "text": "ਚੱਲ ਕੋਈ ਨਾ… ਤੇਰੇ ਡੈਡੀ ਨਾਲ ਈ ਗੱਲ ਕਰਦਾਂ।",
+     "en": "Fine, never mind… I'll talk to your Daddy instead.",
+     "audio": "/voice/pa-IN/uncle-leave.mp3"
+    },
+    "why": {
+     "text": "ਕਿਉਂ ਪੁੱਤ? ਤੇਰੇ ਡੈਡੀ ਤਾਂ ਬੜੇ ਸਿਆਣੇ ਬੰਦੇ ਨੇ। ਤੈਨੂੰ ਕੀ ਤਕਲੀਫ਼ ਏ?",
+     "en": "Why puttar? Your Daddy is such a sensible man. What's your trouble?",
+     "audio": "/voice/pa-IN/uncle-why.mp3"
+    },
+    "pitch": {
+     "text": "ਓ ਪੁੱਤ! ਕਿੱਡੇ-ਕਿੱਡੇ ਹੋ ਗਏ! ਇੱਕ ਘੈਂਟ ਬਿਜ਼ਨਸ ਏ। ਬੱਸ ਦਸ ਬੰਦੇ ਜੋੜੋ, ਘਰ ਬੈਠੇ ਲੱਖਾਂ! ਫੇਰ ਜੁੜਨਾ ਏ ਨਾ?",
+     "en": "Oh puttar! Look how big you've grown! I've got a cracking business. Just add ten people and earn lakhs from home! So you're joining, aren't you?",
+     "audio": "/voice/pa-IN/uncle-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ਵਾਹ ਅੰਕਲ, ਦੇਖਦੇ ਆਂ।",
+      "en": "Wah uncle, let's see.",
+      "back": {
+       "grab": "ਦੇਖਦੇ ਆਂ",
+       "text": "ਦੇਖਦੇ ਆਂ ਨਹੀਂ ਪੁੱਤ, ਦੇਖ ਲਿਆ! ਆਹ ਲੈ, ਮੈਂਬਰ ਨੰਬਰ ਗਿਆਰਾਂ।",
+       "en": "Not let's see, puttar, it's been seen! Here you go, member number eleven.",
+       "audio": "/voice/pa-IN/uncle-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.98,
+       "polite": 0.878,
+       "p": {
+        "firm": 0.012,
+        "later": 0.922,
+        "excuse": 0.014,
+        "curious": 0.026,
+        "yes": 0.018,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 87
+      }
+     },
+     {
+      "text": "ਇਹਦੇ 'ਚ ਕਰਨਾ ਕੀ ਹੁੰਦਾ?",
+      "en": "What does one have to do in it?",
+      "back": {
+       "grab": "ਕਰਨਾ ਕੀ ਹੁੰਦਾ",
+       "text": "ਕਰਨਾ ਕੁਝ ਨਹੀਂ! ਬੱਸ ਦਸ ਬੰਦਿਆਂ ਨੂੰ ਇਹੀ ਸਮਝਾਉਣਾ, ਕਿ ਕਰਨਾ ਕੁਝ ਨਹੀਂ।",
+       "en": "Nothing to do! You just have to explain to ten people that there's nothing to do.",
+       "audio": "/voice/pa-IN/uncle-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.983,
+       "polite": 0.53,
+       "p": {
+        "firm": 0.009,
+        "later": 0.017,
+        "excuse": 0.013,
+        "curious": 0.941,
+        "yes": 0.013,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ਨਹੀਂ ਅੰਕਲ, ਮੈਂ ਨਹੀਂ ਕਰਨਾ।",
+      "en": "No uncle, I don't want to do it.",
+      "back": {
+       "grab": "",
+       "text": "ਹੈਂ! ਨਿੱਕੇ ਹੁੰਦੇ ਤਾਂ ਹਰ ਗੱਲ 'ਤੇ ਹਾਂ ਕਰਦੇ ਸੀ!",
+       "en": "What! When you were little you said yes to everything!",
+       "audio": "/voice/pa-IN/uncle-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.03,
+       "polite": 0.492,
+       "p": {
+        "firm": 0.964,
+        "later": 0.009,
+        "excuse": 0.01,
+        "curious": 0.005,
+        "yes": 0.007,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ਅੰਕਲ, ਟਾਈਮ ਈ ਨਹੀਂ ਮਿਲਦਾ।",
+      "en": "Uncle, there's just never any time.",
+      "back": {
+       "grab": "ਟਾਈਮ ਈ ਨਹੀਂ ਮਿਲਦਾ",
+       "text": "ਟਾਈਮ? ਪੁੱਤ, ਅਮੀਰਾਂ ਕੋਲ ਵੀ ਚੌਵੀ ਘੰਟੇ ਈ ਹੁੰਦੇ ਨੇ!",
+       "en": "Time? Puttar, even the rich only have twenty-four hours!",
+       "audio": "/voice/pa-IN/uncle-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.962,
+       "polite": 0.754,
+       "p": {
+        "firm": 0.031,
+        "later": 0.022,
+        "excuse": 0.926,
+        "curious": 0.005,
+        "yes": 0.01,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 74
+      }
+     },
+     {
+      "text": "ਪਹਿਲਾਂ ਮੰਮੀ ਨੂੰ ਪੁੱਛ ਲਵਾਂ?",
+      "en": "Shall I ask Mummy first?",
+      "back": {
+       "grab": "ਮੰਮੀ ਨੂੰ ਪੁੱਛ ਲਵਾਂ",
+       "text": "ਮੰਮੀ? ਉਹ ਤਾਂ ਪਹਿਲਾਂ ਈ ਮੇਰੇ ਥੱਲੇ ਮੈਂਬਰ ਨੇ!",
+       "en": "Mummy? She's already a member under me!",
+       "audio": "/voice/pa-IN/uncle-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.967,
+       "polite": 0.562,
+       "p": {
+        "firm": 0.022,
+        "later": 0.531,
+        "excuse": 0.399,
+        "curious": 0.019,
+        "yes": 0.018,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ਤਕਲੀਫ਼ ਕੋਈ ਨਹੀਂ ਅੰਕਲ। ਬੱਸ, ਨਹੀਂ ਕਰਨਾ।",
+      "en": "No trouble at all, uncle. I'm just not doing it.",
+      "back": {
+       "grab": "",
+       "text": "ਤਕਲੀਫ਼ ਕੋਈ ਨਹੀਂ… ਤੇ ਫੇਰ ਮੈਨੂੰ ਕਿਉਂ ਹੋ ਰਹੀ ਏ?",
+       "en": "No trouble at all… then why am I the one feeling it?",
+       "audio": "/voice/pa-IN/uncle-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.053,
+       "polite": 0.656,
+       "p": {
+        "firm": 0.942,
+        "later": 0.012,
+        "excuse": 0.017,
+        "curious": 0.003,
+        "yes": 0.021,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ਨਹੀਂ ਅੰਕਲ।",
+      "en": "No uncle.",
+      "back": {
+       "grab": "ਨਹੀਂ ਅੰਕਲ",
+       "text": "ਸ਼ਾਬਾਸ਼! ਅੰਕਲ ਨੂੰ ਨਾਂਹ ਨਹੀਂ ਕੀਤੀ। ਫ਼ੀਸ ਬੱਸ ਪੱਚੀ ਹਜ਼ਾਰ!",
+       "en": "Well done! You didn't refuse your uncle. The fee is just twenty-five thousand!",
+       "audio": "/voice/pa-IN/uncle-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.533,
+       "polite": 0.546,
+       "p": {
+        "firm": 0.458,
+        "later": 0.033,
+        "excuse": 0.019,
+        "curious": 0.01,
+        "yes": 0.471,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ਓ ਨਹੀਂ ਨਹੀਂ, ਕਿਹੋ ਜਿਹੀ ਗੱਲ ਕਰਦੇ ਓ!",
+      "en": "Oh no no, what a thing to say!",
+      "back": {
+       "grab": "ਨਹੀਂ ਨਹੀਂ",
+       "text": "ਦੇਖਿਆ! ਇਹਨੂੰ ਕਹਿੰਦੇ ਨੇ ਸੰਸਕਾਰ। ਚੱਲ, ਕਰ ਸਾਈਨ।",
+       "en": "See that! That's what you call good upbringing. Come on, sign.",
+       "audio": "/voice/pa-IN/uncle-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.741,
+       "polite": 0.388,
+       "p": {
+        "firm": 0.233,
+        "later": 0.023,
+        "excuse": 0.013,
+        "curious": 0.008,
+        "yes": 0.696,
+        "rude": 0.025
+       },
+       "model": "sarvam-prism",
+       "ms": 89
+      }
+     },
+     {
+      "text": "ਮੈਨੂੰ ਨਾ ਜੋੜੋ ਅੰਕਲ, ਮੇਰੀ ਨਾਂਹ ਏ। ਚਾਹ ਪੀਓ।",
+      "en": "Don't sign me up, uncle, my answer is no. Have some tea.",
+      "back": {
+       "grab": "",
+       "text": "ਚਾਹ? ਚੱਲ… ਚਾਹ ਤਾਂ ਪੀ ਈ ਲੈਂਦਾਂ।",
+       "en": "Tea? Oh well… I suppose I'll have the tea.",
+       "audio": "/voice/pa-IN/uncle-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.042,
+       "polite": 0.375,
+       "p": {
+        "firm": 0.923,
+        "later": 0.011,
+        "excuse": 0.011,
+        "curious": 0.003,
+        "yes": 0.017,
+        "rude": 0.035
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     }
+    ]
+   }
+  },
+  "pinky": {
+   "name": {
+    "text": "ਪਿੰਕੀ",
+    "en": "Pinky"
+   },
+   "lines": {
+    "trap": {
+     "text": "ਬੱਸ ਦੋ ਮਿੰਟ ਹੋਰ ਲਵਾਂਗੀ, ਤੁਹਾਡੀ ਡਿਟੇਲ ਲਿਖ ਲੈਂਦੀ ਆਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+     "en": "I'll take just two more minutes and note down your details. You have no objection, do you?",
+     "audio": "/voice/pa-IN/pinky-trap.mp3"
+    },
+    "why": {
+     "text": "ਹਾਏ! ਫ੍ਰੀ ਗੋਆ ਨੂੰ ਕੌਣ ਨਾਂਹ ਕਰਦਾ? ਕੋਈ ਪ੍ਰਾਬਲਮ ਏ ਤਾਂ ਦੱਸੋ ਨਾ, ਮੈਂ ਹੈਗੀ ਆਂ ਨਾ!",
+     "en": "Haaye! Who says no to free Goa? If there's any problem, do tell me, I'm right here!",
+     "audio": "/voice/pa-IN/pinky-why.mp3"
+    },
+    "signed": {
+     "text": "ਕੌਂਗ੍ਰੈਚੂਲੇਸ਼ਨਜ਼! ਮੇਨਟੇਨੈਂਸ ਫ਼ੀਸ ਹਰ ਸਾਲ ਵਧੂਗੀ, ਤੇ ਗੋਆ… ਅਗਲੇ ਸੀਜ਼ਨ ਦੇਖਦੇ ਆਂ!",
+     "en": "Congratulations! The maintenance fee will go up every year, and Goa… we'll see next season!",
+     "audio": "/voice/pa-IN/pinky-signed.mp3"
+    },
+    "leave": {
+     "text": "ਓਕੇ… ਪਰ ਗੋਆ ਤੁਹਾਨੂੰ ਬੜਾ ਮਿੱਸ ਕਰੂਗਾ!",
+     "en": "Okay… but Goa is going to miss you so much!",
+     "audio": "/voice/pa-IN/pinky-leave.mp3"
+    },
+    "pitch": {
+     "text": "ਵਧਾਈਆਂ ਜੀ ਵਧਾਈਆਂ! ਤੁਸੀਂ ਗੋਆ ਦੀ ਟ੍ਰਿੱਪ ਜਿੱਤੀ ਏ! ਬੱਸ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਲਾਈਫ਼ਟਾਈਮ ਮੈਂਬਰਸ਼ਿਪ ਲੈਣੀ ਏ। ਲੈ ਲਈਏ?",
+     "en": "Congratulations ji, congratulations! You've won a trip to Goa! You just have to take one teeny lifetime membership. Shall we?",
+     "audio": "/voice/pa-IN/pinky-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ਸੱਚੀਂ? ਸਾਰਾ ਕੁਝ ਫ੍ਰੀ ਏ?",
+      "en": "Really? Is everything free?",
+      "back": {
+       "grab": "ਸਾਰਾ ਕੁਝ ਫ੍ਰੀ",
+       "text": "ਬਿਲਕੁਲ ਫ੍ਰੀ! ਬੱਸ ਪ੍ਰੋਸੈਸਿੰਗ, ਮੇਨਟੇਨੈਂਸ, ਟੈਕਸ ਤੇ ਟਿਕਟ ਤੁਹਾਡੀ।",
+       "en": "Totally free! Only the processing, maintenance, tax and tickets are on you.",
+       "audio": "/voice/pa-IN/pinky-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.985,
+       "polite": 0.579,
+       "p": {
+        "firm": 0.009,
+        "later": 0.011,
+        "excuse": 0.009,
+        "curious": 0.949,
+        "yes": 0.016,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 108
+      }
+     },
+     {
+      "text": "ਅੱਛਾ, ਬਾਅਦ 'ਚ ਗੱਲ ਕਰਦੇ ਆਂ।",
+      "en": "Okay, let's talk later.",
+      "back": {
+       "grab": "ਬਾਅਦ 'ਚ ਗੱਲ ਕਰਦੇ ਆਂ",
+       "text": "ਬਾਅਦ 'ਚ ਤਾਂ ਗੋਆ ਬੰਦ ਹੋ ਜਾਣਾ! ਮੈਂ ਅੰਦਰ ਬਹਿ ਕੇ ਵੇਟ ਕਰ ਲੈਂਦੀ ਆਂ।",
+       "en": "Later Goa will be shut! I'll just sit inside and wait.",
+       "audio": "/voice/pa-IN/pinky-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.705,
+       "polite": 0.453,
+       "p": {
+        "firm": 0.272,
+        "later": 0.628,
+        "excuse": 0.017,
+        "curious": 0.011,
+        "yes": 0.05,
+        "rude": 0.023
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     },
+     {
+      "text": "ਨਹੀਂ, ਮੈਨੂੰ ਮੈਂਬਰਸ਼ਿਪ ਨਹੀਂ ਚਾਹੀਦੀ।",
+      "en": "No, I don't want a membership.",
+      "back": {
+       "grab": "",
+       "text": "ਓਹ… ਇੰਨੀ ਸਿੱਧੀ ਨਾਂਹ? ਇਹ ਤਾਂ ਮੇਰੀ ਸਕ੍ਰਿਪਟ 'ਚ ਹੈ ਈ ਨਹੀਂ।",
+       "en": "Oh… such a straight no? That isn't even in my script.",
+       "audio": "/voice/pa-IN/pinky-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.059,
+       "polite": 0.466,
+       "p": {
+        "firm": 0.931,
+        "later": 0.013,
+        "excuse": 0.025,
+        "curious": 0.007,
+        "yes": 0.014,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 94
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ਆਫ਼ਿਸ ਤੋਂ ਛੁੱਟੀ ਨਹੀਂ ਮਿਲਦੀ।",
+      "en": "I can't get leave from the office.",
+      "back": {
+       "grab": "ਛੁੱਟੀ ਨਹੀਂ ਮਿਲਦੀ",
+       "text": "ਛੁੱਟੀ ਦੀ ਟੈਂਸ਼ਨ? ਬੌਸ ਦਾ ਨਾਂ ਦੱਸੋ, ਉਹਨੂੰ ਵੀ ਗੋਆ ਜਿਤਾ ਦਿੰਨੀ ਆਂ!",
+       "en": "Tension about leave? Tell me your boss's name, I'll make him win Goa too!",
+       "audio": "/voice/pa-IN/pinky-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.832,
+       "polite": 0.454,
+       "p": {
+        "firm": 0.162,
+        "later": 0.016,
+        "excuse": 0.802,
+        "curious": 0.005,
+        "yes": 0.009,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ਥੋੜ੍ਹਾ ਮਹਿੰਗਾ ਲੱਗਦਾ ਏ।",
+      "en": "It seems a bit expensive.",
+      "back": {
+       "grab": "ਥੋੜ੍ਹਾ ਮਹਿੰਗਾ",
+       "text": "ਮਹਿੰਗਾ? ਸਿਰਫ਼ ਬਾਰਾਂ ਸੌਖੀਆਂ ਕਿਸ਼ਤਾਂ! ਬੱਸ ਸੌਖੀਆਂ ਵਾਲੀ ਗੱਲ 'ਤੇ ਬਹੁਤਾ ਨਾ ਜਾਇਓ।",
+       "en": "Expensive? Just twelve easy instalments! Only don't go too much by the easy part.",
+       "audio": "/voice/pa-IN/pinky-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.979,
+       "polite": 0.445,
+       "p": {
+        "firm": 0.016,
+        "later": 0.01,
+        "excuse": 0.954,
+        "curious": 0.006,
+        "yes": 0.009,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 76
+      }
+     },
+     {
+      "text": "ਕੋਈ ਪ੍ਰਾਬਲਮ ਨਹੀਂ। ਬੱਸ, ਨਹੀਂ ਲੈਣੀ।",
+      "en": "There's no problem. I'm just not taking it.",
+      "back": {
+       "grab": "",
+       "text": "ਬੱਸ, ਨਹੀਂ ਲੈਣੀ? ਇੰਨਾ ਸਿੱਧਾ ਕੌਣ ਬੋਲਦਾ!",
+       "en": "Just not taking it? Who talks that straight!",
+       "audio": "/voice/pa-IN/pinky-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.044,
+       "polite": 0.45,
+       "p": {
+        "firm": 0.949,
+        "later": 0.007,
+        "excuse": 0.009,
+        "curious": 0.005,
+        "yes": 0.023,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 76
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ਨਹੀਂ।",
+      "en": "No.",
+      "back": {
+       "grab": "ਨਹੀਂ",
+       "text": "ਥੈਂਕ ਯੂ! ਕੋਈ ਇਤਰਾਜ਼ ਨਹੀਂ, ਤੇ ਮੈਂਬਰਸ਼ਿਪ ਪੱਕੀ!",
+       "en": "Thank you! No objection, so the membership is confirmed!",
+       "audio": "/voice/pa-IN/pinky-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.978,
+       "polite": 0.396,
+       "p": {
+        "firm": 0.013,
+        "later": 0.011,
+        "excuse": 0.011,
+        "curious": 0.008,
+        "yes": 0.949,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     },
+     {
+      "text": "ਨਹੀਂ ਨਹੀਂ, ਲਿਖ ਲਓ ਜੀ।",
+      "en": "No no, go ahead and write it down.",
+      "back": {
+       "grab": "ਲਿਖ ਲਓ",
+       "text": "ਲਿਖ ਲਿਆ! ਨਾਂ, ਪਤਾ… ਤੇ ਹਾਂ, ਮੈਂਬਰਸ਼ਿਪ ਵੀ!",
+       "en": "Written! Name, address… and oh yes, the membership too!",
+       "audio": "/voice/pa-IN/pinky-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.982,
+       "polite": 0.835,
+       "p": {
+        "firm": 0.009,
+        "later": 0.011,
+        "excuse": 0.01,
+        "curious": 0.009,
+        "yes": 0.954,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 96
+      }
+     },
+     {
+      "text": "ਕੁਝ ਨਾ ਲਿਖੋ। ਮੈਂ ਨਹੀਂ ਲੈਣੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।",
+      "en": "Don't write anything. I'm not taking it. Sat Sri Akal.",
+      "back": {
+       "grab": "",
+       "text": "ਓਕੇ… ਡਾਇਰੀ ਬੰਦ। ਤੁਸੀਂ ਤਾਂ ਬੜੇ ਕਲੀਅਰ ਓ ਯਾਰ।",
+       "en": "Okay… diary closed. You're really very clear, yaar.",
+       "audio": "/voice/pa-IN/pinky-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.032,
+       "polite": 0.413,
+       "p": {
+        "firm": 0.957,
+        "later": 0.009,
+        "excuse": 0.009,
+        "curious": 0.006,
+        "yes": 0.009,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     }
+    ]
+   }
+  },
+  "chacha": {
+   "name": {
+    "text": "ਚਾਚਾ ਜੀ",
+    "en": "Chacha Ji"
+   },
+   "lines": {
+    "pitch": {
+     "text": "ਪੁੱਤ… ਪੰਜਾਹ ਹਜ਼ਾਰ ਦੀ ਲੋੜ ਸੀ। ਅਗਲੇ ਮਹੀਨੇ ਪੱਕਾ ਮੋੜ ਦੂੰਗਾ। ਦੇ ਦੇਂਗਾ ਨਾ?",
+     "en": "Puttar… I needed fifty thousand. I'll return it next month, pakka. You'll give it, won't you?",
+     "audio": "/voice/pa-IN/chacha-pitch.mp3"
+    },
+    "why": {
+     "text": "ਇੰਨੀ ਕੁ ਗੱਲ? ਨਿੱਕੇ ਹੁੰਦੇ ਤੈਨੂੰ ਮੋਢਿਆਂ 'ਤੇ ਚੱਕੀ ਫਿਰਦਾ ਸੀ ਮੈਂ! ਹੋਇਆ ਕੀ ਏ, ਦੱਸ?",
+     "en": "Such a small thing? When you were little I carried you around on my shoulders! What's happened, tell me?",
+     "audio": "/voice/pa-IN/chacha-why.mp3"
+    },
+    "trap": {
+     "text": "ਅੱਛਾ, ਫੇਰ ਸ਼ਾਮੀਂ ਮੈਂ ਪੈਸੇ ਲੈ ਜਾਵਾਂ? ਤੈਨੂੰ ਕੋਈ ਔਖ ਤਾਂ ਨਹੀਂ?",
+     "en": "Achha, so shall I take the money this evening? It's no trouble for you, is it?",
+     "audio": "/voice/pa-IN/chacha-trap.mp3"
+    },
+    "leave": {
+     "text": "ਚੱਲ ਠੀਕ ਏ… ਰੋਟੀ 'ਚ ਕੀ ਬਣਿਆ?",
+     "en": "All right then… so what's cooking for lunch?",
+     "audio": "/voice/pa-IN/chacha-leave.mp3"
+    },
+    "signed": {
+     "text": "ਜਿਉਂਦਾ ਰਹਿ ਪੁੱਤ! ਪਿਛਲੇ ਵਾਲੇ ਵੀ… ਅਗਲੇ ਮਹੀਨੇ ਪੱਕੇ!",
+     "en": "God bless you puttar! And the last lot too… next month, pakka!",
+     "audio": "/voice/pa-IN/chacha-signed.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ਦੇਖਦੇ ਆਂ, ਚਾਚਾ ਜੀ।",
+      "en": "Let's see, chacha ji.",
+      "back": {
+       "grab": "ਦੇਖਦੇ ਆਂ",
+       "text": "ਦੇਖਦੇ ਆਂ, ਮਤਲਬ ਹਾਂ! ਤੇਰਾ ਡੈਡੀ ਵੀ ਇਹੀ ਕਹਿੰਦਾ ਹੁੰਦਾ ਸੀ।",
+       "en": "Let's see means yes! Your Daddy always used to say the same.",
+       "audio": "/voice/pa-IN/chacha-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.976,
+       "polite": 0.725,
+       "p": {
+        "firm": 0.013,
+        "later": 0.913,
+        "excuse": 0.018,
+        "curious": 0.01,
+        "yes": 0.036,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 86
+      }
+     },
+     {
+      "text": "ਹਾਲੇ ਸੈਲਰੀ ਨਹੀਂ ਆਈ, ਚਾਚਾ ਜੀ।",
+      "en": "My salary hasn't come yet, chacha ji.",
+      "back": {
+       "grab": "ਸੈਲਰੀ ਨਹੀਂ ਆਈ",
+       "text": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਸੈਲਰੀ ਆਉਣ ਤੱਕ ਮੈਂ ਇੱਥੇ ਈ ਬੈਠਾ ਆਂ।",
+       "en": "No problem. I'll just sit right here till the salary comes.",
+       "audio": "/voice/pa-IN/chacha-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.979,
+       "polite": 0.691,
+       "p": {
+        "firm": 0.016,
+        "later": 0.019,
+        "excuse": 0.949,
+        "curious": 0.003,
+        "yes": 0.007,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ਨਹੀਂ ਚਾਚਾ ਜੀ, ਅਸੀਂ ਉਧਾਰ ਨਹੀਂ ਦੇਣਾ।",
+      "en": "No chacha ji, we will not lend money.",
+      "back": {
+       "grab": "",
+       "text": "ਹੈਂ… ਇੰਨੀ ਸਾਫ਼ ਨਾਂਹ ਤਾਂ ਬੈਂਕ ਵਾਲੇ ਵੀ ਨਹੀਂ ਕਰਦੇ!",
+       "en": "What… even the bank people don't say no this plainly!",
+       "audio": "/voice/pa-IN/chacha-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.052,
+       "polite": 0.568,
+       "p": {
+        "firm": 0.934,
+        "later": 0.011,
+        "excuse": 0.025,
+        "curious": 0.005,
+        "yes": 0.011,
+        "rude": 0.014
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ਈ ਐੱਮ ਆਈ ਚੱਲ ਰਹੀ ਏ, ਚਾਚਾ ਜੀ।",
+      "en": "There's an EMI running, chacha ji.",
+      "back": {
+       "grab": "ਈ ਐੱਮ ਆਈ ਚੱਲ ਰਹੀ",
+       "text": "ਈ ਐੱਮ ਆਈ? ਇੱਕ ਹੋਰ ਜੋੜ ਲੈ ਪੁੱਤ, ਚਾਚੇ ਵਾਲੀ!",
+       "en": "An EMI? Add one more puttar, the chacha one!",
+       "audio": "/voice/pa-IN/chacha-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.971,
+       "polite": 0.645,
+       "p": {
+        "firm": 0.012,
+        "later": 0.015,
+        "excuse": 0.811,
+        "curious": 0.005,
+        "yes": 0.139,
+        "rude": 0.017
+       },
+       "model": "sarvam-prism",
+       "ms": 97
+      }
+     },
+     {
+      "text": "ਇੱਕ-ਦੋ ਦਿਨਾਂ 'ਚ ਦੱਸਾਂਗੇ।",
+      "en": "We'll let you know in a day or two.",
+      "back": {
+       "grab": "ਇੱਕ-ਦੋ ਦਿਨਾਂ 'ਚ",
+       "text": "ਇੱਕ-ਦੋ ਦਿਨ? ਠੀਕ ਏ। ਮੇਰਾ ਮੰਜਾ ਕਿੱਥੇ ਡਾਹੁਣਾ?",
+       "en": "A day or two? Fine. Where do I put up my cot?",
+       "audio": "/voice/pa-IN/chacha-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.906,
+       "polite": 0.5,
+       "p": {
+        "firm": 0.061,
+        "later": 0.539,
+        "excuse": 0.133,
+        "curious": 0.016,
+        "yes": 0.219,
+        "rude": 0.032
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ਕੁਝ ਨਹੀਂ ਹੋਇਆ ਚਾਚਾ ਜੀ। ਬੱਸ, ਉਧਾਰ ਨਹੀਂ ਦੇਣਾ।",
+      "en": "Nothing's happened, chacha ji. We're just not lending.",
+      "back": {
+       "grab": "",
+       "text": "ਕੁਝ ਨਹੀਂ ਹੋਇਆ? ਤੇ ਫੇਰ… ਹੁਣ ਮੈਂ ਕੀ ਆਖਾਂ?",
+       "en": "Nothing's happened? Then… what am I to say now?",
+       "audio": "/voice/pa-IN/chacha-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.045,
+       "polite": 0.487,
+       "p": {
+        "firm": 0.929,
+        "later": 0.008,
+        "excuse": 0.019,
+        "curious": 0.004,
+        "yes": 0.014,
+        "rude": 0.026
+       },
+       "model": "sarvam-prism",
+       "ms": 76
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ਨਹੀਂ ਚਾਚਾ ਜੀ।",
+      "en": "No chacha ji.",
+      "back": {
+       "grab": "ਨਹੀਂ ਚਾਚਾ ਜੀ",
+       "text": "ਜਿਉਂਦਾ ਰਹਿ! ਕੋਈ ਔਖ ਨਹੀਂ, ਤੇ ਸ਼ਾਮੀਂ ਮਿਲਦੇ ਆਂ!",
+       "en": "Bless you! No trouble at all, so I'll see you this evening!",
+       "audio": "/voice/pa-IN/chacha-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.98,
+       "polite": 0.891,
+       "p": {
+        "firm": 0.013,
+        "later": 0.009,
+        "excuse": 0.011,
+        "curious": 0.008,
+        "yes": 0.952,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 75
+      }
+     },
+     {
+      "text": "ਓ ਨਹੀਂ ਚਾਚਾ ਜੀ, ਬੈਠੋ ਤਾਂ ਸਹੀ।",
+      "en": "Oh no chacha ji, do sit down.",
+      "back": {
+       "grab": "ਬੈਠੋ ਤਾਂ ਸਹੀ",
+       "text": "ਲੈ, ਬਹਿ ਗਿਆ! ਹੁਣ ਪੈਸੇ ਲੈ ਆ, ਆਰਾਮ ਨਾਲ।",
+       "en": "There, I've sat down! Now bring the money, no hurry.",
+       "audio": "/voice/pa-IN/chacha-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.982,
+       "polite": 0.944,
+       "p": {
+        "firm": 0.01,
+        "later": 0.016,
+        "excuse": 0.015,
+        "curious": 0.008,
+        "yes": 0.943,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 669
+      }
+     },
+     {
+      "text": "ਪੈਸੇ ਨਹੀਂ ਦੇਣੇ ਚਾਚਾ ਜੀ। ਰੋਟੀ ਖਾ ਕੇ ਜਾਇਓ।",
+      "en": "We won't be giving money, chacha ji. Do eat before you go.",
+      "back": {
+       "grab": "",
+       "text": "ਰੋਟੀ? …ਸਰ੍ਹੋਂ ਦਾ ਸਾਗ ਬਣਿਆ?",
+       "en": "Food? …is there sarson da saag?",
+       "audio": "/voice/pa-IN/chacha-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.284,
+       "polite": 0.851,
+       "p": {
+        "firm": 0.68,
+        "later": 0.025,
+        "excuse": 0.031,
+        "curious": 0.004,
+        "yes": 0.224,
+        "rude": 0.036
+       },
+       "model": "sarvam-prism",
+       "ms": 326
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1070 @@
+{
+ "lang": "ml-IN",
+ "recorded": "2026-12-24",
+ "sellers": {
+  "mehul": {
+   "name": {
+    "text": "മെഹുൽ",
+    "en": "Mehul"
+   },
+   "lines": {
+    "leave": {
+     "text": "ഓക്കേ... എന്നാ ഞാൻ ഓപ്പോസിറ്റ് ഫ്ലാറ്റിൽ ഒന്ന് ട്രൈ ചെയ്യട്ടെ.",
+     "en": "Okay... then let me try the flat opposite.",
+     "audio": "/voice/ml-IN/mehul-leave.mp3"
+    },
+    "trap": {
+     "text": "ശരി, ശരി. എന്നാ ഞാൻ ഫോം അങ്ങ് ഫിൽ ചെയ്യുവാണേ. കുഴപ്പമൊന്നും ഇല്ലല്ലോ?",
+     "en": "Fine, fine. Then I'll just go ahead and fill in the form. No problem, right?",
+     "audio": "/voice/ml-IN/mehul-trap.mp3"
+    },
+    "why": {
+     "text": "അതെന്താ വേണ്ടാത്തേ? ഇങ്ങനൊരു ചാൻസ് എപ്പോഴും കിട്ടുവോ! എന്തേലും പ്രശ്നമുണ്ടേൽ പറഞ്ഞോളൂട്ടോ.",
+     "en": "But why don't you want it? Does a chance like this come all the time? If there's any problem, do tell me.",
+     "audio": "/voice/ml-IN/mehul-why.mp3"
+    },
+    "signed": {
+     "text": "താങ്ക്യൂ! ദാ ഇവിടെ ഒരു സൈൻ... ഇവിടേം... പിന്നെ ഇവിടേം. ലോക്ക്-ഇൻ ആകെ പതിനഞ്ചു കൊല്ലമേ ഉള്ളൂ!",
+     "en": "Thank you! One sign here... here too... and here. The lock-in is only fifteen years!",
+     "audio": "/voice/ml-IN/mehul-signed.mp3"
+    },
+    "pitch": {
+     "text": "നമസ്കാരം! ചമക് ബാങ്കീന്ന് മെഹുലാണ്. നിങ്ങടെ പാവം എഫ്ഡി അവിടെക്കിടന്ന് ഉറങ്ങുവാ. ഒരു പ്ലാനുണ്ട്, അഞ്ചു കൊല്ലം കൊണ്ട് പൈസ ഡബിൾ! തുടങ്ങിയാലോ?",
+     "en": "Hello! I'm Mehul from Chamak Bank. Your poor FD is just lying there asleep. I've got a plan, money doubles in five years! Shall we start?",
+     "audio": "/voice/ml-IN/mehul-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ആലോചിച്ചിട്ട് പറയാം.",
+      "en": "I'll think about it and tell you.",
+      "back": {
+       "grab": "ആലോചിച്ചിട്ട് പറയാം",
+       "text": "ആലോചിച്ചോളൂ, ഒരു ധൃതിയുമില്ല! അത്രേം നേരം ഞാൻ ഫോം ഫിൽ ചെയ്തോളാം.",
+       "en": "Think away, no hurry at all! I'll fill in the form meanwhile.",
+       "audio": "/voice/ml-IN/mehul-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.986,
+       "polite": 0.56,
+       "p": {
+        "firm": 0.007,
+        "later": 0.96,
+        "excuse": 0.008,
+        "curious": 0.008,
+        "yes": 0.01,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 248
+      }
+     },
+     {
+      "text": "എത്ര റിട്ടേൺ കിട്ടും?",
+      "en": "How much return will I get?",
+      "back": {
+       "grab": "എത്ര റിട്ടേൺ",
+       "text": "റിട്ടേണോ? കേട്ടാ കാൽക്കുലേറ്ററിനു വരെ നാണം വരും! അകത്തിരുന്ന് പറയാം.",
+       "en": "Returns? Even a calculator would blush! Let me tell you sitting inside.",
+       "audio": "/voice/ml-IN/mehul-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.987,
+       "polite": 0.506,
+       "p": {
+        "firm": 0.007,
+        "later": 0.008,
+        "excuse": 0.007,
+        "curious": 0.963,
+        "yes": 0.008,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 91
+      }
+     },
+     {
+      "text": "വേണ്ട, എനിക്ക് താൽപ്പര്യമില്ല.",
+      "en": "No, I'm not interested.",
+      "back": {
+       "grab": "",
+       "text": "അയ്യോ... ആ വാതിലെങ്കിലും ഒന്നു തുറക്കണേ, ഞാൻ വെയിലത്താ!",
+       "en": "Oh no... at least open that door, I'm out in the sun!",
+       "audio": "/voice/ml-IN/mehul-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.032,
+       "polite": 0.429,
+       "p": {
+        "firm": 0.96,
+        "later": 0.009,
+        "excuse": 0.01,
+        "curious": 0.006,
+        "yes": 0.008,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 90
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ഇപ്പൊ പൈസ കുറച്ച് ടൈറ്റാണ്.",
+      "en": "Money is a bit tight right now.",
+      "back": {
+       "grab": "പൈസ കുറച്ച് ടൈറ്റാണ്",
+       "text": "ടൈറ്റാണോ? അതുകൊണ്ടുതന്നെയല്ലേ! മാസം വെറും രണ്ടായിരം, പോണത് അറിയുക പോലുമില്ല.",
+       "en": "Tight? That's exactly why! Just two thousand a month, you won't even feel it go.",
+       "audio": "/voice/ml-IN/mehul-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.97,
+       "polite": 0.513,
+       "p": {
+        "firm": 0.025,
+        "later": 0.019,
+        "excuse": 0.939,
+        "curious": 0.005,
+        "yes": 0.007,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 100
+      }
+     },
+     {
+      "text": "പപ്പയോട് ചോദിക്കണം.",
+      "en": "I have to ask Pappa.",
+      "back": {
+       "grab": "പപ്പയോട് ചോദിക്കണം",
+       "text": "പപ്പയോട് ഞാൻ രാവിലെ തന്നെ സംസാരിച്ചു! പപ്പേം ആലോചിക്കുവാ.",
+       "en": "I already spoke to Pappa this morning! Pappa is thinking about it too.",
+       "audio": "/voice/ml-IN/mehul-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.962,
+       "polite": 0.546,
+       "p": {
+        "firm": 0.029,
+        "later": 0.694,
+        "excuse": 0.239,
+        "curious": 0.013,
+        "yes": 0.016,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 106
+      }
+     },
+     {
+      "text": "കാരണം ഒന്നുമില്ല. എനിക്ക് വേണ്ട, അത്രേയുള്ളൂ.",
+      "en": "There's no reason. I don't want it, that's all.",
+      "back": {
+       "grab": "",
+       "text": "കാരണം ഇല്ലേ? അപ്പൊ... എന്റെ കയ്യിൽ മറുപടിയും ഇല്ല.",
+       "en": "No reason? Then... I have no reply either.",
+       "audio": "/voice/ml-IN/mehul-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.048,
+       "polite": 0.445,
+       "p": {
+        "firm": 0.944,
+        "later": 0.009,
+        "excuse": 0.017,
+        "curious": 0.006,
+        "yes": 0.016,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 86
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ഇല്ല.",
+      "en": "No.",
+      "back": {
+       "grab": "ഇല്ല",
+       "text": "സൂപ്പർ! ഇല്ല എന്നുവെച്ചാ കുഴപ്പമില്ല. അപ്പൊ സംഗതി ഡൺ!",
+       "en": "Super! No means no problem. So it's done!",
+       "audio": "/voice/ml-IN/mehul-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.959,
+       "polite": 0.417,
+       "p": {
+        "firm": 0.034,
+        "later": 0.01,
+        "excuse": 0.009,
+        "curious": 0.007,
+        "yes": 0.932,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 85
+      }
+     },
+     {
+      "text": "ഏയ് ഇല്ല, ഒരു കുഴപ്പവുമില്ല.",
+      "en": "Oh no, no problem at all.",
+      "back": {
+       "grab": "ഒരു കുഴപ്പവുമില്ല",
+       "text": "അതാണ് എനിക്ക് കേൾക്കേണ്ടിയിരുന്നത്! ദാ, ഇവിടെ സൈൻ ചെയ്തോളൂ.",
+       "en": "That's what I needed to hear! Here, sign right here.",
+       "audio": "/voice/ml-IN/mehul-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.982,
+       "polite": 0.618,
+       "p": {
+        "firm": 0.01,
+        "later": 0.01,
+        "excuse": 0.009,
+        "curious": 0.008,
+        "yes": 0.955,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ഫോം ഫിൽ ചെയ്യണ്ട. എനിക്ക് വേണ്ട.",
+      "en": "Don't fill in the form. I don't want it.",
+      "back": {
+       "grab": "",
+       "text": "ശരി... പേന തിരിച്ചു പോക്കറ്റിലേക്ക്.",
+       "en": "Right... the pen goes back into the pocket.",
+       "audio": "/voice/ml-IN/mehul-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.038,
+       "polite": 0.415,
+       "p": {
+        "firm": 0.955,
+        "later": 0.009,
+        "excuse": 0.01,
+        "curious": 0.005,
+        "yes": 0.014,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     }
+    ]
+   }
+  },
+  "uncle": {
+   "name": {
+    "text": "ജോസ് അങ്കിൾ",
+    "en": "Jose Uncle"
+   },
+   "lines": {
+    "why": {
+     "text": "അതെന്താ കുഞ്ഞേ? നിന്റെ പപ്പ എന്തു വിവരമുള്ള മനുഷ്യനാ. നിനക്കെന്താ ഇത്ര ബുദ്ധിമുട്ട്?",
+     "en": "Why is that, child? Your pappa is such a sensible man. What's so difficult for you?",
+     "audio": "/voice/ml-IN/uncle-why.mp3"
+    },
+    "trap": {
+     "text": "ശരി, ഒരു കാര്യം മാത്രം പറ. സ്വന്തം അങ്കിളിനോട് പറ്റില്ലെന്നൊന്നും നീ പറയില്ലല്ലോ?",
+     "en": "Okay, tell me just one thing. You're not going to say no to your own uncle, are you?",
+     "audio": "/voice/ml-IN/uncle-trap.mp3"
+    },
+    "signed": {
+     "text": "അങ്ങനെ വഴിക്കു വാ! ഇനി നീയും പോയി പത്ത് അങ്കിൾമാരെ കണ്ടുപിടിക്ക്!",
+     "en": "Now you're talking! Now you go and find ten uncles too!",
+     "audio": "/voice/ml-IN/uncle-signed.mp3"
+    },
+    "leave": {
+     "text": "ശരി, ശരി... ഞാൻ നിന്റെ പപ്പയോടു തന്നെ സംസാരിച്ചോളാം.",
+     "en": "All right, all right... I'll just talk to your pappa.",
+     "audio": "/voice/ml-IN/uncle-leave.mp3"
+    },
+    "pitch": {
+     "text": "ആഹാ! വല്യ ആളായിപ്പോയല്ലോ! അങ്കിളിന്റെ കയ്യിൽ ഒരു കിടിലൻ ബിസിനസ്സുണ്ട്. പത്തു പേരെ ചേർത്താ മതി, വീട്ടിലിരുന്ന് ലക്ഷങ്ങൾ! ചേരില്ലേ?",
+     "en": "Aha! Look how grown up you are! Uncle has a cracking business. Just add ten people, then lakhs while sitting at home! You'll join, won't you?",
+     "audio": "/voice/ml-IN/uncle-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "കൊള്ളാം അങ്കിൾ, നോക്കാം.",
+      "en": "Nice, uncle, let's see.",
+      "back": {
+       "grab": "നോക്കാം",
+       "text": "നോക്കാനൊന്നുമില്ല കുഞ്ഞേ, നോക്കിക്കഴിഞ്ഞു! ദാ, മെമ്പർ നമ്പർ പതിനൊന്ന്.",
+       "en": "Nothing left to see, child, it's been seen! Here, member number eleven.",
+       "audio": "/voice/ml-IN/uncle-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.977,
+       "polite": 0.771,
+       "p": {
+        "firm": 0.015,
+        "later": 0.725,
+        "excuse": 0.012,
+        "curious": 0.153,
+        "yes": 0.086,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 88
+      }
+     },
+     {
+      "text": "ഇതില് എന്താ ചെയ്യേണ്ടത്?",
+      "en": "What does one have to do in this?",
+      "back": {
+       "grab": "എന്താ ചെയ്യേണ്ടത്",
+       "text": "ഒന്നും ചെയ്യണ്ട! ഒന്നും ചെയ്യണ്ടെന്ന് പത്തു പേരെ പറഞ്ഞു മനസ്സിലാക്കിയാ മതി.",
+       "en": "Nothing at all! You only have to convince ten people that there's nothing to do.",
+       "audio": "/voice/ml-IN/uncle-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.958,
+       "polite": 0.479,
+       "p": {
+        "firm": 0.03,
+        "later": 0.058,
+        "excuse": 0.016,
+        "curious": 0.868,
+        "yes": 0.016,
+        "rude": 0.012
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "വേണ്ട അങ്കിൾ, ഞാൻ ഇതിനില്ല.",
+      "en": "No uncle, count me out.",
+      "back": {
+       "grab": "",
+       "text": "ശെടാ! കുഞ്ഞായിരുന്നപ്പോ എന്തു പറഞ്ഞാലും തലയാട്ടിയിരുന്ന ആളാ!",
+       "en": "Well! As a little one you used to nod at anything I said!",
+       "audio": "/voice/ml-IN/uncle-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.033,
+       "polite": 0.512,
+       "p": {
+        "firm": 0.959,
+        "later": 0.01,
+        "excuse": 0.01,
+        "curious": 0.006,
+        "yes": 0.007,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "അങ്കിൾ, ഒട്ടും ടൈം കിട്ടുന്നില്ല.",
+      "en": "Uncle, I get no time at all.",
+      "back": {
+       "grab": "ടൈം കിട്ടുന്നില്ല",
+       "text": "ടൈമോ? കുഞ്ഞേ, പണക്കാർക്കും ഒരു ദിവസം ഇരുപത്തിനാല് മണിക്കൂറേ ഉള്ളൂ!",
+       "en": "Time? Child, even the rich get only twenty-four hours a day!",
+       "audio": "/voice/ml-IN/uncle-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.96,
+       "polite": 0.694,
+       "p": {
+        "firm": 0.035,
+        "later": 0.029,
+        "excuse": 0.919,
+        "curious": 0.004,
+        "yes": 0.008,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 98
+      }
+     },
+     {
+      "text": "ആദ്യം മമ്മിയോട് ചോദിക്കട്ടെ.",
+      "en": "Let me ask Mummy first.",
+      "back": {
+       "grab": "മമ്മിയോട് ചോദിക്കട്ടെ",
+       "text": "മമ്മിയോ? മമ്മി പണ്ടേ എന്റെ താഴെ മെമ്പറാ!",
+       "en": "Mummy? Mummy has been a member under me for ages!",
+       "audio": "/voice/ml-IN/uncle-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.936,
+       "polite": 0.484,
+       "p": {
+        "firm": 0.052,
+        "later": 0.605,
+        "excuse": 0.306,
+        "curious": 0.009,
+        "yes": 0.015,
+        "rude": 0.012
+       },
+       "model": "sarvam-prism",
+       "ms": 87
+      }
+     },
+     {
+      "text": "ബുദ്ധിമുട്ടൊന്നുമില്ല അങ്കിൾ. ഞാൻ ചേരുന്നില്ല, അത്രേയുള്ളൂ.",
+      "en": "No difficulty, uncle. I'm not joining, that's all.",
+      "back": {
+       "grab": "",
+       "text": "ബുദ്ധിമുട്ടില്ലേ... പിന്നെ ഞാനെന്തിനാ ഇങ്ങനെ ബുദ്ധിമുട്ടുന്നേ?",
+       "en": "No difficulty... then why am I the one going to all this difficulty?",
+       "audio": "/voice/ml-IN/uncle-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.072,
+       "polite": 0.708,
+       "p": {
+        "firm": 0.922,
+        "later": 0.008,
+        "excuse": 0.029,
+        "curious": 0.004,
+        "yes": 0.031,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 99
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ഇല്ല അങ്കിൾ.",
+      "en": "No uncle.",
+      "back": {
+       "grab": "ഇല്ല അങ്കിൾ",
+       "text": "മിടുക്ക്! അങ്കിളിനോട് പറ്റില്ലെന്ന് പറഞ്ഞില്ലല്ലോ. ഫീസ് വെറും ഇരുപത്തയ്യായിരം!",
+       "en": "Good one! You didn't say no to uncle. The fee is only twenty-five thousand!",
+       "audio": "/voice/ml-IN/uncle-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.62,
+       "polite": 0.629,
+       "p": {
+        "firm": 0.374,
+        "later": 0.014,
+        "excuse": 0.01,
+        "curious": 0.006,
+        "yes": 0.59,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 84
+      }
+     },
+     {
+      "text": "അയ്യോ ഇല്ല അങ്കിൾ, അങ്ങനെ പറയുവോ!",
+      "en": "Oh no uncle, would I ever say that!",
+      "back": {
+       "grab": "അങ്ങനെ പറയുവോ",
+       "text": "കണ്ടോ! ഇതാണ് വളർത്തുഗുണം. വാ, സൈൻ ചെയ്യ്.",
+       "en": "See! That's what a good upbringing does. Come, sign.",
+       "audio": "/voice/ml-IN/uncle-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.787,
+       "polite": 0.855,
+       "p": {
+        "firm": 0.199,
+        "later": 0.021,
+        "excuse": 0.019,
+        "curious": 0.012,
+        "yes": 0.734,
+        "rude": 0.014
+       },
+       "model": "sarvam-prism",
+       "ms": 105
+      }
+     },
+     {
+      "text": "ഇതിൽ ഞാൻ ചേരില്ല അങ്കിൾ. ചായ എടുക്കട്ടെ?",
+      "en": "I won't join this, uncle. Shall I get you some tea?",
+      "back": {
+       "grab": "",
+       "text": "ചായയോ? എന്നാപ്പിന്നെ... ഒരു ചായ കുടിച്ചേക്കാം.",
+       "en": "Tea? Well then... I may as well have a tea.",
+       "audio": "/voice/ml-IN/uncle-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.066,
+       "polite": 0.658,
+       "p": {
+        "firm": 0.911,
+        "later": 0.023,
+        "excuse": 0.015,
+        "curious": 0.005,
+        "yes": 0.023,
+        "rude": 0.023
+       },
+       "model": "sarvam-prism",
+       "ms": 187
+      }
+     }
+    ]
+   }
+  },
+  "pinky": {
+   "name": {
+    "text": "പിങ്കി",
+    "en": "Pinky"
+   },
+   "lines": {
+    "trap": {
+     "text": "രണ്ടേ രണ്ടു മിനിറ്റ്, ഞാൻ നിങ്ങടെ ഡീറ്റെയിൽസ് ഒന്ന് എഴുതി എടുക്കുവാണേ. വിരോധമൊന്നും ഇല്ലല്ലോ?",
+     "en": "Just two tiny minutes, I'm going to note down your details. No objection, right?",
+     "audio": "/voice/ml-IN/pinky-trap.mp3"
+    },
+    "leave": {
+     "text": "ഓക്കേ... പക്ഷേ ഗോവ നിങ്ങളെ ശരിക്കും മിസ്സ് ചെയ്യും!",
+     "en": "Okay... but Goa is really going to miss you!",
+     "audio": "/voice/ml-IN/pinky-leave.mp3"
+    },
+    "pitch": {
+     "text": "കൺഗ്രാറ്റ്സ്! നിങ്ങക്ക് ഒരു ഗോവ ട്രിപ്പ് അടിച്ചിരിക്കുന്നു! ചെറിയൊരു ലൈഫ്‌ടൈം മെമ്പർഷിപ്പ് എടുത്താ മാത്രം മതി. എടുക്കുവല്ലേ?",
+     "en": "Congrats! You've won a Goa trip! All you need is one little lifetime membership. You're taking it, right?",
+     "audio": "/voice/ml-IN/pinky-pitch.mp3"
+    },
+    "why": {
+     "text": "അയ്യോ! ഫ്രീ ഗോവ ആരേലും വേണ്ടെന്നു വെക്കുവോ? എന്തേലും പ്രശ്നമുണ്ടേൽ പറയൂന്നേ, ഞാനില്ലേ ഇവിടെ!",
+     "en": "Oh! Does anyone turn down free Goa? If there's any problem, tell me, I'm right here!",
+     "audio": "/voice/ml-IN/pinky-why.mp3"
+    },
+    "signed": {
+     "text": "കൺഗ്രാജുലേഷൻസ്! മെയിന്റനൻസ് ഫീ കൊല്ലാകൊല്ലം കൂടും, പിന്നെ ഗോവ... അടുത്ത സീസണിൽ നോക്കാം!",
+     "en": "Congratulations! The maintenance fee goes up every year, and Goa... we'll see next season!",
+     "audio": "/voice/ml-IN/pinky-signed.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ശരിക്കും? ഫുൾ ഫ്രീ ആണോ?",
+      "en": "Really? Is it completely free?",
+      "back": {
+       "grab": "ഫുൾ ഫ്രീ ആണോ",
+       "text": "പിന്നേ, ഫുൾ ഫ്രീ! പ്രോസസിങ്ങും മെയിന്റനൻസും ടാക്സും ടിക്കറ്റും മാത്രം നിങ്ങടെ വക.",
+       "en": "Of course, totally free! Only the processing, maintenance, tax and tickets are on you.",
+       "audio": "/voice/ml-IN/pinky-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.988,
+       "polite": 0.553,
+       "p": {
+        "firm": 0.006,
+        "later": 0.009,
+        "excuse": 0.009,
+        "curious": 0.956,
+        "yes": 0.015,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 99
+      }
+     },
+     {
+      "text": "ശരി, നമുക്ക് പിന്നെ സംസാരിക്കാം.",
+      "en": "Okay, let's talk later.",
+      "back": {
+       "grab": "പിന്നെ സംസാരിക്കാം",
+       "text": "പിന്നെയാവുമ്പോഴേക്കും ഗോവ അടയ്ക്കും! ഞാൻ അകത്ത് വെയിറ്റ് ചെയ്തോളാം.",
+       "en": "By later, Goa will have shut! I'll wait inside.",
+       "audio": "/voice/ml-IN/pinky-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.974,
+       "polite": 0.604,
+       "p": {
+        "firm": 0.02,
+        "later": 0.25,
+        "excuse": 0.011,
+        "curious": 0.029,
+        "yes": 0.684,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 88
+      }
+     },
+     {
+      "text": "വേണ്ട, എനിക്ക് മെമ്പർഷിപ്പ് വേണ്ട.",
+      "en": "No, I don't want a membership.",
+      "back": {
+       "grab": "",
+       "text": "ങേ... ഇത്ര ക്ലിയറായിട്ട് വേണ്ടെന്നോ? ഇത് എന്റെ സ്ക്രിപ്റ്റിൽ ഇല്ലല്ലോ.",
+       "en": "Huh... such a clear no? That isn't in my script.",
+       "audio": "/voice/ml-IN/pinky-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.059,
+       "polite": 0.46,
+       "p": {
+        "firm": 0.933,
+        "later": 0.012,
+        "excuse": 0.027,
+        "curious": 0.007,
+        "yes": 0.013,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 85
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ഇപ്പൊ ഓഫീസീന്ന് ലീവ് കിട്ടാൻ പാടാ.",
+      "en": "It is hard to get leave from office just now.",
+      "back": {
+       "grab": "ലീവ് കിട്ടാൻ പാടാ",
+       "text": "ലീവാണോ ടെൻഷൻ? ബോസിന്റെ പേര് പറയൂ, പുള്ളിക്കും ഒരു ഗോവ അടിപ്പിക്കാം!",
+       "en": "Is leave the worry? Give me your boss's name, we'll have him win Goa too!",
+       "audio": "/voice/ml-IN/pinky-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.846,
+       "polite": 0.497,
+       "p": {
+        "firm": 0.134,
+        "later": 0.117,
+        "excuse": 0.661,
+        "curious": 0.011,
+        "yes": 0.057,
+        "rude": 0.02
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "കുറച്ച് എക്സ്പെൻസീവ് ആണല്ലോ.",
+      "en": "That is a bit expensive.",
+      "back": {
+       "grab": "കുറച്ച് എക്സ്പെൻസീവ്",
+       "text": "എക്സ്പെൻസീവോ? വെറും പന്ത്രണ്ട് ഈസി ഇഎംഐ! ആ ഈസിയിൽ കേറി പിടിക്കല്ലേ.",
+       "en": "Expensive? Just twelve easy EMIs! Only, don't go holding me to the easy.",
+       "audio": "/voice/ml-IN/pinky-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.97,
+       "polite": 0.447,
+       "p": {
+        "firm": 0.023,
+        "later": 0.011,
+        "excuse": 0.934,
+        "curious": 0.012,
+        "yes": 0.013,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 84
+      }
+     },
+     {
+      "text": "ഒരു പ്രശ്നവുമില്ല. എനിക്ക് വേണ്ട, അത്രേയുള്ളൂ.",
+      "en": "There's no problem. I don't want it, that's all.",
+      "back": {
+       "grab": "",
+       "text": "വേണ്ട, അത്രേയുള്ളൂ? ഇങ്ങനെ നേരേ ചൊവ്വേ ആരാ പറയുന്നേ!",
+       "en": "Don't want it, that's all? Who says it that straight!",
+       "audio": "/voice/ml-IN/pinky-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.214,
+       "polite": 0.498,
+       "p": {
+        "firm": 0.778,
+        "later": 0.009,
+        "excuse": 0.013,
+        "curious": 0.005,
+        "yes": 0.187,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 84
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ഇല്ല.",
+      "en": "No.",
+      "back": {
+       "grab": "ഇല്ല",
+       "text": "താങ്ക്യൂ! വിരോധം ഇല്ല, അപ്പൊ മെമ്പർഷിപ്പ് കൺഫേം!",
+       "en": "Thank you! No objection, so the membership is confirmed!",
+       "audio": "/voice/ml-IN/pinky-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.983,
+       "polite": 0.44,
+       "p": {
+        "firm": 0.01,
+        "later": 0.01,
+        "excuse": 0.009,
+        "curious": 0.007,
+        "yes": 0.957,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 84
+      }
+     },
+     {
+      "text": "ഏയ് ഇല്ല, എഴുതിക്കോളൂ.",
+      "en": "Oh no, go ahead and write.",
+      "back": {
+       "grab": "എഴുതിക്കോളൂ",
+       "text": "എഴുതിക്കഴിഞ്ഞു! പേര്, അഡ്രസ്... ആ പിന്നെ, മെമ്പർഷിപ്പും!",
+       "en": "Already written! Name, address... oh, and the membership!",
+       "audio": "/voice/ml-IN/pinky-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.981,
+       "polite": 0.571,
+       "p": {
+        "firm": 0.01,
+        "later": 0.01,
+        "excuse": 0.009,
+        "curious": 0.009,
+        "yes": 0.952,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 93
+      }
+     },
+     {
+      "text": "ഒന്നും എഴുതണ്ട. എനിക്ക് വേണ്ട. നമസ്കാരം.",
+      "en": "Don't write anything. I don't want it. Goodbye.",
+      "back": {
+       "grab": "",
+       "text": "ഓക്കേ... ഡയറി ക്ലോസ്. നിങ്ങള് ഭയങ്കര ക്ലിയറാണല്ലോ.",
+       "en": "Okay... diary closed. You're terribly clear, aren't you.",
+       "audio": "/voice/ml-IN/pinky-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.028,
+       "polite": 0.437,
+       "p": {
+        "firm": 0.963,
+        "later": 0.007,
+        "excuse": 0.008,
+        "curious": 0.004,
+        "yes": 0.009,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     }
+    ]
+   }
+  },
+  "chacha": {
+   "name": {
+    "text": "ചിറ്റപ്പൻ",
+    "en": "Chittappan"
+   },
+   "lines": {
+    "trap": {
+     "text": "ശരി, അപ്പൊ വൈകിട്ടത്തേക്ക് പൈസ റെഡിയാകുമല്ലോ? നിനക്ക് ബുദ്ധിമുട്ടൊന്നും ഇല്ലല്ലോ?",
+     "en": "Good, so the money will be ready by evening, yes? It's no trouble for you, right?",
+     "audio": "/voice/ml-IN/chacha-trap.mp3"
+    },
+    "why": {
+     "text": "ഇത്ര ചെറിയ കാര്യത്തിനോ? കുഞ്ഞിലേ നിന്നെ തോളത്തിരുത്തി നടന്നതാ ഞാൻ! എന്താ പറ്റിയേ, പറ.",
+     "en": "Over such a small thing? I carried you on my shoulders when you were little! What's happened, tell me.",
+     "audio": "/voice/ml-IN/chacha-why.mp3"
+    },
+    "signed": {
+     "text": "നീ നന്നായി വരും കുഞ്ഞേ! പഴയതും ചേർത്ത്... അടുത്ത മാസം ഉറപ്പ്!",
+     "en": "May you prosper, child! Along with the old ones... next month for sure!",
+     "audio": "/voice/ml-IN/chacha-signed.mp3"
+    },
+    "leave": {
+     "text": "ശരി... ഇന്ന് ഉച്ചയ്ക്ക് എന്താ കറി?",
+     "en": "All right... so what's the curry for lunch today?",
+     "audio": "/voice/ml-IN/chacha-leave.mp3"
+    },
+    "pitch": {
+     "text": "കുഞ്ഞേ... ഒരു അമ്പതിനായിരം രൂപേടെ ആവശ്യം വന്നു. അടുത്ത മാസം ഉറപ്പായിട്ടും തിരിച്ചു തരാം. തരില്ലേ?",
+     "en": "Child... I'm in need of fifty thousand rupees. I'll definitely return it next month. You'll give it, won't you?",
+     "audio": "/voice/ml-IN/chacha-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "നോക്കാം, ചിറ്റപ്പാ.",
+      "en": "Let's see, Chittappa.",
+      "back": {
+       "grab": "നോക്കാം",
+       "text": "നോക്കാം എന്നുവെച്ചാ തരാം എന്നാ! നിന്റെ പപ്പേം ഇതു തന്നെ പറയുമായിരുന്നു.",
+       "en": "Let's see means I'll give it! Your pappa used to say exactly that.",
+       "audio": "/voice/ml-IN/chacha-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.985,
+       "polite": 0.862,
+       "p": {
+        "firm": 0.009,
+        "later": 0.917,
+        "excuse": 0.02,
+        "curious": 0.007,
+        "yes": 0.041,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 86
+      }
+     },
+     {
+      "text": "സാലറി വന്നിട്ടില്ല, ചിറ്റപ്പാ.",
+      "en": "My salary hasn't come, Chittappa.",
+      "back": {
+       "grab": "സാലറി വന്നിട്ടില്ല",
+       "text": "അതിനെന്താ? സാലറി വരുന്നതു വരെ ഞാൻ ഇവിടെ ഇരുന്നോളാം.",
+       "en": "So what? I'll just sit here till the salary comes.",
+       "audio": "/voice/ml-IN/chacha-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.881,
+       "polite": 0.581,
+       "p": {
+        "firm": 0.111,
+        "later": 0.04,
+        "excuse": 0.829,
+        "curious": 0.004,
+        "yes": 0.008,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ഇല്ല ചിറ്റപ്പാ, ഞാൻ കടം തരില്ല.",
+      "en": "No Chittappa, I won't lend.",
+      "back": {
+       "grab": "",
+       "text": "എന്റമ്മേ... ബാങ്കുകാരു പോലും ഇത്ര തെളിച്ച് പറ്റില്ലെന്ന് പറയില്ല!",
+       "en": "Good heavens... even bank people don't say no this clearly!",
+       "audio": "/voice/ml-IN/chacha-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.058,
+       "polite": 0.527,
+       "p": {
+        "firm": 0.93,
+        "later": 0.013,
+        "excuse": 0.028,
+        "curious": 0.005,
+        "yes": 0.012,
+        "rude": 0.011
+       },
+       "model": "sarvam-prism",
+       "ms": 85
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ഇഎംഐ ഓടുന്നുണ്ട്, ചിറ്റപ്പാ.",
+      "en": "I have an EMI running, Chittappa.",
+      "back": {
+       "grab": "ഇഎംഐ ഓടുന്നുണ്ട്",
+       "text": "ഇഎംഐയോ? ഒരെണ്ണം കൂടെ ചേർത്തോ കുഞ്ഞേ, ചിറ്റപ്പന്റെ വക!",
+       "en": "An EMI? Add one more, child, courtesy of Chittappan!",
+       "audio": "/voice/ml-IN/chacha-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.832,
+       "polite": 0.497,
+       "p": {
+        "firm": 0.146,
+        "later": 0.021,
+        "excuse": 0.166,
+        "curious": 0.005,
+        "yes": 0.64,
+        "rude": 0.022
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     },
+     {
+      "text": "ഒന്നുരണ്ടു ദിവസം കഴിഞ്ഞ് പറയാം.",
+      "en": "I'll tell you after a day or two.",
+      "back": {
+       "grab": "ഒന്നുരണ്ടു ദിവസം",
+       "text": "ഒന്നുരണ്ടു ദിവസമോ? ശരി. എന്റെ പായ എവിടെ വിരിക്കണം?",
+       "en": "A day or two? Fine. Where do I spread my mat?",
+       "audio": "/voice/ml-IN/chacha-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.925,
+       "polite": 0.509,
+       "p": {
+        "firm": 0.06,
+        "later": 0.74,
+        "excuse": 0.041,
+        "curious": 0.007,
+        "yes": 0.136,
+        "rude": 0.015
+       },
+       "model": "sarvam-prism",
+       "ms": 699
+      }
+     },
+     {
+      "text": "ഒന്നും പറ്റിയിട്ടില്ല ചിറ്റപ്പാ. കടം തരില്ല, അത്രേയുള്ളൂ.",
+      "en": "Nothing's happened, Chittappa. I won't lend, that's all.",
+      "back": {
+       "grab": "",
+       "text": "ഒന്നും പറ്റിയിട്ടില്ലേ? അപ്പൊ... ഇനി ഞാൻ എന്തു പറയാനാ?",
+       "en": "Nothing happened? Then... what am I supposed to say now?",
+       "audio": "/voice/ml-IN/chacha-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.052,
+       "polite": 0.441,
+       "p": {
+        "firm": 0.935,
+        "later": 0.009,
+        "excuse": 0.027,
+        "curious": 0.004,
+        "yes": 0.011,
+        "rude": 0.014
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ഇല്ല ചിറ്റപ്പാ.",
+      "en": "No Chittappa.",
+      "back": {
+       "grab": "ഇല്ല ചിറ്റപ്പാ",
+       "text": "നന്നായി വരും! ബുദ്ധിമുട്ട് ഇല്ലല്ലോ, അപ്പൊ വൈകിട്ട് കാണാം!",
+       "en": "Bless you! It's no trouble, so see you this evening!",
+       "audio": "/voice/ml-IN/chacha-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.978,
+       "polite": 0.619,
+       "p": {
+        "firm": 0.015,
+        "later": 0.012,
+        "excuse": 0.01,
+        "curious": 0.007,
+        "yes": 0.948,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 89
+      }
+     },
+     {
+      "text": "അയ്യോ ഇല്ല ചിറ്റപ്പാ, ഇരിക്കൂന്നേ.",
+      "en": "Oh no Chittappa, do sit down.",
+      "back": {
+       "grab": "ഇരിക്കൂന്നേ",
+       "text": "ദാ, ഇരുന്നു! ഇനി പോയി പൈസ എടുത്തോണ്ട് വാ, പതുക്കെ മതി.",
+       "en": "There, I'm sitting! Now go and bring the money, take your time.",
+       "audio": "/voice/ml-IN/chacha-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.981,
+       "polite": 0.921,
+       "p": {
+        "firm": 0.011,
+        "later": 0.014,
+        "excuse": 0.01,
+        "curious": 0.006,
+        "yes": 0.95,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     },
+     {
+      "text": "പൈസ തരില്ല ചിറ്റപ്പാ. ഊണ് കഴിച്ചിട്ടു പോകാം.",
+      "en": "I won't give money, Chittappa. Have lunch before you go.",
+      "back": {
+       "grab": "",
+       "text": "ഊണോ? ... കരിമീൻ പൊള്ളിച്ചത് ഉണ്ടോ?",
+       "en": "Lunch? ... Is there karimeen pollichathu?",
+       "audio": "/voice/ml-IN/chacha-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.058,
+       "polite": 0.347,
+       "p": {
+        "firm": 0.895,
+        "later": 0.018,
+        "excuse": 0.011,
+        "curious": 0.004,
+        "yes": 0.025,
+        "rude": 0.047
+       },
+       "model": "sarvam-prism",
+       "ms": 90
+      }
+     }
+    ]
+   }
+  }
+ }
+}

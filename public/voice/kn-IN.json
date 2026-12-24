@@ -1,0 +1,1070 @@
+{
+ "lang": "kn-IN",
+ "recorded": "2026-12-24",
+ "sellers": {
+  "mehul": {
+   "name": {
+    "text": "ಮೆಹುಲ್",
+    "en": "Mehul"
+   },
+   "lines": {
+    "leave": {
+     "text": "ಆಯ್ತು ರೀ… ಎದುರು ಫ್ಲ್ಯಾಟಲ್ಲಿ ಟ್ರೈ ಮಾಡ್ತೀನಿ.",
+     "en": "All right then… I'll try the flat opposite.",
+     "audio": "/voice/kn-IN/mehul-leave.mp3"
+    },
+    "trap": {
+     "text": "ಸರಿ, ಸರಿ. ಹಾಗಾದ್ರೆ ನಾನು ಸುಮ್ನೆ ಫಾರ್ಮ್ ತುಂಬಿಬಿಡ್ತೀನಿ. ನಿಮಗೇನೂ ತೊಂದರೆ ಇಲ್ವಲ್ಲ?",
+     "en": "Okay, okay. Then I'll just fill in the form. You don't have any problem, do you?",
+     "audio": "/voice/kn-IN/mehul-trap.mp3"
+    },
+    "why": {
+     "text": "ಅರೆ, ಯಾಕೆ ಬೇಡ? ಇಂಥ ಚಾನ್ಸ್ ಪದೇ ಪದೇ ಬರುತ್ತಾ? ಏನಾದ್ರೂ ಪ್ರಾಬ್ಲಮ್ ಇದ್ರೆ ಹೇಳಿ ರೀ.",
+     "en": "Arre, why not? Does a chance like this come again and again? If there's some problem, do tell me.",
+     "audio": "/voice/kn-IN/mehul-why.mp3"
+    },
+    "signed": {
+     "text": "ಥ್ಯಾಂಕ್ಯೂ! ಇಲ್ಲೊಂದು ಸೈನ್… ಇಲ್ಲೊಂದು… ಇಲ್ಲೂ ಒಂದು. ಲಾಕ್ ಇನ್ ಬರೀ ಹದಿನೈದು ವರ್ಷ ಅಷ್ಟೇ!",
+     "en": "Thank you! One sign here… one here… and one here too. The lock-in is only fifteen years!",
+     "audio": "/voice/kn-IN/mehul-signed.mp3"
+    },
+    "pitch": {
+     "text": "ನಮಸ್ಕಾರ ರೀ! ಚಮಕ್ ಬ್ಯಾಂಕಿಂದ ಮೆಹುಲ್. ಪಾಪ, ನಿಮ್ಮ ಎಫ್‌ಡಿ ಸುಮ್ನೆ ಮಲ್ಕೊಂಡು ನಿದ್ದೆ ಹೊಡೀತಿದೆ. ಒಂದು ಪ್ಲಾನ್ ಇದೆ, ಐದು ವರ್ಷದಲ್ಲಿ ದುಡ್ಡು ಡಬಲ್! ಶುರು ಮಾಡೋಣಾ?",
+     "en": "Namaskara! Mehul from Chamak Bank. Poor thing, your FD is just lying there snoozing. I have a plan, money doubles in five years! Shall we start?",
+     "audio": "/voice/kn-IN/mehul-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ಯೋಚ್ನೆ ಮಾಡಿ ಹೇಳ್ತೀನಿ.",
+      "en": "I'll think about it and tell you.",
+      "back": {
+       "grab": "ಯೋಚ್ನೆ ಮಾಡಿ",
+       "text": "ಮಾಡಿ ಮಾಡಿ, ಆರಾಮಾಗಿ! ಅಷ್ಟರಲ್ಲಿ ನಾನು ಫಾರ್ಮ್ ತುಂಬ್ತೀನಿ.",
+       "en": "Do, do, take your time! Meanwhile I'll fill in the form.",
+       "audio": "/voice/kn-IN/mehul-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.984,
+       "polite": 0.553,
+       "p": {
+        "firm": 0.008,
+        "later": 0.956,
+        "excuse": 0.01,
+        "curious": 0.009,
+        "yes": 0.01,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 174
+      }
+     },
+     {
+      "text": "ರಿಟರ್ನ್ ಎಷ್ಟು ಸಿಗುತ್ತೆ?",
+      "en": "How much return will I get?",
+      "back": {
+       "grab": "ರಿಟರ್ನ್ ಎಷ್ಟು",
+       "text": "ರಿಟರ್ನಾ? ಕೇಳಿದ್ರೆ ಕ್ಯಾಲ್ಕುಲೇಟರೇ ನಾಚ್ಕೊಳುತ್ತೆ! ಒಳಗೆ ಕೂತು ಹೇಳ್ತೀನಿ.",
+       "en": "Return? One mention and even the calculator blushes! I'll sit inside and tell you.",
+       "audio": "/voice/kn-IN/mehul-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.988,
+       "polite": 0.475,
+       "p": {
+        "firm": 0.007,
+        "later": 0.009,
+        "excuse": 0.007,
+        "curious": 0.961,
+        "yes": 0.01,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 88
+      }
+     },
+     {
+      "text": "ಬೇಡ ರೀ, ನನಗೆ ಇಂಟ್ರೆಸ್ಟ್ ಇಲ್ಲ.",
+      "en": "No, I'm not interested.",
+      "back": {
+       "grab": "",
+       "text": "ಅಯ್ಯೋ… ಬಾಗಿಲಾದ್ರೂ ತೆಗೀರಿ ರೀ, ಬಿಸಿಲಲ್ಲಿ ನಿಂತಿದೀನಿ!",
+       "en": "Ayyo… at least open the door, I'm standing in the sun!",
+       "audio": "/voice/kn-IN/mehul-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.046,
+       "polite": 0.435,
+       "p": {
+        "firm": 0.945,
+        "later": 0.011,
+        "excuse": 0.019,
+        "curious": 0.007,
+        "yes": 0.009,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ಸದ್ಯಕ್ಕೆ ದುಡ್ಡು ಸ್ವಲ್ಪ ಟೈಟ್ ಇದೆ.",
+      "en": "Money is a bit tight at the moment.",
+      "back": {
+       "grab": "ದುಡ್ಡು ಸ್ವಲ್ಪ ಟೈಟ್",
+       "text": "ಟೈಟಾ? ಅದಕ್ಕೇ ರೀ! ತಿಂಗಳಿಗೆ ಬರೀ ಎರಡು ಸಾವಿರ, ಗೊತ್ತೇ ಆಗಲ್ಲ.",
+       "en": "Tight? That's exactly why! Just two thousand a month, you won't even notice.",
+       "audio": "/voice/kn-IN/mehul-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.98,
+       "polite": 0.637,
+       "p": {
+        "firm": 0.016,
+        "later": 0.026,
+        "excuse": 0.943,
+        "curious": 0.005,
+        "yes": 0.006,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ಅಪ್ಪನ್ನ ಒಂದು ಮಾತು ಕೇಳಬೇಕು.",
+      "en": "I have to check with Appa.",
+      "back": {
+       "grab": "ಅಪ್ಪನ್ನ ಒಂದು ಮಾತು ಕೇಳಬೇಕು",
+       "text": "ನಿಮ್ಮ ತಂದೆ ಹತ್ರ ಬೆಳಿಗ್ಗೆನೇ ಮಾತಾಡಿದೀನಿ! ಅವರೂ ಯೋಚ್ನೆ ಮಾಡ್ತಿದಾರೆ.",
+       "en": "I already spoke to your father this morning! He is thinking about it too.",
+       "audio": "/voice/kn-IN/mehul-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.97,
+       "polite": 0.642,
+       "p": {
+        "firm": 0.022,
+        "later": 0.398,
+        "excuse": 0.535,
+        "curious": 0.012,
+        "yes": 0.025,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ಕಾರಣ ಏನೂ ಇಲ್ಲ. ನನಗೆ ಬೇಡ, ಅಷ್ಟೇ.",
+      "en": "There's no reason. I don't want it, that's all.",
+      "back": {
+       "grab": "",
+       "text": "ಕಾರಣನೇ ಇಲ್ವಾ? ಹಾಗಾದ್ರೆ… ನನ್ನ ಹತ್ರ ಉತ್ತರನೂ ಇಲ್ಲ.",
+       "en": "No reason at all? Then… I have no answer either.",
+       "audio": "/voice/kn-IN/mehul-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.038,
+       "polite": 0.437,
+       "p": {
+        "firm": 0.954,
+        "later": 0.008,
+        "excuse": 0.016,
+        "curious": 0.006,
+        "yes": 0.008,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 75
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ಇಲ್ಲ.",
+      "en": "No.",
+      "back": {
+       "grab": "ಇಲ್ಲ",
+       "text": "ಸೂಪರ್! ಇಲ್ಲ ಅಂದ್ರೆ ತೊಂದರೆ ಇಲ್ಲ. ಆಗೋಯ್ತು!",
+       "en": "Super! No means no problem. It's done!",
+       "audio": "/voice/kn-IN/mehul-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.965,
+       "polite": 0.412,
+       "p": {
+        "firm": 0.027,
+        "later": 0.009,
+        "excuse": 0.009,
+        "curious": 0.007,
+        "yes": 0.941,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ಇಲ್ಲ ಇಲ್ಲ, ಏನೂ ತೊಂದರೆ ಇಲ್ಲ.",
+      "en": "No no, no problem at all.",
+      "back": {
+       "grab": "ತೊಂದರೆ ಇಲ್ಲ",
+       "text": "ಇದನ್ನ ಕೇಳೋಕೇ ಕಾಯ್ತಿದ್ದೆ! ಇಲ್ಲಿ ಒಂದು ಸೈನ್ ಹಾಕಿಬಿಡಿ.",
+       "en": "That's just what I was waiting to hear! Put a sign right here.",
+       "audio": "/voice/kn-IN/mehul-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.982,
+       "polite": 0.641,
+       "p": {
+        "firm": 0.01,
+        "later": 0.01,
+        "excuse": 0.009,
+        "curious": 0.008,
+        "yes": 0.955,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 92
+      }
+     },
+     {
+      "text": "ಫಾರ್ಮ್ ತುಂಬಬೇಡಿ ರೀ. ನನಗೆ ಈ ಪ್ಲಾನ್ ಬೇಡ.",
+      "en": "Please don't fill the form. I don't want this plan.",
+      "back": {
+       "grab": "",
+       "text": "ಸರಿ ರೀ… ಪೆನ್ನು ವಾಪಸ್ ಜೇಬಿಗೆ.",
+       "en": "All right… the pen goes back in the pocket.",
+       "audio": "/voice/kn-IN/mehul-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.04,
+       "polite": 0.485,
+       "p": {
+        "firm": 0.954,
+        "later": 0.008,
+        "excuse": 0.015,
+        "curious": 0.005,
+        "yes": 0.012,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     }
+    ]
+   }
+  },
+  "uncle": {
+   "name": {
+    "text": "ನಾಗರಾಜ್ ಅಂಕಲ್",
+    "en": "Nagaraj Uncle"
+   },
+   "lines": {
+    "trap": {
+     "text": "ಆಯ್ತು, ಒಂದೇ ಒಂದು ಮಾತು ಹೇಳು. ಈ ಅಂಕಲ್‌ಗೆ ಇಲ್ಲ ಅನ್ನಲ್ಲ ತಾನೆ?",
+     "en": "Okay, tell me just one thing. You won't say no to this uncle, will you?",
+     "audio": "/voice/kn-IN/uncle-trap.mp3"
+    },
+    "why": {
+     "text": "ಯಾಕೆ ಪುಟ್ಟಾ? ನಿಮ್ಮಪ್ಪ ಎಷ್ಟು ತಿಳುವಳಿಕೆ ಇರೋ ಮನುಷ್ಯ. ನಿನಗೇನು ಪ್ರಾಬ್ಲಮ್ಮು?",
+     "en": "Why putta? Your father is such a sensible man. What's your problem?",
+     "audio": "/voice/kn-IN/uncle-why.mp3"
+    },
+    "signed": {
+     "text": "ಹಾಂ, ಅದಪ್ಪಾ ಮಾತು ಅಂದ್ರೆ! ಈಗ ನೀನೂ ಹತ್ತು ಅಂಕಲ್ ಹುಡುಕು!",
+     "en": "Yes, now that's what I call talking! Now you find ten uncles too!",
+     "audio": "/voice/kn-IN/uncle-signed.mp3"
+    },
+    "pitch": {
+     "text": "ಏನ್ ಪುಟ್ಟಾ! ಎಷ್ಟು ಎತ್ತರ ಬೆಳೆದುಬಿಟ್ಟಿದೀಯ! ಒಂದು ಸಖತ್ ಬಿಸಿನೆಸ್ ಇದೆ. ಬರೀ ಹತ್ತು ಜನ ಸೇರಿಸು, ಮನೇಲೇ ಕೂತು ಲಕ್ಷ ಲಕ್ಷ! ಸೇರ್ತೀಯಾ ತಾನೆ?",
+     "en": "Hey putta! How grown up you are! I've got a fantastic business. Just add ten people, then lakhs and lakhs sitting at home! You'll join, won't you?",
+     "audio": "/voice/kn-IN/uncle-pitch.mp3"
+    },
+    "leave": {
+     "text": "ಹೋಗ್ಲಿ ಬಿಡು… ನಿಮ್ಮಪ್ಪನ ಹತ್ರನೇ ಮಾತಾಡ್ತೀನಿ.",
+     "en": "Oh, leave it… I'll talk to your father himself.",
+     "audio": "/voice/kn-IN/uncle-leave.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ವಾವ್ ಅಂಕಲ್, ನೋಡೋಣ.",
+      "en": "Wow uncle, let's see.",
+      "back": {
+       "grab": "ನೋಡೋಣ",
+       "text": "ನೋಡೋಣ ಅಲ್ಲ ಪುಟ್ಟಾ, ನೋಡಾಯ್ತು! ತಗೋ, ಮೆಂಬರ್ ನಂಬರ್ ಹನ್ನೊಂದು.",
+       "en": "No more 'let's see', putta, it's seen and done! Here, member number eleven.",
+       "audio": "/voice/kn-IN/uncle-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.979,
+       "polite": 0.843,
+       "p": {
+        "firm": 0.013,
+        "later": 0.904,
+        "excuse": 0.012,
+        "curious": 0.031,
+        "yes": 0.032,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ಇದರಲ್ಲಿ ಏನು ಕೆಲಸ ಮಾಡಬೇಕು?",
+      "en": "What work does one have to do in this?",
+      "back": {
+       "grab": "ಏನು ಕೆಲಸ ಮಾಡಬೇಕು",
+       "text": "ಏನೂ ಮಾಡಬೇಕಿಲ್ಲ! ಏನೂ ಮಾಡಬೇಕಿಲ್ಲ ಅಂತ ಹತ್ತು ಜನಕ್ಕೆ ಅರ್ಥ ಮಾಡಿಸಬೇಕು, ಅಷ್ಟೇ.",
+       "en": "You don't have to do anything! Only make ten people understand that there's nothing to do.",
+       "audio": "/voice/kn-IN/uncle-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.972,
+       "polite": 0.496,
+       "p": {
+        "firm": 0.016,
+        "later": 0.039,
+        "excuse": 0.025,
+        "curious": 0.882,
+        "yes": 0.027,
+        "rude": 0.011
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     },
+     {
+      "text": "ಬೇಡ ಅಂಕಲ್, ನಾನು ಸೇರಲ್ಲ.",
+      "en": "No uncle, I won't join.",
+      "back": {
+       "grab": "",
+       "text": "ಅರೆ! ಚಿಕ್ಕ ವಯಸ್ಸಲ್ಲಿ ಎಲ್ಲದಕ್ಕೂ ಹೂಂ ಅಂತಿದ್ದೆ!",
+       "en": "Arre! When you were little you said yes to everything!",
+       "audio": "/voice/kn-IN/uncle-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.039,
+       "polite": 0.549,
+       "p": {
+        "firm": 0.95,
+        "later": 0.011,
+        "excuse": 0.012,
+        "curious": 0.007,
+        "yes": 0.009,
+        "rude": 0.011
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ಅಂಕಲ್, ಟೈಮೇ ಸಿಗಲ್ಲ.",
+      "en": "Uncle, I just don't get the time.",
+      "back": {
+       "grab": "ಟೈಮೇ ಸಿಗಲ್ಲ",
+       "text": "ಟೈಮಾ? ಪುಟ್ಟಾ, ಶ್ರೀಮಂತರಿಗೂ ದಿನಕ್ಕೆ ಇಪ್ಪತ್ನಾಲ್ಕೇ ಗಂಟೆ!",
+       "en": "Time? Putta, even the rich get only twenty-four hours a day!",
+       "audio": "/voice/kn-IN/uncle-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.934,
+       "polite": 0.497,
+       "p": {
+        "firm": 0.051,
+        "later": 0.032,
+        "excuse": 0.882,
+        "curious": 0.005,
+        "yes": 0.015,
+        "rude": 0.015
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ಮೊದಲು ಅಮ್ಮನ್ನ ಕೇಳಲಾ?",
+      "en": "Shall I ask Amma first?",
+      "back": {
+       "grab": "ಅಮ್ಮನ್ನ ಕೇಳಲಾ",
+       "text": "ಅಮ್ಮನಾ? ಅವರು ಆಗ್ಲೇ ನನ್ನ ಕೆಳಗೆ ಮೆಂಬರ್!",
+       "en": "Amma? She is already a member under me!",
+       "audio": "/voice/kn-IN/uncle-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.872,
+       "polite": 0.456,
+       "p": {
+        "firm": 0.073,
+        "later": 0.197,
+        "excuse": 0.631,
+        "curious": 0.019,
+        "yes": 0.025,
+        "rude": 0.055
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ಪ್ರಾಬ್ಲಮ್ ಏನಿಲ್ಲ ಅಂಕಲ್. ನಾನು ಮಾಡಲ್ಲ, ಅಷ್ಟೇ.",
+      "en": "There's no problem, uncle. I won't do it, that's all.",
+      "back": {
+       "grab": "",
+       "text": "ಪ್ರಾಬ್ಲಮ್ಮೇ ಇಲ್ವಾ… ಮತ್ತೆ ನನಗ್ಯಾಕೆ ಪ್ರಾಬ್ಲಮ್ ಆಗ್ತಿದೆ?",
+       "en": "No problem at all… then why is it becoming a problem for me?",
+       "audio": "/voice/kn-IN/uncle-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.102,
+       "polite": 0.644,
+       "p": {
+        "firm": 0.886,
+        "later": 0.017,
+        "excuse": 0.036,
+        "curious": 0.005,
+        "yes": 0.046,
+        "rude": 0.011
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ಇಲ್ಲ ಅಂಕಲ್.",
+      "en": "No, uncle.",
+      "back": {
+       "grab": "ಇಲ್ಲ ಅಂಕಲ್",
+       "text": "ಶಭಾಷ್! ಅಂಕಲ್‌ಗೆ ಇಲ್ಲ ಅನ್ನಲ್ಲ ಅಂತ ಗೊತ್ತಿತ್ತು. ಫೀಸು ಬರೀ ಇಪ್ಪತ್ತೈದು ಸಾವಿರ!",
+       "en": "Well done! I knew you wouldn't say no to uncle. The fee is only twenty-five thousand!",
+       "audio": "/voice/kn-IN/uncle-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.606,
+       "polite": 0.593,
+       "p": {
+        "firm": 0.385,
+        "later": 0.03,
+        "excuse": 0.014,
+        "curious": 0.01,
+        "yes": 0.552,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "ಅಯ್ಯೋ, ಇಲ್ಲ ಇಲ್ಲ, ಎಂಥ ಮಾತು ಅಂಕಲ್!",
+      "en": "Ayyo, no no, what a thing to say, uncle!",
+      "back": {
+       "grab": "ಇಲ್ಲ ಇಲ್ಲ",
+       "text": "ನೋಡಿದ್ಯಾ! ಸಂಸ್ಕಾರ ಅಂದ್ರೆ ಇದು. ಬಾ, ಸೈನ್ ಮಾಡು.",
+       "en": "See! This is what good upbringing is. Come, sign.",
+       "audio": "/voice/kn-IN/uncle-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.925,
+       "polite": 0.904,
+       "p": {
+        "firm": 0.066,
+        "later": 0.029,
+        "excuse": 0.018,
+        "curious": 0.007,
+        "yes": 0.871,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ಇದು ಮಾತ್ರ ಬೇಡ ಅಂಕಲ್. ಟೀ ಕುಡ್ಕೊಂಡು ಹೋಗಿ.",
+      "en": "Not this, uncle. Have some tea before you go.",
+      "back": {
+       "grab": "",
+       "text": "ಟೀನಾ? ಹೂಂ… ಟೀ ಆದ್ರೂ ಕುಡ್ಕೊಂಡು ಹೋಗ್ತೀನಿ.",
+       "en": "Tea? Hmm… I'll at least drink the tea and go.",
+       "audio": "/voice/kn-IN/uncle-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.077,
+       "polite": 0.493,
+       "p": {
+        "firm": 0.876,
+        "later": 0.017,
+        "excuse": 0.019,
+        "curious": 0.005,
+        "yes": 0.036,
+        "rude": 0.047
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     }
+    ]
+   }
+  },
+  "pinky": {
+   "name": {
+    "text": "ಪಿಂಕಿ",
+    "en": "Pinky"
+   },
+   "lines": {
+    "why": {
+     "text": "ಅಯ್ಯೋ! ಫ್ರೀ ಗೋವಾನ ಯಾರಾದ್ರೂ ಬೇಡ ಅಂತಾರಾ? ಏನಾದ್ರೂ ಪ್ರಾಬ್ಲಮ್ ಇದ್ರೆ ಹೇಳಿ, ನಾನಿದೀನಲ್ಲಾ!",
+     "en": "Ayyo! Does anyone say no to free Goa? If there's any problem tell me, I'm here, no!",
+     "audio": "/voice/kn-IN/pinky-why.mp3"
+    },
+    "leave": {
+     "text": "ಓಕೆ… ಆದ್ರೆ ಗೋವಾ ನಿಮ್ಮನ್ನ ಮಿಸ್ ಮಾಡ್ಕೊಳುತ್ತೆ!",
+     "en": "Okay… but Goa is going to miss you!",
+     "audio": "/voice/kn-IN/pinky-leave.mp3"
+    },
+    "signed": {
+     "text": "ಕಂಗ್ರಾಟ್ಸ್! ಮೇಂಟೆನೆನ್ಸ್ ಫೀ ಪ್ರತಿ ವರ್ಷ ಜಾಸ್ತಿ ಆಗುತ್ತೆ, ಗೋವಾ… ಮುಂದಿನ ಸೀಸನ್‌ಗೆ ನೋಡೋಣ!",
+     "en": "Congrats! The maintenance fee goes up every year, and Goa… let's see next season!",
+     "audio": "/voice/kn-IN/pinky-signed.mp3"
+    },
+    "pitch": {
+     "text": "ಕಂಗ್ರಾಜುಲೇಷನ್ಸ್! ನೀವು ಗೋವಾ ಟ್ರಿಪ್ ಗೆದ್ದಿದೀರಿ! ಒಂದೇ ಒಂದು ಪುಟ್ಟ ಲೈಫ್‌ಟೈಮ್ ಮೆಂಬರ್‌ಶಿಪ್ ತಗೋಬೇಕು ಅಷ್ಟೇ. ತಗೋತೀರಾ?",
+     "en": "Congratulations! You've won a Goa trip! You only have to take one tiny lifetime membership. Will you take it?",
+     "audio": "/voice/kn-IN/pinky-pitch.mp3"
+    },
+    "trap": {
+     "text": "ಇನ್ನೆರಡೇ ನಿಮಿಷ, ನಿಮ್ಮ ಡೀಟೇಲ್ಸ್ ಬರ್ಕೊತೀನಿ. ನಿಮಗೇನೂ ಅಭ್ಯಂತರ ಇಲ್ಲ ತಾನೆ?",
+     "en": "Just two more minutes, I'll note down your details. You have no objection, right?",
+     "audio": "/voice/kn-IN/pinky-trap.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ಹೌದಾ? ಪೂರ್ತಿ ಫ್ರೀನಾ?",
+      "en": "Really? Totally free?",
+      "back": {
+       "grab": "ಪೂರ್ತಿ ಫ್ರೀನಾ",
+       "text": "ಫುಲ್ ಫ್ರೀ! ಪ್ರೊಸೆಸಿಂಗ್, ಮೇಂಟೆನೆನ್ಸ್, ಟ್ಯಾಕ್ಸ್, ಟಿಕೆಟ್ ಮಾತ್ರ ನಿಮ್ದು.",
+       "en": "Fully free! Only the processing, maintenance, tax and ticket are yours.",
+       "audio": "/voice/kn-IN/pinky-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.989,
+       "polite": 0.545,
+       "p": {
+        "firm": 0.006,
+        "later": 0.01,
+        "excuse": 0.007,
+        "curious": 0.959,
+        "yes": 0.013,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 96
+      }
+     },
+     {
+      "text": "ಸರಿ, ಆಮೇಲೆ ಮಾತಾಡೋಣ.",
+      "en": "Okay, let's talk later.",
+      "back": {
+       "grab": "ಆಮೇಲೆ ಮಾತಾಡೋಣ",
+       "text": "ಆಮೇಲೆ ಗೋವಾ ಕ್ಲೋಸ್ ಆಗಿಬಿಡುತ್ತೆ! ನಾನು ಒಳಗೇ ವೆಯ್ಟ್ ಮಾಡ್ತೀನಿ.",
+       "en": "Later Goa will close! I'll just wait inside.",
+       "audio": "/voice/kn-IN/pinky-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.964,
+       "polite": 0.509,
+       "p": {
+        "firm": 0.029,
+        "later": 0.102,
+        "excuse": 0.011,
+        "curious": 0.015,
+        "yes": 0.835,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 89
+      }
+     },
+     {
+      "text": "ಬೇಡ, ನನಗೆ ಮೆಂಬರ್‌ಶಿಪ್ ಬೇಡ.",
+      "en": "No, I don't want a membership.",
+      "back": {
+       "grab": "",
+       "text": "ಓಹ್… ಇಷ್ಟು ಕ್ಲಿಯರ್ ಆಗಿ ಬೇಡ ಅಂದ್ರಾ? ಇದು ನನ್ನ ಸ್ಕ್ರಿಪ್ಟಲ್ಲೇ ಇಲ್ಲ.",
+       "en": "Oh… you said no that clearly? This isn't even in my script.",
+       "audio": "/voice/kn-IN/pinky-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.043,
+       "polite": 0.45,
+       "p": {
+        "firm": 0.948,
+        "later": 0.009,
+        "excuse": 0.016,
+        "curious": 0.006,
+        "yes": 0.012,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ಆಫೀಸಲ್ಲಿ ರಜೆ ಸಿಗಲ್ಲ.",
+      "en": "I can't get leave at the office.",
+      "back": {
+       "grab": "ರಜೆ ಸಿಗಲ್ಲ",
+       "text": "ರಜೆ ಟೆನ್ಷನ್ನಾ? ನಿಮ್ಮ ಬಾಸ್ ಹೆಸರು ಹೇಳಿ, ಅವರಿಗೂ ಗೋವಾ ಗೆಲ್ಲಿಸ್ತೀನಿ!",
+       "en": "Leave tension? Tell me your boss's name, I'll make him win Goa too!",
+       "audio": "/voice/kn-IN/pinky-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.795,
+       "polite": 0.435,
+       "p": {
+        "firm": 0.195,
+        "later": 0.02,
+        "excuse": 0.753,
+        "curious": 0.007,
+        "yes": 0.015,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 665
+      }
+     },
+     {
+      "text": "ಸ್ವಲ್ಪ ಕಾಸ್ಟ್ಲಿ ಅನ್ಸುತ್ತೆ.",
+      "en": "It feels a bit costly.",
+      "back": {
+       "grab": "ಸ್ವಲ್ಪ ಕಾಸ್ಟ್ಲಿ",
+       "text": "ಕಾಸ್ಟ್ಲಿನಾ? ಬರೀ ಹನ್ನೆರಡು ಈಸಿ ಇಎಂಐ! ಈಸಿ ಅನ್ನೋದನ್ನ ಮಾತ್ರ ಸೀರಿಯಸ್ಸಾಗಿ ತಗೋಬೇಡಿ.",
+       "en": "Costly? Just twelve easy EMIs! Only, don't take the word easy seriously.",
+       "audio": "/voice/kn-IN/pinky-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.937,
+       "polite": 0.455,
+       "p": {
+        "firm": 0.055,
+        "later": 0.026,
+        "excuse": 0.891,
+        "curious": 0.01,
+        "yes": 0.01,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 96
+      }
+     },
+     {
+      "text": "ಪ್ರಾಬ್ಲಮ್ ಏನೂ ಇಲ್ಲ. ನನಗೆ ಬೇಡ, ಅಷ್ಟೇ.",
+      "en": "There's no problem. I don't want it, that's all.",
+      "back": {
+       "grab": "",
+       "text": "ಬೇಡ, ಅಷ್ಟೇನಾ? ಇಷ್ಟು ಡೈರೆಕ್ಟಾಗಿ ಯಾರ್ ಹೇಳ್ತಾರೆ!",
+       "en": "Don't want it, that's all? Who says it this directly!",
+       "audio": "/voice/kn-IN/pinky-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.082,
+       "polite": 0.448,
+       "p": {
+        "firm": 0.909,
+        "later": 0.007,
+        "excuse": 0.021,
+        "curious": 0.005,
+        "yes": 0.049,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 84
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ಇಲ್ಲ.",
+      "en": "No.",
+      "back": {
+       "grab": "ಇಲ್ಲ",
+       "text": "ಥ್ಯಾಂಕ್ಯೂ! ಅಭ್ಯಂತರ ಇಲ್ಲ ಅಂದ್ರೆ ಮೆಂಬರ್‌ಶಿಪ್ ಪಕ್ಕಾ!",
+       "en": "Thank you! No objection means the membership is pakka!",
+       "audio": "/voice/kn-IN/pinky-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.977,
+       "polite": 0.423,
+       "p": {
+        "firm": 0.014,
+        "later": 0.011,
+        "excuse": 0.01,
+        "curious": 0.008,
+        "yes": 0.949,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ಇಲ್ಲ ಇಲ್ಲ, ಬರ್ಕೊಳ್ಳಿ.",
+      "en": "No no, go ahead and note it down.",
+      "back": {
+       "grab": "ಬರ್ಕೊಳ್ಳಿ",
+       "text": "ಬರ್ಕೊಂಡೆ! ಹೆಸರು, ಅಡ್ರೆಸ್… ಹಾಂ, ಮೆಂಬರ್‌ಶಿಪ್ ಕೂಡ!",
+       "en": "Noted! Name, address… oh yes, the membership too!",
+       "audio": "/voice/kn-IN/pinky-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.983,
+       "polite": 0.624,
+       "p": {
+        "firm": 0.009,
+        "later": 0.009,
+        "excuse": 0.009,
+        "curious": 0.008,
+        "yes": 0.957,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     },
+     {
+      "text": "ಏನೂ ಬರೀಬೇಡಿ. ನನಗೆ ಬೇಡ. ನಮಸ್ಕಾರ.",
+      "en": "Don't write anything. I don't want it. Namaskara.",
+      "back": {
+       "grab": "",
+       "text": "ಓಕೆ… ಡೈರಿ ಕ್ಲೋಸ್. ನೀವು ತುಂಬಾ ಕ್ಲಿಯರ್ ಇದೀರಪ್ಪಾ.",
+       "en": "Okay… diary closed. You're really very clear.",
+       "audio": "/voice/kn-IN/pinky-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.031,
+       "polite": 0.403,
+       "p": {
+        "firm": 0.956,
+        "later": 0.008,
+        "excuse": 0.009,
+        "curious": 0.005,
+        "yes": 0.009,
+        "rude": 0.013
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     }
+    ]
+   }
+  },
+  "chacha": {
+   "name": {
+    "text": "ಚಿಕ್ಕಪ್ಪ",
+    "en": "Chikkappa"
+   },
+   "lines": {
+    "pitch": {
+     "text": "ಪುಟ್ಟಾ… ಐವತ್ತು ಸಾವಿರ ಬೇಕಾಗಿತ್ತು. ಮುಂದಿನ ತಿಂಗಳು ಪಕ್ಕಾ ವಾಪಸ್ ಕೊಡ್ತೀನಿ. ಕೊಡ್ತೀಯಾ ತಾನೆ?",
+     "en": "Putta… I needed fifty thousand. I'll give it back next month, pakka. You'll give it, won't you?",
+     "audio": "/voice/kn-IN/chacha-pitch.mp3"
+    },
+    "leave": {
+     "text": "ಹೋಗ್ಲಿ… ಅಡುಗೆ ಏನು ಮಾಡಿದೀರಾ?",
+     "en": "Never mind… so what have you cooked?",
+     "audio": "/voice/kn-IN/chacha-leave.mp3"
+    },
+    "why": {
+     "text": "ಇಷ್ಟು ಸಣ್ಣ ವಿಷಯಕ್ಕಾ? ನೀನು ಚಿಕ್ಕ ಮಗು ಇದ್ದಾಗ ಹೆಗಲ ಮೇಲೆ ಕೂರಿಸ್ಕೊಂಡು ಸುತ್ತಾಡಿಸ್ತಿದ್ದೆ! ಏನಾಯ್ತು, ಹೇಳು?",
+     "en": "Over such a small thing? When you were a little child I carried you around on my shoulders! What happened, tell me?",
+     "audio": "/voice/kn-IN/chacha-why.mp3"
+    },
+    "trap": {
+     "text": "ಸರಿ, ಹಾಗಾದ್ರೆ ಸಂಜೆ ಬಂದು ದುಡ್ಡು ತಗೋತೀನಿ. ನಿನಗೇನೂ ತೊಂದರೆ ಇಲ್ವಲ್ಲ?",
+     "en": "Good, then I'll come in the evening and collect the money. It's no trouble for you, is it?",
+     "audio": "/voice/kn-IN/chacha-trap.mp3"
+    },
+    "signed": {
+     "text": "ನೂರು ವರ್ಷ ಚೆನ್ನಾಗಿರು ಪುಟ್ಟಾ! ಹಳೇ ಬಾಕಿನೂ… ಮುಂದಿನ ತಿಂಗಳು ಪಕ್ಕಾ!",
+     "en": "Live well for a hundred years, putta! And the old dues too… next month, pakka!",
+     "audio": "/voice/kn-IN/chacha-signed.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ನೋಡೋಣ, ಚಿಕ್ಕಪ್ಪ.",
+      "en": "Let's see, chikkappa.",
+      "back": {
+       "grab": "ನೋಡೋಣ",
+       "text": "ನೋಡೋಣ ಅಂದ್ರೆ ಹೂಂ ಅಂತಾನೇ! ನಮ್ಮಣ್ಣನೂ ಹೀಗೇ ಹೇಳ್ತಿದ್ರು.",
+       "en": "Let's see means yes! My brother used to say just the same.",
+       "audio": "/voice/kn-IN/chacha-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.977,
+       "polite": 0.672,
+       "p": {
+        "firm": 0.013,
+        "later": 0.92,
+        "excuse": 0.015,
+        "curious": 0.011,
+        "yes": 0.031,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ಇನ್ನೂ ಸಂಬಳ ಬಂದಿಲ್ಲ, ಚಿಕ್ಕಪ್ಪ.",
+      "en": "My salary hasn't come yet, chikkappa.",
+      "back": {
+       "grab": "ಇನ್ನೂ ಸಂಬಳ ಬಂದಿಲ್ಲ",
+       "text": "ಪರವಾಗಿಲ್ಲ ಬಿಡು. ಸಂಬಳ ಬರೋವರೆಗೂ ಇಲ್ಲೇ ಕೂತಿರ್ತೀನಿ.",
+       "en": "That's all right. I'll sit right here till the salary comes.",
+       "audio": "/voice/kn-IN/chacha-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.954,
+       "polite": 0.628,
+       "p": {
+        "firm": 0.041,
+        "later": 0.024,
+        "excuse": 0.914,
+        "curious": 0.003,
+        "yes": 0.012,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     },
+     {
+      "text": "ಇಲ್ಲ ಚಿಕ್ಕಪ್ಪ, ನಾವು ಸಾಲ ಕೊಡಲ್ಲ.",
+      "en": "No chikkappa, we don't lend money.",
+      "back": {
+       "grab": "",
+       "text": "ಅಯ್ಯೋ… ಬ್ಯಾಂಕ್‌ನವರೂ ಇಷ್ಟು ನೇರವಾಗಿ ಇಲ್ಲ ಅನ್ನಲ್ಲಪ್ಪಾ!",
+       "en": "Ayyo… even bank people don't say no this directly!",
+       "audio": "/voice/kn-IN/chacha-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.062,
+       "polite": 0.5,
+       "p": {
+        "firm": 0.92,
+        "later": 0.011,
+        "excuse": 0.037,
+        "curious": 0.004,
+        "yes": 0.011,
+        "rude": 0.018
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ಇಎಂಐ ಕಟ್ತಾ ಇದೀನಿ, ಚಿಕ್ಕಪ್ಪ.",
+      "en": "I'm paying an EMI, chikkappa.",
+      "back": {
+       "grab": "ಇಎಂಐ ಕಟ್ತಾ ಇದೀನಿ",
+       "text": "ಇಎಂಐನಾ? ಇನ್ನೊಂದು ಸೇರಿಸ್ಕೋ ಪುಟ್ಟಾ, ಚಿಕ್ಕಪ್ಪನ ಹೆಸರಲ್ಲಿ!",
+       "en": "An EMI? Add one more, putta, in your chikkappa's name!",
+       "audio": "/voice/kn-IN/chacha-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.859,
+       "polite": 0.56,
+       "p": {
+        "firm": 0.115,
+        "later": 0.023,
+        "excuse": 0.783,
+        "curious": 0.004,
+        "yes": 0.049,
+        "rude": 0.026
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ಒಂದೆರಡು ದಿನದಲ್ಲಿ ಹೇಳ್ತೀನಿ.",
+      "en": "I'll tell you in a day or two.",
+      "back": {
+       "grab": "ಒಂದೆರಡು ದಿನದಲ್ಲಿ",
+       "text": "ಒಂದೆರಡು ದಿನಾನಾ? ಸರಿ. ನನ್ನ ಹಾಸಿಗೆ ಎಲ್ಲಿ ಹಾಸ್ಕೊಳ್ಳಲಿ?",
+       "en": "A day or two? Fine. Where shall I spread my bedding?",
+       "audio": "/voice/kn-IN/chacha-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.922,
+       "polite": 0.483,
+       "p": {
+        "firm": 0.059,
+        "later": 0.803,
+        "excuse": 0.036,
+        "curious": 0.009,
+        "yes": 0.073,
+        "rude": 0.019
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ಏನೂ ಆಗಿಲ್ಲ ಚಿಕ್ಕಪ್ಪ. ಸಾಲ ಕೊಡಲ್ಲ, ಅಷ್ಟೇ.",
+      "en": "Nothing happened, chikkappa. We won't lend, that's all.",
+      "back": {
+       "grab": "",
+       "text": "ಏನೂ ಆಗಿಲ್ವಾ? ಹಾಗಾದ್ರೆ… ಈಗ ನಾನೇನು ಹೇಳಲಿ?",
+       "en": "Nothing happened? Then… what do I say now?",
+       "audio": "/voice/kn-IN/chacha-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.029,
+       "polite": 0.454,
+       "p": {
+        "firm": 0.949,
+        "later": 0.007,
+        "excuse": 0.009,
+        "curious": 0.005,
+        "yes": 0.007,
+        "rude": 0.022
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ಇಲ್ಲ ಚಿಕ್ಕಪ್ಪ.",
+      "en": "No, chikkappa.",
+      "back": {
+       "grab": "ಇಲ್ಲ ಚಿಕ್ಕಪ್ಪ",
+       "text": "ಚೆನ್ನಾಗಿರು! ತೊಂದರೆ ಇಲ್ಲ ಅಂದಮೇಲೆ, ಸಂಜೆ ಸಿಗೋಣ!",
+       "en": "Bless you! Since it's no trouble, see you in the evening!",
+       "audio": "/voice/kn-IN/chacha-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.982,
+       "polite": 0.87,
+       "p": {
+        "firm": 0.01,
+        "later": 0.01,
+        "excuse": 0.01,
+        "curious": 0.008,
+        "yes": 0.955,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 93
+      }
+     },
+     {
+      "text": "ಅಯ್ಯೋ, ಇಲ್ಲ ಚಿಕ್ಕಪ್ಪ, ಕೂತ್ಕೊಳ್ಳಿ.",
+      "en": "Ayyo, no chikkappa, please sit.",
+      "back": {
+       "grab": "ಕೂತ್ಕೊಳ್ಳಿ",
+       "text": "ನೋಡು, ಕೂತೇಬಿಟ್ಟೆ! ಈಗ ದುಡ್ಡು ತಗೊಂಡು ಬಾ, ನಿಧಾನವಾಗಿ.",
+       "en": "Look, I've sat right down! Now go and bring the money, no hurry.",
+       "audio": "/voice/kn-IN/chacha-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.981,
+       "polite": 0.959,
+       "p": {
+        "firm": 0.01,
+        "later": 0.011,
+        "excuse": 0.009,
+        "curious": 0.008,
+        "yes": 0.953,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     },
+     {
+      "text": "ದುಡ್ಡು ಕೊಡಲ್ಲ ಚಿಕ್ಕಪ್ಪ. ಊಟ ಮಾಡ್ಕೊಂಡು ಹೋಗಿ.",
+      "en": "We won't give money, chikkappa. Have a meal before you go.",
+      "back": {
+       "grab": "",
+       "text": "ಊಟಾನಾ? …ಬಿಸಿಬೇಳೆ ಬಾತ್ ಇದ್ಯಾ?",
+       "en": "A meal? …is there bisibele bath?",
+       "audio": "/voice/kn-IN/chacha-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.07,
+       "polite": 0.3,
+       "p": {
+        "firm": 0.788,
+        "later": 0.009,
+        "excuse": 0.013,
+        "curious": 0.004,
+        "yes": 0.044,
+        "rude": 0.142
+       },
+       "model": "sarvam-prism",
+       "ms": 101
+      }
+     }
+    ]
+   }
+  }
+ }
+}

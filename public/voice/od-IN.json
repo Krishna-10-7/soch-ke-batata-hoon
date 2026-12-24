@@ -1,0 +1,1070 @@
+{
+ "lang": "od-IN",
+ "recorded": "2026-12-24",
+ "sellers": {
+  "mehul": {
+   "name": {
+    "text": "ମେହୁଲ",
+    "en": "Mehul"
+   },
+   "lines": {
+    "leave": {
+     "text": "ହଉ ଆଜ୍ଞା… ସାମ୍ନା ଫ୍ଲାଟ୍‌ରେ ଟ୍ରାଏ କରୁଛି।",
+     "en": "All right, ajnya… I'll try the flat across the way.",
+     "audio": "/voice/od-IN/mehul-leave.mp3"
+    },
+    "trap": {
+     "text": "ହଉ ହଉ ଆଜ୍ଞା। ତାହେଲେ ମୁଁ ଖାଲି ଫର୍ମଟା ଭରି ଦେଉଛି। ଆପଣଙ୍କର କିଛି ଅସୁବିଧା ନାହିଁ ତ?",
+     "en": "Fine, fine, ajnya. Then I'll just fill in the form. You have no problem, do you?",
+     "audio": "/voice/od-IN/mehul-trap.mp3"
+    },
+    "signed": {
+     "text": "ଥ୍ୟାଙ୍କ ୟୁ ଆଜ୍ଞା! ଖାଲି ଏଠି ସାଇନ୍… ଏଠି ବି… ଆଉ ଏଠି ବି। ଲକ୍-ଇନ୍ ମାତ୍ର ପନ୍ଦର ବର୍ଷର!",
+     "en": "Thank you, ajnya! Just sign here… here too… and here too. The lock-in is only fifteen years!",
+     "audio": "/voice/od-IN/mehul-signed.mp3"
+    },
+    "why": {
+     "text": "ନାହିଁ କାହିଁକି ଆଜ୍ଞା? ଏମିତି ଚାନ୍ସ କ'ଣ ବାରମ୍ବାର ଆସେ? କିଛି କଥା ଥିଲେ କୁହନ୍ତୁ ନା।",
+     "en": "Why not, ajnya? Does a chance like this come again and again? If there's something, do tell me.",
+     "audio": "/voice/od-IN/mehul-why.mp3"
+    },
+    "pitch": {
+     "text": "ନମସ୍କାର ଆଜ୍ଞା! ଚମକ ବ୍ୟାଙ୍କରୁ ମେହୁଲ। ଆପଣଙ୍କ ଏଫ୍‌ଡି ବିଚରା ପଡ଼ି ପଡ଼ି ଶୋଇଛି। ଗୋଟେ ପ୍ଲାନ୍ ଅଛି, ପାଞ୍ଚ ବର୍ଷରେ ପଇସା ଡବଲ୍! ଚାଲୁ କରିଦେବା?",
+     "en": "Namaskar ajnya! Mehul from Chamak Bank. Your poor FD is just lying there asleep. I have a plan, money doubles in five years! Shall we start it?",
+     "audio": "/voice/od-IN/mehul-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ଭାବିକି କହିବି।",
+      "en": "I'll think about it and tell you.",
+      "back": {
+       "grab": "ଭାବିକି କହିବି",
+       "text": "ଭାବନ୍ତୁ ନା ଆଜ୍ଞା, ଆରାମରେ! ସେତେବେଳକୁ ମୁଁ ଫର୍ମଟା ଭରି ଦେଉଛି।",
+       "en": "Do think, ajnya, take your time! Meanwhile I'll fill in the form.",
+       "audio": "/voice/od-IN/mehul-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.984,
+       "polite": 0.5,
+       "p": {
+        "firm": 0.009,
+        "later": 0.952,
+        "excuse": 0.009,
+        "curious": 0.011,
+        "yes": 0.011,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 305
+      }
+     },
+     {
+      "text": "ରିଟର୍ନ କେତେ ମିଳିବ?",
+      "en": "How much return will I get?",
+      "back": {
+       "grab": "ରିଟର୍ନ କେତେ",
+       "text": "ରିଟର୍ନ? ଏତେ ଯେ କ୍ୟାଲ୍‌କୁଲେଟର ଲାଜେଇଯିବ! ଭିତରେ ବସି ବୁଝେଇ ଦେଉଛି।",
+       "en": "Returns? So much that the calculator will blush! Let me sit inside and explain.",
+       "audio": "/voice/od-IN/mehul-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.988,
+       "polite": 0.491,
+       "p": {
+        "firm": 0.006,
+        "later": 0.008,
+        "excuse": 0.007,
+        "curious": 0.966,
+        "yes": 0.007,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ନା ଆଜ୍ଞା, ମୋର ଦରକାର ନାହିଁ।",
+      "en": "No ajnya, I don't need it.",
+      "back": {
+       "grab": "",
+       "text": "ଆରେ… କବାଟଟା ତ ଟିକେ ଖୋଲନ୍ତୁ ଆଜ୍ଞା, ଖରାରେ ଠିଆ ହେଇଛି!",
+       "en": "Arre… do open the door a bit, ajnya, I'm standing in the sun!",
+       "audio": "/voice/od-IN/mehul-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.036,
+       "polite": 0.481,
+       "p": {
+        "firm": 0.957,
+        "later": 0.009,
+        "excuse": 0.016,
+        "curious": 0.005,
+        "yes": 0.007,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 89
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ଏବେ ପଇସାପତ୍ର ଟିକେ ଟାଇଟ୍ ଅଛି।",
+      "en": "Money is a little tight right now.",
+      "back": {
+       "grab": "ଟିକେ ଟାଇଟ୍",
+       "text": "ଟାଇଟ୍? ସେଇଥିପାଇଁ ତ! ମାସକୁ ମାତ୍ର ଦି' ହଜାର, ଜଣା ବି ପଡ଼ିବନି।",
+       "en": "Tight? That's exactly why! Only two thousand a month, you won't even notice.",
+       "audio": "/voice/od-IN/mehul-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.968,
+       "polite": 0.615,
+       "p": {
+        "firm": 0.027,
+        "later": 0.053,
+        "excuse": 0.902,
+        "curious": 0.005,
+        "yes": 0.008,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ବାପାଙ୍କୁ ପଚାରିବାକୁ ପଡ଼ିବ।",
+      "en": "I'll have to ask Bapa.",
+      "back": {
+       "grab": "ବାପାଙ୍କୁ ପଚାରିବାକୁ",
+       "text": "ବାପାଙ୍କ ସାଙ୍ଗରେ ମୋର ସକାଳୁ କଥା ହେଇସାରିଛି! ସେ ବି ଭାବୁଛନ୍ତି।",
+       "en": "I already spoke to Bapa this morning! He is thinking about it too.",
+       "audio": "/voice/od-IN/mehul-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.972,
+       "polite": 0.584,
+       "p": {
+        "firm": 0.021,
+        "later": 0.692,
+        "excuse": 0.259,
+        "curious": 0.009,
+        "yes": 0.012,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     },
+     {
+      "text": "କାରଣ କିଛି ନାହିଁ। ବାସ୍, ମୋର ଦରକାର ନାହିଁ।",
+      "en": "There's no reason. I just don't need it.",
+      "back": {
+       "grab": "",
+       "text": "କାରଣ ନାହିଁ? ତାହେଲେ… ମୋ ପାଖରେ ବି କିଛି ଜବାବ ନାହିଁ।",
+       "en": "No reason? Then… I have no answer left either.",
+       "audio": "/voice/od-IN/mehul-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.057,
+       "polite": 0.422,
+       "p": {
+        "firm": 0.934,
+        "later": 0.009,
+        "excuse": 0.031,
+        "curious": 0.006,
+        "yes": 0.011,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ନା।",
+      "en": "No.",
+      "back": {
+       "grab": "ନା",
+       "text": "ବହୁତ ବଢ଼ିଆ! ନା, ମାନେ କିଛି ଅସୁବିଧା ନାହିଁ। ହେଇଗଲା!",
+       "en": "Excellent! No, meaning no problem. All done!",
+       "audio": "/voice/od-IN/mehul-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.942,
+       "polite": 0.421,
+       "p": {
+        "firm": 0.05,
+        "later": 0.012,
+        "excuse": 0.011,
+        "curious": 0.008,
+        "yes": 0.912,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 87
+      }
+     },
+     {
+      "text": "ନା ନା, କିଛି ଅସୁବିଧା ନାହିଁ।",
+      "en": "No no, no problem at all.",
+      "back": {
+       "grab": "କିଛି ଅସୁବିଧା ନାହିଁ",
+       "text": "ଏଇ କଥାଟା ତ ଶୁଣିବାର ଥିଲା! ଖାଲି ଏଠି ସାଇନ୍ କରିଦିଅନ୍ତୁ।",
+       "en": "That's just what I wanted to hear! Just sign here.",
+       "audio": "/voice/od-IN/mehul-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.984,
+       "polite": 0.676,
+       "p": {
+        "firm": 0.009,
+        "later": 0.009,
+        "excuse": 0.008,
+        "curious": 0.007,
+        "yes": 0.961,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 76
+      }
+     },
+     {
+      "text": "ଫର୍ମ ଭରନ୍ତୁନି। ମୁଁ ସିଧା ମନା କରୁଛି।",
+      "en": "Don't fill the form. I'm saying a straight no.",
+      "back": {
+       "grab": "",
+       "text": "ହଉ ଆଜ୍ଞା… ପେନ୍‌ଟା ପକେଟ୍‌ରେ ରଖିଦେଉଛି।",
+       "en": "Fine, ajnya… I'll put the pen back in my pocket.",
+       "audio": "/voice/od-IN/mehul-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.03,
+       "polite": 0.362,
+       "p": {
+        "firm": 0.958,
+        "later": 0.008,
+        "excuse": 0.007,
+        "curious": 0.006,
+        "yes": 0.009,
+        "rude": 0.012
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     }
+    ]
+   }
+  },
+  "uncle": {
+   "name": {
+    "text": "ମହାପାତ୍ର ଅଙ୍କଲ",
+    "en": "Mohapatra Uncle"
+   },
+   "lines": {
+    "trap": {
+     "text": "ଆଚ୍ଛା, ଗୋଟେ କଥା କୁହ। ନିଜ ଅଙ୍କଲଙ୍କୁ ତ ମନା କରିବନି ନା?",
+     "en": "Achha, tell me one thing. You won't refuse your own uncle, will you?",
+     "audio": "/voice/od-IN/uncle-trap.mp3"
+    },
+    "pitch": {
+     "text": "ଆରେ ଧନ! କେତେ ବଡ଼ ହେଇଗଲଣି! ଗୋଟେ ଜବରଦସ୍ତ ବିଜନେସ୍ ଅଛି। ଖାଲି ଦଶ ଜଣ ଯୋଡ଼, ଘରେ ବସି ଲକ୍ଷ ଲକ୍ଷ! ଜଏନ୍ କରିବ ନା?",
+     "en": "Arre dhana! How you've grown! I have a terrific business. Just add ten people, then lakhs sitting at home! You'll join, won't you?",
+     "audio": "/voice/od-IN/uncle-pitch.mp3"
+    },
+    "why": {
+     "text": "ନାହିଁ କାହିଁକି ଧନ? ତୁମ ବାପା ତ ଭାରି ବୁଝିଲା ସୁଝିଲା ଲୋକ। ତୁମର ଅସୁବିଧାଟା କ'ଣ?",
+     "en": "But why not, dhana? Your father is such a sensible man. What is your difficulty?",
+     "audio": "/voice/od-IN/uncle-why.mp3"
+    },
+    "leave": {
+     "text": "ହଉ ଥାଉ… ମୁଁ ତୁମ ବାପାଙ୍କ ସାଙ୍ଗରେ କଥା ହେବି।",
+     "en": "All right, leave it… I'll talk to your father.",
+     "audio": "/voice/od-IN/uncle-leave.mp3"
+    },
+    "signed": {
+     "text": "ଏଇ ହେଲା କଥା! ଏଥର ତୁମେ ବି ଦଶଟା ଅଙ୍କଲ ଖୋଜ!",
+     "en": "Now that's the spirit! Now you too go and find ten uncles!",
+     "audio": "/voice/od-IN/uncle-signed.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ବାଃ ଅଙ୍କଲ, ଦେଖିବା।",
+      "en": "Wah uncle, let's see.",
+      "back": {
+       "grab": "ଦେଖିବା",
+       "text": "ଦେଖିବା ନୁହେଁ ଧନ, ଦେଖିସାରିଲ! ଏଇ ନିଅ, ମେମ୍ବର ନମ୍ବର ଏଗାର।",
+       "en": "Not let's see, dhana, you've already seen! Here you go, member number eleven.",
+       "audio": "/voice/od-IN/uncle-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.978,
+       "polite": 0.875,
+       "p": {
+        "firm": 0.013,
+        "later": 0.828,
+        "excuse": 0.012,
+        "curious": 0.106,
+        "yes": 0.033,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ଏଥିରେ କ'ଣ କରିବାକୁ ପଡ଼େ?",
+      "en": "What does one have to do in this?",
+      "back": {
+       "grab": "କ'ଣ କରିବାକୁ ପଡ଼େ",
+       "text": "କିଛି କରିବାକୁ ପଡ଼େନି! ଖାଲି ଦଶ ଜଣଙ୍କୁ ବୁଝେଇବ ଯେ କିଛି କରିବାକୁ ପଡ଼େନି।",
+       "en": "Nothing to do! You only explain to ten people that there is nothing to do.",
+       "audio": "/voice/od-IN/uncle-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.986,
+       "polite": 0.607,
+       "p": {
+        "firm": 0.008,
+        "later": 0.019,
+        "excuse": 0.009,
+        "curious": 0.946,
+        "yes": 0.013,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 97
+      }
+     },
+     {
+      "text": "ନା ଅଙ୍କଲ, ମୁଁ ଏସବୁ କରିବିନି।",
+      "en": "No uncle, I won't do any of this.",
+      "back": {
+       "grab": "",
+       "text": "ଆରେ! ଛୋଟବେଳେ ତ ସବୁ କଥାରେ ହଁ କହୁଥିଲ!",
+       "en": "Arre! When you were little you said yes to everything!",
+       "audio": "/voice/od-IN/uncle-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.038,
+       "polite": 0.594,
+       "p": {
+        "firm": 0.951,
+        "later": 0.01,
+        "excuse": 0.013,
+        "curious": 0.006,
+        "yes": 0.008,
+        "rude": 0.011
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ଅଙ୍କଲ, ଟାଇମ୍ ଜମା ମିଳୁନି।",
+      "en": "Uncle, I just don't get the time.",
+      "back": {
+       "grab": "ଟାଇମ୍ ଜମା ମିଳୁନି",
+       "text": "ଟାଇମ୍? ଆରେ ଧନ, ବଡ଼ଲୋକଙ୍କ ପାଖରେ ବି ସେଇ ଚବିଶ ଘଣ୍ଟା!",
+       "en": "Time? Arre dhana, even the rich have the same twenty-four hours!",
+       "audio": "/voice/od-IN/uncle-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.95,
+       "polite": 0.791,
+       "p": {
+        "firm": 0.044,
+        "later": 0.024,
+        "excuse": 0.909,
+        "curious": 0.005,
+        "yes": 0.013,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 180
+      }
+     },
+     {
+      "text": "ଆଗ ବୋଉକୁ ଟିକେ ପଚାରେ?",
+      "en": "Let me ask Bou first?",
+      "back": {
+       "grab": "ବୋଉକୁ ଟିକେ ପଚାରେ",
+       "text": "ବୋଉ? ଆରେ ସେ ତ କେବେଠୁ ମୋ ତଳେ ମେମ୍ବର!",
+       "en": "Bou? Arre, she's been a member under me for ages!",
+       "audio": "/voice/od-IN/uncle-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.888,
+       "polite": 0.47,
+       "p": {
+        "firm": 0.092,
+        "later": 0.395,
+        "excuse": 0.454,
+        "curious": 0.018,
+        "yes": 0.02,
+        "rude": 0.02
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     },
+     {
+      "text": "ଅସୁବିଧା କିଛି ନାହିଁ ଅଙ୍କଲ। ବାସ୍, କରିବିନି।",
+      "en": "There's no difficulty, uncle. I just won't do it.",
+      "back": {
+       "grab": "",
+       "text": "କିଛି ଅସୁବିଧା ନାହିଁ… ତାହେଲେ ମୋର କାହିଁକି ଅସୁବିଧା ହଉଛି?",
+       "en": "No difficulty at all… then why am I the one feeling uneasy?",
+       "audio": "/voice/od-IN/uncle-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.143,
+       "polite": 0.657,
+       "p": {
+        "firm": 0.851,
+        "later": 0.011,
+        "excuse": 0.033,
+        "curious": 0.004,
+        "yes": 0.095,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 84
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ନା ଅଙ୍କଲ।",
+      "en": "No uncle.",
+      "back": {
+       "grab": "ନା ଅଙ୍କଲ",
+       "text": "ସାବାସ୍! ଅଙ୍କଲଙ୍କୁ ମନା କଲନି। ଫିସ୍ ମାତ୍ର ପଚିଶ ହଜାର!",
+       "en": "Well done! You didn't refuse uncle. The fee is only twenty-five thousand!",
+       "audio": "/voice/od-IN/uncle-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.514,
+       "polite": 0.6,
+       "p": {
+        "firm": 0.477,
+        "later": 0.028,
+        "excuse": 0.012,
+        "curious": 0.007,
+        "yes": 0.467,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 88
+      }
+     },
+     {
+      "text": "ଆରେ ନା ନା, କ'ଣ ଯେ କହୁଛନ୍ତି!",
+      "en": "Oh no no, what are you saying!",
+      "back": {
+       "grab": "ନା ନା",
+       "text": "ଦେଖିଲ! ଏଇଟାକୁ କହନ୍ତି ସଂସ୍କାର। ଆସ, ସାଇନ୍ କର।",
+       "en": "See! This is what good upbringing is. Come, sign.",
+       "audio": "/voice/od-IN/uncle-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.69,
+       "polite": 0.604,
+       "p": {
+        "firm": 0.238,
+        "later": 0.039,
+        "excuse": 0.03,
+        "curious": 0.011,
+        "yes": 0.611,
+        "rude": 0.071
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ମୁଁ ସିଧା ମନା କରୁଛି ଅଙ୍କଲ। ଚା' ପିଅନ୍ତୁ।",
+      "en": "I'm saying a straight no, uncle. Do have tea.",
+      "back": {
+       "grab": "",
+       "text": "ଚା'? ହଉ… ଚା'ଟା ପିଇକି ଯାଉଛି।",
+       "en": "Tea? Well… I'll have the tea and go.",
+       "audio": "/voice/od-IN/uncle-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.058,
+       "polite": 0.647,
+       "p": {
+        "firm": 0.921,
+        "later": 0.011,
+        "excuse": 0.014,
+        "curious": 0.004,
+        "yes": 0.028,
+        "rude": 0.022
+       },
+       "model": "sarvam-prism",
+       "ms": 89
+      }
+     }
+    ]
+   }
+  },
+  "pinky": {
+   "name": {
+    "text": "ପିଙ୍କି",
+    "en": "Pinky"
+   },
+   "lines": {
+    "why": {
+     "text": "ଇସ୍! ଫ୍ରି ଗୋଆକୁ କିଏ ମନା କରେ? କିଛି ପ୍ରୋବ୍ଲେମ୍ ଥିଲେ କୁହନ୍ତୁ ନା, ମୁଁ ଅଛି ପରା!",
+     "en": "Iss! Who says no to free Goa? If there's any problem do tell me, I'm right here!",
+     "audio": "/voice/od-IN/pinky-why.mp3"
+    },
+    "leave": {
+     "text": "ଓକେ… କିନ୍ତୁ ଗୋଆ ଆପଣଙ୍କୁ ମିସ୍ କରିବ!",
+     "en": "Okay… but Goa will miss you!",
+     "audio": "/voice/od-IN/pinky-leave.mp3"
+    },
+    "trap": {
+     "text": "ଖାଲି ଆଉ ଦି' ମିନିଟ୍ ନେବି, ଡିଟେଲ୍ସ ଲେଖି ନେଉଛି। ଆପଣଙ୍କର କିଛି ଆପତ୍ତି ନାହିଁ ତ?",
+     "en": "I'll take just two more minutes and note down your details. You have no objection, do you?",
+     "audio": "/voice/od-IN/pinky-trap.mp3"
+    },
+    "signed": {
+     "text": "କଂଗ୍ରାଚୁଲେସନ୍ସ! ମେଣ୍ଟେନାନ୍ସ ଫିସ୍ ପ୍ରତି ବର୍ଷ ବଢ଼ିବ, ଆଉ ଗୋଆ… ଆର ସିଜନ୍‌ରେ ଦେଖିବା!",
+     "en": "Congratulations! The maintenance fee will rise every year, and Goa… let's see next season!",
+     "audio": "/voice/od-IN/pinky-signed.mp3"
+    },
+    "pitch": {
+     "text": "କଂଗ୍ରାଚୁଲେସନ୍ସ! ଆପଣ ଗୋଆ ଟ୍ରିପ୍ ଜିତିଛନ୍ତି! ଖାଲି ଗୋଟେ ଛୋଟିଆ ଲାଇଫ୍‌ଟାଇମ୍ ମେମ୍ବରସିପ୍ ନେବାକୁ ପଡ଼ିବ। ନେଇନେବେ?",
+     "en": "Congratulations! You've won a Goa trip! You just have to take one tiny lifetime membership. Will you take it?",
+     "audio": "/voice/od-IN/pinky-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ସତରେ? ପୂରା ଫ୍ରି?",
+      "en": "Really? Completely free?",
+      "back": {
+       "grab": "ପୂରା ଫ୍ରି",
+       "text": "ଏକଦମ୍ ଫ୍ରି! ଖାଲି ପ୍ରୋସେସିଂ, ମେଣ୍ଟେନାନ୍ସ, ଟ୍ୟାକ୍ସ ଆଉ ଟିକେଟ୍ ଆପଣଙ୍କର।",
+       "en": "Totally free! Only the processing, maintenance, tax and tickets are yours.",
+       "audio": "/voice/od-IN/pinky-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.99,
+       "polite": 0.582,
+       "p": {
+        "firm": 0.005,
+        "later": 0.014,
+        "excuse": 0.006,
+        "curious": 0.954,
+        "yes": 0.017,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 99
+      }
+     },
+     {
+      "text": "ଆଚ୍ଛା, ପରେ କଥା ହେବା।",
+      "en": "Okay, let's talk later.",
+      "back": {
+       "grab": "ପରେ କଥା ହେବା",
+       "text": "ପରେ ତ ଗୋଆ ବନ୍ଦ ହେଇଯିବ! ମୁଁ ଭିତରେ ୱେଟ୍ କରୁଛି।",
+       "en": "Goa will be closed later! I'll wait inside.",
+       "audio": "/voice/od-IN/pinky-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.858,
+       "polite": 0.479,
+       "p": {
+        "firm": 0.129,
+        "later": 0.712,
+        "excuse": 0.016,
+        "curious": 0.016,
+        "yes": 0.114,
+        "rude": 0.013
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ନା, ମୋର ମେମ୍ବରସିପ୍ ଦରକାର ନାହିଁ।",
+      "en": "No, I don't need a membership.",
+      "back": {
+       "grab": "",
+       "text": "ଓହ୍… ଏତେ ସଫା ମନା? ଏଇଟା ତ ମୋ ସ୍କ୍ରିପ୍ଟରେ ଜମା ନାହିଁ।",
+       "en": "Oh… such a clear no? That isn't even in my script.",
+       "audio": "/voice/od-IN/pinky-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.109,
+       "polite": 0.468,
+       "p": {
+        "firm": 0.883,
+        "later": 0.008,
+        "excuse": 0.085,
+        "curious": 0.005,
+        "yes": 0.011,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 91
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ଅଫିସରୁ ଛୁଟି ମିଳେନି।",
+      "en": "I don't get leave from office.",
+      "back": {
+       "grab": "ଛୁଟି ମିଳେନି",
+       "text": "ଛୁଟି ପାଇଁ ଟେନ୍‌ସନ୍? ବସଙ୍କ ନାଁ କୁହନ୍ତୁ, ତାଙ୍କୁ ବି ଗୋଆ ଜିତେଇ ଦେବି!",
+       "en": "Leave tension? Tell me your boss's name, I'll make them win Goa too!",
+       "audio": "/voice/od-IN/pinky-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.79,
+       "polite": 0.46,
+       "p": {
+        "firm": 0.202,
+        "later": 0.016,
+        "excuse": 0.754,
+        "curious": 0.007,
+        "yes": 0.012,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ଦାମ୍ ଟିକେ ଅଧିକା ଲାଗୁଛି।",
+      "en": "The price seems a little high.",
+      "back": {
+       "grab": "ଟିକେ ଅଧିକା",
+       "text": "ଅଧିକା? ମାତ୍ର ବାରଟା ଇଜି ଇଏମ୍‌ଆଇ! ଖାଲି ଇଜି ଶବ୍ଦଟାକୁ ସିରିଅସ୍ ନିଅନ୍ତୁନି।",
+       "en": "High? Just twelve easy EMIs! Only, don't take the word easy seriously.",
+       "audio": "/voice/od-IN/pinky-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.965,
+       "polite": 0.522,
+       "p": {
+        "firm": 0.028,
+        "later": 0.015,
+        "excuse": 0.923,
+        "curious": 0.014,
+        "yes": 0.013,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 209
+      }
+     },
+     {
+      "text": "କିଛି ପ୍ରୋବ୍ଲେମ୍ ନାହିଁ। ବାସ୍, ନେବିନି।",
+      "en": "There's no problem. I'm just not taking it.",
+      "back": {
+       "grab": "",
+       "text": "ବାସ୍, ନେବେନି? ଏତେ ସିଧାସଳଖ କିଏ କହେ!",
+       "en": "Just won't take it? Who says it this straight!",
+       "audio": "/voice/od-IN/pinky-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.041,
+       "polite": 0.418,
+       "p": {
+        "firm": 0.95,
+        "later": 0.006,
+        "excuse": 0.008,
+        "curious": 0.005,
+        "yes": 0.022,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ନା।",
+      "en": "No.",
+      "back": {
+       "grab": "ନା",
+       "text": "ଥ୍ୟାଙ୍କ ୟୁ! କିଛି ଆପତ୍ତି ନାହିଁ, ମାନେ ମେମ୍ବରସିପ୍ ପକ୍କା!",
+       "en": "Thank you! No objection, so the membership is confirmed!",
+       "audio": "/voice/od-IN/pinky-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.975,
+       "polite": 0.415,
+       "p": {
+        "firm": 0.016,
+        "later": 0.011,
+        "excuse": 0.011,
+        "curious": 0.009,
+        "yes": 0.943,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 114
+      }
+     },
+     {
+      "text": "ନା ନା, ଲେଖି ନିଅନ୍ତୁ।",
+      "en": "No no, go ahead and note it down.",
+      "back": {
+       "grab": "ଲେଖି ନିଅନ୍ତୁ",
+       "text": "ଲେଖିନେଲି! ନାଁ, ଠିକଣା… ଆଉ ହଁ, ମେମ୍ବରସିପ୍ ବି!",
+       "en": "Noted! Name, address… and oh yes, the membership too!",
+       "audio": "/voice/od-IN/pinky-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.982,
+       "polite": 0.623,
+       "p": {
+        "firm": 0.01,
+        "later": 0.01,
+        "excuse": 0.01,
+        "curious": 0.008,
+        "yes": 0.954,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 89
+      }
+     },
+     {
+      "text": "କିଛି ଲେଖନ୍ତୁନି। ମୁଁ ନେବିନି। ନମସ୍କାର।",
+      "en": "Don't write anything. I won't take it. Namaskar.",
+      "back": {
+       "grab": "",
+       "text": "ଓକେ… ଡାଇରୀ ବନ୍ଦ। ଆପଣଙ୍କ କଥା ତ ଏକଦମ୍ କ୍ଲିୟର୍!",
+       "en": "Okay… diary closed. You are totally clear!",
+       "audio": "/voice/od-IN/pinky-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.026,
+       "polite": 0.416,
+       "p": {
+        "firm": 0.964,
+        "later": 0.008,
+        "excuse": 0.007,
+        "curious": 0.005,
+        "yes": 0.007,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 154
+      }
+     }
+    ]
+   }
+  },
+  "chacha": {
+   "name": {
+    "text": "କକା",
+    "en": "Kaka"
+   },
+   "lines": {
+    "trap": {
+     "text": "ଆଚ୍ଛା, ତାହେଲେ ସଞ୍ଜବେଳକୁ ପଇସା ମିଳିଯିବ ତ? ତୋର କିଛି ଅସୁବିଧା ନାହିଁ ନା?",
+     "en": "Achha, so the money will come by evening, right? It's no trouble for you, is it?",
+     "audio": "/voice/od-IN/chacha-trap.mp3"
+    },
+    "why": {
+     "text": "ଏତିକି କଥାରେ ଏମିତି ହଉଛୁ? ଛୋଟବେଳେ ତତେ କାନ୍ଧରେ ବସେଇ ବୁଲଉଥିଲି! କ'ଣ ହେଇଛି କହ?",
+     "en": "Acting like this over such a small thing? When you were little I carried you around on my shoulders! What's happened, tell me?",
+     "audio": "/voice/od-IN/chacha-why.mp3"
+    },
+    "signed": {
+     "text": "ବଞ୍ଚିଥା ଧନ! ପୁରୁଣା ବାକି ବି… ଆର ମାସକୁ ପକ୍କା!",
+     "en": "Bless you, dhana! And the old dues too… next month, pakka!",
+     "audio": "/voice/od-IN/chacha-signed.mp3"
+    },
+    "leave": {
+     "text": "ହଉ… ଘରେ ଆଜି କ'ଣ ରନ୍ଧା ହେଇଛି?",
+     "en": "Okay… so what's been cooked at home today?",
+     "audio": "/voice/od-IN/chacha-leave.mp3"
+    },
+    "pitch": {
+     "text": "ଧନରେ… ପଚାଶ ହଜାର ଦରକାର ଥିଲା। ଆର ମାସକୁ ପକ୍କା ଫେରେଇ ଦେବି। ଦେବୁ ନା?",
+     "en": "Dhana… I needed fifty thousand. I'll return it next month, pakka. You'll give it, won't you?",
+     "audio": "/voice/od-IN/chacha-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ଦେଖିବା, କକା।",
+      "en": "Let's see, kaka.",
+      "back": {
+       "grab": "ଦେଖିବା",
+       "text": "ଦେଖିବା ମାନେ ହଁ! ତୋ ବାପା ବି ଏଇଆ କହୁଥିଲେ।",
+       "en": "Let's see means yes! Your father used to say the same.",
+       "audio": "/voice/od-IN/chacha-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.978,
+       "polite": 0.69,
+       "p": {
+        "firm": 0.013,
+        "later": 0.915,
+        "excuse": 0.018,
+        "curious": 0.015,
+        "yes": 0.03,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 113
+      }
+     },
+     {
+      "text": "ଏଯାଏଁ ଦରମା ଆସିନି, କକା।",
+      "en": "My salary hasn't come yet, kaka.",
+      "back": {
+       "grab": "ଦରମା ଆସିନି",
+       "text": "କିଛି ଅସୁବିଧା ନାହିଁ। ଦରମା ଆସିବା ଯାଏଁ ମୁଁ ଏଇଠି ବସୁଛି।",
+       "en": "No problem. I'll sit right here until the salary comes.",
+       "audio": "/voice/od-IN/chacha-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.943,
+       "polite": 0.625,
+       "p": {
+        "firm": 0.049,
+        "later": 0.022,
+        "excuse": 0.904,
+        "curious": 0.004,
+        "yes": 0.014,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 92
+      }
+     },
+     {
+      "text": "ନା କକା, ମୁଁ ଉଧାର ଦେବିନି।",
+      "en": "No kaka, I won't lend.",
+      "back": {
+       "grab": "",
+       "text": "ଆରେ… ବ୍ୟାଙ୍କବାଲା ବି ଏତେ ସଫା ମନା କରନ୍ତିନି!",
+       "en": "Arre… even the bank people don't refuse this clearly!",
+       "audio": "/voice/od-IN/chacha-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.07,
+       "polite": 0.501,
+       "p": {
+        "firm": 0.912,
+        "later": 0.014,
+        "excuse": 0.041,
+        "curious": 0.005,
+        "yes": 0.009,
+        "rude": 0.018
+       },
+       "model": "sarvam-prism",
+       "ms": 92
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ଇଏମ୍‌ଆଇ ଚାଲିଛି, କକା।",
+      "en": "I have an EMI running, kaka.",
+      "back": {
+       "grab": "ଇଏମ୍‌ଆଇ ଚାଲିଛି",
+       "text": "ଇଏମ୍‌ଆଇ? ଆଉ ଗୋଟେ ଯୋଡ଼ିଦେ ଧନ, କକା ବାଲା!",
+       "en": "An EMI? Add one more, dhana, the kaka one!",
+       "audio": "/voice/od-IN/chacha-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.629,
+       "polite": 0.563,
+       "p": {
+        "firm": 0.274,
+        "later": 0.02,
+        "excuse": 0.515,
+        "curious": 0.004,
+        "yes": 0.091,
+        "rude": 0.097
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "ଦି' ଦିନ ଭିତରେ କହିବି।",
+      "en": "I'll tell you within two days.",
+      "back": {
+       "grab": "ଦି' ଦିନ ଭିତରେ",
+       "text": "ଦି' ଦିନ? ହଉ। ମୋ ବିଛଣା କୋଉଠି ପକେଇବି?",
+       "en": "Two days? Fine. Where shall I lay out my bed?",
+       "audio": "/voice/od-IN/chacha-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.695,
+       "polite": 0.499,
+       "p": {
+        "firm": 0.235,
+        "later": 0.427,
+        "excuse": 0.092,
+        "curious": 0.009,
+        "yes": 0.167,
+        "rude": 0.07
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     },
+     {
+      "text": "କିଛି ହେଇନି କକା। ବାସ୍, ମୁଁ ଉଧାର ଦେବିନି।",
+      "en": "Nothing has happened, kaka. I just won't lend.",
+      "back": {
+       "grab": "",
+       "text": "କିଛି ହେଇନି? ତାହେଲେ… ଏବେ ମୁଁ କ'ଣ କହିବି?",
+       "en": "Nothing has happened? Then… what do I say now?",
+       "audio": "/voice/od-IN/chacha-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.045,
+       "polite": 0.437,
+       "p": {
+        "firm": 0.884,
+        "later": 0.009,
+        "excuse": 0.021,
+        "curious": 0.004,
+        "yes": 0.011,
+        "rude": 0.07
+       },
+       "model": "sarvam-prism",
+       "ms": 104
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "ନା କକା।",
+      "en": "No kaka.",
+      "back": {
+       "grab": "ନା କକା",
+       "text": "ବଞ୍ଚିଥା! କିଛି ଅସୁବିଧା ନାହିଁ, ତାହେଲେ ସଞ୍ଜରେ ଦେଖା ହେବ!",
+       "en": "Bless you! No trouble, then I'll see you in the evening!",
+       "audio": "/voice/od-IN/chacha-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.978,
+       "polite": 0.735,
+       "p": {
+        "firm": 0.015,
+        "later": 0.011,
+        "excuse": 0.012,
+        "curious": 0.008,
+        "yes": 0.947,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 131
+      }
+     },
+     {
+      "text": "ଆରେ ନା କକା, ବସନ୍ତୁ ନା।",
+      "en": "Oh no kaka, please sit.",
+      "back": {
+       "grab": "ବସନ୍ତୁ ନା",
+       "text": "ହେଇ, ବସିଗଲି! ଏବେ ଯା, ଧୀରେସୁସ୍ଥେ ପଇସା ନେଇ ଆ।",
+       "en": "There, I've sat down! Now go and bring the money, no hurry.",
+       "audio": "/voice/od-IN/chacha-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.982,
+       "polite": 0.928,
+       "p": {
+        "firm": 0.01,
+        "later": 0.014,
+        "excuse": 0.012,
+        "curious": 0.007,
+        "yes": 0.949,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 98
+      }
+     },
+     {
+      "text": "ପଇସା ଦେବିନି କକା। ଖାଇକି ଯାଆନ୍ତୁ।",
+      "en": "I won't give money, kaka. Eat before you go.",
+      "back": {
+       "grab": "",
+       "text": "ଖାଇବା? …ମାଛ ବେସର ହେଇଛି କି?",
+       "en": "Food? …is there fish besara?",
+       "audio": "/voice/od-IN/chacha-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.058,
+       "polite": 0.318,
+       "p": {
+        "firm": 0.69,
+        "later": 0.015,
+        "excuse": 0.017,
+        "curious": 0.003,
+        "yes": 0.024,
+        "rude": 0.252
+       },
+       "model": "sarvam-prism",
+       "ms": 102
+      }
+     }
+    ]
+   }
+  }
+ }
+}

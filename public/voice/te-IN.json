@@ -1,0 +1,1070 @@
+{
+ "lang": "te-IN",
+ "recorded": "2026-12-24",
+ "sellers": {
+  "mehul": {
+   "name": {
+    "text": "మెహుల్",
+    "en": "Mehul"
+   },
+   "lines": {
+    "leave": {
+     "text": "సరే అండీ… ఎదురు ఫ్లాట్‌లో ట్రై చేస్తాను.",
+     "en": "Okay then… I'll try the flat opposite.",
+     "audio": "/voice/te-IN/mehul-leave.mp3"
+    },
+    "why": {
+     "text": "అదేంటండీ, ఎందుకు వద్దు? ఇలాంటి ఛాన్స్ మళ్లీ మళ్లీ రాదు! ఏమైనా ప్రాబ్లం ఉంటే చెప్పండి.",
+     "en": "What's that, why not? A chance like this doesn't come again and again! If there's any problem, tell me.",
+     "audio": "/voice/te-IN/mehul-why.mp3"
+    },
+    "trap": {
+     "text": "సరే సరే. అయితే నేను జస్ట్ ఫారం నింపేస్తాను. మీకేం ప్రాబ్లం లేదు కదా?",
+     "en": "Okay okay. Then I'll just fill in the form. You have no problem, right?",
+     "audio": "/voice/te-IN/mehul-trap.mp3"
+    },
+    "signed": {
+     "text": "థాంక్యూ అండీ! ఇక్కడ సంతకం… ఇక్కడ కూడా… ఇంకా ఇక్కడొకటి. లాక్-ఇన్ జస్ట్ పదిహేనేళ్లే!",
+     "en": "Thank you! Sign here… here too… and one more here. The lock-in is just fifteen years!",
+     "audio": "/voice/te-IN/mehul-signed.mp3"
+    },
+    "pitch": {
+     "text": "నమస్తే అండీ! చమక్ బ్యాంక్ నుంచి వచ్చాను, నా పేరు మెహుల్. మీ ఎఫ్‌డీ పాపం నిద్రపోతోంది. ఒక ప్లాన్ ఉంది, ఐదేళ్లలో డబ్బు డబుల్! స్టార్ట్ చేసేద్దామా?",
+     "en": "Namaste! I've come from Chamak Bank, my name is Mehul. Your poor FD is fast asleep. I have a plan: your money doubles in five years! Shall we start?",
+     "audio": "/voice/te-IN/mehul-pitch.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "ఆలోచించి చెప్తాను.",
+      "en": "I'll think about it and tell you.",
+      "back": {
+       "grab": "ఆలోచించి చెప్తాను",
+       "text": "ఆలోచించండి, తీరిగ్గా! ఈలోపు నేను ఫారం నింపేస్తాను.",
+       "en": "Think it over, no hurry! Meanwhile I'll fill in the form.",
+       "audio": "/voice/te-IN/mehul-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.985,
+       "polite": 0.556,
+       "p": {
+        "firm": 0.009,
+        "later": 0.956,
+        "excuse": 0.01,
+        "curious": 0.008,
+        "yes": 0.011,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 198
+      }
+     },
+     {
+      "text": "రిటర్న్ ఎంత వస్తుంది?",
+      "en": "How much return will I get?",
+      "back": {
+       "grab": "రిటర్న్ ఎంత",
+       "text": "రిటర్నా? కాలిక్యులేటర్ సిగ్గుపడేంత! లోపల కూర్చుని చెప్తాను.",
+       "en": "Returns? Enough to make a calculator blush! Let me sit inside and explain.",
+       "audio": "/voice/te-IN/mehul-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.988,
+       "polite": 0.514,
+       "p": {
+        "firm": 0.006,
+        "later": 0.008,
+        "excuse": 0.007,
+        "curious": 0.966,
+        "yes": 0.008,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 101
+      }
+     },
+     {
+      "text": "వద్దండీ, నాకు అక్కర్లేదు.",
+      "en": "No, I don't need it.",
+      "back": {
+       "grab": "",
+       "text": "అయ్యో… కనీసం తలుపన్నా తీయండి, ఎండలో నిలబడ్డాను!",
+       "en": "Oh no… at least open the door, I'm standing in the sun!",
+       "audio": "/voice/te-IN/mehul-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.04,
+       "polite": 0.532,
+       "p": {
+        "firm": 0.952,
+        "later": 0.008,
+        "excuse": 0.018,
+        "curious": 0.006,
+        "yes": 0.008,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ఇప్పుడు డబ్బులు కొంచెం టైట్‌గా ఉన్నాయండీ.",
+      "en": "Money is a bit tight right now.",
+      "back": {
+       "grab": "కొంచెం టైట్‌గా",
+       "text": "టైట్‌గా ఉన్నాయా? అందుకే కదా! నెలకి రెండు వేలే, పోయినట్టు కూడా తెలియదు.",
+       "en": "Tight? That's exactly why! Just two thousand a month, you won't even feel it go.",
+       "audio": "/voice/te-IN/mehul-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.976,
+       "polite": 0.842,
+       "p": {
+        "firm": 0.02,
+        "later": 0.028,
+        "excuse": 0.937,
+        "curious": 0.004,
+        "yes": 0.007,
+        "rude": 0.004
+       },
+       "model": "sarvam-prism",
+       "ms": 98
+      }
+     },
+     {
+      "text": "నాన్నని అడగాలి.",
+      "en": "I have to ask Dad.",
+      "back": {
+       "grab": "నాన్నని అడగాలి",
+       "text": "నాన్నగారితో పొద్దున్నే మాట్లాడేశా! ఆయన కూడా ఆలోచిస్తున్నారు.",
+       "en": "I already spoke to your dad this morning! He's thinking about it too.",
+       "audio": "/voice/te-IN/mehul-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.981,
+       "polite": 0.591,
+       "p": {
+        "firm": 0.011,
+        "later": 0.843,
+        "excuse": 0.121,
+        "curious": 0.008,
+        "yes": 0.009,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "కారణం ఏమీ లేదు. నాకు వద్దు, అంతే.",
+      "en": "There's no reason. I don't want it, that's all.",
+      "back": {
+       "grab": "",
+       "text": "కారణం లేదా? అయితే… నా దగ్గర కూడా జవాబు లేదు.",
+       "en": "No reason? That means… I have no answer either.",
+       "audio": "/voice/te-IN/mehul-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.027,
+       "polite": 0.432,
+       "p": {
+        "firm": 0.966,
+        "later": 0.007,
+        "excuse": 0.009,
+        "curious": 0.005,
+        "yes": 0.006,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 82
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "లేదు.",
+      "en": "No.",
+      "back": {
+       "grab": "లేదు",
+       "text": "సూపర్! లేదన్నారంటే ప్రాబ్లం లేనట్టే. అయిపోయింది!",
+       "en": "Super! You said no, so there's no problem. Done!",
+       "audio": "/voice/te-IN/mehul-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.98,
+       "polite": 0.42,
+       "p": {
+        "firm": 0.013,
+        "later": 0.008,
+        "excuse": 0.008,
+        "curious": 0.006,
+        "yes": 0.958,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 85
+      }
+     },
+     {
+      "text": "అబ్బే, ఏం ప్రాబ్లం లేదండీ.",
+      "en": "Oh no, no problem at all.",
+      "back": {
+       "grab": "ఏం ప్రాబ్లం లేదండీ",
+       "text": "ఆ మాటే కదా నాకు కావాల్సింది! ఇక్కడ ఒక్క సంతకం పెట్టేయండి.",
+       "en": "That's just what I needed! Put one signature here.",
+       "audio": "/voice/te-IN/mehul-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.984,
+       "polite": 0.869,
+       "p": {
+        "firm": 0.008,
+        "later": 0.009,
+        "excuse": 0.008,
+        "curious": 0.007,
+        "yes": 0.96,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "ఫారం నింపకండి అండీ. నాకు వద్దు.",
+      "en": "Please don't fill in the form. I don't want it.",
+      "back": {
+       "grab": "",
+       "text": "సరే అండీ… పెన్ను మళ్లీ జేబులోకి.",
+       "en": "Okay then… the pen goes back into the pocket.",
+       "audio": "/voice/te-IN/mehul-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.031,
+       "polite": 0.507,
+       "p": {
+        "firm": 0.962,
+        "later": 0.008,
+        "excuse": 0.007,
+        "curious": 0.005,
+        "yes": 0.011,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     }
+    ]
+   }
+  },
+  "uncle": {
+   "name": {
+    "text": "రావు అంకుల్",
+    "en": "Rao Uncle"
+   },
+   "lines": {
+    "trap": {
+     "text": "సరే, ఒక్క మాట చెప్పు. ఈ అంకుల్ మాట కాదనవు కదా?",
+     "en": "Okay, tell me one thing. You won't turn down your uncle's word, will you?",
+     "audio": "/voice/te-IN/uncle-trap.mp3"
+    },
+    "signed": {
+     "text": "అదీ మాటంటే! ఇప్పుడు నువ్వు కూడా పదిమంది అంకుళ్లని వెతుక్కో!",
+     "en": "Now that's the spirit! Now you go and find ten uncles too!",
+     "audio": "/voice/te-IN/uncle-signed.mp3"
+    },
+    "why": {
+     "text": "ఎందుకొద్దు నాన్నా? మీ నాన్న ఎంత తెలివైనవాడు! నీకేంటి ఇబ్బంది?",
+     "en": "Why not, child? Your dad is such a smart man! What's your difficulty?",
+     "audio": "/voice/te-IN/uncle-why.mp3"
+    },
+    "pitch": {
+     "text": "అరెరే, నాన్నా! ఎంత పెద్దయిపోయావ్! అదిరిపోయే బిజినెస్ ఉంది. పదిమందిని చేర్పిస్తే చాలు, ఇంట్లో కూర్చునే లక్షలు! చేరతావ్ కదా?",
+     "en": "Well, well, child! How you've grown! I've got a fantastic business. Just bring in ten people and earn lakhs sitting at home! You'll join, won't you?",
+     "audio": "/voice/te-IN/uncle-pitch.mp3"
+    },
+    "leave": {
+     "text": "సర్లే… మీ నాన్నతోనే మాట్లాడతాను.",
+     "en": "Never mind… I'll talk to your dad himself.",
+     "audio": "/voice/te-IN/uncle-leave.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "వావ్ అంకుల్, చూద్దాం.",
+      "en": "Wow uncle, let's see.",
+      "back": {
+       "grab": "చూద్దాం",
+       "text": "చూద్దాం ఏంటి నాన్నా, చూసేశాం! ఇదిగో, నీ మెంబర్ నంబర్ పదకొండు.",
+       "en": "What let's see, child, it's already seen! Here, your member number is eleven.",
+       "audio": "/voice/te-IN/uncle-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.978,
+       "polite": 0.808,
+       "p": {
+        "firm": 0.014,
+        "later": 0.918,
+        "excuse": 0.012,
+        "curious": 0.029,
+        "yes": 0.019,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "ఇందులో ఏం చేయాలి అంకుల్?",
+      "en": "What does one have to do in this, uncle?",
+      "back": {
+       "grab": "ఏం చేయాలి",
+       "text": "ఏం చేయక్కర్లేదు! ఏం చేయక్కర్లేదని పదిమందికి చెప్పడమే పని.",
+       "en": "Nothing at all! The only job is telling ten people there is nothing to do.",
+       "audio": "/voice/te-IN/uncle-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.967,
+       "polite": 0.688,
+       "p": {
+        "firm": 0.021,
+        "later": 0.088,
+        "excuse": 0.029,
+        "curious": 0.811,
+        "yes": 0.039,
+        "rude": 0.012
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "వద్దు అంకుల్, నేను చేరను.",
+      "en": "No uncle, I won't join.",
+      "back": {
+       "grab": "",
+       "text": "అరే! చిన్నప్పుడు ఏది చెప్పినా నీ నోట్లోంచి సరే తప్ప ఇంకో మాట వచ్చేది కాదు!",
+       "en": "Arre! When you were little, whatever I said, nothing but okay ever came out of your mouth!",
+       "audio": "/voice/te-IN/uncle-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.05,
+       "polite": 0.593,
+       "p": {
+        "firm": 0.933,
+        "later": 0.015,
+        "excuse": 0.017,
+        "curious": 0.007,
+        "yes": 0.01,
+        "rude": 0.017
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "అంకుల్, అస్సలు టైం దొరకట్లేదు.",
+      "en": "Uncle, I just don't get any time.",
+      "back": {
+       "grab": "టైం దొరకట్లేదు",
+       "text": "టైమా? నాన్నా, కోటీశ్వరులకి కూడా రోజుకి ఇరవై నాలుగు గంటలే!",
+       "en": "Time? Child, even millionaires get only twenty-four hours a day!",
+       "audio": "/voice/te-IN/uncle-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.928,
+       "polite": 0.658,
+       "p": {
+        "firm": 0.062,
+        "later": 0.024,
+        "excuse": 0.886,
+        "curious": 0.006,
+        "yes": 0.012,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     },
+     {
+      "text": "ముందు అమ్మని అడగనా?",
+      "en": "Shall I ask Mum first?",
+      "back": {
+       "grab": "అమ్మని అడగనా",
+       "text": "మీ అమ్మా? ఆవిడ ఆల్రెడీ నా కింద మెంబర్!",
+       "en": "Your mum? She is already a member under me!",
+       "audio": "/voice/te-IN/uncle-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.943,
+       "polite": 0.586,
+       "p": {
+        "firm": 0.044,
+        "later": 0.577,
+        "excuse": 0.321,
+        "curious": 0.02,
+        "yes": 0.025,
+        "rude": 0.013
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     },
+     {
+      "text": "ఇబ్బంది ఏమీ లేదు అంకుల్. కానీ నేను చేరను.",
+      "en": "There's no difficulty, uncle. But I won't join.",
+      "back": {
+       "grab": "",
+       "text": "ఇబ్బంది లేదా… మరి నేనెందుకు ఇబ్బంది పడుతున్నా?",
+       "en": "No difficulty… then why am I the one feeling awkward?",
+       "audio": "/voice/te-IN/uncle-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.141,
+       "polite": 0.866,
+       "p": {
+        "firm": 0.851,
+        "later": 0.02,
+        "excuse": 0.042,
+        "curious": 0.004,
+        "yes": 0.075,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "లేదు అంకుల్.",
+      "en": "No uncle.",
+      "back": {
+       "grab": "లేదు అంకుల్",
+       "text": "శభాష్! అంకుల్ మాట కాదనలేదు. ఫీజు జస్ట్ పాతిక వేలు!",
+       "en": "Well done! You didn't turn uncle down. The fee is just twenty-five thousand!",
+       "audio": "/voice/te-IN/uncle-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.903,
+       "polite": 0.76,
+       "p": {
+        "firm": 0.09,
+        "later": 0.02,
+        "excuse": 0.014,
+        "curious": 0.008,
+        "yes": 0.861,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 95
+      }
+     },
+     {
+      "text": "అయ్యో లేదు లేదు, ఎంత మాట!",
+      "en": "Oh no no, what a thing to say!",
+      "back": {
+       "grab": "లేదు లేదు",
+       "text": "చూశావా! పెంపకం అంటే ఇది. రా, సంతకం పెట్టు.",
+       "en": "See! That's what a good upbringing is. Come, sign.",
+       "audio": "/voice/te-IN/uncle-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.915,
+       "polite": 0.68,
+       "p": {
+        "firm": 0.074,
+        "later": 0.021,
+        "excuse": 0.018,
+        "curious": 0.012,
+        "yes": 0.865,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     },
+     {
+      "text": "నన్ను ఇందులో చేర్చకండి అంకుల్. టీ తాగండి.",
+      "en": "Don't sign me up for this, uncle. Have some tea.",
+      "back": {
+       "grab": "",
+       "text": "టీయా? సర్లే… కనీసం అదైనా తాగి పోతా.",
+       "en": "Tea? All right… I'll at least drink that before I go.",
+       "audio": "/voice/te-IN/uncle-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.09,
+       "polite": 0.666,
+       "p": {
+        "firm": 0.892,
+        "later": 0.021,
+        "excuse": 0.013,
+        "curious": 0.004,
+        "yes": 0.052,
+        "rude": 0.018
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     }
+    ]
+   }
+  },
+  "pinky": {
+   "name": {
+    "text": "పింకీ",
+    "en": "Pinky"
+   },
+   "lines": {
+    "why": {
+     "text": "అయ్యో! ఫ్రీ గోవాని ఎవరైనా వద్దంటారా? ఏదైనా ప్రాబ్లం ఉంటే చెప్పండి, నేనున్నా కదా!",
+     "en": "Oh my! Does anyone ever say no to free Goa? If there's any problem tell me, I'm here, no!",
+     "audio": "/voice/te-IN/pinky-why.mp3"
+    },
+    "trap": {
+     "text": "జస్ట్ ఇంకో రెండు నిమిషాలు, మీ డీటెయిల్స్ రాసుకుంటా. మీకేం అభ్యంతరం లేదు కదా?",
+     "en": "Just two more minutes, I'll note down your details. You have no objection, right?",
+     "audio": "/voice/te-IN/pinky-trap.mp3"
+    },
+    "leave": {
+     "text": "ఓకే… కానీ గోవా మిమ్మల్ని చాలా మిస్ అవుతుంది!",
+     "en": "Okay… but Goa is really going to miss you!",
+     "audio": "/voice/te-IN/pinky-leave.mp3"
+    },
+    "pitch": {
+     "text": "కంగ్రాట్స్ అండీ! మీరు గోవా ట్రిప్ గెలిచేశారు! జస్ట్ ఒక చిన్న లైఫ్‌టైమ్ మెంబర్‌షిప్ తీసుకోవాలంతే. తీసుకుంటారా?",
+     "en": "Congrats! You've won a Goa trip! You just have to take one tiny lifetime membership, that's all. Will you take it?",
+     "audio": "/voice/te-IN/pinky-pitch.mp3"
+    },
+    "signed": {
+     "text": "కంగ్రాచ్యులేషన్స్! మెయింటెనెన్స్ ఫీజు ప్రతి ఏడాదీ పెరుగుతుంది, ఇక గోవా… నెక్స్ట్ సీజన్‌లో చూద్దాం!",
+     "en": "Congratulations! The maintenance fee goes up every year, and as for Goa… let's see next season!",
+     "audio": "/voice/te-IN/pinky-signed.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "నిజంగా? మొత్తం ఫ్రీనా?",
+      "en": "Really? Is it all free?",
+      "back": {
+       "grab": "మొత్తం ఫ్రీనా",
+       "text": "టోటల్ ఫ్రీ! ప్రాసెసింగ్, మెయింటెనెన్స్, ట్యాక్స్, టికెట్లు మాత్రమే మీవి.",
+       "en": "Totally free! Only the processing, maintenance, tax and tickets are yours.",
+       "audio": "/voice/te-IN/pinky-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.988,
+       "polite": 0.574,
+       "p": {
+        "firm": 0.006,
+        "later": 0.013,
+        "excuse": 0.008,
+        "curious": 0.946,
+        "yes": 0.021,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 75
+      }
+     },
+     {
+      "text": "సరే, తర్వాత మాట్లాడదాం.",
+      "en": "Okay, let's talk later.",
+      "back": {
+       "grab": "తర్వాత మాట్లాడదాం",
+       "text": "తర్వాతంటే గోవా క్లోజ్ అయిపోతుంది! నేను లోపల వెయిట్ చేస్తా.",
+       "en": "Later, Goa will be closed! I'll wait inside.",
+       "audio": "/voice/te-IN/pinky-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.95,
+       "polite": 0.563,
+       "p": {
+        "firm": 0.04,
+        "later": 0.571,
+        "excuse": 0.017,
+        "curious": 0.022,
+        "yes": 0.34,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "వద్దండీ, నాకు మెంబర్‌షిప్ అక్కర్లేదు.",
+      "en": "No, I don't want a membership.",
+      "back": {
+       "grab": "",
+       "text": "ఓహ్… ఇంత క్లియర్‌గా నో? ఇది నా స్క్రిప్ట్‌లోనే లేదు.",
+       "en": "Oh… such a clear no? That isn't even in my script.",
+       "audio": "/voice/te-IN/pinky-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.042,
+       "polite": 0.583,
+       "p": {
+        "firm": 0.952,
+        "later": 0.008,
+        "excuse": 0.019,
+        "curious": 0.005,
+        "yes": 0.01,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 76
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ఆఫీస్‌లో లీవ్ దొరకదు.",
+      "en": "I can't get leave at the office.",
+      "back": {
+       "grab": "లీవ్ దొరకదు",
+       "text": "లీవ్ టెన్షనా? మీ బాస్ పేరు చెప్పండి, ఆయనకీ గోవా గెలిపిస్తా!",
+       "en": "Leave tension? Tell me your boss's name, I'll make him win Goa too!",
+       "audio": "/voice/te-IN/pinky-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.887,
+       "polite": 0.482,
+       "p": {
+        "firm": 0.106,
+        "later": 0.026,
+        "excuse": 0.84,
+        "curious": 0.008,
+        "yes": 0.013,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     },
+     {
+      "text": "కొంచెం కాస్ట్లీగా అనిపిస్తోంది.",
+      "en": "It feels a bit costly.",
+      "back": {
+       "grab": "కొంచెం కాస్ట్లీగా",
+       "text": "కాస్ట్లీనా? జస్ట్ పన్నెండు ఈజీ వాయిదాలు! ఆ ఈజీ అనే మాట మాత్రం పట్టించుకోకండి.",
+       "en": "Costly? Just twelve easy instalments! Only don't pay attention to that word easy.",
+       "audio": "/voice/te-IN/pinky-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.879,
+       "polite": 0.436,
+       "p": {
+        "firm": 0.113,
+        "later": 0.024,
+        "excuse": 0.834,
+        "curious": 0.01,
+        "yes": 0.011,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "ప్రాబ్లం ఏమీ లేదు. నేను తీసుకోను, అంతే.",
+      "en": "There's no problem. I'm not taking it, that's all.",
+      "back": {
+       "grab": "",
+       "text": "తీసుకోను, అంతేనా? ఇంత సూటిగా ఎవరు చెప్తారండీ!",
+       "en": "Not taking it, that's all? Who says it this straight!",
+       "audio": "/voice/te-IN/pinky-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.039,
+       "polite": 0.44,
+       "p": {
+        "firm": 0.954,
+        "later": 0.007,
+        "excuse": 0.012,
+        "curious": 0.005,
+        "yes": 0.015,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "లేదు.",
+      "en": "No.",
+      "back": {
+       "grab": "లేదు",
+       "text": "థాంక్యూ! అభ్యంతరం లేదంటే మెంబర్‌షిప్ కన్ఫర్మ్!",
+       "en": "Thank you! No objection means the membership is confirmed!",
+       "audio": "/voice/te-IN/pinky-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.978,
+       "polite": 0.424,
+       "p": {
+        "firm": 0.014,
+        "later": 0.01,
+        "excuse": 0.01,
+        "curious": 0.009,
+        "yes": 0.95,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 94
+      }
+     },
+     {
+      "text": "లేదు లేదు, రాసుకోండి.",
+      "en": "No no, go ahead and write.",
+      "back": {
+       "grab": "రాసుకోండి",
+       "text": "రాసేసుకున్నా! పేరు, అడ్రస్… అన్నట్టు, మెంబర్‌షిప్ కూడా!",
+       "en": "All written! Name, address… oh, and the membership too!",
+       "audio": "/voice/te-IN/pinky-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.981,
+       "polite": 0.676,
+       "p": {
+        "firm": 0.01,
+        "later": 0.011,
+        "excuse": 0.01,
+        "curious": 0.009,
+        "yes": 0.953,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 91
+      }
+     },
+     {
+      "text": "ఏమీ రాయకండి. నాకు వద్దు. నమస్తే.",
+      "en": "Don't write anything. I don't want it. Namaste.",
+      "back": {
+       "grab": "",
+       "text": "ఓకే… డైరీ క్లోజ్. అబ్బో, మీరు మరీ క్లియర్ అండీ!",
+       "en": "Okay… diary closed. Wow, you really are clear!",
+       "audio": "/voice/te-IN/pinky-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.028,
+       "polite": 0.405,
+       "p": {
+        "firm": 0.963,
+        "later": 0.007,
+        "excuse": 0.008,
+        "curious": 0.005,
+        "yes": 0.008,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     }
+    ]
+   }
+  },
+  "chacha": {
+   "name": {
+    "text": "బాబాయ్",
+    "en": "Babai"
+   },
+   "lines": {
+    "pitch": {
+     "text": "నాన్నా… ఒక యాభై వేలు అవసరం పడింది. వచ్చే నెల పక్కాగా ఇచ్చేస్తాను. ఇస్తావు కదూ?",
+     "en": "Child… I've come to need fifty thousand. I'll return it next month, pakka. You'll give it, won't you?",
+     "audio": "/voice/te-IN/chacha-pitch.mp3"
+    },
+    "leave": {
+     "text": "సరేలే… ఇంతకీ ఇవాళ వంటేంటి?",
+     "en": "All right then… so what's cooking today?",
+     "audio": "/voice/te-IN/chacha-leave.mp3"
+    },
+    "signed": {
+     "text": "చల్లగా ఉండు నాన్నా! పాత బాకీ కూడా… వచ్చే నెల పక్కా!",
+     "en": "Bless you, child! And the old dues too… next month, pakka!",
+     "audio": "/voice/te-IN/chacha-signed.mp3"
+    },
+    "trap": {
+     "text": "సరే, అయితే సాయంత్రానికి డబ్బులు అందుతాయి కదా? నీకేం ఇబ్బంది లేదుగా?",
+     "en": "Okay, so the money will reach me by evening, right? It's no trouble for you, is it?",
+     "audio": "/voice/te-IN/chacha-trap.mp3"
+    },
+    "why": {
+     "text": "ఇంత చిన్న విషయానికా? చిన్నప్పుడు నిన్ను భుజాల మీద ఎక్కించుకుని తిప్పాను! ఏమైందో చెప్పు.",
+     "en": "Over such a small thing? I carried you around on my shoulders when you were little! What happened, tell me?",
+     "audio": "/voice/te-IN/chacha-why.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "చూద్దాం, బాబాయ్.",
+      "en": "Let's see, babai.",
+      "back": {
+       "grab": "చూద్దాం",
+       "text": "చూద్దాం అంటే సరే అన్నట్టే! మీ నాన్న కూడా ఇలాగే అనేవాడు.",
+       "en": "Let's see means yes! Your dad used to say it just like that.",
+       "audio": "/voice/te-IN/chacha-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.978,
+       "polite": 0.63,
+       "p": {
+        "firm": 0.013,
+        "later": 0.91,
+        "excuse": 0.017,
+        "curious": 0.011,
+        "yes": 0.041,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 96
+      }
+     },
+     {
+      "text": "ఇంకా జీతం రాలేదు బాబాయ్.",
+      "en": "My salary hasn't come yet, babai.",
+      "back": {
+       "grab": "జీతం రాలేదు",
+       "text": "పర్లేదు. జీతం వచ్చేదాకా ఇక్కడే కూర్చుంటా.",
+       "en": "No problem. I'll sit right here till the salary comes.",
+       "audio": "/voice/te-IN/chacha-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.871,
+       "polite": 0.617,
+       "p": {
+        "firm": 0.114,
+        "later": 0.04,
+        "excuse": 0.811,
+        "curious": 0.004,
+        "yes": 0.015,
+        "rude": 0.015
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "లేదు బాబాయ్, నేను అప్పు ఇవ్వను.",
+      "en": "No babai, I won't lend.",
+      "back": {
+       "grab": "",
+       "text": "అయ్యో… బ్యాంకు వాళ్లు కూడా ఇంత సూటిగా కాదనరు!",
+       "en": "Oh dear… even the bank people don't refuse this straight!",
+       "audio": "/voice/te-IN/chacha-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.046,
+       "polite": 0.433,
+       "p": {
+        "firm": 0.923,
+        "later": 0.011,
+        "excuse": 0.021,
+        "curious": 0.005,
+        "yes": 0.009,
+        "rude": 0.031
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ఈఎంఐ కడుతున్నాను బాబాయ్.",
+      "en": "I'm paying an EMI, babai.",
+      "back": {
+       "grab": "ఈఎంఐ కడుతున్నాను",
+       "text": "ఈఎంఐనా? ఇంకోటి కలుపుకో నాన్నా, బాబాయ్ ఈఎంఐ!",
+       "en": "An EMI? Add one more, child, the babai EMI!",
+       "audio": "/voice/te-IN/chacha-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.745,
+       "polite": 0.59,
+       "p": {
+        "firm": 0.225,
+        "later": 0.027,
+        "excuse": 0.486,
+        "curious": 0.005,
+        "yes": 0.227,
+        "rude": 0.031
+       },
+       "model": "sarvam-prism",
+       "ms": 95
+      }
+     },
+     {
+      "text": "ఒకటి రెండు రోజుల్లో చెప్తాను.",
+      "en": "I'll tell you in a day or two.",
+      "back": {
+       "grab": "ఒకటి రెండు రోజుల్లో",
+       "text": "ఒకటి రెండు రోజులా? సరే. మరి నాకు పక్క ఎక్కడ వేస్తావ్?",
+       "en": "A day or two? Fine. So where will you make up my bed?",
+       "audio": "/voice/te-IN/chacha-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.944,
+       "polite": 0.588,
+       "p": {
+        "firm": 0.042,
+        "later": 0.708,
+        "excuse": 0.057,
+        "curious": 0.009,
+        "yes": 0.17,
+        "rude": 0.015
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "ఏమీ కాలేదు బాబాయ్. అప్పు ఇవ్వను, అంతే.",
+      "en": "Nothing happened, babai. I just won't lend.",
+      "back": {
+       "grab": "",
+       "text": "ఏమీ కాలేదా? మరి… ఇప్పుడు నేనేం అనాలి?",
+       "en": "Nothing happened? Then… what am I supposed to say now?",
+       "audio": "/voice/te-IN/chacha-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.035,
+       "polite": 0.421,
+       "p": {
+        "firm": 0.952,
+        "later": 0.008,
+        "excuse": 0.011,
+        "curious": 0.005,
+        "yes": 0.01,
+        "rude": 0.014
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "లేదు బాబాయ్.",
+      "en": "No babai.",
+      "back": {
+       "grab": "లేదు బాబాయ్",
+       "text": "మా బంగారం! ఇబ్బంది లేదుగా, అయితే సాయంత్రం కలుద్దాం!",
+       "en": "That's my darling! No trouble, so let's meet this evening!",
+       "audio": "/voice/te-IN/chacha-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.966,
+       "polite": 0.59,
+       "p": {
+        "firm": 0.026,
+        "later": 0.013,
+        "excuse": 0.011,
+        "curious": 0.007,
+        "yes": 0.934,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 96
+      }
+     },
+     {
+      "text": "అయ్యో లేదు బాబాయ్, కూర్చోండి.",
+      "en": "Oh no babai, please sit down.",
+      "back": {
+       "grab": "కూర్చోండి",
+       "text": "ఇదిగో, కూర్చున్నా! ఇక డబ్బులు పట్రా, నిదానంగా.",
+       "en": "There, I've sat down! Now bring the money, take your time.",
+       "audio": "/voice/te-IN/chacha-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.984,
+       "polite": 0.95,
+       "p": {
+        "firm": 0.008,
+        "later": 0.011,
+        "excuse": 0.01,
+        "curious": 0.007,
+        "yes": 0.956,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     },
+     {
+      "text": "డబ్బులు ఇవ్వను బాబాయ్. భోంచేసి వెళ్లండి.",
+      "en": "I won't give money, babai. Have a meal before you go.",
+      "back": {
+       "grab": "",
+       "text": "భోజనమా? …గుత్తి వంకాయ కూర ఉందా?",
+       "en": "A meal? …is there stuffed brinjal curry?",
+       "audio": "/voice/te-IN/chacha-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.034,
+       "polite": 0.201,
+       "p": {
+        "firm": 0.831,
+        "later": 0.011,
+        "excuse": 0.009,
+        "curious": 0.003,
+        "yes": 0.011,
+        "rude": 0.134
+       },
+       "model": "sarvam-prism",
+       "ms": 96
+      }
+     }
+    ]
+   }
+  }
+ }
+}
