@@ -1,1 +1,25 @@
-{"name":"sarvam-hack-app","private":true,"type":"module","scripts":{"dev":"wrangler dev --port 8790","test":"node --test"},"devDependencies":{"wrangler":"^4.158.0"},"dependencies":{"three":"^0.188.0"}}
+{
+  "name": "soch-ke-batata-hoon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8790",
+    "test": "node --test",
+    "deploy": "wrangler deploy",
+    "eval": "node evals/run.mjs",
+    "eval:spoken": "node evals/spoken.mjs",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261104.0-beta",
+    "three": "^0.188.0",
+    "wrangler": "^4.158.0"
+  },
+  "description": "A voice game about refusing. Built with Sarvam AI.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
