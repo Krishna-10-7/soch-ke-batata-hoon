@@ -71,9 +71,9 @@ A game about refusing is only fun if it recognises a refusal, so I measured it. 
 |---|---|---|---|
 | **The sellers’ real questions**, with traps, counter-traps and nonsense, in 11 languages | 180 | **166 (92.2%)** | 71/72 |
 | **Other sellers and questions**, 38 of them traps, in 11 languages | 200 | **193 (96.5%)** | 82/82 |
-| **Out loud**, half with noise added, in voices the game does not use | 100 | **94 (94.0%)** | 43/44 |
+| **Out loud**, through the game’s own microphone code, half with noise added, in voices the game does not use | 100 | **95 (95.0%)** | 43/44 |
 
-Prism took 87 ms for a reply (median). Saaras and Prism together took 276 ms from the end of a recording to the verdict.
+Prism took 87 ms for a reply (median). Saaras and Prism together took 287 ms from the end of a recording to the verdict. The microphone code took no reply for silence and cut nobody off.
 
 The two written sets were not used for tuning. A separate author wrote them without seeing the tuning lines, and the rules were [committed](../../commits) before each run. The spoken test uses half of the second set. These are the fourth rules. The first scored 197 of 200 on the second set by a looser count. Then one AI reviewer typed “banana”, another said “yes, I *do* have a problem”, and “no chacha, I won’t” failed in Punjabi. Each change was made for those, not for misses in the test sets, but the sets are no longer as fresh as they were.
 
@@ -84,7 +84,7 @@ The two written sets were not used for tuning. A separate author wrote them with
 ```
 npm run eval -- reallines    # about ₹0.40 each
 npm run eval -- heldout
-npm run eval:spoken          # about ₹7
+npm run eval:spoken          # about ₹8
 ```
 
 ## Things I found out the hard way
