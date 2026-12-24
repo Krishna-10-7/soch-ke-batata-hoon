@@ -89,7 +89,7 @@ npm run eval:spoken          # about ₹8
 
 ## Things I found out the hard way
 
-- **Silence says yes.** Saaras can write “हाँ” for a silent clip. In this game that would sign the form, so silence is caught twice, in the browser and on the server, before it reaches the model.
+- **Silence says yes.** Saaras can write “हाँ” for a perfectly silent clip, though it rightly wrote nothing for 18 clips of made-up fan, traffic and horn noise. In this game that would sign the form, so silence is caught twice, in the browser and on the server, before it reaches the model.
 - **One broad question beat six small ones here.** Separate yes/no questions blurred excuses into refusals. A single “what kind of answer was that?” did not.
 - **A longer rule is not a better rule.** Spelling out “yes, there is a problem” in full made the plainest refusal in the game fail. A few extra words did the job that a whole paragraph broke.
 - **Short words wander.** In noise, a Marathi “नाही” was heard as Gujarati. When a short clip lands in an unlikely language, the game [listens again](src/hear.js) in the seller’s.
