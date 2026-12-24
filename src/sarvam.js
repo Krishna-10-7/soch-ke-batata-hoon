@@ -8,9 +8,8 @@ export const PRICE = {
   chatIn: 10 / 1e6,
   chatOut: 25 / 1e6,
   prismIn: 4 / 1e6,
+  clefIn: 20 / 1e6,
   ttsChar: 2 / 1000,
-  cloneChar: 2 / 1000,
-  translateChar: 2 / 1000,
   sttSecond: 0.49 / 60,
 };
 
@@ -89,10 +88,10 @@ export class Sarvam {
   }
 
   /** Sarvam Prism: typed questions in, calibrated probabilities out. */
-  async decide(state, questions) {
-    const { res, ms } = await this.json("prism", "/v2/systemone", { model: "sarvam-prism", state, questions }, { timeoutMs: 8000 });
+  async decide(state, questions, { model = "sarvam-prism" } = {}) {
+    const { res, ms } = await this.json("prism", "/v2/systemone", { model, state, questions }, { timeoutMs: 8000 });
     const data = await res.json();
-    this.onSpend({ api: "sarvam-prism", rupees: (data.usage?.input_tokens ?? 0) * PRICE.prismIn, ms });
+    this.onSpend({ api: model, rupees: (data.usage?.input_tokens ?? 0) * (model === "clef" ? PRICE.clefIn : PRICE.prismIn), ms });
     return data.answers;
   }
 
@@ -131,36 +130,6 @@ export class Sarvam {
     const data = await res.json();
     this.onSpend({ api: "saaras:v4", rupees: seconds * PRICE.sttSecond, ms });
     return { text: data.transcript ?? "", lang: data.language_code ?? null, words: data.words ?? [] };
-  }
-
-  /** Mayura in its everyday-speech register. */
-  async translate(input, { from = "auto", to, mode = "modern-colloquial" }) {
-    if (from === to) return input;
-    const { res, ms } = await this.json("translate", "/translate", {
-      input: input.slice(0, 1000),
-      source_language_code: from,
-      target_language_code: to,
-      model: "mayura:v1",
-      mode,
-    });
-    const data = await res.json();
-    this.onSpend({ api: "mayura:v1", rupees: input.length * PRICE.translateChar, ms });
-    return data.translated_text;
-  }
-
-  /**
-   * Instant Voice Cloning with the clip sent inline: the voice is used for this one request
-   * and never saved to a voice library.
-   */
-  async speakAs(refBytes, text, { lang, mime = "audio/wav" }) {
-    const form = new FormData();
-    form.set("text", text);
-    form.set("language_code", lang);
-    form.set("ref_audio", new Blob([refBytes], { type: mime }), "ref." + extension(mime));
-    const { res, ms } = await this.request("clone", "/voices/clone", { method: "POST", body: form }, { timeoutMs: 40000 });
-    const data = await res.json();
-    this.onSpend({ api: "voice-cloning", rupees: text.length * PRICE.cloneChar, ms });
-    return fromBase64(data.audio_b64 ?? data.audio);
   }
 }
 

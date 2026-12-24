@@ -4,7 +4,7 @@
 // Writes evals/results-<set>.json. Costs about 25 paise.
 import fs from "node:fs";
 import { sarvam as client, bill, pause } from "../scripts/env.mjs";
-import { QUESTIONS, promptState, verdict, doorState } from "../src/door.js";
+import { QUESTIONS, promptState, verdict, doorState } from "../public/shared/door.js";
 
 const set = process.argv[2] ?? "heldout";
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), "utf8"));

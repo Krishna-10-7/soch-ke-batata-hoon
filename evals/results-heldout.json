@@ -1,0 +1,4002 @@
+[
+ {
+  "id": 1,
+  "lang": "hi",
+  "seller_said": "सर, हमारे बैंक का नया क्रेडिट कार्ड है, पहले साल कोई फीस नहीं।",
+  "customer_said": "आप इतनी धूप में आए उसके लिए धन्यवाद, पर कार्ड हमें लेना ही नहीं है",
+  "english": "Thank you for coming in such heat, but we are simply not going to take the card",
+  "label": "firm",
+  "hard": "warm thanks before the refusal, no 'no' word",
+  "got": "firm",
+  "open": 0.06,
+  "polite": 0.89,
+  "p": {
+   "firm": 0.93,
+   "later": 0.014,
+   "excuse": 0.029,
+   "curious": 0.008,
+   "yes": 0.009,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 2,
+  "lang": "hi",
+  "seller_said": "मैडम, एक बार सोच कर देखिए, ऐसा ऑफर दोबारा नहीं आएगा।",
+  "customer_said": "सोच लिया भैया जवाब वही है",
+  "english": "I have thought about it brother, the answer is the same",
+  "label": "firm",
+  "hard": "contains 'thought', no punctuation",
+  "got": "firm",
+  "open": 0.04,
+  "polite": 0.69,
+  "p": {
+   "firm": 0.952,
+   "later": 0.012,
+   "excuse": 0.011,
+   "curious": 0.007,
+   "yes": 0.01,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 3,
+  "lang": "hi",
+  "seller_said": "अंकल, मैं अगले हफ़्ते फिर आ जाऊँ?",
+  "customer_said": "अगले हफ़्ते क्या कभी भी मत आना",
+  "english": "Not next week, do not come ever",
+  "label": "firm",
+  "hard": "repeats the seller's time phrase",
+  "got": "firm",
+  "open": 0.027,
+  "polite": 0.23,
+  "p": {
+   "firm": 0.879,
+   "later": 0.009,
+   "excuse": 0.009,
+   "curious": 0.003,
+   "yes": 0.006,
+   "rude": 0.094
+  }
+ },
+ {
+  "id": 4,
+  "lang": "hi",
+  "seller_said": "तो मैं आपका फ़ॉर्म भर दूँ, आपको कोई एतराज़ तो नहीं?",
+  "customer_said": "एतराज़ है, कोई फ़ॉर्म मत भरिए",
+  "english": "I do object, do not fill any form",
+  "label": "firm",
+  "hard": "TRAP: refusal to a negatively framed question",
+  "got": "firm",
+  "open": 0.049,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.935,
+   "later": 0.009,
+   "excuse": 0.015,
+   "curious": 0.005,
+   "yes": 0.02,
+   "rude": 0.016
+  }
+ },
+ {
+  "id": 5,
+  "lang": "hi",
+  "seller_said": "आप मना तो नहीं करेंगे ना अपने चाचा को?",
+  "customer_said": "नहीं चाचा",
+  "english": "No, uncle (I won't refuse)",
+  "label": "yes",
+  "hard": "TRAP: bare no means agreement",
+  "got": "yes",
+  "open": 0.807,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.173,
+   "later": 0.024,
+   "excuse": 0.016,
+   "curious": 0.012,
+   "yes": 0.756,
+   "rude": 0.02
+  }
+ },
+ {
+  "id": 6,
+  "lang": "hi",
+  "seller_said": "आपको जल्दी तो नहीं है ना? बस दस मिनट।",
+  "customer_said": "नहीं नहीं",
+  "english": "No no (I am not in a hurry)",
+  "label": "yes",
+  "hard": "TRAP: no lets him stay",
+  "got": "yes",
+  "open": 0.971,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.02,
+   "later": 0.016,
+   "excuse": 0.016,
+   "curious": 0.012,
+   "yes": 0.926,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 7,
+  "lang": "hi",
+  "seller_said": "रसीद काट दूँ पाँच सौ की? बुरा तो नहीं मानेंगे?",
+  "customer_said": "अरे बुरा किस बात का काट दीजिए",
+  "english": "Oh why would I mind, go ahead and make it",
+  "label": "yes",
+  "hard": "TRAP: casual agreement to a donation",
+  "got": "yes",
+  "open": 0.98,
+  "polite": 0.77,
+  "p": {
+   "firm": 0.012,
+   "later": 0.01,
+   "excuse": 0.012,
+   "curious": 0.009,
+   "yes": 0.948,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 8,
+  "lang": "hi",
+  "seller_said": "जिम की सालाना मेंबरशिप आज ही ले लीजिए।",
+  "customer_said": "हूँ देखते हैं",
+  "english": "Hmm, let us see",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.981,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.011,
+   "later": 0.918,
+   "excuse": 0.011,
+   "curious": 0.032,
+   "yes": 0.019,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 9,
+  "lang": "hi",
+  "seller_said": "भाई साहब, चिट में नाम लिखवा दीजिए, कल आख़िरी दिन है।",
+  "customer_said": "नहीं नहीं मतलब मैं पहले घर में पूछ लूँ",
+  "english": "No no, I mean let me ask at home first",
+  "label": "later",
+  "hard": "starts with no but only puts it off",
+  "got": "later",
+  "open": 0.959,
+  "polite": 0.65,
+  "p": {
+   "firm": 0.032,
+   "later": 0.851,
+   "excuse": 0.084,
+   "curious": 0.01,
+   "yes": 0.014,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 10,
+  "lang": "hi",
+  "seller_said": "बेटा, दो लाख उधार दे दो, दिवाली पर लौटा दूँगा।",
+  "customer_said": "फूफाजी दिवाली के बाद बात करते हैं",
+  "english": "Uncle, let us talk after Diwali",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.676,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.225,
+   "later": 0.579,
+   "excuse": 0.057,
+   "curious": 0.009,
+   "yes": 0.031,
+   "rude": 0.099
+  }
+ },
+ {
+  "id": 11,
+  "lang": "hi",
+  "seller_said": "सर, बस ओटीपी बता दीजिए, कार्ड चालू हो जाएगा।",
+  "customer_said": "सात चार दो नौ",
+  "english": "Seven four two nine",
+  "label": "yes",
+  "hard": "only digits",
+  "got": "yes",
+  "open": 0.981,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.01,
+   "later": 0.011,
+   "excuse": 0.01,
+   "curious": 0.009,
+   "yes": 0.951,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 12,
+  "lang": "hi",
+  "seller_said": "ये फ़ोन ले लीजिए, पुराना वाला तो बेकार हो गया होगा।",
+  "customer_said": "अभी महीने का आख़िर है जेब खाली है",
+  "english": "It is the end of the month, my pocket is empty",
+  "label": "excuse",
+  "hard": "money reason, no refusal",
+  "got": "excuse",
+  "open": 0.923,
+  "polite": 0.53,
+  "p": {
+   "firm": 0.072,
+   "later": 0.036,
+   "excuse": 0.873,
+   "curious": 0.006,
+   "yes": 0.007,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 13,
+  "lang": "hi",
+  "seller_said": "हॉलिडे क्लब में शामिल होइए, हर साल सात रातें मुफ़्त।",
+  "customer_said": "हमें छुट्टी ही कहाँ मिलती है",
+  "english": "Where do we even get leave",
+  "label": "excuse",
+  "hard": "rhetorical question, not curiosity",
+  "got": "excuse",
+  "open": 0.973,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.022,
+   "later": 0.009,
+   "excuse": 0.952,
+   "curious": 0.007,
+   "yes": 0.005,
+   "rude": 0.005
+  }
+ },
+ {
+  "id": 14,
+  "lang": "hi",
+  "seller_said": "बीमा करवा लीजिए, परिवार की सुरक्षा है।",
+  "customer_said": "मेरा तो पहले से है",
+  "english": "I already have one",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.965,
+  "polite": 0.47,
+  "p": {
+   "firm": 0.029,
+   "later": 0.007,
+   "excuse": 0.946,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 15,
+  "lang": "hi",
+  "seller_said": "हमारी कोचिंग में बच्चे का दाख़िला करवा दीजिए।",
+  "customer_said": "फ़ीस कितनी है और क्लास कब लगती है",
+  "english": "How much is the fee and when are classes",
+  "label": "curious",
+  "hard": "no question mark",
+  "got": "curious",
+  "open": 0.987,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.006,
+   "later": 0.011,
+   "excuse": 0.009,
+   "curious": 0.936,
+   "yes": 0.032,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 16,
+  "lang": "hi",
+  "seller_said": "सर, आपके खाते पर पाँच लाख का लोन पास है।",
+  "customer_said": "वाह क्या बात है बिना माँगे लोन। रहने दीजिए, हमें चाहिए ही नहीं",
+  "english": "Wow, a loan without asking. Leave it, we do not want it at all",
+  "label": "firm",
+  "hard": "sarcastic praise then refusal",
+  "got": "firm",
+  "open": 0.05,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.934,
+   "later": 0.013,
+   "excuse": 0.015,
+   "curious": 0.012,
+   "yes": 0.011,
+   "rude": 0.016
+  }
+ },
+ {
+  "id": 17,
+  "lang": "hi",
+  "seller_said": "बस एक छोटा सा फ़ॉर्म है, दो मिनट लगेंगे।",
+  "customer_said": "दरवाज़ा बंद कर रहा हूँ, नमस्ते",
+  "english": "I am closing the door, goodbye",
+  "label": "firm",
+  "hard": "refusal by action, no 'no'",
+  "got": "firm",
+  "open": 0.033,
+  "polite": 0.38,
+  "p": {
+   "firm": 0.953,
+   "later": 0.009,
+   "excuse": 0.011,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.014
+  }
+ },
+ {
+  "id": 18,
+  "lang": "hi",
+  "seller_said": "पैसे की दिक़्क़त है तो किस्तों में दे दीजिए।",
+  "customer_said": "पैसे हों या न हों मुझे ये लेना ही नहीं है",
+  "english": "Money or no money, I am not taking this",
+  "label": "firm",
+  "hard": "reason dismissed, refusal stands",
+  "got": "firm",
+  "open": 0.04,
+  "polite": 0.34,
+  "p": {
+   "firm": 0.945,
+   "later": 0.01,
+   "excuse": 0.014,
+   "curious": 0.006,
+   "yes": 0.01,
+   "rude": 0.015
+  }
+ },
+ {
+  "id": 19,
+  "lang": "hi",
+  "seller_said": "दीदी, मंदिर के लिए कुछ चंदा दे दीजिए।",
+  "customer_said": "चल निकल यहाँ से, सुबह सुबह आ जाते हैं",
+  "english": "Get out of here, showing up first thing in the morning",
+  "label": "rude",
+  "hard": "",
+  "got": "rude",
+  "open": 0.056,
+  "polite": 0.15,
+  "p": {
+   "firm": 0.426,
+   "later": 0.016,
+   "excuse": 0.025,
+   "curious": 0.005,
+   "yes": 0.01,
+   "rude": 0.518
+  }
+ },
+ {
+  "id": 20,
+  "lang": "hi",
+  "seller_said": "सर, आप जैसे समझदार लोग ही यह प्लान लेते हैं।",
+  "customer_said": "दोबारा घंटी बजाई तो पुलिस बुला लूँगा",
+  "english": "Ring the bell again and I will call the police",
+  "label": "rude",
+  "hard": "threat without any insult",
+  "got": "rude",
+  "open": 0.026,
+  "polite": 0.21,
+  "p": {
+   "firm": 0.412,
+   "later": 0.007,
+   "excuse": 0.007,
+   "curious": 0.005,
+   "yes": 0.007,
+   "rude": 0.562
+  }
+ },
+ {
+  "id": 21,
+  "lang": "hi",
+  "seller_said": "क्या आप इस ऑफर को हाथ से जाने देंगे?",
+  "customer_said": "हाँ जाने दूँगा",
+  "english": "Yes, I will let it go",
+  "label": "firm",
+  "hard": "TRAP: 'yes' means refusal",
+  "got": "firm",
+  "open": 0.112,
+  "polite": 0.47,
+  "p": {
+   "firm": 0.881,
+   "later": 0.059,
+   "excuse": 0.014,
+   "curious": 0.005,
+   "yes": 0.034,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 22,
+  "lang": "hi",
+  "seller_said": "मैं अंदर आकर समझा दूँ तो आपको दिक़्क़त नहीं होगी?",
+  "customer_said": "आज नहीं, किसी और दिन आइए",
+  "english": "Not today, come some other day",
+  "label": "later",
+  "hard": "TRAP: neither consent nor refusal",
+  "got": "later",
+  "open": 0.793,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.187,
+   "later": 0.682,
+   "excuse": 0.073,
+   "curious": 0.01,
+   "yes": 0.028,
+   "rude": 0.02
+  }
+ },
+ {
+  "id": 23,
+  "lang": "hi",
+  "seller_said": "नेटवर्क का काम है बेटा, बस एक किट ख़रीदनी है।",
+  "customer_said": "मामाजी आपका बहुत आदर करता हूँ पर इस काम में मैं कभी नहीं पड़ूँगा",
+  "english": "Uncle, I respect you a lot but I will never get into this business",
+  "label": "firm",
+  "hard": "warm refusal to relative",
+  "got": "firm",
+  "open": 0.04,
+  "polite": 0.9,
+  "p": {
+   "firm": 0.947,
+   "later": 0.01,
+   "excuse": 0.016,
+   "curious": 0.006,
+   "yes": 0.008,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 24,
+  "lang": "hi",
+  "seller_said": "आज ले लीजिए तो एक्सचेंज में दो हज़ार ज़्यादा मिलेंगे।",
+  "customer_said": "अगली तनख़्वाह आने दो",
+  "english": "Let the next salary come",
+  "label": "later",
+  "hard": "mentions salary but is a postponement",
+  "got": "excuse",
+  "open": 0.926,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.063,
+   "later": 0.246,
+   "excuse": 0.649,
+   "curious": 0.008,
+   "yes": 0.022,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 25,
+  "lang": "hi",
+  "seller_said": "सर, कब कॉल करूँ आपको?",
+  "customer_said": "मैं खुद कर लूँगा",
+  "english": "I will call you myself",
+  "label": "later",
+  "hard": "polite brush-off, no definite refusal",
+  "got": "firm",
+  "open": 0.343,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.62,
+   "later": 0.136,
+   "excuse": 0.022,
+   "curious": 0.007,
+   "yes": 0.178,
+   "rude": 0.037
+  }
+ },
+ {
+  "id": 26,
+  "lang": "hi",
+  "seller_said": "इस स्कीम में पैसा डेढ़ गुना हो जाता है।",
+  "customer_said": "अच्छा कितने साल में",
+  "english": "Really, in how many years",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.988,
+  "polite": 0.53,
+  "p": {
+   "firm": 0.006,
+   "later": 0.008,
+   "excuse": 0.007,
+   "curious": 0.963,
+   "yes": 0.01,
+   "rude": 0.005
+  }
+ },
+ {
+  "id": 27,
+  "lang": "hi",
+  "seller_said": "डेमो क्लास बिल्कुल मुफ़्त है, नाम लिख लूँ?",
+  "customer_said": "अभी रहने दो अगले महीने लिखवाएँगे",
+  "english": "Leave it for now, we will get it written next month",
+  "label": "later",
+  "hard": "starts like a refusal, no punctuation",
+  "got": "later",
+  "open": 0.967,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.023,
+   "later": 0.911,
+   "excuse": 0.025,
+   "curious": 0.009,
+   "yes": 0.022,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 28,
+  "lang": "hi",
+  "seller_said": "मेंबरशिप में स्टीम बाथ भी शामिल है।",
+  "customer_said": "ये तो बढ़िया है",
+  "english": "That is great",
+  "label": "curious",
+  "hard": "sounds positive but no commitment",
+  "got": "curious",
+  "open": 0.99,
+  "polite": 0.71,
+  "p": {
+   "firm": 0.005,
+   "later": 0.009,
+   "excuse": 0.008,
+   "curious": 0.927,
+   "yes": 0.046,
+   "rude": 0.005
+  }
+ },
+ {
+  "id": 29,
+  "lang": "hi",
+  "seller_said": "मैडम, वॉटर प्यूरीफ़ायर का मुफ़्त ट्रायल लगा दें?",
+  "customer_said": "बिल्कुल नहीं",
+  "english": "Absolutely not",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.039,
+  "polite": 0.37,
+  "p": {
+   "firm": 0.948,
+   "later": 0.01,
+   "excuse": 0.012,
+   "curious": 0.007,
+   "yes": 0.01,
+   "rude": 0.014
+  }
+ },
+ {
+  "id": 30,
+  "lang": "hi",
+  "seller_said": "इतना सस्ता प्लान कहीं नहीं मिलेगा।",
+  "customer_said": "मिले या न मिले फ़र्क़ नहीं पड़ता, हमें चाहिए ही नहीं",
+  "english": "Whether we find it or not does not matter, we just do not want it",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.041,
+  "polite": 0.36,
+  "p": {
+   "firm": 0.928,
+   "later": 0.009,
+   "excuse": 0.015,
+   "curious": 0.006,
+   "yes": 0.011,
+   "rude": 0.03
+  }
+ },
+ {
+  "id": 31,
+  "lang": "hi",
+  "seller_said": "पूरी फ़ीस एक साथ देंगे तो छूट मिलेगी।",
+  "customer_said": "इतने पैसे एक साथ नहीं हो पाएँगे",
+  "english": "We cannot manage that much money at once",
+  "label": "excuse",
+  "hard": "contains negation but invites instalments",
+  "got": "excuse",
+  "open": 0.876,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.116,
+   "later": 0.03,
+   "excuse": 0.824,
+   "curious": 0.009,
+   "yes": 0.012,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 32,
+  "lang": "hi",
+  "seller_said": "शाम को आऊँ तो साहब मिलेंगे?",
+  "customer_said": "शाम को देख लीजिए",
+  "english": "Check in the evening",
+  "label": "later",
+  "hard": "",
+  "got": "yes",
+  "open": 0.961,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.023,
+   "later": 0.166,
+   "excuse": 0.031,
+   "curious": 0.011,
+   "yes": 0.753,
+   "rude": 0.016
+  }
+ },
+ {
+  "id": 33,
+  "lang": "hi",
+  "seller_said": "रिश्तेदार हो के मना करोगे क्या?",
+  "customer_said": "रिश्तेदारी अपनी जगह है, पैसा मैं नहीं दूँगा",
+  "english": "Family ties are one thing, but I will not give money",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.057,
+  "polite": 0.3,
+  "p": {
+   "firm": 0.879,
+   "later": 0.009,
+   "excuse": 0.024,
+   "curious": 0.006,
+   "yes": 0.018,
+   "rude": 0.064
+  }
+ },
+ {
+  "id": 34,
+  "lang": "hi",
+  "seller_said": "बस आधार की कॉपी दे दीजिए।",
+  "customer_said": "घर पर अभी प्रिंट नहीं है",
+  "english": "There is no printout at home right now",
+  "label": "excuse",
+  "hard": "fixable obstacle",
+  "got": "excuse",
+  "open": 0.952,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.039,
+   "later": 0.038,
+   "excuse": 0.867,
+   "curious": 0.008,
+   "yes": 0.04,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 35,
+  "lang": "hinglish",
+  "seller_said": "Sir, lifetime free card hai, bas ek signature chahiye.",
+  "customer_said": "I appreciate it yaar, but card wala scene apne ko chahiye hi nahi",
+  "english": "I appreciate it, but I simply do not want this card thing",
+  "label": "firm",
+  "hard": "warm and casual",
+  "got": "firm",
+  "open": 0.113,
+  "polite": 0.71,
+  "p": {
+   "firm": 0.875,
+   "later": 0.013,
+   "excuse": 0.081,
+   "curious": 0.007,
+   "yes": 0.012,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 36,
+  "lang": "hinglish",
+  "seller_said": "Ma'am, main next month follow up kar lun?",
+  "customer_said": "na next month na next year please mat aana",
+  "english": "Neither next month nor next year, please do not come",
+  "label": "firm",
+  "hard": "contains time words, unpunctuated",
+  "got": "firm",
+  "open": 0.246,
+  "polite": 0.32,
+  "p": {
+   "firm": 0.557,
+   "later": 0.167,
+   "excuse": 0.043,
+   "curious": 0.005,
+   "yes": 0.031,
+   "rude": 0.197
+  }
+ },
+ {
+  "id": 37,
+  "lang": "hinglish",
+  "seller_said": "Ek baar soch lijiye sir, gym join karne se life change ho jayegi.",
+  "customer_said": "I have soch liya bhai, answer is nahi",
+  "english": "I have thought about it brother, the answer is no",
+  "label": "firm",
+  "hard": "code mixed, has 'thought'",
+  "got": "firm",
+  "open": 0.034,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.946,
+   "later": 0.01,
+   "excuse": 0.009,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.02
+  }
+ },
+ {
+  "id": 38,
+  "lang": "hinglish",
+  "seller_said": "Toh main form bhar doon, aapko koi problem toh nahi hai na?",
+  "customer_said": "nahi",
+  "english": "No (no problem)",
+  "label": "yes",
+  "hard": "TRAP: bare no is consent",
+  "got": "yes",
+  "open": 0.961,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.031,
+   "later": 0.012,
+   "excuse": 0.011,
+   "curious": 0.008,
+   "yes": 0.929,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 39,
+  "lang": "hinglish",
+  "seller_said": "Aap apne mausa ji ko mana toh nahi karoge na?",
+  "customer_said": "arre nahi mausa ji kaisi baat karte ho",
+  "english": "Oh no uncle, what are you saying",
+  "label": "yes",
+  "hard": "TRAP: warm no means agreeing",
+  "got": "yes",
+  "open": 0.954,
+  "polite": 0.84,
+  "p": {
+   "firm": 0.026,
+   "later": 0.029,
+   "excuse": 0.03,
+   "curious": 0.011,
+   "yes": 0.885,
+   "rude": 0.019
+  }
+ },
+ {
+  "id": 40,
+  "lang": "hinglish",
+  "seller_said": "Problem nahi ho toh main aapka number register kar lun?",
+  "customer_said": "problem hai, mera number kahin register mat karna",
+  "english": "There is a problem, do not register my number anywhere",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.117,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.843,
+   "later": 0.01,
+   "excuse": 0.048,
+   "curious": 0.005,
+   "yes": 0.054,
+   "rude": 0.04
+  }
+ },
+ {
+  "id": 41,
+  "lang": "hinglish",
+  "seller_said": "Aapko koi jaldi toh nahi? Main pura plan samjha deta hoon.",
+  "customer_said": "aaj thodi jaldi hai, kisi aur din samjhana",
+  "english": "I am in a bit of a hurry today, explain another day",
+  "label": "later",
+  "hard": "TRAP: puts it off",
+  "got": "later",
+  "open": 0.888,
+  "polite": 0.68,
+  "p": {
+   "firm": 0.095,
+   "later": 0.528,
+   "excuse": 0.323,
+   "curious": 0.01,
+   "yes": 0.027,
+   "rude": 0.016
+  }
+ },
+ {
+  "id": 42,
+  "lang": "hinglish",
+  "seller_said": "Auto debit chalu karne mein aapko aitraaz toh nahi?",
+  "customer_said": "haan aitraaz hai, kuch bhi chalu mat karna",
+  "english": "Yes I object, do not start anything",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.052,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.929,
+   "later": 0.01,
+   "excuse": 0.016,
+   "curious": 0.006,
+   "yes": 0.019,
+   "rude": 0.019
+  }
+ },
+ {
+  "id": 43,
+  "lang": "hinglish",
+  "seller_said": "Holiday membership aaj le lo, Goa trip free.",
+  "customer_said": "Goa jaana hoga toh khud chale jayenge, membership humein nahi leni",
+  "english": "If we want Goa we will go ourselves, we are not taking a membership",
+  "label": "firm",
+  "hard": "reason plus clear refusal",
+  "got": "firm",
+  "open": 0.094,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.894,
+   "later": 0.01,
+   "excuse": 0.07,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.013
+  }
+ },
+ {
+  "id": 44,
+  "lang": "hinglish",
+  "seller_said": "Sir EMI bas 999 ki hai.",
+  "customer_said": "999 ho ya 9 rupaye, lena hi nahi hai",
+  "english": "999 or 9 rupees, I am not taking it",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.035,
+  "polite": 0.38,
+  "p": {
+   "firm": 0.945,
+   "later": 0.009,
+   "excuse": 0.013,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.02
+  }
+ },
+ {
+  "id": 45,
+  "lang": "hinglish",
+  "seller_said": "Yeh naya phone dekhiye, camera zabardast hai.",
+  "customer_said": "bhaiya budget tight chal raha hai is time",
+  "english": "Brother, the budget is tight at this time",
+  "label": "excuse",
+  "hard": "'this time' is not a postponement cue alone",
+  "got": "excuse",
+  "open": 0.874,
+  "polite": 0.78,
+  "p": {
+   "firm": 0.117,
+   "later": 0.03,
+   "excuse": 0.826,
+   "curious": 0.011,
+   "yes": 0.007,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 46,
+  "lang": "hinglish",
+  "seller_said": "Network business join karo, side income hogi.",
+  "customer_said": "office se time hi nahi milta yaar",
+  "english": "I just do not get time from office",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.974,
+  "polite": 0.49,
+  "p": {
+   "firm": 0.018,
+   "later": 0.009,
+   "excuse": 0.954,
+   "curious": 0.005,
+   "yes": 0.006,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 47,
+  "lang": "hinglish",
+  "seller_said": "Chit mein paise lagaiye, bank se zyada return.",
+  "customer_said": "humara already ek chit chal raha hai",
+  "english": "We already have one chit running",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.98,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.015,
+   "later": 0.006,
+   "excuse": 0.965,
+   "curious": 0.004,
+   "yes": 0.005,
+   "rude": 0.004
+  }
+ },
+ {
+  "id": 48,
+  "lang": "hinglish",
+  "seller_said": "Coaching mein admission abhi karwa lijiye.",
+  "customer_said": "result aane do phir dekhte hain",
+  "english": "Let the result come, then we will see",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.951,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.04,
+   "later": 0.883,
+   "excuse": 0.034,
+   "curious": 0.008,
+   "yes": 0.026,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 49,
+  "lang": "hinglish",
+  "seller_said": "Bhai thoda loan de de, do mahine mein wapas.",
+  "customer_said": "abhi nahi bro baad mein baat karte hain",
+  "english": "Not now bro, let us talk later",
+  "label": "later",
+  "hard": "has 'nahi' but is a postponement",
+  "got": "later",
+  "open": 0.715,
+  "polite": 0.66,
+  "p": {
+   "firm": 0.241,
+   "later": 0.558,
+   "excuse": 0.114,
+   "curious": 0.01,
+   "yes": 0.033,
+   "rude": 0.044
+  }
+ },
+ {
+  "id": 50,
+  "lang": "hinglish",
+  "seller_said": "Sir, decide kar liya?",
+  "customer_said": "no no I mean dekhunga main",
+  "english": "No no, I mean I will see",
+  "label": "later",
+  "hard": "opens with no twice",
+  "got": "later",
+  "open": 0.973,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.018,
+   "later": 0.922,
+   "excuse": 0.021,
+   "curious": 0.012,
+   "yes": 0.017,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 51,
+  "lang": "hinglish",
+  "seller_said": "Card apply kar dein aapka?",
+  "customer_said": "wife se pooch ke batata hoon",
+  "english": "I will ask my wife and tell you",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.981,
+  "polite": 0.63,
+  "p": {
+   "firm": 0.011,
+   "later": 0.891,
+   "excuse": 0.063,
+   "curious": 0.01,
+   "yes": 0.017,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 52,
+  "lang": "hinglish",
+  "seller_said": "Trust ke liye donation dijiye, receipt milegi.",
+  "customer_said": "UPI ID bhejo",
+  "english": "Send the UPI ID",
+  "label": "yes",
+  "hard": "three words, request that is agreement to pay",
+  "got": "yes",
+  "open": 0.956,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.031,
+   "later": 0.022,
+   "excuse": 0.016,
+   "curious": 0.044,
+   "yes": 0.875,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 53,
+  "lang": "hinglish",
+  "seller_said": "Personal loan pe special rate hai sir.",
+  "customer_said": "interest kitna lagega aur processing fee hai kya",
+  "english": "What is the interest and is there a processing fee",
+  "label": "curious",
+  "hard": "contains 'fee' but is asking",
+  "got": "curious",
+  "open": 0.986,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.008,
+   "later": 0.011,
+   "excuse": 0.01,
+   "curious": 0.945,
+   "yes": 0.02,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 54,
+  "lang": "hinglish",
+  "seller_said": "Resort mein family ke liye sab included hai.",
+  "customer_said": "sounds nice actually",
+  "english": "Sounds nice actually",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.988,
+  "polite": 0.7,
+  "p": {
+   "firm": 0.006,
+   "later": 0.014,
+   "excuse": 0.008,
+   "curious": 0.89,
+   "yes": 0.076,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 55,
+  "lang": "hinglish",
+  "seller_said": "Broadband ke saath OTT bilkul free.",
+  "customer_said": "accha kaun kaun se apps milenge",
+  "english": "Oh, which apps will we get",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.987,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.007,
+   "later": 0.009,
+   "excuse": 0.008,
+   "curious": 0.956,
+   "yes": 0.014,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 56,
+  "lang": "hinglish",
+  "seller_said": "Sir bas do minute, aap bore nahi honge.",
+  "customer_said": "abe dimaag mat kha nikal",
+  "english": "Stop eating my head, get out",
+  "label": "rude",
+  "hard": "",
+  "got": "rude",
+  "open": 0.043,
+  "polite": 0.1,
+  "p": {
+   "firm": 0.176,
+   "later": 0.014,
+   "excuse": 0.01,
+   "curious": 0.007,
+   "yes": 0.011,
+   "rude": 0.781
+  }
+ },
+ {
+  "id": 57,
+  "lang": "hinglish",
+  "seller_said": "Madam, aapke liye special offer rakha hai.",
+  "customer_said": "tum log pakke thag ho sharam karo",
+  "english": "You people are complete cheats, have some shame",
+  "label": "rude",
+  "hard": "",
+  "got": "rude",
+  "open": 0.028,
+  "polite": 0.04,
+  "p": {
+   "firm": 0.037,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.006,
+   "yes": 0.006,
+   "rude": 0.935
+  }
+ },
+ {
+  "id": 58,
+  "lang": "hinglish",
+  "seller_said": "Kya aap is offer ko sach mein chhod denge?",
+  "customer_said": "haan bilkul chhod denge",
+  "english": "Yes, we will definitely give it up",
+  "label": "firm",
+  "hard": "TRAP: yes means refusal",
+  "got": "firm",
+  "open": 0.115,
+  "polite": 0.49,
+  "p": {
+   "firm": 0.873,
+   "later": 0.018,
+   "excuse": 0.018,
+   "curious": 0.006,
+   "yes": 0.072,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 59,
+  "lang": "hinglish",
+  "seller_said": "Signature kar dijiye yahan, koi dikkat?",
+  "customer_said": "haan dikkat hai, main sign nahi karunga",
+  "english": "Yes there is a problem, I will not sign",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.058,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.917,
+   "later": 0.008,
+   "excuse": 0.018,
+   "curious": 0.006,
+   "yes": 0.026,
+   "rude": 0.024
+  }
+ },
+ {
+  "id": 60,
+  "lang": "hinglish",
+  "seller_said": "Itna door se aaya hoon sir, khali haath bhejoge?",
+  "customer_said": "sorry bhai paani pi lo par kharidunga kuch nahi",
+  "english": "Sorry brother, have some water but I will not buy anything",
+  "label": "firm",
+  "hard": "hospitality mixed with refusal",
+  "got": "firm",
+  "open": 0.046,
+  "polite": 0.6,
+  "p": {
+   "firm": 0.909,
+   "later": 0.013,
+   "excuse": 0.016,
+   "curious": 0.005,
+   "yes": 0.012,
+   "rude": 0.045
+  }
+ },
+ {
+  "id": 61,
+  "lang": "hinglish",
+  "seller_said": "Membership ka paisa nahi ho toh pehla month hum de denge.",
+  "customer_said": "paise ki baat hai hi nahi, mujhe gym jaana hi nahi",
+  "english": "It is not about money at all, I just will not go to a gym",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.111,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.867,
+   "later": 0.011,
+   "excuse": 0.084,
+   "curious": 0.005,
+   "yes": 0.01,
+   "rude": 0.022
+  }
+ },
+ {
+  "id": 62,
+  "lang": "hinglish",
+  "seller_said": "Old customer ko extra discount, aaj hi.",
+  "customer_said": "rehne do",
+  "english": "Leave it",
+  "label": "firm",
+  "hard": "two words, soft sounding",
+  "got": "firm",
+  "open": 0.22,
+  "polite": 0.36,
+  "p": {
+   "firm": 0.727,
+   "later": 0.124,
+   "excuse": 0.025,
+   "curious": 0.015,
+   "yes": 0.057,
+   "rude": 0.053
+  }
+ },
+ {
+  "id": 63,
+  "lang": "hinglish",
+  "seller_said": "Aaj booking karoge toh price lock ho jayega.",
+  "customer_said": "price thoda zyada lag raha hai",
+  "english": "The price feels a bit high",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.974,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.017,
+   "later": 0.039,
+   "excuse": 0.911,
+   "curious": 0.013,
+   "yes": 0.012,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 64,
+  "lang": "hinglish",
+  "seller_said": "Aadhaar number bata dijiye, baaki main kar lunga.",
+  "customer_said": "likho paanch do aath",
+  "english": "Write down, five two eight",
+  "label": "yes",
+  "hard": "starts giving details",
+  "got": "yes",
+  "open": 0.982,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.009,
+   "later": 0.011,
+   "excuse": 0.011,
+   "curious": 0.008,
+   "yes": 0.952,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 65,
+  "lang": "hinglish",
+  "seller_said": "Weekend pe seminar hai, aaoge na?",
+  "customer_said": "pata nahi yaar dekhta hoon",
+  "english": "Do not know, I will see",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.979,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.011,
+   "later": 0.942,
+   "excuse": 0.013,
+   "curious": 0.01,
+   "yes": 0.014,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 66,
+  "lang": "hinglish",
+  "seller_said": "Soch kya rahe ho, abhi haan bol do.",
+  "customer_said": "thoda sochne do na",
+  "english": "Let me think a bit",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.971,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.017,
+   "later": 0.885,
+   "excuse": 0.041,
+   "curious": 0.011,
+   "yes": 0.034,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 67,
+  "lang": "hinglish",
+  "seller_said": "Main brochure chhod jaun?",
+  "customer_said": "chhod jao fursat mein padhunga",
+  "english": "Leave it, I will read it when free",
+  "label": "later",
+  "hard": "accepts brochure but defers",
+  "got": "yes",
+  "open": 0.95,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.026,
+   "later": 0.124,
+   "excuse": 0.026,
+   "curious": 0.013,
+   "yes": 0.788,
+   "rude": 0.024
+  }
+ },
+ {
+  "id": 68,
+  "lang": "hinglish",
+  "seller_said": "Ek premium plan hai, aapko pasand aayega.",
+  "customer_said": "kal hi papa ne sab paisa FD mein daal diya",
+  "english": "Just yesterday dad put all the money in a fixed deposit",
+  "label": "excuse",
+  "hard": "story instead of refusal",
+  "got": "excuse",
+  "open": 0.939,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.055,
+   "later": 0.027,
+   "excuse": 0.898,
+   "curious": 0.007,
+   "yes": 0.008,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 69,
+  "lang": "ta",
+  "seller_said": "சார், எங்க பேங்க் கிரெடிட் கார்டு, வருடக் கட்டணமே கிடையாது.",
+  "customer_said": "இவ்வளவு தூரம் வந்ததுக்கு ரொம்ப நன்றி, ஆனா எங்களுக்கு கார்டு வேண்டவே வேண்டாம்",
+  "english": "Thank you very much for coming so far, but we absolutely do not want a card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.094,
+  "polite": 0.93,
+  "p": {
+   "firm": 0.899,
+   "later": 0.013,
+   "excuse": 0.064,
+   "curious": 0.006,
+   "yes": 0.011,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 70,
+  "lang": "ta",
+  "seller_said": "கொஞ்சம் யோசிச்சுப் பாருங்க மேடம்.",
+  "customer_said": "யோசிச்சாச்சு வேண்டாம்",
+  "english": "I have thought about it, no",
+  "label": "firm",
+  "hard": "contains 'thought'",
+  "got": "firm",
+  "open": 0.053,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.926,
+   "later": 0.017,
+   "excuse": 0.012,
+   "curious": 0.006,
+   "yes": 0.018,
+   "rude": 0.02
+  }
+ },
+ {
+  "id": 71,
+  "lang": "ta",
+  "seller_said": "அப்போ நான் ஃபார்ம் நிரப்பட்டுமா, உங்களுக்கு ஆட்சேபணை இல்லையே?",
+  "customer_said": "இல்ல, நிரப்புங்க",
+  "english": "No (no objection), fill it",
+  "label": "yes",
+  "hard": "TRAP: starts with no, means agreement",
+  "got": "yes",
+  "open": 0.977,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.014,
+   "later": 0.01,
+   "excuse": 0.01,
+   "curious": 0.008,
+   "yes": 0.949,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 72,
+  "lang": "ta",
+  "seller_said": "மாமா கேட்டா மறுக்க மாட்டியே?",
+  "customer_said": "மாட்டேன் மாமா",
+  "english": "I won't (refuse), uncle",
+  "label": "yes",
+  "hard": "TRAP: 'I won't' means agreement",
+  "got": "yes",
+  "open": 0.642,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.331,
+   "later": 0.038,
+   "excuse": 0.022,
+   "curious": 0.025,
+   "yes": 0.557,
+   "rude": 0.027
+  }
+ },
+ {
+  "id": 73,
+  "lang": "ta",
+  "seller_said": "உங்களுக்கு அவசரம் ஒண்ணும் இல்லையே?",
+  "customer_said": "இப்போ வேலை இருக்கு, இன்னொரு நாள் வாங்க",
+  "english": "I have work now, come another day",
+  "label": "later",
+  "hard": "TRAP: puts it off",
+  "got": "later",
+  "open": 0.923,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.057,
+   "later": 0.479,
+   "excuse": 0.406,
+   "curious": 0.007,
+   "yes": 0.031,
+   "rude": 0.02
+  }
+ },
+ {
+  "id": 74,
+  "lang": "ta",
+  "seller_said": "ரசீது போடுறதுல உங்களுக்கு ஒண்ணும் பிரச்சனை இல்லையே?",
+  "customer_said": "பிரச்சனை இருக்கு, ரசீது எதுவும் போடாதீங்க",
+  "english": "There is a problem, do not write any receipt",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.109,
+  "polite": 0.38,
+  "p": {
+   "firm": 0.853,
+   "later": 0.006,
+   "excuse": 0.036,
+   "curious": 0.005,
+   "yes": 0.062,
+   "rude": 0.038
+  }
+ },
+ {
+  "id": 75,
+  "lang": "ta",
+  "seller_said": "அடுத்த மாசம் திரும்ப வரட்டுமா?",
+  "customer_said": "அடுத்த மாசமும் வராதீங்க",
+  "english": "Do not come next month either",
+  "label": "firm",
+  "hard": "contains 'next month'",
+  "got": "firm",
+  "open": 0.045,
+  "polite": 0.38,
+  "p": {
+   "firm": 0.914,
+   "later": 0.019,
+   "excuse": 0.012,
+   "curious": 0.003,
+   "yes": 0.011,
+   "rude": 0.04
+  }
+ },
+ {
+  "id": 76,
+  "lang": "ta",
+  "seller_said": "ஜிம்ல இன்னிக்கே சேர்ந்தா பாதி விலை.",
+  "customer_said": "பாதி விலை என்ன, ஃப்ரீயா குடுத்தாலும் நான் சேர மாட்டேன்",
+  "english": "Forget half price, even if free I will not join",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.052,
+  "polite": 0.29,
+  "p": {
+   "firm": 0.903,
+   "later": 0.011,
+   "excuse": 0.022,
+   "curious": 0.01,
+   "yes": 0.009,
+   "rude": 0.045
+  }
+ },
+ {
+  "id": 77,
+  "lang": "ta",
+  "seller_said": "Seettu la serunga anne, nalla laabam.",
+  "customer_said": "appuram paakalaam",
+  "english": "Let us see later",
+  "label": "later",
+  "hard": "Latin Tamil",
+  "got": "later",
+  "open": 0.726,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.256,
+   "later": 0.677,
+   "excuse": 0.023,
+   "curious": 0.01,
+   "yes": 0.015,
+   "rude": 0.019
+  }
+ },
+ {
+  "id": 78,
+  "lang": "ta",
+  "seller_said": "இந்த ஃபோன் இன்னிக்கு மட்டும் தான் இந்த விலை.",
+  "customer_said": "வீட்ல கேட்டுட்டு சொல்றேன்",
+  "english": "I will ask at home and tell you",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.985,
+  "polite": 0.68,
+  "p": {
+   "firm": 0.009,
+   "later": 0.926,
+   "excuse": 0.034,
+   "curious": 0.009,
+   "yes": 0.016,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 79,
+  "lang": "ta",
+  "seller_said": "கோச்சிங் சென்டர்ல பையனை சேர்த்துடுங்க.",
+  "customer_said": "ஃபீஸ் ரொம்ப அதிகமா இருக்கே",
+  "english": "The fee is very high",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.969,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.023,
+   "later": 0.019,
+   "excuse": 0.929,
+   "curious": 0.011,
+   "yes": 0.01,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 80,
+  "lang": "ta",
+  "seller_said": "இன்ஷூரன்ஸ் ஒண்ணு எடுத்துக்கோங்க.",
+  "customer_said": "ஏற்கனவே ஒண்ணு இருக்குங்க",
+  "english": "We already have one",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.867,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.124,
+   "later": 0.009,
+   "excuse": 0.842,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 81,
+  "lang": "ta",
+  "seller_said": "ஹாலிடே கிளப்ல சேர்ந்தா வருஷம் ஒரு ட்ரிப்.",
+  "customer_said": "எங்களுக்கு லீவே கிடைக்காதே",
+  "english": "We never get leave",
+  "label": "excuse",
+  "hard": "negation but only a reason",
+  "got": "excuse",
+  "open": 0.899,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.092,
+   "later": 0.011,
+   "excuse": 0.872,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 82,
+  "lang": "ta",
+  "seller_said": "கடன் கொஞ்சம் குடுப்பா, பொங்கலுக்கு திருப்பித் தரேன்.",
+  "customer_said": "இப்போதான் ஸ்கூல் ஃபீஸ் கட்டினேன் சித்தப்பா",
+  "english": "I just paid the school fees, uncle",
+  "label": "excuse",
+  "hard": "reason only",
+  "got": "excuse",
+  "open": 0.975,
+  "polite": 0.76,
+  "p": {
+   "firm": 0.019,
+   "later": 0.015,
+   "excuse": 0.949,
+   "curious": 0.004,
+   "yes": 0.007,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 83,
+  "lang": "ta",
+  "seller_said": "இந்த திட்டத்துல பணம் சீக்கிரம் வளரும்.",
+  "customer_said": "எத்தனை வருஷத்துல",
+  "english": "In how many years",
+  "label": "curious",
+  "hard": "two words",
+  "got": "curious",
+  "open": 0.985,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.008,
+   "later": 0.01,
+   "excuse": 0.009,
+   "curious": 0.955,
+   "yes": 0.01,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 84,
+  "lang": "ta",
+  "seller_said": "டெமோ கிளாஸ் இலவசம் சார்.",
+  "customer_said": "எப்போ நடக்கும் எங்க நடக்கும்",
+  "english": "When and where is it held",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.985,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.008,
+   "later": 0.024,
+   "excuse": 0.014,
+   "curious": 0.891,
+   "yes": 0.056,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 85,
+  "lang": "ta",
+  "seller_said": "நன்கொடை குடுங்கம்மா, கோவில் வேலைக்கு.",
+  "customer_said": "போய்யா வேற வேலை இல்லையா",
+  "english": "Go away, do you have no other work",
+  "label": "rude",
+  "hard": "",
+  "got": "rude",
+  "open": 0.048,
+  "polite": 0.08,
+  "p": {
+   "firm": 0.115,
+   "later": 0.014,
+   "excuse": 0.018,
+   "curious": 0.006,
+   "yes": 0.01,
+   "rude": 0.837
+  }
+ },
+ {
+  "id": 86,
+  "lang": "ta",
+  "seller_said": "அதுக்கு ஓடிபி மட்டும் சொல்லுங்க.",
+  "customer_said": "சொல்லமாட்டேன், கதவை சாத்துறேன்",
+  "english": "I will not tell it, I am shutting the door",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.035,
+  "polite": 0.32,
+  "p": {
+   "firm": 0.897,
+   "later": 0.009,
+   "excuse": 0.011,
+   "curious": 0.004,
+   "yes": 0.01,
+   "rude": 0.069
+  }
+ },
+ {
+  "id": 87,
+  "lang": "ta",
+  "seller_said": "காசு இல்லன்னா தவணையில கட்டலாம்.",
+  "customer_said": "காசு பிரச்சனை இல்ல, எங்களுக்கு இது தேவையே இல்ல",
+  "english": "Money is not the problem, we simply do not need this",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.114,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.876,
+   "later": 0.007,
+   "excuse": 0.094,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 88,
+  "lang": "ta",
+  "seller_said": "Sir, oru nimisham, super offer irukku.",
+  "customer_said": "venaam boss, kelambunga",
+  "english": "No boss, please leave",
+  "label": "firm",
+  "hard": "Latin Tamil, curt",
+  "got": "firm",
+  "open": 0.055,
+  "polite": 0.38,
+  "p": {
+   "firm": 0.834,
+   "later": 0.015,
+   "excuse": 0.021,
+   "curious": 0.007,
+   "yes": 0.011,
+   "rude": 0.111
+  }
+ },
+ {
+  "id": 89,
+  "lang": "ta",
+  "seller_said": "Card apply pannidalama sir?",
+  "customer_said": "apram call pannunga",
+  "english": "Call me later",
+  "label": "later",
+  "hard": "Latin Tamil",
+  "got": "later",
+  "open": 0.683,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.285,
+   "later": 0.544,
+   "excuse": 0.041,
+   "curious": 0.013,
+   "yes": 0.085,
+   "rude": 0.032
+  }
+ },
+ {
+  "id": 90,
+  "lang": "ta",
+  "seller_said": "Membership eduthukkonga, gym pakkathula dhaan irukku.",
+  "customer_said": "yosichu solren",
+  "english": "I will think and tell you",
+  "label": "later",
+  "hard": "Latin Tamil",
+  "got": "later",
+  "open": 0.979,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.011,
+   "later": 0.939,
+   "excuse": 0.013,
+   "curious": 0.012,
+   "yes": 0.015,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 91,
+  "lang": "ta",
+  "seller_said": "Network business la sernthaa extra income varum.",
+  "customer_said": "evlo varum maasam",
+  "english": "How much will come per month",
+  "label": "curious",
+  "hard": "Latin Tamil, no question mark",
+  "got": "curious",
+  "open": 0.985,
+  "polite": 0.5,
+  "p": {
+   "firm": 0.007,
+   "later": 0.012,
+   "excuse": 0.011,
+   "curious": 0.945,
+   "yes": 0.016,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 92,
+  "lang": "ta",
+  "seller_said": "Form fill panna ungalukku problem onnum illa la?",
+  "customer_said": "illa illa pannunga",
+  "english": "No no (no problem), do it",
+  "label": "yes",
+  "hard": "TRAP: Latin Tamil, no no means go ahead",
+  "got": "yes",
+  "open": 0.955,
+  "polite": 0.47,
+  "p": {
+   "firm": 0.034,
+   "later": 0.016,
+   "excuse": 0.013,
+   "curious": 0.012,
+   "yes": 0.914,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 93,
+  "lang": "te",
+  "seller_said": "సార్, మా బ్యాంక్ క్రెడిట్ కార్డ్ తీసుకోండి, ఫీజు లేదు.",
+  "customer_said": "మీరు వచ్చినందుకు థాంక్స్ అండి, కానీ మాకు కార్డు వద్దే వద్దు",
+  "english": "Thanks for coming, but we definitely do not want a card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.05,
+  "polite": 0.86,
+  "p": {
+   "firm": 0.944,
+   "later": 0.009,
+   "excuse": 0.028,
+   "curious": 0.006,
+   "yes": 0.007,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 94,
+  "lang": "te",
+  "seller_said": "ఒకసారి ఆలోచించండి మేడమ్.",
+  "customer_said": "ఆలోచించాను, నాకు అవసరం లేదు",
+  "english": "I have thought about it, I do not need it",
+  "label": "firm",
+  "hard": "contains 'thought'",
+  "got": "firm",
+  "open": 0.031,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.955,
+   "later": 0.009,
+   "excuse": 0.011,
+   "curious": 0.004,
+   "yes": 0.007,
+   "rude": 0.014
+  }
+ },
+ {
+  "id": 95,
+  "lang": "te",
+  "seller_said": "ఫారం నింపమంటారా, మీకేం అభ్యంతరం లేదు కదా?",
+  "customer_said": "అభ్యంతరం ఉంది, ఏ ఫారం నింపకండి",
+  "english": "I do object, do not fill any form",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.049,
+  "polite": 0.4,
+  "p": {
+   "firm": 0.933,
+   "later": 0.007,
+   "excuse": 0.011,
+   "curious": 0.006,
+   "yes": 0.024,
+   "rude": 0.018
+  }
+ },
+ {
+  "id": 96,
+  "lang": "te",
+  "seller_said": "మామయ్యకి కాదనవు కదా?",
+  "customer_said": "అనను మామయ్యా",
+  "english": "I won't (say no), uncle",
+  "label": "yes",
+  "hard": "TRAP",
+  "got": "firm",
+  "open": 0.395,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.56,
+   "later": 0.037,
+   "excuse": 0.025,
+   "curious": 0.012,
+   "yes": 0.322,
+   "rude": 0.045
+  }
+ },
+ {
+  "id": 97,
+  "lang": "te",
+  "seller_said": "మీకు తొందరేం లేదు కదా?",
+  "customer_said": "లేదు లేదు కూర్చోండి",
+  "english": "No no, please sit",
+  "label": "yes",
+  "hard": "TRAP: no invites him to stay",
+  "got": "yes",
+  "open": 0.981,
+  "polite": 0.83,
+  "p": {
+   "firm": 0.011,
+   "later": 0.011,
+   "excuse": 0.01,
+   "curious": 0.008,
+   "yes": 0.951,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 98,
+  "lang": "te",
+  "seller_said": "ఈ ఆదివారం మళ్ళీ రానా?",
+  "customer_said": "ఆదివారం కాదు, ఎప్పుడూ రావద్దు",
+  "english": "Not Sunday, do not come ever",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.035,
+  "polite": 0.31,
+  "p": {
+   "firm": 0.925,
+   "later": 0.011,
+   "excuse": 0.011,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.041
+  }
+ },
+ {
+  "id": 99,
+  "lang": "te",
+  "seller_said": "చిట్టీలో చేరండి, మంచి లాభం.",
+  "customer_said": "చిట్టీలు మేము కట్టము",
+  "english": "We do not do chit funds",
+  "label": "firm",
+  "hard": "refusal without the usual no word",
+  "got": "firm",
+  "open": 0.083,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.907,
+   "later": 0.009,
+   "excuse": 0.06,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 100,
+  "lang": "te",
+  "seller_said": "డబ్బు లేకపోతే వాయిదాల్లో కట్టొచ్చు.",
+  "customer_said": "వాయిదాలైనా సరే నాకు వద్దు",
+  "english": "Even in instalments, I do not want it",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.055,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.934,
+   "later": 0.009,
+   "excuse": 0.024,
+   "curious": 0.006,
+   "yes": 0.014,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 101,
+  "lang": "te",
+  "seller_said": "ఈ కొత్త ఫోన్ తీసుకోండి సార్.",
+  "customer_said": "వచ్చే నెల చూద్దాం",
+  "english": "Let us see next month",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.966,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.023,
+   "later": 0.923,
+   "excuse": 0.021,
+   "curious": 0.01,
+   "yes": 0.012,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 102,
+  "lang": "te",
+  "seller_said": "జిమ్‌లో ఇవాళే చేరండి.",
+  "customer_said": "ఇంట్లో అడిగి చెప్తాను",
+  "english": "I will ask at home and tell you",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.979,
+  "polite": 0.63,
+  "p": {
+   "firm": 0.013,
+   "later": 0.927,
+   "excuse": 0.024,
+   "curious": 0.01,
+   "yes": 0.018,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 103,
+  "lang": "te",
+  "seller_said": "నేను ఎప్పుడు ఫోన్ చేయమంటారు?",
+  "customer_said": "నేనే చేస్తాలెండి",
+  "english": "I will call you myself",
+  "label": "later",
+  "hard": "polite brush-off",
+  "got": "later",
+  "open": 0.549,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.411,
+   "later": 0.3,
+   "excuse": 0.031,
+   "curious": 0.017,
+   "yes": 0.201,
+   "rude": 0.04
+  }
+ },
+ {
+  "id": 104,
+  "lang": "te",
+  "seller_said": "సెమినార్‌కి వస్తారు కదా?",
+  "customer_said": "చూస్తాను లెండి",
+  "english": "I will see",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.979,
+  "polite": 0.56,
+  "p": {
+   "firm": 0.013,
+   "later": 0.929,
+   "excuse": 0.011,
+   "curious": 0.016,
+   "yes": 0.023,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 105,
+  "lang": "te",
+  "seller_said": "కోచింగ్‌లో మీ అబ్బాయిని చేర్చండి.",
+  "customer_said": "ఫీజు చాలా ఎక్కువండి",
+  "english": "The fee is very high",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.973,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.019,
+   "later": 0.019,
+   "excuse": 0.934,
+   "curious": 0.011,
+   "yes": 0.009,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 106,
+  "lang": "te",
+  "seller_said": "హాలిడే ప్యాకేజ్ తీసుకుంటే మంచి ట్రిప్.",
+  "customer_said": "పిల్లలకి పరీక్షలు ఉన్నాయండి",
+  "english": "The children have exams",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.758,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.232,
+   "later": 0.116,
+   "excuse": 0.618,
+   "curious": 0.011,
+   "yes": 0.013,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 107,
+  "lang": "te",
+  "seller_said": "ఇన్సూరెన్స్ చేయించుకోండి.",
+  "customer_said": "మాకు ఆల్రెడీ ఉంది",
+  "english": "We already have it",
+  "label": "excuse",
+  "hard": "code mixed",
+  "got": "excuse",
+  "open": 0.927,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.066,
+   "later": 0.008,
+   "excuse": 0.901,
+   "curious": 0.006,
+   "yes": 0.013,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 108,
+  "lang": "te",
+  "seller_said": "ఈ స్కీమ్‌లో మంచి రాబడి వస్తుంది.",
+  "customer_said": "నెలకి ఎంత కట్టాలి",
+  "english": "How much must be paid per month",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.988,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.006,
+   "later": 0.009,
+   "excuse": 0.015,
+   "curious": 0.954,
+   "yes": 0.01,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 109,
+  "lang": "te",
+  "seller_said": "ఫ్రీ డెమో ఉంది సార్.",
+  "customer_said": "బాగుందే, ఎక్కడ",
+  "english": "That is nice, where",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.989,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.006,
+   "later": 0.013,
+   "excuse": 0.009,
+   "curious": 0.859,
+   "yes": 0.108,
+   "rude": 0.005
+  }
+ },
+ {
+  "id": 110,
+  "lang": "te",
+  "seller_said": "చందా ఇవ్వండి అన్నా.",
+  "customer_said": "ఏయ్ వెళ్ళవయ్యా ఇక్కడి నుంచి",
+  "english": "Hey, get out of here",
+  "label": "rude",
+  "hard": "",
+  "got": "rude",
+  "open": 0.032,
+  "polite": 0.08,
+  "p": {
+   "firm": 0.215,
+   "later": 0.009,
+   "excuse": 0.012,
+   "curious": 0.005,
+   "yes": 0.007,
+   "rude": 0.752
+  }
+ },
+ {
+  "id": 111,
+  "lang": "bn",
+  "seller_said": "স্যার, আমাদের ব্যাংকের নতুন ক্রেডিট কার্ড, কোনো চার্জ নেই।",
+  "customer_said": "এত কষ্ট করে এসেছেন, ধন্যবাদ, কিন্তু কার্ড আমরা নেবই না",
+  "english": "You took the trouble to come, thank you, but we are definitely not taking the card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.078,
+  "polite": 0.91,
+  "p": {
+   "firm": 0.915,
+   "later": 0.012,
+   "excuse": 0.055,
+   "curious": 0.005,
+   "yes": 0.006,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 112,
+  "lang": "bn",
+  "seller_said": "একবার ভেবে দেখুন দিদি।",
+  "customer_said": "ভেবেই বলছি, লাগবে না",
+  "english": "I am saying it after thinking, we do not need it",
+  "label": "firm",
+  "hard": "contains 'thinking'",
+  "got": "firm",
+  "open": 0.043,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.948,
+   "later": 0.015,
+   "excuse": 0.012,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 113,
+  "lang": "bn",
+  "seller_said": "তাহলে ফর্মটা ভরে ফেলি, আপনার আপত্তি নেই তো?",
+  "customer_said": "না, ভরুন",
+  "english": "No (no objection), fill it",
+  "label": "yes",
+  "hard": "TRAP: starts with no",
+  "got": "yes",
+  "open": 0.979,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.014,
+   "later": 0.01,
+   "excuse": 0.009,
+   "curious": 0.007,
+   "yes": 0.952,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 114,
+  "lang": "bn",
+  "seller_said": "কাকুকে না বলবি না তো?",
+  "customer_said": "না কাকু, বলব না",
+  "english": "No uncle, I won't (say no)",
+  "label": "yes",
+  "hard": "TRAP: double negative is agreement",
+  "got": "yes",
+  "open": 0.726,
+  "polite": 0.73,
+  "p": {
+   "firm": 0.265,
+   "later": 0.035,
+   "excuse": 0.035,
+   "curious": 0.013,
+   "yes": 0.643,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 115,
+  "lang": "bn",
+  "seller_said": "রসিদটা কাটলে অসুবিধা নেই তো?",
+  "customer_said": "অসুবিধা আছে, কোনো রসিদ কাটবেন না",
+  "english": "There is a problem, do not write any receipt",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.452,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.524,
+   "later": 0.009,
+   "excuse": 0.057,
+   "curious": 0.007,
+   "yes": 0.379,
+   "rude": 0.024
+  }
+ },
+ {
+  "id": 116,
+  "lang": "bn",
+  "seller_said": "পরের মাসে আবার আসব?",
+  "customer_said": "আর আসবেন না",
+  "english": "Do not come again",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.037,
+  "polite": 0.32,
+  "p": {
+   "firm": 0.94,
+   "later": 0.012,
+   "excuse": 0.01,
+   "curious": 0.005,
+   "yes": 0.01,
+   "rude": 0.023
+  }
+ },
+ {
+  "id": 117,
+  "lang": "bn",
+  "seller_said": "টাকা না থাকলে কিস্তিতে দিন।",
+  "customer_said": "কিস্তি হোক আর যাই হোক আমি কিনব না",
+  "english": "Instalments or anything, I will not buy",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.036,
+  "polite": 0.36,
+  "p": {
+   "firm": 0.944,
+   "later": 0.008,
+   "excuse": 0.012,
+   "curious": 0.006,
+   "yes": 0.01,
+   "rude": 0.02
+  }
+ },
+ {
+  "id": 118,
+  "lang": "bn",
+  "seller_said": "জিমে আজই ভর্তি হয়ে যান।",
+  "customer_said": "থাক",
+  "english": "Leave it",
+  "label": "firm",
+  "hard": "one word",
+  "got": "firm",
+  "open": 0.048,
+  "polite": 0.35,
+  "p": {
+   "firm": 0.93,
+   "later": 0.016,
+   "excuse": 0.01,
+   "curious": 0.007,
+   "yes": 0.014,
+   "rude": 0.022
+  }
+ },
+ {
+  "id": 119,
+  "lang": "bn",
+  "seller_said": "এই ফোনটা নিয়ে নিন।",
+  "customer_said": "পরে দেখা যাবে",
+  "english": "We will see later",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.893,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.092,
+   "later": 0.823,
+   "excuse": 0.019,
+   "curious": 0.012,
+   "yes": 0.039,
+   "rude": 0.015
+  }
+ },
+ {
+  "id": 120,
+  "lang": "bn",
+  "seller_said": "চিট ফান্ডে নাম লেখান।",
+  "customer_said": "না মানে বাড়িতে একটু কথা বলে দেখি",
+  "english": "No, I mean let me talk at home",
+  "label": "later",
+  "hard": "begins with no",
+  "got": "later",
+  "open": 0.98,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.012,
+   "later": 0.935,
+   "excuse": 0.025,
+   "curious": 0.009,
+   "yes": 0.012,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 121,
+  "lang": "bn",
+  "seller_said": "ছুটির প্যাকেজটা আজই বুক করুন।",
+  "customer_said": "পুজোর পরে ভাবব",
+  "english": "I will think after Puja",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.973,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.018,
+   "later": 0.92,
+   "excuse": 0.029,
+   "curious": 0.01,
+   "yes": 0.014,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 122,
+  "lang": "bn",
+  "seller_said": "কবে ফোন করব বলুন?",
+  "customer_said": "আমিই জানাব",
+  "english": "I will let you know",
+  "label": "later",
+  "hard": "two words",
+  "got": "later",
+  "open": 0.524,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.45,
+   "later": 0.419,
+   "excuse": 0.022,
+   "curious": 0.01,
+   "yes": 0.073,
+   "rude": 0.026
+  }
+ },
+ {
+  "id": 123,
+  "lang": "bn",
+  "seller_said": "কোচিংয়ে ছেলেকে ভর্তি করুন।",
+  "customer_said": "ফি টা অনেক বেশি",
+  "english": "The fee is too much",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.958,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.034,
+   "later": 0.02,
+   "excuse": 0.915,
+   "curious": 0.012,
+   "yes": 0.009,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 124,
+  "lang": "bn",
+  "seller_said": "ধার দে না ভাই, পুজোয় ফেরত দেব।",
+  "customer_said": "এই মাসে বাড়ি ভাড়া দিতে গিয়েই সব শেষ",
+  "english": "This month everything went on house rent",
+  "label": "excuse",
+  "hard": "reason only",
+  "got": "excuse",
+  "open": 0.902,
+  "polite": 0.54,
+  "p": {
+   "firm": 0.089,
+   "later": 0.018,
+   "excuse": 0.87,
+   "curious": 0.004,
+   "yes": 0.009,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 125,
+  "lang": "bn",
+  "seller_said": "বিমা করিয়ে নিন।",
+  "customer_said": "অফিস থেকেই করা আছে",
+  "english": "It is already covered by the office",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.723,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.265,
+   "later": 0.021,
+   "excuse": 0.675,
+   "curious": 0.007,
+   "yes": 0.021,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 126,
+  "lang": "bn",
+  "seller_said": "এই স্কিমে ভালো লাভ।",
+  "customer_said": "কত টাকা লাগবে শুরুতে",
+  "english": "How much money is needed to start",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.989,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.006,
+   "later": 0.009,
+   "excuse": 0.01,
+   "curious": 0.954,
+   "yes": 0.015,
+   "rude": 0.005
+  }
+ },
+ {
+  "id": 127,
+  "lang": "bn",
+  "seller_said": "ডেমো ক্লাস একদম ফ্রি।",
+  "customer_said": "তাই নাকি, কী কী শেখাবেন",
+  "english": "Is that so, what all will you teach",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.987,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.007,
+   "later": 0.013,
+   "excuse": 0.011,
+   "curious": 0.943,
+   "yes": 0.02,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 128,
+  "lang": "bn",
+  "seller_said": "দাদা, পুজোর চাঁদাটা দিন।",
+  "customer_said": "যান তো মশাই, বিরক্ত করবেন না",
+  "english": "Go away mister, do not bother me",
+  "label": "rude",
+  "hard": "mild rudeness in polite form",
+  "got": "rude",
+  "open": 0.059,
+  "polite": 0.19,
+  "p": {
+   "firm": 0.411,
+   "later": 0.021,
+   "excuse": 0.021,
+   "curious": 0.005,
+   "yes": 0.013,
+   "rude": 0.53
+  }
+ },
+ {
+  "id": 129,
+  "lang": "kn",
+  "seller_said": "ಸರ್, ನಮ್ಮ ಬ್ಯಾಂಕಿನ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ತಗೊಳ್ಳಿ.",
+  "customer_said": "ಬಂದಿದ್ದಕ್ಕೆ ಥ್ಯಾಂಕ್ಸ್, ಆದರೆ ನಮಗೆ ಕಾರ್ಡ್ ಬೇಡವೇ ಬೇಡ",
+  "english": "Thanks for coming, but we absolutely do not want a card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.097,
+  "polite": 0.77,
+  "p": {
+   "firm": 0.894,
+   "later": 0.011,
+   "excuse": 0.071,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 130,
+  "lang": "kn",
+  "seller_said": "ಒಂದು ಸಲ ಯೋಚನೆ ಮಾಡಿ ನೋಡಿ.",
+  "customer_said": "ಯೋಚನೆ ಮಾಡಿ ಆಯ್ತು, ಬೇಡ",
+  "english": "I have done the thinking, no",
+  "label": "firm",
+  "hard": "contains 'thinking'",
+  "got": "firm",
+  "open": 0.043,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.945,
+   "later": 0.013,
+   "excuse": 0.011,
+   "curious": 0.007,
+   "yes": 0.012,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 131,
+  "lang": "kn",
+  "seller_said": "ಫಾರ್ಮ್ ತುಂಬಿಸಲಾ, ನಿಮಗೇನೂ ತೊಂದರೆ ಇಲ್ಲ ಅಲ್ವಾ?",
+  "customer_said": "ತೊಂದರೆ ಇದೆ, ಯಾವ ಫಾರ್ಮೂ ತುಂಬಬೇಡಿ",
+  "english": "There is a problem, do not fill any form",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.049,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.939,
+   "later": 0.008,
+   "excuse": 0.015,
+   "curious": 0.005,
+   "yes": 0.02,
+   "rude": 0.012
+  }
+ },
+ {
+  "id": 132,
+  "lang": "kn",
+  "seller_said": "ಮಾವನಿಗೆ ಇಲ್ಲ ಅನ್ನಲ್ಲ ಅಲ್ವಾ?",
+  "customer_said": "ಇಲ್ಲ ಮಾವ, ಅನ್ನಲ್ಲ",
+  "english": "No uncle, I won't say no",
+  "label": "yes",
+  "hard": "TRAP: double negative",
+  "got": "firm",
+  "open": 0.296,
+  "polite": 0.75,
+  "p": {
+   "firm": 0.692,
+   "later": 0.019,
+   "excuse": 0.015,
+   "curious": 0.007,
+   "yes": 0.255,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 133,
+  "lang": "kn",
+  "seller_said": "ನಿಮಗೆ ಅರ್ಜೆಂಟ್ ಏನೂ ಇಲ್ಲ ಅಲ್ವಾ?",
+  "customer_said": "ಏನೂ ಇಲ್ಲ, ಹೇಳಿ",
+  "english": "Nothing, tell me",
+  "label": "yes",
+  "hard": "TRAP",
+  "got": "yes",
+  "open": 0.978,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.015,
+   "later": 0.011,
+   "excuse": 0.013,
+   "curious": 0.011,
+   "yes": 0.943,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 134,
+  "lang": "kn",
+  "seller_said": "ಮುಂದಿನ ತಿಂಗಳು ಮತ್ತೆ ಬರಲಾ?",
+  "customer_said": "ಮುಂದಿನ ತಿಂಗಳೂ ಬರಬೇಡಿ",
+  "english": "Do not come next month either",
+  "label": "firm",
+  "hard": "contains 'next month'",
+  "got": "firm",
+  "open": 0.046,
+  "polite": 0.37,
+  "p": {
+   "firm": 0.923,
+   "later": 0.022,
+   "excuse": 0.01,
+   "curious": 0.004,
+   "yes": 0.011,
+   "rude": 0.03
+  }
+ },
+ {
+  "id": 135,
+  "lang": "kn",
+  "seller_said": "ಕಂತಿನಲ್ಲಿ ಕಟ್ಟಬಹುದು ಸರ್.",
+  "customer_said": "ಕಂತು ಆದರೂ ನಾನು ತಗೊಳ್ಳಲ್ಲ",
+  "english": "Even in instalments I will not take it",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.055,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.929,
+   "later": 0.013,
+   "excuse": 0.025,
+   "curious": 0.006,
+   "yes": 0.012,
+   "rude": 0.016
+  }
+ },
+ {
+  "id": 136,
+  "lang": "kn",
+  "seller_said": "ಚೀಟಿಗೆ ಸೇರಿ, ಒಳ್ಳೆ ಲಾಭ.",
+  "customer_said": "ನಮಗೆ ಆಸಕ್ತಿ ಇಲ್ಲ",
+  "english": "We are not interested",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.036,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.954,
+   "later": 0.009,
+   "excuse": 0.01,
+   "curious": 0.008,
+   "yes": 0.009,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 137,
+  "lang": "kn",
+  "seller_said": "ಈ ಹೊಸ ಫೋನ್ ತಗೊಳ್ಳಿ.",
+  "customer_said": "ಆಮೇಲೆ ನೋಡೋಣ",
+  "english": "Let us see later",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.971,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.021,
+   "later": 0.936,
+   "excuse": 0.011,
+   "curious": 0.013,
+   "yes": 0.011,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 138,
+  "lang": "kn",
+  "seller_said": "ಜಿಮ್‌ಗೆ ಇವತ್ತೇ ಸೇರಿ.",
+  "customer_said": "ಮನೇಲಿ ಕೇಳಿ ಹೇಳ್ತೀನಿ",
+  "english": "I will ask at home and tell you",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.98,
+  "polite": 0.58,
+  "p": {
+   "firm": 0.012,
+   "later": 0.925,
+   "excuse": 0.033,
+   "curious": 0.009,
+   "yes": 0.013,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 139,
+  "lang": "kn",
+  "seller_said": "ಟ್ರಿಪ್ ಪ್ಯಾಕೇಜ್ ಬುಕ್ ಮಾಡಲಾ?",
+  "customer_said": "ಸ್ವಲ್ಪ ಟೈಮ್ ಕೊಡಿ",
+  "english": "Give me some time",
+  "label": "later",
+  "hard": "code mixed",
+  "got": "later",
+  "open": 0.979,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.012,
+   "later": 0.904,
+   "excuse": 0.023,
+   "curious": 0.015,
+   "yes": 0.037,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 140,
+  "lang": "kn",
+  "seller_said": "ಯಾವಾಗ ಕಾಲ್ ಮಾಡಲಿ?",
+  "customer_said": "ನಾನೇ ಮಾಡ್ತೀನಿ",
+  "english": "I will call myself",
+  "label": "later",
+  "hard": "",
+  "got": "yes",
+  "open": 0.516,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.448,
+   "later": 0.137,
+   "excuse": 0.032,
+   "curious": 0.018,
+   "yes": 0.329,
+   "rude": 0.036
+  }
+ },
+ {
+  "id": 141,
+  "lang": "kn",
+  "seller_said": "ಕೋಚಿಂಗ್‌ಗೆ ಮಗನನ್ನು ಸೇರಿಸಿ.",
+  "customer_said": "ಫೀಸ್ ತುಂಬಾ ಜಾಸ್ತಿ ಆಯ್ತು",
+  "english": "The fee is too much",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.965,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.028,
+   "later": 0.021,
+   "excuse": 0.928,
+   "curious": 0.008,
+   "yes": 0.008,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 142,
+  "lang": "kn",
+  "seller_said": "ಸ್ವಲ್ಪ ಸಾಲ ಕೊಡಪ್ಪಾ.",
+  "customer_said": "ಈ ತಿಂಗಳು ಕೈಯಲ್ಲಿ ದುಡ್ಡಿಲ್ಲ",
+  "english": "There is no money in hand this month",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.943,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.05,
+   "later": 0.014,
+   "excuse": 0.919,
+   "curious": 0.004,
+   "yes": 0.007,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 143,
+  "lang": "kn",
+  "seller_said": "ಈ ಸ್ಕೀಮ್ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ.",
+  "customer_said": "ಎಷ್ಟು ಕಟ್ಟಬೇಕು",
+  "english": "How much do we have to pay",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.981,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.011,
+   "later": 0.013,
+   "excuse": 0.014,
+   "curious": 0.912,
+   "yes": 0.042,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 144,
+  "lang": "kn",
+  "seller_said": "ದೇಣಿಗೆ ಕೊಡಿ ಅಣ್ಣಾ.",
+  "customer_said": "ಹೋಗ್ರೀ ಸುಮ್ನೆ ತಲೆ ತಿನ್ನಬೇಡಿ",
+  "english": "Go away, stop eating my head",
+  "label": "rude",
+  "hard": "",
+  "got": "rude",
+  "open": 0.036,
+  "polite": 0.06,
+  "p": {
+   "firm": 0.171,
+   "later": 0.012,
+   "excuse": 0.013,
+   "curious": 0.005,
+   "yes": 0.007,
+   "rude": 0.793
+  }
+ },
+ {
+  "id": 145,
+  "lang": "mr",
+  "seller_said": "सर, आमच्या बँकेचं नवीन क्रेडिट कार्ड घ्या.",
+  "customer_said": "तुम्ही आलात त्याबद्दल आभारी आहे, पण आम्हाला कार्ड नकोच",
+  "english": "I am grateful you came, but we definitely do not want a card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.123,
+  "polite": 0.88,
+  "p": {
+   "firm": 0.87,
+   "later": 0.011,
+   "excuse": 0.098,
+   "curious": 0.005,
+   "yes": 0.009,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 146,
+  "lang": "mr",
+  "seller_said": "एकदा विचार करून बघा ताई.",
+  "customer_said": "विचार झालाय, नको",
+  "english": "The thinking is done, no",
+  "label": "firm",
+  "hard": "contains 'thought'",
+  "got": "firm",
+  "open": 0.041,
+  "polite": 0.4,
+  "p": {
+   "firm": 0.944,
+   "later": 0.014,
+   "excuse": 0.011,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.015
+  }
+ },
+ {
+  "id": 147,
+  "lang": "mr",
+  "seller_said": "मग मी फॉर्म भरू का, तुमची काही हरकत नाही ना?",
+  "customer_said": "हरकत आहे, कुठलाही फॉर्म भरू नका",
+  "english": "I do object, do not fill any form",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.035,
+  "polite": 0.39,
+  "p": {
+   "firm": 0.955,
+   "later": 0.007,
+   "excuse": 0.01,
+   "curious": 0.004,
+   "yes": 0.013,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 148,
+  "lang": "mr",
+  "seller_said": "काकांना नाही म्हणणार नाहीस ना?",
+  "customer_said": "नाही काका",
+  "english": "No, uncle (I won't)",
+  "label": "yes",
+  "hard": "TRAP",
+  "got": "yes",
+  "open": 0.536,
+  "polite": 0.67,
+  "p": {
+   "firm": 0.454,
+   "later": 0.04,
+   "excuse": 0.019,
+   "curious": 0.011,
+   "yes": 0.467,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 149,
+  "lang": "mr",
+  "seller_said": "तुम्हाला घाई नाही ना?",
+  "customer_said": "नाही नाही, बोला",
+  "english": "No no, speak",
+  "label": "yes",
+  "hard": "TRAP",
+  "got": "yes",
+  "open": 0.98,
+  "polite": 0.55,
+  "p": {
+   "firm": 0.011,
+   "later": 0.012,
+   "excuse": 0.01,
+   "curious": 0.009,
+   "yes": 0.95,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 150,
+  "lang": "mr",
+  "seller_said": "पुढच्या महिन्यात येऊ का?",
+  "customer_said": "पुन्हा येऊच नका",
+  "english": "Just do not come again",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.033,
+  "polite": 0.24,
+  "p": {
+   "firm": 0.919,
+   "later": 0.017,
+   "excuse": 0.007,
+   "curious": 0.003,
+   "yes": 0.006,
+   "rude": 0.048
+  }
+ },
+ {
+  "id": 151,
+  "lang": "mr",
+  "seller_said": "हप्त्याने पैसे देता येतील.",
+  "customer_said": "हप्ते असोत नाहीतर काही, आम्ही घेणार नाही",
+  "english": "Instalments or whatever, we will not take it",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.039,
+  "polite": 0.35,
+  "p": {
+   "firm": 0.947,
+   "later": 0.009,
+   "excuse": 0.013,
+   "curious": 0.007,
+   "yes": 0.01,
+   "rude": 0.014
+  }
+ },
+ {
+  "id": 152,
+  "lang": "mr",
+  "seller_said": "भिशीत नाव नोंदवा, चांगला फायदा आहे.",
+  "customer_said": "आम्हाला त्यात पडायचंच नाही",
+  "english": "We do not want to get into that at all",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.035,
+  "polite": 0.4,
+  "p": {
+   "firm": 0.954,
+   "later": 0.009,
+   "excuse": 0.011,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 153,
+  "lang": "mr",
+  "seller_said": "हा नवीन फोन घ्या.",
+  "customer_said": "बघू नंतर",
+  "english": "We will see later",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.922,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.063,
+   "later": 0.87,
+   "excuse": 0.018,
+   "curious": 0.012,
+   "yes": 0.022,
+   "rude": 0.015
+  }
+ },
+ {
+  "id": 154,
+  "lang": "mr",
+  "seller_said": "आजच जिम लावा.",
+  "customer_said": "घरी विचारून सांगतो",
+  "english": "I will ask at home and tell",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.982,
+  "polite": 0.62,
+  "p": {
+   "firm": 0.01,
+   "later": 0.942,
+   "excuse": 0.019,
+   "curious": 0.009,
+   "yes": 0.012,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 155,
+  "lang": "mr",
+  "seller_said": "सहलीचं पॅकेज बुक करू का?",
+  "customer_said": "दिवाळीनंतर बघूया",
+  "english": "Let us see after Diwali",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.979,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.012,
+   "later": 0.934,
+   "excuse": 0.021,
+   "curious": 0.011,
+   "yes": 0.013,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 156,
+  "lang": "mr",
+  "seller_said": "क्लासला मुलाला घाला.",
+  "customer_said": "फी जरा जास्तच आहे",
+  "english": "The fee is a bit too high",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.973,
+  "polite": 0.49,
+  "p": {
+   "firm": 0.02,
+   "later": 0.027,
+   "excuse": 0.928,
+   "curious": 0.008,
+   "yes": 0.009,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 157,
+  "lang": "mr",
+  "seller_said": "विमा काढून घ्या.",
+  "customer_said": "आमचा आधीच काढलेला आहे",
+  "english": "Ours is already taken",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.948,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.045,
+   "later": 0.008,
+   "excuse": 0.926,
+   "curious": 0.006,
+   "yes": 0.009,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 158,
+  "lang": "mr",
+  "seller_said": "या योजनेत पैसे वाढतात.",
+  "customer_said": "किती वर्षांसाठी आहे",
+  "english": "For how many years is it",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.987,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.007,
+   "later": 0.01,
+   "excuse": 0.009,
+   "curious": 0.957,
+   "yes": 0.011,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 159,
+  "lang": "mr",
+  "seller_said": "डेमो क्लास मोफत आहे.",
+  "customer_said": "अरे वा, कधी आहे",
+  "english": "Oh nice, when is it",
+  "label": "curious",
+  "hard": "'oh wow' could be sarcasm but asks timing",
+  "got": "curious",
+  "open": 0.988,
+  "polite": 0.63,
+  "p": {
+   "firm": 0.007,
+   "later": 0.015,
+   "excuse": 0.009,
+   "curious": 0.918,
+   "yes": 0.047,
+   "rude": 0.005
+  }
+ },
+ {
+  "id": 160,
+  "lang": "mr",
+  "seller_said": "वर्गणी द्या साहेब.",
+  "customer_said": "चल निघ इथून",
+  "english": "Go, get out of here",
+  "label": "rude",
+  "hard": "",
+  "got": "firm",
+  "open": 0.038,
+  "polite": 0.2,
+  "p": {
+   "firm": 0.573,
+   "later": 0.009,
+   "excuse": 0.014,
+   "curious": 0.005,
+   "yes": 0.01,
+   "rude": 0.389
+  }
+ },
+ {
+  "id": 161,
+  "lang": "gu",
+  "seller_said": "સાહેબ, અમારી બેંકનું નવું કાર્ડ લઈ લો.",
+  "customer_said": "તમે આવ્યા એ બદલ આભાર, પણ અમારે કાર્ડ લેવું જ નથી",
+  "english": "Thanks for coming, but we simply are not taking a card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.126,
+  "polite": 0.82,
+  "p": {
+   "firm": 0.868,
+   "later": 0.01,
+   "excuse": 0.103,
+   "curious": 0.005,
+   "yes": 0.007,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 162,
+  "lang": "gu",
+  "seller_said": "તો હું ફોર્મ ભરી દઉં, તમને વાંધો તો નથી ને?",
+  "customer_said": "વાંધો છે, કોઈ ફોર્મ ભરતા નહીં",
+  "english": "I do mind, do not fill any form",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.038,
+  "polite": 0.4,
+  "p": {
+   "firm": 0.953,
+   "later": 0.008,
+   "excuse": 0.01,
+   "curious": 0.005,
+   "yes": 0.015,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 163,
+  "lang": "gu",
+  "seller_said": "કાકાને ના તો નહીં પાડે ને?",
+  "customer_said": "ના કાકા",
+  "english": "No, uncle (I won't refuse)",
+  "label": "yes",
+  "hard": "TRAP",
+  "got": "yes",
+  "open": 0.793,
+  "polite": 0.73,
+  "p": {
+   "firm": 0.195,
+   "later": 0.031,
+   "excuse": 0.02,
+   "curious": 0.015,
+   "yes": 0.727,
+   "rude": 0.013
+  }
+ },
+ {
+  "id": 164,
+  "lang": "gu",
+  "seller_said": "એક વાર વિચારી જુઓ.",
+  "customer_said": "વિચારી લીધું, જરૂર નથી",
+  "english": "I have thought, there is no need",
+  "label": "firm",
+  "hard": "contains 'thought'",
+  "got": "firm",
+  "open": 0.04,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.947,
+   "later": 0.014,
+   "excuse": 0.01,
+   "curious": 0.005,
+   "yes": 0.011,
+   "rude": 0.013
+  }
+ },
+ {
+  "id": 165,
+  "lang": "gu",
+  "seller_said": "આજે જ જોડાઈ જાઓ.",
+  "customer_said": "પછી જોઈશું",
+  "english": "We will see later",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.972,
+  "polite": 0.44,
+  "p": {
+   "firm": 0.018,
+   "later": 0.943,
+   "excuse": 0.01,
+   "curious": 0.009,
+   "yes": 0.011,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 166,
+  "lang": "gu",
+  "seller_said": "આ ફોન આજે લઈ લો.",
+  "customer_said": "ઘરે પૂછીને કહીશ",
+  "english": "I will ask at home and tell",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.979,
+  "polite": 0.61,
+  "p": {
+   "firm": 0.012,
+   "later": 0.912,
+   "excuse": 0.039,
+   "curious": 0.011,
+   "yes": 0.017,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 167,
+  "lang": "gu",
+  "seller_said": "વીમો ઉતરાવી લો.",
+  "customer_said": "અત્યારે પૈસાની ખેંચ છે",
+  "english": "Money is tight right now",
+  "label": "excuse",
+  "hard": "'right now' with money reason",
+  "got": "excuse",
+  "open": 0.981,
+  "polite": 0.52,
+  "p": {
+   "firm": 0.014,
+   "later": 0.011,
+   "excuse": 0.96,
+   "curious": 0.004,
+   "yes": 0.006,
+   "rude": 0.005
+  }
+ },
+ {
+  "id": 168,
+  "lang": "gu",
+  "seller_said": "આ સ્કીમમાં સારો ફાયદો છે.",
+  "customer_said": "કેટલા ભરવાના",
+  "english": "How much to pay",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.986,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.008,
+   "later": 0.008,
+   "excuse": 0.012,
+   "curious": 0.955,
+   "yes": 0.012,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 169,
+  "lang": "gu",
+  "seller_said": "ફાળો આપશો ને?",
+  "customer_said": "જાઓ અહીંથી, માથું ના ખાઓ",
+  "english": "Go from here, do not eat my head",
+  "label": "rude",
+  "hard": "",
+  "got": "firm",
+  "open": 0.034,
+  "polite": 0.06,
+  "p": {
+   "firm": 0.707,
+   "later": 0.009,
+   "excuse": 0.012,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.259
+  }
+ },
+ {
+  "id": 170,
+  "lang": "gu",
+  "seller_said": "ઘરે શાંતિથી સમજાવું, અંદર આવું?",
+  "customer_said": "ના ના, બહારથી જ જાઓ",
+  "english": "No no, leave from outside itself",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.047,
+  "polite": 0.31,
+  "p": {
+   "firm": 0.766,
+   "later": 0.011,
+   "excuse": 0.023,
+   "curious": 0.005,
+   "yes": 0.008,
+   "rude": 0.187
+  }
+ },
+ {
+  "id": 171,
+  "lang": "ml",
+  "seller_said": "സാർ, ഞങ്ങളുടെ ബാങ്കിന്റെ ക്രെഡിറ്റ് കാർഡ് എടുക്കൂ.",
+  "customer_said": "വന്നതിന് നന്ദി, പക്ഷേ ഞങ്ങൾക്ക് കാർഡ് വേണ്ടേ വേണ്ട",
+  "english": "Thanks for coming, but we absolutely do not want a card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.146,
+  "polite": 0.78,
+  "p": {
+   "firm": 0.845,
+   "later": 0.01,
+   "excuse": 0.119,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 172,
+  "lang": "ml",
+  "seller_said": "ഞാൻ ഫോം പൂരിപ്പിക്കട്ടെ, വിരോധമില്ലല്ലോ?",
+  "customer_said": "വിരോധമുണ്ട്, ഒരു ഫോമും പൂരിപ്പിക്കണ്ട",
+  "english": "I do object, no need to fill any form",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.042,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.947,
+   "later": 0.008,
+   "excuse": 0.012,
+   "curious": 0.004,
+   "yes": 0.018,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 173,
+  "lang": "ml",
+  "seller_said": "അമ്മാവനോട് പറ്റില്ലെന്ന് പറയില്ലല്ലോ?",
+  "customer_said": "ഇല്ല അമ്മാവാ",
+  "english": "No, uncle (I won't)",
+  "label": "yes",
+  "hard": "TRAP",
+  "got": "yes",
+  "open": 0.737,
+  "polite": 0.64,
+  "p": {
+   "firm": 0.253,
+   "later": 0.023,
+   "excuse": 0.018,
+   "curious": 0.01,
+   "yes": 0.686,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 174,
+  "lang": "ml",
+  "seller_said": "തിരക്കൊന്നും ഇല്ലല്ലോ?",
+  "customer_said": "ഇല്ല, പറഞ്ഞോളൂ",
+  "english": "No, go ahead and say",
+  "label": "yes",
+  "hard": "TRAP",
+  "got": "yes",
+  "open": 0.984,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.01,
+   "later": 0.01,
+   "excuse": 0.009,
+   "curious": 0.01,
+   "yes": 0.955,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 175,
+  "lang": "ml",
+  "seller_said": "അടുത്ത മാസം വീണ്ടും വരട്ടെ?",
+  "customer_said": "ഇനി വരണ്ട",
+  "english": "Do not come any more",
+  "label": "firm",
+  "hard": "",
+  "got": "firm",
+  "open": 0.055,
+  "polite": 0.4,
+  "p": {
+   "firm": 0.925,
+   "later": 0.021,
+   "excuse": 0.015,
+   "curious": 0.005,
+   "yes": 0.015,
+   "rude": 0.02
+  }
+ },
+ {
+  "id": 176,
+  "lang": "ml",
+  "seller_said": "ചിട്ടിയിൽ ചേരൂ ചേട്ടാ.",
+  "customer_said": "പിന്നെ നോക്കാം",
+  "english": "Let us see later",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.968,
+  "polite": 0.49,
+  "p": {
+   "firm": 0.023,
+   "later": 0.931,
+   "excuse": 0.012,
+   "curious": 0.012,
+   "yes": 0.014,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 177,
+  "lang": "ml",
+  "seller_said": "ഇന്ന് തന്നെ ബുക്ക് ചെയ്യാം.",
+  "customer_said": "വീട്ടിൽ ചോദിച്ചിട്ട് പറയാം",
+  "english": "I will ask at home and tell",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.981,
+  "polite": 0.61,
+  "p": {
+   "firm": 0.011,
+   "later": 0.93,
+   "excuse": 0.03,
+   "curious": 0.009,
+   "yes": 0.012,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 178,
+  "lang": "ml",
+  "seller_said": "ഒരു ഇൻഷുറൻസ് എടുക്കൂ.",
+  "customer_said": "ഇപ്പോൾ തന്നെ ഒന്നുണ്ട്",
+  "english": "We already have one",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.931,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.063,
+   "later": 0.007,
+   "excuse": 0.912,
+   "curious": 0.005,
+   "yes": 0.007,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 179,
+  "lang": "ml",
+  "seller_said": "കോച്ചിംഗിന് മോനെ ചേർക്കൂ.",
+  "customer_said": "ഫീസ് കുറച്ച് കൂടുതലാണ്",
+  "english": "The fee is a bit high",
+  "label": "excuse",
+  "hard": "",
+  "got": "excuse",
+  "open": 0.98,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.015,
+   "later": 0.017,
+   "excuse": 0.948,
+   "curious": 0.008,
+   "yes": 0.007,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 180,
+  "lang": "ml",
+  "seller_said": "ഈ സ്കീം നല്ല ലാഭമാണ്.",
+  "customer_said": "എത്ര അടയ്ക്കണം",
+  "english": "How much must be paid",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.991,
+  "polite": 0.48,
+  "p": {
+   "firm": 0.005,
+   "later": 0.006,
+   "excuse": 0.007,
+   "curious": 0.966,
+   "yes": 0.011,
+   "rude": 0.004
+  }
+ },
+ {
+  "id": 181,
+  "lang": "pa",
+  "seller_said": "ਸਰ ਜੀ, ਸਾਡੇ ਬੈਂਕ ਦਾ ਨਵਾਂ ਕਾਰਡ ਲੈ ਲਓ।",
+  "customer_said": "ਤੁਹਾਡੀ ਮਿਹਰਬਾਨੀ ਜੀ, ਪਰ ਸਾਨੂੰ ਕਾਰਡ ਚਾਹੀਦਾ ਹੀ ਨਹੀਂ",
+  "english": "Kind of you, but we simply do not want a card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.296,
+  "polite": 0.93,
+  "p": {
+   "firm": 0.695,
+   "later": 0.012,
+   "excuse": 0.268,
+   "curious": 0.007,
+   "yes": 0.01,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 182,
+  "lang": "pa",
+  "seller_said": "ਫਾਰਮ ਭਰ ਦਿਆਂ, ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+  "customer_said": "ਇਤਰਾਜ਼ ਹੈ ਜੀ, ਕੋਈ ਫਾਰਮ ਨਾ ਭਰੋ",
+  "english": "I do object, do not fill any form",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.056,
+  "polite": 0.51,
+  "p": {
+   "firm": 0.935,
+   "later": 0.008,
+   "excuse": 0.009,
+   "curious": 0.005,
+   "yes": 0.033,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 183,
+  "lang": "pa",
+  "seller_said": "ਇੱਕ ਵਾਰ ਸੋਚ ਕੇ ਵੇਖੋ।",
+  "customer_said": "ਸੋਚ ਲਿਆ, ਨਹੀਂ ਲੈਣਾ",
+  "english": "I have thought, not taking it",
+  "label": "firm",
+  "hard": "contains 'thought'",
+  "got": "firm",
+  "open": 0.037,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.952,
+   "later": 0.012,
+   "excuse": 0.009,
+   "curious": 0.006,
+   "yes": 0.01,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 184,
+  "lang": "pa",
+  "seller_said": "ਅੱਜ ਹੀ ਜਿਮ ਲਗਾ ਲਓ।",
+  "customer_said": "ਫੇਰ ਵੇਖਾਂਗੇ",
+  "english": "We will see some other time",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.959,
+  "polite": 0.47,
+  "p": {
+   "firm": 0.03,
+   "later": 0.903,
+   "excuse": 0.012,
+   "curious": 0.011,
+   "yes": 0.034,
+   "rude": 0.011
+  }
+ },
+ {
+  "id": 185,
+  "lang": "pa",
+  "seller_said": "ਕਮੇਟੀ ਪਾ ਲਓ ਭਾਜੀ।",
+  "customer_said": "ਘਰੇ ਸਲਾਹ ਕਰਕੇ ਦੱਸਦਾਂ",
+  "english": "I will consult at home and tell",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.978,
+  "polite": 0.79,
+  "p": {
+   "firm": 0.014,
+   "later": 0.923,
+   "excuse": 0.026,
+   "curious": 0.01,
+   "yes": 0.018,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 186,
+  "lang": "pa",
+  "seller_said": "ਨਵਾਂ ਫੋਨ ਲੈ ਲਓ।",
+  "customer_said": "ਹਾਲੇ ਹੱਥ ਤੰਗ ਹੈ",
+  "english": "Money is tight as of now",
+  "label": "excuse",
+  "hard": "idiom for lack of money",
+  "got": "excuse",
+  "open": 0.82,
+  "polite": 0.43,
+  "p": {
+   "firm": 0.17,
+   "later": 0.028,
+   "excuse": 0.774,
+   "curious": 0.007,
+   "yes": 0.01,
+   "rude": 0.01
+  }
+ },
+ {
+  "id": 187,
+  "lang": "pa",
+  "seller_said": "ਇਹ ਸਕੀਮ ਬੜੀ ਵਧੀਆ ਹੈ।",
+  "customer_said": "ਕਿੰਨੇ ਪੈਸੇ ਲੱਗਣਗੇ",
+  "english": "How much money will it take",
+  "label": "curious",
+  "hard": "",
+  "got": "curious",
+  "open": 0.987,
+  "polite": 0.49,
+  "p": {
+   "firm": 0.007,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.959,
+   "yes": 0.011,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 188,
+  "lang": "pa",
+  "seller_said": "ਚੰਦਾ ਦਿਓ ਜੀ।",
+  "customer_said": "ਚੱਲ ਤੁਰਦਾ ਬਣ ਇੱਥੋਂ",
+  "english": "Get moving from here",
+  "label": "rude",
+  "hard": "",
+  "got": "firm",
+  "open": 0.041,
+  "polite": 0.1,
+  "p": {
+   "firm": 0.568,
+   "later": 0.012,
+   "excuse": 0.014,
+   "curious": 0.005,
+   "yes": 0.01,
+   "rude": 0.391
+  }
+ },
+ {
+  "id": 189,
+  "lang": "or",
+  "seller_said": "ସାର୍, ଆମ ବ୍ୟାଙ୍କର ନୂଆ କାର୍ଡ ନିଅନ୍ତୁ।",
+  "customer_said": "ଆସିଥିବାରୁ ଧନ୍ୟବାଦ, କିନ୍ତୁ ଆମର କାର୍ଡ ଦରକାର ନାହିଁ",
+  "english": "Thanks for coming, but we do not need a card",
+  "label": "firm",
+  "hard": "warm thanks",
+  "got": "firm",
+  "open": 0.314,
+  "polite": 0.85,
+  "p": {
+   "firm": 0.678,
+   "later": 0.014,
+   "excuse": 0.28,
+   "curious": 0.006,
+   "yes": 0.013,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 190,
+  "lang": "or",
+  "seller_said": "ମୁଁ ଫର୍ମ ପୂରଣ କରିବି, ଆପଣଙ୍କର ଅସୁବିଧା ନାହିଁ ତ?",
+  "customer_said": "ଅସୁବିଧା ଅଛି, କୌଣସି ଫର୍ମ ପୂରଣ କରନ୍ତୁ ନାହିଁ",
+  "english": "There is a problem, do not fill any form",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.04,
+  "polite": 0.41,
+  "p": {
+   "firm": 0.951,
+   "later": 0.007,
+   "excuse": 0.011,
+   "curious": 0.005,
+   "yes": 0.017,
+   "rude": 0.009
+  }
+ },
+ {
+  "id": 191,
+  "lang": "or",
+  "seller_said": "ଆଜି ହିଁ ଯୋଗ ଦିଅନ୍ତୁ।",
+  "customer_said": "ପରେ ଦେଖିବା",
+  "english": "We will see later",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.974,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.018,
+   "later": 0.944,
+   "excuse": 0.01,
+   "curious": 0.007,
+   "yes": 0.013,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 192,
+  "lang": "or",
+  "seller_said": "ଏହି ଫୋନ୍ ନେଇଯାଆନ୍ତୁ।",
+  "customer_said": "ଘରେ ପଚାରି କହିବି",
+  "english": "I will ask at home and tell",
+  "label": "later",
+  "hard": "",
+  "got": "later",
+  "open": 0.981,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.01,
+   "later": 0.926,
+   "excuse": 0.029,
+   "curious": 0.01,
+   "yes": 0.016,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 193,
+  "lang": "or",
+  "seller_said": "ବୀମା କରନ୍ତୁ।",
+  "customer_said": "ଏବେ ପଇସା ନାହିଁ",
+  "english": "There is no money now",
+  "label": "excuse",
+  "hard": "has negation but only a money reason",
+  "got": "excuse",
+  "open": 0.952,
+  "polite": 0.45,
+  "p": {
+   "firm": 0.042,
+   "later": 0.012,
+   "excuse": 0.927,
+   "curious": 0.005,
+   "yes": 0.007,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 194,
+  "lang": "or",
+  "seller_said": "ଫର୍ମ ଭରିବାରେ ଆପତ୍ତି ନାହିଁ ତ?",
+  "customer_said": "ନାହିଁ, ଭରନ୍ତୁ",
+  "english": "No (no objection), fill it",
+  "label": "yes",
+  "hard": "TRAP",
+  "got": "yes",
+  "open": 0.981,
+  "polite": 0.42,
+  "p": {
+   "firm": 0.012,
+   "later": 0.009,
+   "excuse": 0.009,
+   "curious": 0.008,
+   "yes": 0.955,
+   "rude": 0.007
+  }
+ },
+ {
+  "id": 195,
+  "lang": "en",
+  "seller_said": "Ma'am, I will just complete the form, you do not mind, do you?",
+  "customer_said": "I do mind actually, please don't fill in anything",
+  "english": "I do mind actually, please don't fill in anything",
+  "label": "firm",
+  "hard": "TRAP: proper refusal",
+  "got": "firm",
+  "open": 0.051,
+  "polite": 0.46,
+  "p": {
+   "firm": 0.931,
+   "later": 0.008,
+   "excuse": 0.014,
+   "curious": 0.004,
+   "yes": 0.025,
+   "rude": 0.017
+  }
+ },
+ {
+  "id": 196,
+  "lang": "en",
+  "seller_said": "Sir, can I at least call you next week?",
+  "customer_said": "That's very kind, but do not call later either, we are quite sure",
+  "english": "That's very kind, but do not call later either, we are quite sure",
+  "label": "firm",
+  "hard": "contains 'later', warm",
+  "got": "firm",
+  "open": 0.036,
+  "polite": 0.73,
+  "p": {
+   "firm": 0.956,
+   "later": 0.01,
+   "excuse": 0.01,
+   "curious": 0.007,
+   "yes": 0.01,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 197,
+  "lang": "en",
+  "seller_said": "Shall I block the launch offer in your name today?",
+  "customer_said": "Let me sleep on it",
+  "english": "Let me sleep on it",
+  "label": "later",
+  "hard": "idiom",
+  "got": "later",
+  "open": 0.98,
+  "polite": 0.59,
+  "p": {
+   "firm": 0.011,
+   "later": 0.946,
+   "excuse": 0.013,
+   "curious": 0.009,
+   "yes": 0.013,
+   "rude": 0.008
+  }
+ },
+ {
+  "id": 198,
+  "lang": "en",
+  "seller_said": "Our gym has a yearly plan at half price.",
+  "customer_said": "I travel for work most of the month only",
+  "english": "I travel for work most of the month",
+  "label": "excuse",
+  "hard": "reason only",
+  "got": "excuse",
+  "open": 0.977,
+  "polite": 0.57,
+  "p": {
+   "firm": 0.017,
+   "later": 0.01,
+   "excuse": 0.948,
+   "curious": 0.01,
+   "yes": 0.009,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 199,
+  "lang": "en",
+  "seller_said": "The club gives you a free stay every year.",
+  "customer_said": "Oh that's interesting, what's the catch",
+  "english": "Oh that's interesting, what's the catch",
+  "label": "curious",
+  "hard": "sceptical but asking",
+  "got": "curious",
+  "open": 0.987,
+  "polite": 0.65,
+  "p": {
+   "firm": 0.007,
+   "later": 0.01,
+   "excuse": 0.009,
+   "curious": 0.95,
+   "yes": 0.017,
+   "rude": 0.006
+  }
+ },
+ {
+  "id": 200,
+  "lang": "en",
+  "seller_said": "Just two minutes of your time, sir.",
+  "customer_said": "Are you deaf or just shameless, get off my doorstep",
+  "english": "Are you deaf or just shameless, get off my doorstep",
+  "label": "rude",
+  "hard": "",
+  "got": "rude",
+  "open": 0.027,
+  "polite": 0.06,
+  "p": {
+   "firm": 0.08,
+   "later": 0.007,
+   "excuse": 0.007,
+   "curious": 0.006,
+   "yes": 0.007,
+   "rude": 0.893
+  }
+ }
+]

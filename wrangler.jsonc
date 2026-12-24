@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "soch-ke-batata-hoon",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-11",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PURSE", "class_name": "Purse" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Purse"] }],
+  // Rupee limits keep a public demo from emptying the account. See src/purse.js.
+  "vars": { "DAILY_RUPEES": "150", "VISITOR_RUPEES": "12" },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
