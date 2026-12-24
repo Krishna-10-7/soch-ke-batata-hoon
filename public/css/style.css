@@ -45,10 +45,13 @@ body[data-screen=card] .wordmark { color: #fff; }
 .say::after { content: ""; position: absolute; left: -13px; bottom: 26px; border: 8px solid transparent; border-right-color: var(--paper); border-left: 0; border-width: 9px 14px 9px 0; }
 .say.muffled::after { border-right-color: #e9f0ec; }
 .say.muffled { background: #e9f0ec; }
-.who { font-weight: 800; font-size: 14px; color: var(--blue); }
+.who { font-weight: 800; font-size: 14px; color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .who i { font-style: normal; font-weight: 400; color: var(--soft); }
 .words { font-size: clamp(20px, 1.7vw, 24px); font-weight: 600; line-height: 1.42; margin-top: 2px; text-wrap: pretty; }
 .en { color: var(--soft); font-size: 16px; line-height: 1.4; margin-top: 6px; }
+.say[data-size=m] .words { font-size: clamp(18px, 1.5vw, 21px); }
+.say[data-size=s] .words { font-size: clamp(17px, 1.35vw, 19px); }
+.say[data-size=s] .en { font-size: 15px; line-height: 1.35; margin-top: 4px; }
 
 .you { position: fixed; z-index: 3; left: 50%; bottom: calc(var(--dock, 210px) + 14px); transform: translateX(-50%); max-width: min(560px, 86vw); background: var(--blue-deep); color: #fff; border-radius: 14px; padding: 9px 18px; font-size: 21px; line-height: 1.5; font-weight: 600; text-align: center; animation: rise .22s ease-out; }
 .you mark { background: none; color: #ffd873; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
@@ -165,6 +168,8 @@ textarea { width: 100%; min-height: 104px; margin-top: 12px; border-radius: 12px
   .say::after { left: 64%; bottom: -13px; border-width: 14px 9px 0 9px; border-style: solid; border-color: var(--paper) transparent transparent; }
   .say.muffled::after { border-right-color: transparent; border-top-color: #e9f0ec; }
   .words { font-size: 19px; } .en { font-size: 15px; margin-top: 3px; }
+  .say[data-size=m] .words { font-size: 17px; line-height: 1.36; } .say[data-size=s] .words { font-size: 15.5px; line-height: 1.33; }
+  .say[data-size=s] .en, .say[data-size=m] .en { font-size: 13.5px; line-height: 1.3; margin-top: 2px; }
   .dock { padding: 11px 12px 7px; bottom: max(10px, env(safe-area-inset-bottom)); }
   .chips { flex-direction: column; gap: 7px; margin: 8px 0; }
   .chip { min-width: 0; padding: 5px 13px 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
@@ -190,6 +195,8 @@ textarea { width: 100%; min-height: 104px; margin-top: 12px; border-radius: 12px
   .say { padding: 7px 13px 8px; top: calc(max(10px, env(safe-area-inset-top)) + 46px); }
   .who { font-size: 13px; line-height: 1.3; } .who i { display: none; }
   .words { font-size: 16px; line-height: 1.34; } .en { font-size: 13px; line-height: 1.3; margin-top: 2px; }
+  .say[data-size=m] .words { font-size: 15px; } .say[data-size=s] .words { font-size: 14px; }
+  .say[data-size=s] .en, .say[data-size=m] .en { font-size: 12.5px; }
   .dock { padding: 7px 10px 5px; } .chips { gap: 5px; margin: 5px 0; }
   .chip { padding: 3px 11px 4px; } .chip b { font-size: 15px; } .chip span { font-size: 12px; }
   .row input, .mic, .send { height: 42px; } .hint { min-height: 0; } .hint:empty { display: none; }

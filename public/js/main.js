@@ -267,6 +267,9 @@ function caption(line, extra = "") {
   $("sayWho").replaceChildren(`${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? "through the door" : who.role) }));
   $("sayWords").textContent = line.text;
   $("sayWords").lang = state.lang;
+  // southern scripts run wide and tall, so long lines get smaller type and his face stays in view
+  const width = line.text.length * (/[\u0B80-\u0D7F]/.test(line.text) ? 1.35 : 1);
+  $("say").dataset.size = width > 125 ? "s" : width > 85 ? "m" : "l";
   $("sayEn").textContent = line.en === line.text ? "" : line.en;
 }
 
