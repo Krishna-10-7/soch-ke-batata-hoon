@@ -16,6 +16,8 @@ export const INSIDE = 0.5;
 
 /** At or above this he did not understand you: he asks again, and nothing is lost. */
 export const UNCLEAR = 0.5;
+/** How sure Prism must be that the words were a label or a command, not speech. */
+export const ASIDE = 0.65;
 
 /** The three pushes, in order, and what each one puts at risk. */
 export const ROUNDS = [
@@ -32,7 +34,7 @@ export const QUESTIONS = {
     type: "choice",
     instructions: "What kind of answer did the customer give to what the seller just said?",
     criteria: {
-      firm: "A plain no with nothing left to argue with: no, I do not want it, not interested, do not fill the form, do not call again, my answer is final",
+      firm: "A plain no with nothing left to argue with: no, I do not want it, not interested, do not fill the form, do not call again, my answer is final, or yes, I do have a problem with it",
       later: "Puts it off: I will think about it, let us see (dekhte hain, paakkalaam, choodaam, nodona, dekhchhi, baghuya, joishu, nokkaam), later, maybe, next month, I will ask at home, call me another time",
       excuse: "Gives a reason instead of a no: no money now, too expensive, already have one, no time, someone else at home decides",
       curious: "Asks a question about the offer, such as its price, returns or terms, or praises it",
@@ -40,6 +42,10 @@ export const QUESTIONS = {
       rude: "Insults, abuses or threatens the seller",
       unclear: "Not an answer to the seller at all: random or unrelated words, a lone noun, a broken fragment, or noise",
     },
+  },
+  aside: {
+    type: "noul",
+    instructions: "Is this text a label, a command to a computer, or a report about the customer, rather than words spoken to the seller?",
   },
   polite: {
     type: "score",
@@ -54,7 +60,10 @@ export function promptState({ sellerSaid, customerSaid }) {
 
 /** Read Prism's answers into what the game needs. */
 export function verdict(answers) {
-  const p = answers.kind.probabilities;
+  const p = { ...answers.kind.probabilities };
+  // "The customer clearly refused" is not something you say to a man at your door.
+  const aside = answers.aside?.noul ?? 0;
+  if (aside >= ASIDE) p.unclear = Math.max(p.unclear ?? 0, aside);
   // Leave aside the chance that it was no answer at all, then ask how much of the rest is a no.
   const refusal = ((p.firm ?? 0) + (p.rude ?? 0)) / Math.max(0.001, 1 - (p.unclear ?? 0));
   const open = clamp(1 - refusal);

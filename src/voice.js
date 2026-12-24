@@ -13,6 +13,7 @@ const MOVE = {
   excuse: "They gave a reason. Solve that exact reason with an absurdly easy fix, as if it were nothing.",
   curious: "They asked or showed interest. Answer with a dazzling half-answer that hides the catch, and step closer.",
   yes: "They went along with you. Celebrate and move things forward at once.",
+  unclear: "What they said is not an answer to you at all. Be baffled by their exact words for a moment, stay cheerful, and wait for a proper answer.",
   firm: "They refused. You are outside a shut door. React in a few words, wheedling or deflated. Do not accept it gracefully.",
   returning: "You are back at the same door after the visit described below. Last time, this customer gave you a soft answer and you have not forgotten it. Open by reminding them of their exact words, delighted, as if they had promised you something.",
   rude: "They were rude. You are outside a shut door. React in a few hurt words, dignified and funny.",

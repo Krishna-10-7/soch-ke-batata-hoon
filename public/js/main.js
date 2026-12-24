@@ -1,10 +1,10 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { createScene } from "./scene.js";
-import { doorAcoustics, creak, fx, hush, mute, pass, preload, speak, unlock, voiceLevel } from "./sound.js";
+import { doorAcoustics, creak, fx, hush, mute, pass, playRaw, preload, speak, unlock, voiceLevel } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
 import { FACTS } from "./facts.js";
 import { LANGS, SELLERS } from "../shared/sellers.js";
-import { QUESTIONS, ROUNDS, START_MONEY, doorState, newGame, phrases, play, promptState, summary } from "../shared/door.js";
+import { LATCH, QUESTIONS, ROUNDS, START_MONEY, doorState, newGame, play, promptState, summary } from "../shared/door.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -177,6 +177,8 @@ function screen(name) {
 $("answer").onclick = () => { unlock(); ring(state.next); };
 $("answer").textContent = "Answer the door";
 $("answer").disabled = false;
+$("real").onclick = () => { unlock(); invite(); };
+$("real").disabled = false;
 
 /** For people who cannot see the door. */
 const announce = (text) => ($("announce").textContent = text);
@@ -226,7 +228,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   state.game = game;
   state.open = 0;
   state.last = null;
-  $("why").disabled = true;
+  readout(null);
   screen("play");
   busy(true);
   $("chips").replaceChildren();
@@ -278,10 +280,12 @@ async function ask(n, run) {
   caption(line);
   offer(id);
   busy(false);
-  if (byKeyboard && document.activeElement === document.body) $("chips").querySelector("button")?.focus();
+  // give people their place back: the text box to those who type, the first reply to those who tab
+  if (state.typed && matchMedia("(pointer: fine)").matches) $("text").focus({ preventScroll: true });
+  else if (byKeyboard && document.activeElement === document.body) $("chips").querySelector("button")?.focus();
   const t = await say(line);
   if (run !== state.run) return;
-  if (t === true) hint(id === "trap" ? "Careful. Listen to exactly what was asked." : "");
+  if (t === true && !state.busy && !ear) hint(id === "trap" ? "Careful. Listen to exactly what was asked." : state.tapped === 1 ? "That answer was recorded. Type your own, and the door moves before you press send." : "");
 }
 
 /** Say a line and wait for it to finish; if sound fails, leave time to read it. */
@@ -317,6 +321,7 @@ function offer(round) {
     }),
   );
   $("chips").hidden = !list.length;
+  $("demo").hidden = state.lang !== "hi-IN" || round !== "pitch" || !list.length;
   layout();
 }
 
@@ -330,6 +335,15 @@ function hint(text, bad = false) {
   $("hint").textContent = text;
   $("hint").classList.toggle("bad", bad);
 }
+
+/** What Prism just heard, in one line, with the way in to the details. */
+function readout(v) {
+  $("why").hidden = !v;
+  if (!v) return ($("read").textContent = "Prism judges every word. Saaras hears you while you are still speaking.");
+  const sure = Math.round((KIND_SHARE[v.kind] ?? ((p) => p[v.kind] ?? 0))(v.p) * 100);
+  $("read").replaceChildren(`${v.model === "clef" ? "Clef" : "Prism"} heard: `, el("b", { textContent: KIND[v.kind].toLowerCase() }), `, ${sure}% sure, ${v.recorded ? "recorded earlier" : `in ${v.ms} ms`}.`);
+}
+const KIND_SHARE = { firm: (p) => (p.firm ?? 0) + (p.rude ?? 0) };
 
 function setMeter(open, { soft = false } = {}) {
   const at = doorState(open);
@@ -350,6 +364,8 @@ async function reply(input) {
   const round = ROUNDS[n].id;
   const line = state.who.lines[round];
   busy(true);
+  state.typed = !!input.text;
+  state.tapped = (state.tapped ?? 0) + (input.chip ? 1 : 0);
   stopPeeking();
   if (!input.wav) stopListening();
   hush();
@@ -389,6 +405,7 @@ async function reply(input) {
     return;
   }
   if (run !== state.run) return;
+  if (v.kind === "unclear") return baffled(said, line, v, run);
   if (back) preload(back.audio);
   else back = answerBack(said, line, v); // starts now, while the door is still moving
 
@@ -396,7 +413,7 @@ async function reply(input) {
   state.game = play(state.game, { sellerSaid: line.text, customerSaid: said, verdict: v });
   const t = state.game.turns.at(-1);
   state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: t.door };
-  $("why").disabled = false;
+  readout(state.last);
   setMeter(v.open);
   moveDoor(t, round);
   if (state.game.money !== before) countMoney(before, state.game.money);
@@ -421,6 +438,27 @@ async function reply(input) {
   $("stamp").hidden = true;
   if (state.game.over) finish(run);
   else ask(state.game.round, run);
+}
+
+/** That was not an answer. He says so, and asks to hear it again. Nothing is lost. */
+async function baffled(said, line, v, run) {
+  state.last = { ...v, sellerSaid: line.text, customerSaid: said };
+  readout(state.last);
+  settleDoor(0);
+  room.person.mood("shock");
+  announce("He did not understand that. Try again.");
+  const back = await Promise.race([answerBack(said, line, v), wait(6000)]);
+  if (run !== state.run) return;
+  if (back?.text) {
+    caption(back);
+    await say(back);
+    if (run !== state.run) return;
+  }
+  $("you").hidden = true;
+  room.person.mood("smile");
+  busy(false);
+  hint("He did not take that as an answer, so nothing moved. Try again.");
+  if (state.typed && matchMedia("(pointer: fine)").matches) $("text").focus({ preventScroll: true });
 }
 
 async function answerBack(said, line, v) {
@@ -531,7 +569,8 @@ $("text").oninput = () => {
 
 /** Back to where the last answer left it. */
 function settleDoor() {
-  setMeter(state.last && state.open ? state.last.open : 0);
+  const t = state.game.turns.at(-1);
+  setMeter(t && state.open ? t.open : 0);
   room.setDoor(state.open);
 }
 
@@ -665,15 +704,44 @@ function micFace(text) {
 // ---- why did it open? ------------------------------------------------------------------------------------------------------------------------------------
 
 const KIND = {
-  firm: "A clear no", rude: "A rude no", later: "Putting it off", excuse: "An excuse", curious: "Curious", yes: "Going along",
+  firm: "A clear no", rude: "A rude no", later: "Putting it off", excuse: "An excuse", curious: "Curious", yes: "Going along", unclear: "Not an answer",
 };
 
 $("why").onclick = () => state.last && xray(state.last);
 
+// ---- for a quiet office: somebody else's voice through the same microphone path -------------------------------------------------
+
+$("demo").onclick = async () => {
+  if (state.busy || ear) return;
+  hush();
+  stopPeeking();
+  const run = state.run;
+  const wav = await fetch("/voice/listen.wav").then((r) => r.arrayBuffer()).catch(() => null);
+  if (!wav || run !== state.run || state.busy) return;
+  $("demo").hidden = true;
+  const me = (ear = { dead: false, session: { stop() {}, cancel() {} }, line: liveLine(run) });
+  micFace("Listening");
+  hint("A recorded voice, but Saaras and Prism are hearing it live.");
+  const pcm = new Int16Array(wav, 44);
+  playRaw(pcm, 16000);
+  const t0 = performance.now();
+  for (let i = 0; i < pcm.length + 6400; i += 1600) {
+    const part = Float32Array.from({ length: 1600 }, (_, k) => (pcm[i + k] ?? 0) / 32768 / 1.6);
+    me.line.push(part);
+    await wait(Math.max(0, t0 + (i + 1600) / 16 - performance.now()));
+    if (me.dead || run !== state.run) return;
+  }
+  me.line.end();
+  ear = null;
+  micFace(null);
+  reply({ wav: new Blob([wav], { type: "audio/wav" }) });
+};
+
 function xray(t) {
   const d = $("xray");
   const rows = Object.entries(t.p).sort((a, b) => b[1] - a[1]);
-  const no = (t.p.firm ?? 0) + (t.p.rude ?? 0);
+  const none = t.p.unclear ?? 0;
+  const no = ((t.p.firm ?? 0) + (t.p.rude ?? 0)) / Math.max(0.001, 1 - none);
   d.replaceChildren(
     closer(d),
     el("h2", { id: "xrayTitle", textContent: "What moved the door" }),
@@ -684,7 +752,9 @@ function xray(t) {
       i.style.width = v * 100 + "%";
       return el("div", { className: "bar" + (k === "firm" || k === "rude" ? " no" : "") }, el("span", { textContent: KIND[k] }), el("div", {}, i), el("b", { textContent: (v * 100).toFixed(1) + "%" }));
     })),
-    el("p", { className: "sum" }, `Door open = 100% − ${(no * 100).toFixed(1)}% chance of a real no = `, el("b", { textContent: (t.open * 100).toFixed(1) + "%" })),
+    t.kind === "unclear"
+      ? el("p", { className: "sum", textContent: "This was probably not an answer to him, so the door did not move and nothing was lost." })
+      : el("p", { className: "sum" }, `Door open = 100% − ${(no * 100).toFixed(1)}% chance of a real no = `, el("b", { textContent: (t.open * 100).toFixed(1) + "%" })),
     el("p", { className: "asked", textContent: `${t.model === "clef" ? "Clef" : "Sarvam Prism"} answered in ${t.ms} ms${t.recorded ? " when this quick reply was recorded. Type or speak your own to see it live." : "."}` }),
     el("details", {}, el("summary", { textContent: "The exact question" }), el("pre", { textContent: JSON.stringify({ state: promptState(t), questions: QUESTIONS }, null, 2) })),
   );
@@ -777,11 +847,11 @@ function showCard(sum) {
     ),
     el("div", { className: "tale" },
       turns,
-      sum.worst ? cutter(game.turns.filter((t) => t.lost && phrases(t.customerSaid).length > 1).sort((a, b) => b.lost - a.lost)[0] ?? sum.worst, sum.worst) : null,
+      sum.worst ? sayAgain(sum.worst) : null,
       street(),
       el("div", { className: "cut" },
         el("h3", { textContent: "Is somebody real coming this week?" }),
-        el("p", {}, "Describe them, and practise on them first. ", (() => { const b = el("button", { type: "button", className: "link", textContent: "Invite them" }); b.onclick = invite; return b; })()),
+        el("p", {}, "Describe them, and practise on them first. ", (() => { const b = el("button", { type: "button", className: "link", textContent: "Practise on somebody real" }); b.onclick = invite; return b; })()),
       ),
       el("div", { className: "fact" }, el("p", {}, fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
     ),
@@ -809,53 +879,46 @@ function street() {
   );
 }
 
-/** Cross out your own words and watch the door. Nothing here is scripted: every tap asks Prism again. */
-function cutter(t, worst) {
-  const parts = phrases(t.customerSaid);
-  const off = new Set();
+/** Your own costly sentence, ready to be changed. Every pause in the typing asks Prism again. */
+function sayAgain(t) {
   const fill = el("i");
   const pct = el("b");
   const meter = el("div", { className: "meter" }, el("span", { className: "meter-name", textContent: "Door" }), el("div", { className: "track" }, fill, el("em")), pct);
   const note = el("p", { role: "status" });
-  const draw = (open) => {
-    meter.dataset.at = doorState(open);
-    fill.style.transform = `scaleX(${open})`;
-    pct.textContent = open < 0.005 ? "shut" : Math.round(open * 100) + "% open";
+  const draw = (v) => {
+    meter.dataset.at = doorState(v.open);
+    fill.style.transform = `scaleX(${v.open})`;
+    pct.textContent = v.open < 0.005 ? "shut" : Math.round(v.open * 100) + "% open";
   };
-  draw(t.open);
+  draw(t);
+  const box = el("input", { className: "again", type: "text", value: t.customerSaid, maxLength: 200, autocomplete: "off", spellcheck: false, ariaLabel: "Say it another way" });
+  let timer = 0;
   let seq = 0;
-  const ask = async (said) => {
+  box.oninput = () => {
+    clearTimeout(timer);
     const me = ++seq;
-    if (!said) { draw(1); note.textContent = "Say nothing, and he takes it as a maybe."; return; }
-    note.textContent = "";
-    try {
-      const v = await post("peek", { said, sellerSaid: t.sellerSaid });
-      if (me !== seq) return;
-      if (v.skip) return (note.textContent = "Too many questions at once. Try again in a moment.");
-      draw(v.open);
-      note.textContent = v.open < 0.35 ? "Now it holds." : `Still ${KIND[v.kind].toLowerCase()}, ${Math.round(v.open * 100)}% open.`;
-    } catch (err) { if (me === seq) note.textContent = err.message; }
+    const said = box.value.trim();
+    if (!said) return (note.textContent = "Say nothing, and he takes it as a maybe.");
+    timer = setTimeout(async () => {
+      try {
+        const v = await post("peek", { said, sellerSaid: t.sellerSaid });
+        if (me !== seq) return;
+        if (v.skip) return (note.textContent = "Too many questions at once. Try again in a moment.");
+        if (v.kind === "unclear") return (note.textContent = "That is not an answer to him.");
+        draw(v);
+        note.textContent = v.open < LATCH ? `Now it holds. Prism took ${v.ms} ms.` : `Prism heard: ${KIND[v.kind].toLowerCase()}, in ${v.ms} ms.`;
+      } catch (err) { if (me === seq) note.textContent = err.message; }
+    }, 260);
   };
-  const bits = el("div", { className: "bits" }, ...parts.map((w, i) => {
-    const b = el("button", { type: "button", className: "bit", textContent: w, ariaPressed: "false", lang: state.lang });
-    b.onclick = () => {
-      off.has(i) ? off.delete(i) : off.add(i);
-      b.setAttribute("aria-pressed", String(off.has(i)));
-      fx.tick();
-      ask(parts.filter((_, k) => !off.has(k)).join(" "));
-    };
-    return b;
-  }));
   const better = state.who.chips?.[t.round]?.find((c) => c.verdict.kind === "firm");
   const instead = better ? el("button", { type: "button", className: "link", textContent: better.text, lang: state.lang }) : null;
-  if (instead) instead.onclick = () => { fx.tick(); draw(better.verdict.open); note.textContent = better.en; };
+  if (instead) instead.onclick = () => { fx.tick(); box.value = better.text; box.oninput(); };
   return el("div", { className: "cut" },
-    el("h3", { textContent: t === worst ? "This one cost you the most" : "Try this one again" }),
-    parts.length > 1 ? el("p", { textContent: "Tap words to cross them out, and see which ones held the door open." }) : null,
-    parts.length > 1 ? bits : null,
+    el("h3", { textContent: "This one cost you the most. Change it, and watch the door." }),
+    box,
     meter,
     note,
-    instead ? el("p", {}, "Say this instead: ", instead) : null,
+    instead ? el("p", {}, "Or try: ", instead) : null,
   );
 }
 
@@ -863,6 +926,7 @@ function cutter(t, worst) {
 
 function invite() {
   const d = $("invite");
+  const samples = [["A cousin with a café", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["A gym trainer", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["A favourite aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
   const box = el("textarea", { maxLength: 380, placeholder: "My cousin Rohit wants two lakh for his café. He says I am like his real brother." });
   const go = el("button", { type: "button", className: "solid", textContent: "Ring the bell" });
   const note = el("p", { className: "hint", role: "status" });
@@ -891,7 +955,9 @@ function invite() {
     closer(d),
     el("h2", { id: "inviteTitle", textContent: "Who is coming, and what will they ask for?" }),
     el("p", { textContent: "Write it in any language. They will turn up at the door with their own pitch and their own trap. Leave out real phone numbers and full names." }),
-    box, go, note,
+    box,
+    el("div", { className: "samples" }, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: name }); b.onclick = () => { box.value = text; box.focus(); }; return b; })),
+    go, note,
   );
   d.showModal();
   box.focus();

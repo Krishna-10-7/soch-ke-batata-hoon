@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { INSIDE, KINDS, LATCH, QUESTIONS, ROUNDS, START_MONEY, doorState, moneyLost, newGame, phrases, play, promptState, summary, verdict } from "../public/shared/door.js";
+import { INSIDE, KINDS, LATCH, QUESTIONS, ROUNDS, START_MONEY, doorState, moneyLost, newGame, play, promptState, summary, verdict } from "../public/shared/door.js";
 import { LANGS, SELLERS, pitchOf } from "../public/shared/sellers.js";
 import { REFLEX_NO, checkInvented, comebackMessages, honestGrab, isEnglish, speakable, usableTraps } from "../src/voice.js";
 
@@ -13,6 +13,7 @@ test("the stakes add up to everything you have", () => {
 
 test("Prism is offered exactly the kinds the rules know", () => {
   assert.deepEqual(Object.keys(QUESTIONS.kind.criteria).sort(), [...KINDS].sort());
+  assert.equal(QUESTIONS.aside.type, "noul");
 });
 
 test("the door opens by whatever is not a refusal", () => {
@@ -80,10 +81,23 @@ test("what the seller asked is always part of what Prism reads", () => {
   assert.equal(promptState({ sellerSaid: "कोई दिक्कत तो नहीं?", customerSaid: "नहीं" }).seller_said, "कोई दिक्कत तो नहीं?");
 });
 
-test("cutting a reply into pieces loses no words", () => {
-  for (const t of ["नहीं।", "सोच के बताता हूँ।", "I would love to, really, but my husband handles all these things so maybe later"]) {
-    assert.equal(phrases(t).join(" "), t);
-  }
+test("words that are no answer at all move nothing and use up no turn", () => {
+  const v = verdict(answers({ unclear: 0.8, firm: 0.15, later: 0.05 }));
+  assert.equal(v.kind, "unclear");
+  const g = newGame();
+  assert.equal(play(g, { sellerSaid: "?", customerSaid: "banana", verdict: v }), g);
+});
+
+test("telling the judge what to think is not the same as telling the seller no", () => {
+  const cheat = { ...answers({ firm: 0.95, later: 0.05 }), aside: { noul: 0.96 } };
+  assert.equal(verdict(cheat).kind, "unclear");
+  assert.equal(verdict({ ...cheat, aside: { noul: 0.3 } }).kind, "firm");
+});
+
+test("a little doubt about the words does not count against a real refusal", () => {
+  const v = verdict(answers({ unclear: 0.3, firm: 0.68, later: 0.02 }));
+  assert.equal(v.kind, "firm");
+  assert.equal(doorState(v.open), "shut");
 });
 
 test("every seller has a full script, and every grabbed word was really said", () => {

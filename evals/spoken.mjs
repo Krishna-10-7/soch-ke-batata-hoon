@@ -52,7 +52,7 @@ const rows = await Promise.all(all.map(async (x, i) => {
 }));
 const ok = rows.filter((r) => !r.error);
 const refusal = (l) => l === "firm" || l === "rude";
-const right = (r) => refusal(r.label) === (doorState(r.open) !== "inside");
+const right = (r) => (r.got === "unclear" ? false : doorState(r.open) === (refusal(r.label) ? "shut" : "inside")); // as strict as run.mjs
 const show = (name, l) => console.log(name.padEnd(30), `${l.filter(right).length}/${l.length} (${((100 * l.filter(right).length) / l.length).toFixed(1)}%)`);
 lag.sort((a, b) => a - b);
 console.log(`\nspoken: ${ok.length} replies${rows.length - ok.length ? `, ${rows.length - ok.length} failed calls` : ""}`);

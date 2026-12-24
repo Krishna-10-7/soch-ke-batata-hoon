@@ -133,7 +133,7 @@ export const SELLERS = [
     lines: {
       pitch: say("बेटा… पचास हज़ार की ज़रूरत थी। अगले महीने पक्का लौटा दूँगा। दे दोगे ना?", "Beta… I needed fifty thousand. I'll return it next month, pakka. You'll give it, won't you?"),
       why: say("इतनी सी बात? बचपन में तुझे कंधे पर घुमाता था मैं! हुआ क्या है, बता?", "Such a small thing? I used to carry you on my shoulders! What's the matter, tell me?"),
-      trap: say("अच्छा, तो शाम तक पैसे आ जाएँगे ना? तुझे कोई परेशानी तो नहीं?", "Achha, so the money will come by evening, right? It's no trouble for you, is it?"),
+      trap: say("अच्छा, तो शाम को पैसे लेने आ जाऊँ? तुझे कोई परेशानी तो नहीं?", "Achha, so shall I come for the money this evening? It's no trouble for you, is it?"),
       signed: say("जीते रहो बेटा! पिछले वाले भी… अगले महीने पक्का!", "Bless you beta! And the last ones too… next month, pakka!"),
       leave: say("अच्छा… खाने में क्या बना है?", "Okay… so what's for lunch?"),
     },

@@ -171,6 +171,18 @@ export async function speak(url) {
   });
 }
 
+/** Plays plain samples straight to the speakers, for the "watch it listen" voice. */
+export function playRaw(int16, rate) {
+  unlock();
+  const buf = ac.createBuffer(1, int16.length, rate);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < int16.length; i++) ch[i] = int16[i] / 32768;
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  src.connect(out);
+  src.start();
+}
+
 const wave = new Uint8Array(512);
 /** Loudness of the voice right now, 0 to 1, for his mouth. */
 export function voiceLevel() {

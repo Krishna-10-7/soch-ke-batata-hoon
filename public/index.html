@@ -35,8 +35,11 @@
     <h1 lang="hi">सोच के<br>बताता हूँ</h1>
     <p class="aka">“I’ll think about it and tell you.” India’s most expensive sentence.</p>
     <p class="lead">A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no.</p>
-    <button class="go" id="answer" type="button" disabled>Hanging the door…</button>
-    <p class="fine">Speak, type or tap. Sound helps. <span id="cycle" class="cycle"></span></p>
+    <div class="starts">
+      <button class="go" id="answer" type="button" disabled>Hanging the door…</button>
+      <button class="go second" id="real" type="button" disabled>Practise on somebody real</button>
+    </div>
+    <p class="fine">Speak, type or tap. Sarvam listens, judges and answers. <span id="cycle" class="cycle"></span></p>
   </section>
 
   <section class="say" id="say" aria-live="polite" hidden>
@@ -54,15 +57,15 @@
       <span class="meter-name">Door</span>
       <div class="track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="How far the door is open"><i id="fill"></i><em id="latch"></em></div>
       <b id="pct">shut</b>
-      <button type="button" class="link" id="why" disabled>Why?</button>
     </div>
+    <p class="read"><span id="read">Prism judges every word. Saaras hears you while you are still speaking.</span> <button type="button" class="link" id="why" hidden>Why?</button></p>
     <div class="chips" id="chips"></div>
     <form class="row" id="form">
-      <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="send" placeholder="Type your own reply, in any language" aria-label="Type your reply">
+      <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="send" placeholder="Or type, in any language" aria-label="Type your reply">
       <button class="send" id="send" type="submit" aria-label="Say it" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
       <button class="mic" id="mic" type="button" aria-label="Speak your reply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.8v3"/></svg><span id="micText">Speak</span></button>
     </form>
-    <p class="hint" id="hint" role="status"></p>
+    <div class="foot"><p class="hint" id="hint" role="status"></p><button type="button" class="link" id="demo" hidden>No microphone? Watch it listen</button></div>
   </section>
 
   <section class="card" id="card" hidden aria-label="Result"></section>
