@@ -118,6 +118,7 @@ To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy
 | [`src/voice.js`](src/voice.js) | Prompts for the sellers, and the checks on what comes back. |
 | [`public/js/scene.js`](public/js/scene.js), [`person.js`](public/js/person.js) | The room and the people, built in code with three.js. No downloaded models or pictures. |
 | [`public/js/sound.js`](public/js/sound.js) | The bell, the hinges, the slam, and the voice through the door. |
+| [`public/js/ear.js`](public/js/ear.js), [`mic.js`](public/js/mic.js) | Turns any microphone into clean 16 kHz sound, and tells a quick “ना” from a knock or a fan. |
 | [`evals/`](evals) | Test replies, scoring and every result. |
 
 ## Being straight with you
