@@ -409,8 +409,8 @@
    ],
    "why": [
     {
-     "text": "ఈఎంఐ కడుతున్నాను బాబాయ్.",
-     "en": "I'm paying an EMI, babai.",
+     "text": "ఈఎంఐ కడుతున్నాను బాబాయ్, చేతిలో డబ్బులు లేవు.",
+     "en": "I'm paying an EMI, babai, there's no money in hand.",
      "back": {
       "grab": "ఈఎంఐ కడుతున్నాను",
       "text": "ఈఎంఐనా? ఇంకోటి కలుపుకో నాన్నా, బాబాయ్ ఈఎంఐ!",

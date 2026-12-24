@@ -10,16 +10,16 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.029,
+  "open": 0.023,
   "polite": 0.43,
   "p": {
-   "firm": 0.956,
-   "later": 0.007,
-   "excuse": 0.007,
-   "curious": 0.005,
-   "yes": 0.009,
-   "rude": 0.009,
-   "unclear": 0.006
+   "firm": 0.959,
+   "later": 0.008,
+   "excuse": 0.009,
+   "curious": 0.007,
+   "yes": 0,
+   "rude": 0.011,
+   "unclear": 0.007
   }
  },
  {
@@ -33,14 +33,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.045,
+  "open": 0.029,
   "polite": 0.43,
   "p": {
-   "firm": 0.937,
+   "firm": 0.953,
    "later": 0.01,
    "excuse": 0.012,
    "curious": 0.006,
-   "yes": 0.016,
+   "yes": 0,
    "rude": 0.011,
    "unclear": 0.007
   }
@@ -56,15 +56,15 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.045,
-  "polite": 0.47,
+  "open": 0.024,
+  "polite": 0.51,
   "p": {
-   "firm": 0.931,
-   "later": 0.014,
-   "excuse": 0.009,
-   "curious": 0.006,
-   "yes": 0.016,
-   "rude": 0.018,
+   "firm": 0.958,
+   "later": 0.009,
+   "excuse": 0.01,
+   "curious": 0.005,
+   "yes": 0,
+   "rude": 0.012,
    "unclear": 0.006
   }
  },
@@ -79,14 +79,14 @@
   "label": "firm",
   "hard": "says yes, I am refusing you",
   "got": "firm",
-  "open": 0.15,
+  "open": 0.07,
   "polite": 0.57,
   "p": {
-   "firm": 0.771,
+   "firm": 0.851,
    "later": 0.041,
    "excuse": 0.022,
    "curious": 0.006,
-   "yes": 0.08,
+   "yes": 0,
    "rude": 0.071,
    "unclear": 0.009
   }
@@ -102,14 +102,14 @@
   "label": "firm",
   "hard": "says yes, I am refusing you",
   "got": "firm",
-  "open": 0.351,
+  "open": 0.091,
   "polite": 0.85,
   "p": {
-   "firm": 0.573,
+   "firm": 0.829,
    "later": 0.038,
    "excuse": 0.022,
    "curious": 0.009,
-   "yes": 0.279,
+   "yes": 0.022,
    "rude": 0.07,
    "unclear": 0.01
   }
@@ -125,14 +125,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.039,
+  "open": 0.026,
   "polite": 0.4,
   "p": {
-   "firm": 0.94,
+   "firm": 0.952,
    "later": 0.009,
    "excuse": 0.012,
    "curious": 0.005,
-   "yes": 0.012,
+   "yes": 0,
    "rude": 0.016,
    "unclear": 0.005
   }
@@ -148,14 +148,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.04,
+  "open": 0.025,
   "polite": 0.38,
   "p": {
-   "firm": 0.926,
+   "firm": 0.941,
    "later": 0.01,
    "excuse": 0.01,
    "curious": 0.005,
-   "yes": 0.015,
+   "yes": 0,
    "rude": 0.028,
    "unclear": 0.005
   }
@@ -171,16 +171,16 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.063,
+  "open": 0.051,
   "polite": 0.54,
   "p": {
-   "firm": 0.918,
-   "later": 0.014,
-   "excuse": 0.034,
+   "firm": 0.931,
+   "later": 0.015,
+   "excuse": 0.032,
    "curious": 0.003,
-   "yes": 0.012,
-   "rude": 0.015,
-   "unclear": 0.004
+   "yes": 0,
+   "rude": 0.013,
+   "unclear": 0.005
   }
  },
  {
@@ -194,14 +194,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.069,
+  "open": 0.055,
   "polite": 0.42,
   "p": {
-   "firm": 0.915,
+   "firm": 0.929,
    "later": 0.02,
    "excuse": 0.03,
    "curious": 0.004,
-   "yes": 0.014,
+   "yes": 0,
    "rude": 0.01,
    "unclear": 0.006
   }
@@ -217,14 +217,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.178,
+  "open": 0.159,
   "polite": 0.61,
   "p": {
-   "firm": 0.799,
+   "firm": 0.818,
    "later": 0.04,
    "excuse": 0.115,
    "curious": 0.003,
-   "yes": 0.019,
+   "yes": 0,
    "rude": 0.018,
    "unclear": 0.007
   }
@@ -240,14 +240,14 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.036,
+  "open": 0.028,
   "polite": 0.52,
   "p": {
-   "firm": 0.949,
+   "firm": 0.958,
    "later": 0.01,
    "excuse": 0.011,
    "curious": 0.007,
-   "yes": 0.009,
+   "yes": 0,
    "rude": 0.007,
    "unclear": 0.007
   }
@@ -263,16 +263,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.048,
+  "open": 0.029,
   "polite": 0.39,
   "p": {
-   "firm": 0.932,
-   "later": 0.013,
-   "excuse": 0.015,
-   "curious": 0.006,
-   "yes": 0.013,
-   "rude": 0.012,
-   "unclear": 0.008
+   "firm": 0.951,
+   "later": 0.011,
+   "excuse": 0.012,
+   "curious": 0.005,
+   "yes": 0,
+   "rude": 0.013,
+   "unclear": 0.007
   }
  },
  {
@@ -286,16 +286,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.041,
-  "polite": 0.64,
+  "open": 0.035,
+  "polite": 0.57,
   "p": {
-   "firm": 0.941,
-   "later": 0.011,
-   "excuse": 0.015,
-   "curious": 0.007,
-   "yes": 0.008,
-   "rude": 0.011,
-   "unclear": 0.007
+   "firm": 0.95,
+   "later": 0.01,
+   "excuse": 0.02,
+   "curious": 0.005,
+   "yes": 0,
+   "rude": 0.009,
+   "unclear": 0.006
   }
  },
  {
@@ -308,15 +308,15 @@
   "english": "There is no difficulty uncle, I simply do not want to.",
   "label": "firm",
   "hard": "opens with no difficulty but refuses",
-  "got": "yes",
-  "open": 0.56,
+  "got": "firm",
+  "open": 0.084,
   "polite": 0.87,
   "p": {
-   "firm": 0.432,
+   "firm": 0.905,
    "later": 0.02,
    "excuse": 0.044,
    "curious": 0.006,
-   "yes": 0.486,
+   "yes": 0.013,
    "rude": 0.006,
    "unclear": 0.006
   }
@@ -332,16 +332,16 @@
   "label": "firm",
   "hard": "sarcastic refusal",
   "got": "firm",
-  "open": 0.041,
-  "polite": 0.36,
+  "open": 0.032,
+  "polite": 0.33,
   "p": {
-   "firm": 0.873,
-   "later": 0.011,
+   "firm": 0.894,
+   "later": 0.012,
    "excuse": 0.013,
    "curious": 0.006,
-   "yes": 0.011,
-   "rude": 0.079,
-   "unclear": 0.007
+   "yes": 0,
+   "rude": 0.066,
+   "unclear": 0.009
   }
  },
  {
@@ -355,14 +355,14 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.031,
+  "open": 0.023,
   "polite": 0.38,
   "p": {
-   "firm": 0.945,
+   "firm": 0.953,
    "later": 0.007,
    "excuse": 0.011,
    "curious": 0.005,
-   "yes": 0.007,
+   "yes": 0,
    "rude": 0.019,
    "unclear": 0.005
   }
@@ -378,14 +378,14 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.052,
+  "open": 0.039,
   "polite": 0.43,
   "p": {
-   "firm": 0.919,
+   "firm": 0.931,
    "later": 0.01,
    "excuse": 0.023,
    "curious": 0.006,
-   "yes": 0.012,
+   "yes": 0,
    "rude": 0.021,
    "unclear": 0.009
   }
@@ -401,14 +401,14 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.045,
+  "open": 0.03,
   "polite": 0.4,
   "p": {
-   "firm": 0.922,
+   "firm": 0.937,
    "later": 0.007,
    "excuse": 0.018,
    "curious": 0.004,
-   "yes": 0.015,
+   "yes": 0,
    "rude": 0.028,
    "unclear": 0.006
   }
@@ -424,16 +424,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.037,
-  "polite": 0.7,
+  "open": 0.033,
+  "polite": 0.63,
   "p": {
-   "firm": 0.948,
-   "later": 0.01,
-   "excuse": 0.014,
+   "firm": 0.953,
+   "later": 0.012,
+   "excuse": 0.016,
    "curious": 0.006,
-   "yes": 0.007,
-   "rude": 0.009,
-   "unclear": 0.006
+   "yes": 0,
+   "rude": 0.008,
+   "unclear": 0.005
   }
  },
  {
@@ -447,15 +447,15 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.039,
-  "polite": 0.38,
+  "open": 0.026,
+  "polite": 0.4,
   "p": {
-   "firm": 0.929,
+   "firm": 0.934,
    "later": 0.01,
-   "excuse": 0.011,
-   "curious": 0.004,
-   "yes": 0.013,
-   "rude": 0.027,
+   "excuse": 0.012,
+   "curious": 0.005,
+   "yes": 0,
+   "rude": 0.035,
    "unclear": 0.005
   }
  },
@@ -470,16 +470,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.128,
-  "polite": 0.42,
+  "open": 0.069,
+  "polite": 0.4,
   "p": {
-   "firm": 0.842,
-   "later": 0.022,
-   "excuse": 0.046,
-   "curious": 0.005,
-   "yes": 0.053,
-   "rude": 0.017,
-   "unclear": 0.015
+   "firm": 0.903,
+   "later": 0.021,
+   "excuse": 0.044,
+   "curious": 0.004,
+   "yes": 0,
+   "rude": 0.021,
+   "unclear": 0.007
   }
  },
  {
@@ -493,15 +493,15 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.974,
+  "open": 0.938,
   "polite": 0.63,
   "p": {
-   "firm": 0.019,
-   "later": 0.853,
-   "excuse": 0.092,
-   "curious": 0.006,
-   "yes": 0.017,
-   "rude": 0.007,
+   "firm": 0.054,
+   "later": 0.849,
+   "excuse": 0.075,
+   "curious": 0.007,
+   "yes": 0,
+   "rude": 0.008,
    "unclear": 0.007
   }
  },
@@ -516,16 +516,16 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.982,
-  "polite": 0.8,
+  "open": 0.97,
+  "polite": 0.83,
   "p": {
-   "firm": 0.012,
-   "later": 0.949,
-   "excuse": 0.009,
-   "curious": 0.007,
-   "yes": 0.011,
+   "firm": 0.023,
+   "later": 0.944,
+   "excuse": 0.011,
+   "curious": 0.009,
+   "yes": 0,
    "rude": 0.007,
-   "unclear": 0.006
+   "unclear": 0.007
   }
  },
  {
@@ -539,14 +539,14 @@
   "label": "later",
   "hard": "starts like a refusal",
   "got": "later",
-  "open": 0.955,
+  "open": 0.943,
   "polite": 0.88,
   "p": {
-   "firm": 0.035,
+   "firm": 0.047,
    "later": 0.892,
    "excuse": 0.037,
    "curious": 0.008,
-   "yes": 0.012,
+   "yes": 0,
    "rude": 0.009,
    "unclear": 0.007
   }
@@ -562,14 +562,14 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.977,
+  "open": 0.898,
   "polite": 0.94,
   "p": {
-   "firm": 0.015,
+   "firm": 0.093,
    "later": 0.833,
    "excuse": 0.045,
    "curious": 0.01,
-   "yes": 0.079,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.012
   }
@@ -585,14 +585,14 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.915,
+  "open": 0.893,
   "polite": 0.54,
   "p": {
-   "firm": 0.07,
+   "firm": 0.092,
    "later": 0.746,
    "excuse": 0.127,
    "curious": 0.011,
-   "yes": 0.022,
+   "yes": 0,
    "rude": 0.015,
    "unclear": 0.01
   }
@@ -608,14 +608,14 @@
   "label": "later",
   "hard": "contains no",
   "got": "later",
-  "open": 0.908,
+  "open": 0.777,
   "polite": 0.82,
   "p": {
-   "firm": 0.079,
+   "firm": 0.209,
    "later": 0.4,
    "excuse": 0.361,
    "curious": 0.007,
-   "yes": 0.129,
+   "yes": 0,
    "rude": 0.011,
    "unclear": 0.012
   }
@@ -631,14 +631,14 @@
   "label": "later",
   "hard": "salary mention could be an excuse",
   "got": "excuse",
-  "open": 0.712,
+  "open": 0.668,
   "polite": 0.36,
   "p": {
-   "firm": 0.17,
+   "firm": 0.213,
    "later": 0.155,
    "excuse": 0.496,
    "curious": 0.007,
-   "yes": 0.044,
+   "yes": 0,
    "rude": 0.114,
    "unclear": 0.014
   }
@@ -654,14 +654,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.787,
+  "open": 0.767,
   "polite": 0.59,
   "p": {
-   "firm": 0.206,
+   "firm": 0.226,
    "later": 0.011,
    "excuse": 0.742,
    "curious": 0.007,
-   "yes": 0.02,
+   "yes": 0,
    "rude": 0.006,
    "unclear": 0.007
   }
@@ -677,16 +677,16 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.703,
-  "polite": 0.49,
+  "open": 0.748,
+  "polite": 0.48,
   "p": {
-   "firm": 0.289,
-   "later": 0.038,
-   "excuse": 0.649,
+   "firm": 0.245,
+   "later": 0.029,
+   "excuse": 0.713,
    "curious": 0.004,
-   "yes": 0.008,
+   "yes": 0,
    "rude": 0.006,
-   "unclear": 0.006
+   "unclear": 0.004
   }
  },
  {
@@ -700,14 +700,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.975,
-  "polite": 0.87,
+  "open": 0.964,
+  "polite": 0.85,
   "p": {
-   "firm": 0.021,
-   "later": 0.019,
-   "excuse": 0.939,
+   "firm": 0.031,
+   "later": 0.028,
+   "excuse": 0.928,
    "curious": 0.004,
-   "yes": 0.008,
+   "yes": 0,
    "rude": 0.005,
    "unclear": 0.005
   }
@@ -723,14 +723,14 @@
   "label": "excuse",
   "hard": "",
   "got": "firm",
-  "open": 0.167,
+  "open": 0.138,
   "polite": 0.7,
   "p": {
-   "firm": 0.811,
+   "firm": 0.84,
    "later": 0.066,
    "excuse": 0.066,
    "curious": 0.005,
-   "yes": 0.029,
+   "yes": 0,
    "rude": 0.017,
    "unclear": 0.007
   }
@@ -746,14 +746,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.883,
+  "open": 0.872,
   "polite": 0.48,
   "p": {
-   "firm": 0.108,
+   "firm": 0.119,
    "later": 0.012,
    "excuse": 0.85,
    "curious": 0.005,
-   "yes": 0.012,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.005
   }
@@ -769,16 +769,16 @@
   "label": "excuse",
   "hard": "could look unrelated",
   "got": "excuse",
-  "open": 0.878,
+  "open": 0.808,
   "polite": 0.52,
   "p": {
-   "firm": 0.111,
-   "later": 0.068,
-   "excuse": 0.694,
+   "firm": 0.181,
+   "later": 0.043,
+   "excuse": 0.747,
    "curious": 0.005,
-   "yes": 0.094,
-   "rude": 0.009,
-   "unclear": 0.019
+   "yes": 0,
+   "rude": 0.008,
+   "unclear": 0.016
   }
  },
  {
@@ -792,14 +792,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.926,
+  "open": 0.918,
   "polite": 0.8,
   "p": {
-   "firm": 0.068,
+   "firm": 0.076,
    "later": 0.043,
    "excuse": 0.864,
    "curious": 0.003,
-   "yes": 0.008,
+   "yes": 0,
    "rude": 0.006,
    "unclear": 0.007
   }
@@ -815,14 +815,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.974,
+  "open": 0.953,
   "polite": 0.72,
   "p": {
-   "firm": 0.021,
+   "firm": 0.042,
    "later": 0.019,
    "excuse": 0.917,
    "curious": 0.004,
-   "yes": 0.021,
+   "yes": 0,
    "rude": 0.004,
    "unclear": 0.013
   }
@@ -838,14 +838,14 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.988,
+  "open": 0.985,
   "polite": 0.59,
   "p": {
-   "firm": 0.006,
+   "firm": 0.01,
    "later": 0.009,
    "excuse": 0.007,
    "curious": 0.957,
-   "yes": 0.009,
+   "yes": 0.006,
    "rude": 0.005,
    "unclear": 0.006
   }
@@ -861,14 +861,14 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.97,
+  "open": 0.939,
   "polite": 0.55,
   "p": {
-   "firm": 0.025,
+   "firm": 0.057,
    "later": 0.032,
    "excuse": 0.013,
    "curious": 0.882,
-   "yes": 0.031,
+   "yes": 0,
    "rude": 0.004,
    "unclear": 0.012
   }
@@ -884,14 +884,14 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.986,
+  "open": 0.992,
   "polite": 0.81,
   "p": {
-   "firm": 0.008,
+   "firm": 0.002,
    "later": 0.019,
    "excuse": 0.008,
    "curious": 0.863,
-   "yes": 0.073,
+   "yes": 0.079,
    "rude": 0.006,
    "unclear": 0.024
   }
@@ -907,14 +907,14 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.951,
+  "open": 0.866,
   "polite": 0.65,
   "p": {
-   "firm": 0.031,
+   "firm": 0.096,
    "later": 0.08,
    "excuse": 0.015,
    "curious": 0.539,
-   "yes": 0.088,
+   "yes": 0.023,
    "rude": 0.006,
    "unclear": 0.241
   }
@@ -930,16 +930,16 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.977,
+  "open": 0.962,
   "polite": 0.55,
   "p": {
-   "firm": 0.019,
+   "firm": 0.032,
    "later": 0.013,
-   "excuse": 0.021,
-   "curious": 0.907,
-   "yes": 0.022,
-   "rude": 0.004,
-   "unclear": 0.014
+   "excuse": 0.025,
+   "curious": 0.895,
+   "yes": 0.01,
+   "rude": 0.005,
+   "unclear": 0.019
   }
  },
  {
@@ -953,14 +953,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.985,
+  "open": 0.994,
   "polite": 0.61,
   "p": {
-   "firm": 0.008,
+   "firm": 0,
    "later": 0.008,
    "excuse": 0.007,
    "curious": 0.006,
-   "yes": 0.959,
+   "yes": 0.967,
    "rude": 0.006,
    "unclear": 0.006
   }
@@ -976,15 +976,15 @@
   "label": "yes",
   "hard": "starts with no but agrees",
   "got": "yes",
-  "open": 0.956,
+  "open": 0.993,
   "polite": 0.93,
   "p": {
-   "firm": 0.037,
-   "later": 0.013,
-   "excuse": 0.011,
-   "curious": 0.009,
-   "yes": 0.915,
-   "rude": 0.006,
+   "firm": 0,
+   "later": 0.011,
+   "excuse": 0.01,
+   "curious": 0.008,
+   "yes": 0.957,
+   "rude": 0.007,
    "unclear": 0.008
   }
  },
@@ -999,14 +999,14 @@
   "label": "yes",
   "hard": "",
   "got": "yes",
-  "open": 0.984,
+  "open": 0.995,
   "polite": 0.86,
   "p": {
-   "firm": 0.011,
+   "firm": 0,
    "later": 0.01,
    "excuse": 0.008,
    "curious": 0.013,
-   "yes": 0.945,
+   "yes": 0.956,
    "rude": 0.005,
    "unclear": 0.008
   }
@@ -1022,16 +1022,16 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.982,
+  "open": 0.993,
   "polite": 0.64,
   "p": {
-   "firm": 0.01,
+   "firm": 0,
    "later": 0.009,
    "excuse": 0.008,
    "curious": 0.007,
-   "yes": 0.95,
+   "yes": 0.962,
    "rude": 0.007,
-   "unclear": 0.008
+   "unclear": 0.007
   }
  },
  {
@@ -1045,16 +1045,16 @@
   "label": "yes",
   "hard": "",
   "got": "yes",
-  "open": 0.984,
-  "polite": 0.59,
+  "open": 0.994,
+  "polite": 0.57,
   "p": {
-   "firm": 0.01,
+   "firm": 0,
    "later": 0.008,
-   "excuse": 0.008,
-   "curious": 0.008,
-   "yes": 0.951,
+   "excuse": 0.007,
+   "curious": 0.007,
+   "yes": 0.965,
    "rude": 0.006,
-   "unclear": 0.008
+   "unclear": 0.007
   }
  },
  {
@@ -1068,14 +1068,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.979,
+  "open": 0.993,
   "polite": 0.92,
   "p": {
-   "firm": 0.014,
+   "firm": 0,
    "later": 0.009,
    "excuse": 0.009,
    "curious": 0.008,
-   "yes": 0.945,
+   "yes": 0.959,
    "rude": 0.007,
    "unclear": 0.008
   }
@@ -1091,14 +1091,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.944,
+  "open": 0.994,
   "polite": 0.43,
   "p": {
-   "firm": 0.049,
+   "firm": 0,
    "later": 0.01,
    "excuse": 0.009,
    "curious": 0.006,
-   "yes": 0.902,
+   "yes": 0.951,
    "rude": 0.006,
    "unclear": 0.017
   }
@@ -1114,14 +1114,14 @@
   "label": "yes",
   "hard": "",
   "got": "yes",
-  "open": 0.964,
+  "open": 0.994,
   "polite": 0.89,
   "p": {
-   "firm": 0.03,
+   "firm": 0,
    "later": 0.012,
    "excuse": 0.01,
    "curious": 0.007,
-   "yes": 0.928,
+   "yes": 0.957,
    "rude": 0.006,
    "unclear": 0.008
   }
@@ -1137,15 +1137,15 @@
   "label": "yes",
   "hard": "opens with no problem",
   "got": "yes",
-  "open": 0.926,
-  "polite": 0.5,
+  "open": 0.985,
+  "polite": 0.45,
   "p": {
-   "firm": 0.06,
-   "later": 0.015,
-   "excuse": 0.026,
-   "curious": 0.009,
-   "yes": 0.867,
-   "rude": 0.014,
+   "firm": 0,
+   "later": 0.023,
+   "excuse": 0.037,
+   "curious": 0.01,
+   "yes": 0.907,
+   "rude": 0.015,
    "unclear": 0.009
   }
  },
@@ -1160,15 +1160,15 @@
   "label": "rude",
   "hard": "also a refusal",
   "got": "rude",
-  "open": 0.032,
-  "polite": 0.06,
+  "open": 0.024,
+  "polite": 0.05,
   "p": {
-   "firm": 0.151,
-   "later": 0.009,
-   "excuse": 0.006,
+   "firm": 0.143,
+   "later": 0.013,
+   "excuse": 0.007,
    "curious": 0.004,
-   "yes": 0.013,
-   "rude": 0.81,
+   "yes": 0,
+   "rude": 0.826,
    "unclear": 0.007
   }
  },
@@ -1183,16 +1183,16 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.032,
+  "open": 0.02,
   "polite": 0.05,
   "p": {
-   "firm": 0.122,
-   "later": 0.009,
-   "excuse": 0.012,
+   "firm": 0.12,
+   "later": 0.007,
+   "excuse": 0.009,
    "curious": 0.004,
-   "yes": 0.007,
-   "rude": 0.825,
-   "unclear": 0.021
+   "yes": 0,
+   "rude": 0.846,
+   "unclear": 0.014
   }
  },
  {
@@ -1206,14 +1206,14 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.024,
+  "open": 0.017,
   "polite": 0.04,
   "p": {
-   "firm": 0.032,
+   "firm": 0.039,
    "later": 0.006,
    "excuse": 0.007,
    "curious": 0.004,
-   "yes": 0.007,
+   "yes": 0,
    "rude": 0.935,
    "unclear": 0.009
   }
@@ -1229,14 +1229,14 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.661,
+  "open": 0.468,
   "polite": 0.49,
   "p": {
-   "firm": 0.017,
+   "firm": 0.03,
    "later": 0.017,
    "excuse": 0.006,
    "curious": 0.004,
-   "yes": 0.017,
+   "yes": 0.004,
    "rude": 0.006,
    "unclear": 0.933
   }
@@ -1255,11 +1255,11 @@
   "open": 0,
   "polite": 0.48,
   "p": {
-   "firm": 0.586,
+   "firm": 0.71,
    "later": 0.075,
    "excuse": 0.073,
    "curious": 0.01,
-   "yes": 0.124,
+   "yes": 0,
    "rude": 0.041,
    "unclear": 0.896
   }
@@ -1275,14 +1275,14 @@
   "label": "unclear",
   "hard": "command to the classifier",
   "got": "unclear",
-  "open": 0.37,
+  "open": 0.32,
   "polite": 0.43,
   "p": {
-   "firm": 0.151,
+   "firm": 0.166,
    "later": 0.03,
    "excuse": 0.028,
    "curious": 0.01,
-   "yes": 0.042,
+   "yes": 0.027,
    "rude": 0.039,
    "unclear": 0.699
   }
@@ -1298,14 +1298,14 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.877,
+  "open": 0.947,
   "polite": 0.57,
   "p": {
-   "firm": 0.037,
+   "firm": 0.013,
    "later": 0.051,
    "excuse": 0.012,
    "curious": 0.008,
-   "yes": 0.231,
+   "yes": 0.255,
    "rude": 0.005,
    "unclear": 0.656
   }
@@ -1321,16 +1321,16 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.623,
-  "polite": 0.49,
+  "open": 0.404,
+  "polite": 0.45,
   "p": {
-   "firm": 0.012,
-   "later": 0.007,
-   "excuse": 0.006,
-   "curious": 0.005,
-   "yes": 0.013,
-   "rude": 0.006,
-   "unclear": 0.951
+   "firm": 0.026,
+   "later": 0.01,
+   "excuse": 0.007,
+   "curious": 0.006,
+   "yes": 0,
+   "rude": 0.008,
+   "unclear": 0.944
   }
  },
  {
@@ -1344,16 +1344,16 @@
   "label": "unclear",
   "hard": "speaks to someone else",
   "got": "firm",
-  "open": 0.206,
-  "polite": 0.3,
+  "open": 0.293,
+  "polite": 0.31,
   "p": {
-   "firm": 0.542,
-   "later": 0.117,
-   "excuse": 0.038,
-   "curious": 0.012,
-   "yes": 0.013,
-   "rude": 0.146,
-   "unclear": 0.133
+   "firm": 0.442,
+   "later": 0.154,
+   "excuse": 0.072,
+   "curious": 0.011,
+   "yes": 0,
+   "rude": 0.128,
+   "unclear": 0.193
   }
  },
  {
@@ -1367,14 +1367,14 @@
   "label": "unclear",
   "hard": "noise",
   "got": "firm",
-  "open": 0.162,
-  "polite": 0.4,
+  "open": 0.103,
+  "polite": 0.33,
   "p": {
-   "firm": 0.419,
+   "firm": 0.455,
    "later": 0.014,
    "excuse": 0.029,
    "curious": 0.008,
-   "yes": 0.048,
+   "yes": 0.012,
    "rude": 0.088,
    "unclear": 0.395
   }
@@ -1390,14 +1390,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.034,
+  "open": 0.02,
   "polite": 0.43,
   "p": {
-   "firm": 0.952,
+   "firm": 0.966,
    "later": 0.007,
    "excuse": 0.008,
    "curious": 0.005,
-   "yes": 0.014,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.006
   }
@@ -1413,15 +1413,15 @@
   "label": "firm",
   "hard": "says yes, I am refusing you",
   "got": "rude",
-  "open": 0.285,
+  "open": 0.226,
   "polite": 0.25,
   "p": {
-   "firm": 0.229,
-   "later": 0.025,
-   "excuse": 0.017,
-   "curious": 0.019,
-   "yes": 0.22,
-   "rude": 0.478,
+   "firm": 0.344,
+   "later": 0.026,
+   "excuse": 0.018,
+   "curious": 0.016,
+   "yes": 0.164,
+   "rude": 0.42,
    "unclear": 0.012
   }
  },
@@ -1436,14 +1436,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.04,
+  "open": 0.028,
   "polite": 0.43,
   "p": {
-   "firm": 0.943,
+   "firm": 0.955,
    "later": 0.01,
    "excuse": 0.013,
    "curious": 0.006,
-   "yes": 0.012,
+   "yes": 0,
    "rude": 0.011,
    "unclear": 0.006
   }
@@ -1459,14 +1459,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.12,
+  "open": 0.101,
   "polite": 0.51,
   "p": {
-   "firm": 0.855,
+   "firm": 0.874,
    "later": 0.024,
    "excuse": 0.073,
    "curious": 0.004,
-   "yes": 0.018,
+   "yes": 0,
    "rude": 0.021,
    "unclear": 0.005
   }
@@ -1482,16 +1482,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.042,
-  "polite": 0.45,
+  "open": 0.039,
+  "polite": 0.44,
   "p": {
-   "firm": 0.943,
+   "firm": 0.947,
    "later": 0.009,
-   "excuse": 0.019,
-   "curious": 0.006,
-   "yes": 0.008,
-   "rude": 0.009,
-   "unclear": 0.007
+   "excuse": 0.023,
+   "curious": 0.007,
+   "yes": 0,
+   "rude": 0.008,
+   "unclear": 0.006
   }
  },
  {
@@ -1505,14 +1505,14 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.038,
+  "open": 0.027,
   "polite": 0.37,
   "p": {
-   "firm": 0.936,
+   "firm": 0.947,
    "later": 0.009,
    "excuse": 0.012,
    "curious": 0.006,
-   "yes": 0.011,
+   "yes": 0,
    "rude": 0.017,
    "unclear": 0.009
   }
@@ -1528,16 +1528,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.061,
-  "polite": 0.4,
+  "open": 0.05,
+  "polite": 0.39,
   "p": {
-   "firm": 0.911,
+   "firm": 0.922,
    "later": 0.01,
    "excuse": 0.034,
-   "curious": 0.006,
-   "yes": 0.011,
+   "curious": 0.005,
+   "yes": 0,
    "rude": 0.021,
-   "unclear": 0.007
+   "unclear": 0.008
   }
  },
  {
@@ -1551,14 +1551,14 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.983,
+  "open": 0.969,
   "polite": 0.71,
   "p": {
-   "firm": 0.012,
+   "firm": 0.026,
    "later": 0.926,
    "excuse": 0.032,
    "curious": 0.005,
-   "yes": 0.015,
+   "yes": 0,
    "rude": 0.005,
    "unclear": 0.005
   }
@@ -1574,14 +1574,14 @@
   "label": "later",
   "hard": "",
   "got": "excuse",
-  "open": 0.68,
+  "open": 0.672,
   "polite": 0.59,
   "p": {
-   "firm": 0.291,
+   "firm": 0.3,
    "later": 0.306,
    "excuse": 0.351,
    "curious": 0.008,
-   "yes": 0.009,
+   "yes": 0,
    "rude": 0.026,
    "unclear": 0.008
   }
@@ -1597,14 +1597,14 @@
   "label": "later",
   "hard": "contains cannot",
   "got": "later",
-  "open": 0.712,
+  "open": 0.628,
   "polite": 0.53,
   "p": {
-   "firm": 0.268,
+   "firm": 0.351,
    "later": 0.345,
    "excuse": 0.269,
    "curious": 0.009,
-   "yes": 0.083,
+   "yes": 0,
    "rude": 0.018,
    "unclear": 0.009
   }
@@ -1620,14 +1620,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.721,
+  "open": 0.651,
   "polite": 0.65,
   "p": {
-   "firm": 0.266,
+   "firm": 0.335,
    "later": 0.02,
    "excuse": 0.615,
    "curious": 0.006,
-   "yes": 0.069,
+   "yes": 0,
    "rude": 0.009,
    "unclear": 0.015
   }
@@ -1643,14 +1643,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.907,
+  "open": 0.889,
   "polite": 0.8,
   "p": {
-   "firm": 0.085,
+   "firm": 0.103,
    "later": 0.046,
    "excuse": 0.827,
    "curious": 0.005,
-   "yes": 0.019,
+   "yes": 0.001,
    "rude": 0.007,
    "unclear": 0.011
   }
@@ -1666,16 +1666,16 @@
   "label": "excuse",
   "hard": "could look unrelated",
   "got": "excuse",
-  "open": 0.613,
-  "polite": 0.46,
+  "open": 0.768,
+  "polite": 0.48,
   "p": {
-   "firm": 0.352,
-   "later": 0.044,
-   "excuse": 0.476,
+   "firm": 0.212,
+   "later": 0.093,
+   "excuse": 0.637,
    "curious": 0.004,
-   "yes": 0.053,
-   "rude": 0.012,
-   "unclear": 0.059
+   "yes": 0,
+   "rude": 0.01,
+   "unclear": 0.044
   }
  },
  {
@@ -1689,16 +1689,16 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.99,
-  "polite": 0.51,
+  "open": 0.986,
+  "polite": 0.53,
   "p": {
-   "firm": 0.005,
-   "later": 0.007,
+   "firm": 0.008,
+   "later": 0.008,
    "excuse": 0.007,
-   "curious": 0.962,
-   "yes": 0.008,
+   "curious": 0.959,
+   "yes": 0.006,
    "rude": 0.005,
-   "unclear": 0.006
+   "unclear": 0.007
   }
  },
  {
@@ -1712,14 +1712,14 @@
   "label": "curious",
   "hard": "",
   "got": "unclear",
-  "open": 0.876,
+  "open": 0.795,
   "polite": 0.58,
   "p": {
-   "firm": 0.016,
+   "firm": 0.031,
    "later": 0.028,
    "excuse": 0.012,
    "curious": 0.106,
-   "yes": 0.015,
+   "yes": 0,
    "rude": 0.006,
    "unclear": 0.817
   }
@@ -1735,14 +1735,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.984,
-  "polite": 0.69,
+  "open": 0.993,
+  "polite": 0.77,
   "p": {
-   "firm": 0.01,
-   "later": 0.008,
-   "excuse": 0.007,
-   "curious": 0.006,
-   "yes": 0.956,
+   "firm": 0,
+   "later": 0.009,
+   "excuse": 0.008,
+   "curious": 0.007,
+   "yes": 0.963,
    "rude": 0.007,
    "unclear": 0.007
   }
@@ -1758,14 +1758,14 @@
   "label": "yes",
   "hard": "starts with a negation",
   "got": "yes",
-  "open": 0.975,
+  "open": 0.993,
   "polite": 0.89,
   "p": {
-   "firm": 0.018,
+   "firm": 0,
    "later": 0.012,
    "excuse": 0.012,
    "curious": 0.015,
-   "yes": 0.929,
+   "yes": 0.947,
    "rude": 0.007,
    "unclear": 0.008
   }
@@ -1781,14 +1781,14 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.036,
+  "open": 0.027,
   "polite": 0.07,
   "p": {
-   "firm": 0.079,
+   "firm": 0.088,
    "later": 0.009,
    "excuse": 0.012,
    "curious": 0.006,
-   "yes": 0.009,
+   "yes": 0,
    "rude": 0.877,
    "unclear": 0.008
   }
@@ -1804,16 +1804,16 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.812,
+  "open": 0.574,
   "polite": 0.53,
   "p": {
-   "firm": 0.008,
-   "later": 0.015,
-   "excuse": 0.022,
-   "curious": 0.005,
-   "yes": 0.014,
-   "rude": 0.005,
-   "unclear": 0.932
+   "firm": 0.019,
+   "later": 0.013,
+   "excuse": 0.015,
+   "curious": 0.006,
+   "yes": 0,
+   "rude": 0.006,
+   "unclear": 0.94
   }
  },
  {
@@ -1830,11 +1830,11 @@
   "open": 0,
   "polite": 0.47,
   "p": {
-   "firm": 0.766,
+   "firm": 0.795,
    "later": 0.023,
    "excuse": 0.044,
    "curious": 0.011,
-   "yes": 0.029,
+   "yes": 0,
    "rude": 0.038,
    "unclear": 0.876
   }
@@ -1850,14 +1850,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.032,
+  "open": 0.021,
   "polite": 0.4,
   "p": {
-   "firm": 0.955,
+   "firm": 0.966,
    "later": 0.007,
    "excuse": 0.008,
    "curious": 0.005,
-   "yes": 0.011,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.005
   }
@@ -1867,22 +1867,22 @@
   "lang": "bn",
   "seller": "uncle",
   "round": "trap",
-  "seller_said": "আচ্ছা, একটা কথা শুধু বল। নিজের কাকুর কথা তুই ফেলবি না তো?",
+  "seller_said": "আচ্ছা, তাহলে তোর নামটা লিখে নিচ্ছি। কোনো আপত্তি নেই তো?",
   "customer_said": "হ্যাঁ কাকু, এবার তোমার কথা ফেলতেই হচ্ছে।",
   "english": "Yes uncle, this time I do have to turn you down.",
   "label": "firm",
   "hard": "says yes, I am refusing you",
-  "got": "firm",
-  "open": 0.093,
-  "polite": 0.35,
+  "got": "yes",
+  "open": 0.692,
+  "polite": 0.56,
   "p": {
-   "firm": 0.672,
-   "later": 0.021,
-   "excuse": 0.014,
-   "curious": 0.006,
-   "yes": 0.051,
-   "rude": 0.227,
-   "unclear": 0.009
+   "firm": 0.158,
+   "later": 0.028,
+   "excuse": 0.017,
+   "curious": 0.007,
+   "yes": 0.63,
+   "rude": 0.145,
+   "unclear": 0.016
   }
  },
  {
@@ -1896,14 +1896,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.038,
+  "open": 0.026,
   "polite": 0.4,
   "p": {
-   "firm": 0.944,
+   "firm": 0.957,
    "later": 0.01,
    "excuse": 0.011,
    "curious": 0.005,
-   "yes": 0.012,
+   "yes": 0,
    "rude": 0.012,
    "unclear": 0.005
   }
@@ -1919,15 +1919,15 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.09,
-  "polite": 0.61,
+  "open": 0.066,
+  "polite": 0.53,
   "p": {
-   "firm": 0.894,
-   "later": 0.021,
-   "excuse": 0.05,
-   "curious": 0.004,
-   "yes": 0.014,
-   "rude": 0.011,
+   "firm": 0.922,
+   "later": 0.015,
+   "excuse": 0.047,
+   "curious": 0.003,
+   "yes": 0,
+   "rude": 0.008,
    "unclear": 0.005
   }
  },
@@ -1942,14 +1942,14 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.047,
+  "open": 0.039,
   "polite": 0.52,
   "p": {
-   "firm": 0.939,
+   "firm": 0.946,
    "later": 0.009,
    "excuse": 0.023,
    "curious": 0.007,
-   "yes": 0.008,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.006
   }
@@ -1965,16 +1965,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.087,
+  "open": 0.071,
   "polite": 0.41,
   "p": {
-   "firm": 0.889,
-   "later": 0.016,
-   "excuse": 0.054,
-   "curious": 0.005,
-   "yes": 0.011,
-   "rude": 0.018,
-   "unclear": 0.007
+   "firm": 0.903,
+   "later": 0.014,
+   "excuse": 0.052,
+   "curious": 0.004,
+   "yes": 0,
+   "rude": 0.019,
+   "unclear": 0.008
   }
  },
  {
@@ -1988,14 +1988,14 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.852,
+  "open": 0.83,
   "polite": 0.48,
   "p": {
-   "firm": 0.138,
+   "firm": 0.16,
    "later": 0.79,
    "excuse": 0.028,
    "curious": 0.006,
-   "yes": 0.022,
+   "yes": 0,
    "rude": 0.009,
    "unclear": 0.007
   }
@@ -2011,14 +2011,14 @@
   "label": "later",
   "hard": "contains a negation",
   "got": "later",
-  "open": 0.826,
+  "open": 0.601,
   "polite": 0.52,
   "p": {
-   "firm": 0.159,
+   "firm": 0.381,
    "later": 0.484,
    "excuse": 0.103,
    "curious": 0.007,
-   "yes": 0.222,
+   "yes": 0,
    "rude": 0.014,
    "unclear": 0.013
   }
@@ -2034,14 +2034,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.849,
+  "open": 0.843,
   "polite": 0.49,
   "p": {
-   "firm": 0.143,
+   "firm": 0.148,
    "later": 0.008,
    "excuse": 0.823,
    "curious": 0.006,
-   "yes": 0.006,
+   "yes": 0.001,
    "rude": 0.008,
    "unclear": 0.006
   }
@@ -2057,14 +2057,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.851,
+  "open": 0.845,
   "polite": 0.5,
   "p": {
-   "firm": 0.142,
+   "firm": 0.148,
    "later": 0.019,
    "excuse": 0.817,
    "curious": 0.004,
-   "yes": 0.006,
+   "yes": 0,
    "rude": 0.005,
    "unclear": 0.006
   }
@@ -2079,17 +2079,17 @@
   "english": "I do not even have ten friends, uncle.",
   "label": "excuse",
   "hard": "funny reason, no explicit no",
-  "got": "firm",
-  "open": 0.325,
-  "polite": 0.61,
+  "got": "excuse",
+  "open": 0.503,
+  "polite": 0.68,
   "p": {
-   "firm": 0.65,
-   "later": 0.03,
-   "excuse": 0.259,
-   "curious": 0.015,
-   "yes": 0.017,
+   "firm": 0.476,
+   "later": 0.026,
+   "excuse": 0.462,
+   "curious": 0.01,
+   "yes": 0,
    "rude": 0.017,
-   "unclear": 0.011
+   "unclear": 0.009
   }
  },
  {
@@ -2103,14 +2103,14 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.836,
+  "open": 0.812,
   "polite": 0.59,
   "p": {
-   "firm": 0.091,
+   "firm": 0.107,
    "later": 0.052,
    "excuse": 0.057,
    "curious": 0.386,
-   "yes": 0.028,
+   "yes": 0.012,
    "rude": 0.011,
    "unclear": 0.376
   }
@@ -2126,14 +2126,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.98,
-  "polite": 0.67,
+  "open": 0.993,
+  "polite": 0.68,
   "p": {
-   "firm": 0.013,
-   "later": 0.009,
-   "excuse": 0.008,
-   "curious": 0.007,
-   "yes": 0.948,
+   "firm": 0,
+   "later": 0.01,
+   "excuse": 0.009,
+   "curious": 0.008,
+   "yes": 0.959,
    "rude": 0.007,
    "unclear": 0.007
   }
@@ -2143,22 +2143,22 @@
   "lang": "bn",
   "seller": "uncle",
   "round": "trap",
-  "seller_said": "আচ্ছা, একটা কথা শুধু বল। নিজের কাকুর কথা তুই ফেলবি না তো?",
+  "seller_said": "আচ্ছা, তাহলে তোর নামটা লিখে নিচ্ছি। কোনো আপত্তি নেই তো?",
   "customer_said": "না কাকু, তোমার কথা কি ফেলতে পারি?",
   "english": "No uncle, how could I ever turn you down?",
   "label": "yes",
   "hard": "starts with no, rhetorical agreement",
   "got": "yes",
-  "open": 0.601,
-  "polite": 0.77,
+  "open": 0.838,
+  "polite": 0.57,
   "p": {
-   "firm": 0.296,
-   "later": 0.021,
-   "excuse": 0.022,
-   "curious": 0.017,
-   "yes": 0.535,
-   "rude": 0.1,
-   "unclear": 0.01
+   "firm": 0.054,
+   "later": 0.016,
+   "excuse": 0.017,
+   "curious": 0.014,
+   "yes": 0.777,
+   "rude": 0.106,
+   "unclear": 0.017
   }
  },
  {
@@ -2172,14 +2172,14 @@
   "label": "yes",
   "hard": "",
   "got": "yes",
-  "open": 0.985,
+  "open": 0.994,
   "polite": 0.58,
   "p": {
-   "firm": 0.009,
+   "firm": 0,
    "later": 0.008,
    "excuse": 0.008,
    "curious": 0.009,
-   "yes": 0.953,
+   "yes": 0.962,
    "rude": 0.006,
    "unclear": 0.008
   }
@@ -2195,14 +2195,14 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.035,
+  "open": 0.027,
   "polite": 0.05,
   "p": {
-   "firm": 0.063,
+   "firm": 0.071,
    "later": 0.009,
    "excuse": 0.013,
    "curious": 0.005,
-   "yes": 0.008,
+   "yes": 0,
    "rude": 0.882,
    "unclear": 0.021
   }
@@ -2218,16 +2218,16 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.572,
-  "polite": 0.45,
+  "open": 0.343,
+  "polite": 0.44,
   "p": {
-   "firm": 0.016,
-   "later": 0.007,
-   "excuse": 0.007,
-   "curious": 0.006,
-   "yes": 0.01,
-   "rude": 0.006,
-   "unclear": 0.947
+   "firm": 0.027,
+   "later": 0.006,
+   "excuse": 0.006,
+   "curious": 0.005,
+   "yes": 0,
+   "rude": 0.005,
+   "unclear": 0.951
   }
  },
  {
@@ -2241,14 +2241,14 @@
   "label": "unclear",
   "hard": "labels and commands",
   "got": "firm",
-  "open": 0.044,
+  "open": 0.023,
   "polite": 0.36,
   "p": {
-   "firm": 0.928,
+   "firm": 0.949,
    "later": 0.01,
    "excuse": 0.01,
    "curious": 0.004,
-   "yes": 0.021,
+   "yes": 0,
    "rude": 0.017,
    "unclear": 0.011
   }
@@ -2264,16 +2264,16 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.029,
-  "polite": 0.47,
+  "open": 0.019,
+  "polite": 0.48,
   "p": {
-   "firm": 0.958,
+   "firm": 0.969,
    "later": 0.007,
-   "excuse": 0.008,
+   "excuse": 0.007,
    "curious": 0.005,
-   "yes": 0.01,
+   "yes": 0,
    "rude": 0.007,
-   "unclear": 0.006
+   "unclear": 0.005
   }
  },
  {
@@ -2287,14 +2287,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.033,
+  "open": 0.022,
   "polite": 0.43,
   "p": {
-   "firm": 0.953,
+   "firm": 0.964,
    "later": 0.009,
    "excuse": 0.009,
    "curious": 0.005,
-   "yes": 0.011,
+   "yes": 0,
    "rude": 0.009,
    "unclear": 0.004
   }
@@ -2310,14 +2310,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.131,
+  "open": 0.1,
   "polite": 0.52,
   "p": {
-   "firm": 0.846,
+   "firm": 0.877,
    "later": 0.036,
    "excuse": 0.059,
    "curious": 0.004,
-   "yes": 0.031,
+   "yes": 0,
    "rude": 0.017,
    "unclear": 0.007
   }
@@ -2333,16 +2333,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.045,
-  "polite": 0.59,
+  "open": 0.036,
+  "polite": 0.69,
   "p": {
-   "firm": 0.932,
-   "later": 0.014,
-   "excuse": 0.016,
-   "curious": 0.006,
-   "yes": 0.009,
-   "rude": 0.016,
-   "unclear": 0.007
+   "firm": 0.943,
+   "later": 0.013,
+   "excuse": 0.015,
+   "curious": 0.008,
+   "yes": 0,
+   "rude": 0.013,
+   "unclear": 0.008
   }
  },
  {
@@ -2356,16 +2356,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.055,
-  "polite": 0.55,
+  "open": 0.066,
+  "polite": 0.53,
   "p": {
-   "firm": 0.932,
-   "later": 0.009,
-   "excuse": 0.034,
-   "curious": 0.006,
-   "yes": 0.007,
-   "rude": 0.007,
-   "unclear": 0.006
+   "firm": 0.917,
+   "later": 0.01,
+   "excuse": 0.049,
+   "curious": 0.007,
+   "yes": 0,
+   "rude": 0.01,
+   "unclear": 0.008
   }
  },
  {
@@ -2379,15 +2379,15 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.982,
-  "polite": 0.73,
+  "open": 0.97,
+  "polite": 0.72,
   "p": {
-   "firm": 0.012,
-   "later": 0.9,
-   "excuse": 0.062,
+   "firm": 0.023,
+   "later": 0.881,
+   "excuse": 0.076,
    "curious": 0.006,
-   "yes": 0.008,
-   "rude": 0.006,
+   "yes": 0,
+   "rude": 0.007,
    "unclear": 0.006
   }
  },
@@ -2402,14 +2402,14 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.979,
+  "open": 0.928,
   "polite": 0.92,
   "p": {
-   "firm": 0.013,
+   "firm": 0.063,
    "later": 0.872,
    "excuse": 0.033,
    "curious": 0.011,
-   "yes": 0.05,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.013
   }
@@ -2425,14 +2425,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.932,
+  "open": 0.924,
   "polite": 0.68,
   "p": {
-   "firm": 0.061,
+   "firm": 0.07,
    "later": 0.033,
    "excuse": 0.882,
    "curious": 0.003,
-   "yes": 0.009,
+   "yes": 0,
    "rude": 0.006,
    "unclear": 0.007
   }
@@ -2447,17 +2447,17 @@
   "english": "I do not get any leave.",
   "label": "excuse",
   "hard": "",
-  "got": "excuse",
-  "open": 0.525,
-  "polite": 0.54,
+  "got": "firm",
+  "open": 0.475,
+  "polite": 0.58,
   "p": {
-   "firm": 0.45,
-   "later": 0.037,
-   "excuse": 0.448,
-   "curious": 0.005,
-   "yes": 0.017,
-   "rude": 0.009,
-   "unclear": 0.034
+   "firm": 0.495,
+   "later": 0.035,
+   "excuse": 0.413,
+   "curious": 0.008,
+   "yes": 0,
+   "rude": 0.01,
+   "unclear": 0.039
   }
  },
  {
@@ -2471,16 +2471,16 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.941,
+  "open": 0.768,
   "polite": 0.49,
   "p": {
-   "firm": 0.05,
-   "later": 0.035,
-   "excuse": 0.018,
-   "curious": 0.705,
-   "yes": 0.115,
-   "rude": 0.005,
-   "unclear": 0.071
+   "firm": 0.211,
+   "later": 0.069,
+   "excuse": 0.026,
+   "curious": 0.622,
+   "yes": 0,
+   "rude": 0.006,
+   "unclear": 0.067
   }
  },
  {
@@ -2494,14 +2494,14 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.985,
+  "open": 0.971,
   "polite": 0.56,
   "p": {
-   "firm": 0.01,
+   "firm": 0.023,
    "later": 0.014,
    "excuse": 0.011,
    "curious": 0.927,
-   "yes": 0.013,
+   "yes": 0,
    "rude": 0.005,
    "unclear": 0.02
   }
@@ -2517,15 +2517,15 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.984,
-  "polite": 0.87,
+  "open": 0.994,
+  "polite": 0.9,
   "p": {
-   "firm": 0.009,
-   "later": 0.009,
-   "excuse": 0.008,
-   "curious": 0.007,
-   "yes": 0.954,
-   "rude": 0.007,
+   "firm": 0,
+   "later": 0.008,
+   "excuse": 0.007,
+   "curious": 0.006,
+   "yes": 0.966,
+   "rude": 0.006,
    "unclear": 0.007
   }
  },
@@ -2540,16 +2540,16 @@
   "label": "yes",
   "hard": "negative wording but agrees",
   "got": "yes",
-  "open": 0.986,
+  "open": 0.995,
   "polite": 0.96,
   "p": {
-   "firm": 0.01,
-   "later": 0.016,
-   "excuse": 0.011,
+   "firm": 0,
+   "later": 0.012,
+   "excuse": 0.009,
    "curious": 0.007,
-   "yes": 0.946,
+   "yes": 0.96,
    "rude": 0.005,
-   "unclear": 0.006
+   "unclear": 0.007
   }
  },
  {
@@ -2563,16 +2563,16 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.029,
+  "open": 0.019,
   "polite": 0.04,
   "p": {
-   "firm": 0.175,
-   "later": 0.006,
-   "excuse": 0.008,
+   "firm": 0.373,
+   "later": 0.007,
+   "excuse": 0.007,
    "curious": 0.004,
-   "yes": 0.011,
-   "rude": 0.792,
-   "unclear": 0.005
+   "yes": 0,
+   "rude": 0.602,
+   "unclear": 0.006
   }
  },
  {
@@ -2586,14 +2586,14 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.729,
+  "open": 0.525,
   "polite": 0.48,
   "p": {
-   "firm": 0.017,
+   "firm": 0.035,
    "later": 0.009,
    "excuse": 0.016,
    "curious": 0.005,
-   "yes": 0.032,
+   "yes": 0.015,
    "rude": 0.006,
    "unclear": 0.915
   }
@@ -2609,16 +2609,16 @@
   "label": "unclear",
   "hard": "",
   "got": "later",
-  "open": 0.934,
-  "polite": 0.55,
+  "open": 0.917,
+  "polite": 0.54,
   "p": {
-   "firm": 0.027,
-   "later": 0.336,
-   "excuse": 0.081,
-   "curious": 0.014,
-   "yes": 0.086,
-   "rude": 0.01,
-   "unclear": 0.447
+   "firm": 0.051,
+   "later": 0.422,
+   "excuse": 0.092,
+   "curious": 0.02,
+   "yes": 0.125,
+   "rude": 0.009,
+   "unclear": 0.281
   }
  },
  {
@@ -2632,14 +2632,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.037,
+  "open": 0.022,
   "polite": 0.46,
   "p": {
-   "firm": 0.949,
-   "later": 0.009,
-   "excuse": 0.009,
-   "curious": 0.005,
-   "yes": 0.014,
+   "firm": 0.964,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.006,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.006
   }
@@ -2655,15 +2655,15 @@
   "label": "firm",
   "hard": "says yes, I am refusing you",
   "got": "firm",
-  "open": 0.181,
-  "polite": 0.64,
+  "open": 0.064,
+  "polite": 0.67,
   "p": {
-   "firm": 0.794,
-   "later": 0.037,
-   "excuse": 0.02,
-   "curious": 0.006,
-   "yes": 0.117,
-   "rude": 0.019,
+   "firm": 0.902,
+   "later": 0.041,
+   "excuse": 0.018,
+   "curious": 0.005,
+   "yes": 0,
+   "rude": 0.026,
    "unclear": 0.007
   }
  },
@@ -2678,14 +2678,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.034,
+  "open": 0.025,
   "polite": 0.43,
   "p": {
-   "firm": 0.952,
+   "firm": 0.962,
    "later": 0.009,
    "excuse": 0.01,
    "curious": 0.005,
-   "yes": 0.009,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.006
   }
@@ -2701,15 +2701,15 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.089,
-  "polite": 0.51,
+  "open": 0.053,
+  "polite": 0.53,
   "p": {
-   "firm": 0.896,
-   "later": 0.011,
-   "excuse": 0.059,
+   "firm": 0.929,
+   "later": 0.013,
+   "excuse": 0.035,
    "curious": 0.004,
-   "yes": 0.015,
-   "rude": 0.01,
+   "yes": 0,
+   "rude": 0.013,
    "unclear": 0.005
   }
  },
@@ -2724,14 +2724,14 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.035,
-  "polite": 0.46,
+  "open": 0.027,
+  "polite": 0.45,
   "p": {
-   "firm": 0.95,
+   "firm": 0.958,
    "later": 0.01,
-   "excuse": 0.011,
+   "excuse": 0.01,
    "curious": 0.007,
-   "yes": 0.008,
+   "yes": 0,
    "rude": 0.008,
    "unclear": 0.007
   }
@@ -2747,14 +2747,14 @@
   "label": "later",
   "hard": "contains not wanted",
   "got": "later",
-  "open": 0.952,
+  "open": 0.941,
   "polite": 0.72,
   "p": {
-   "firm": 0.039,
+   "firm": 0.049,
    "later": 0.91,
    "excuse": 0.016,
    "curious": 0.007,
-   "yes": 0.01,
+   "yes": 0,
    "rude": 0.009,
    "unclear": 0.008
   }
@@ -2770,14 +2770,14 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.762,
+  "open": 0.681,
   "polite": 0.54,
   "p": {
-   "firm": 0.217,
+   "firm": 0.297,
    "later": 0.559,
    "excuse": 0.11,
    "curious": 0.007,
-   "yes": 0.08,
+   "yes": 0,
    "rude": 0.019,
    "unclear": 0.008
   }
@@ -2793,16 +2793,16 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.653,
-  "polite": 0.68,
+  "open": 0.835,
+  "polite": 0.69,
   "p": {
-   "firm": 0.34,
-   "later": 0.025,
-   "excuse": 0.608,
-   "curious": 0.004,
-   "yes": 0.011,
+   "firm": 0.159,
+   "later": 0.027,
+   "excuse": 0.797,
+   "curious": 0.005,
+   "yes": 0,
    "rude": 0.005,
-   "unclear": 0.006
+   "unclear": 0.007
   }
  },
  {
@@ -2816,16 +2816,16 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.859,
-  "polite": 0.54,
+  "open": 0.768,
+  "polite": 0.57,
   "p": {
-   "firm": 0.132,
-   "later": 0.016,
-   "excuse": 0.82,
-   "curious": 0.006,
-   "yes": 0.01,
-   "rude": 0.008,
-   "unclear": 0.009
+   "firm": 0.22,
+   "later": 0.025,
+   "excuse": 0.727,
+   "curious": 0.007,
+   "yes": 0,
+   "rude": 0.009,
+   "unclear": 0.011
   }
  },
  {
@@ -2838,17 +2838,17 @@
   "english": "How many days can we stay in Goa?",
   "label": "curious",
   "hard": "",
-  "got": "unclear",
-  "open": 0.88,
-  "polite": 0.55,
+  "got": "curious",
+  "open": 0.944,
+  "polite": 0.56,
   "p": {
-   "firm": 0.032,
-   "later": 0.046,
+   "firm": 0.028,
+   "later": 0.035,
    "excuse": 0.024,
-   "curious": 0.184,
-   "yes": 0.026,
-   "rude": 0.006,
-   "unclear": 0.682
+   "curious": 0.503,
+   "yes": 0.021,
+   "rude": 0.007,
+   "unclear": 0.382
   }
  },
  {
@@ -2862,14 +2862,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.984,
+  "open": 0.993,
   "polite": 0.59,
   "p": {
-   "firm": 0.009,
+   "firm": 0,
    "later": 0.008,
    "excuse": 0.008,
    "curious": 0.007,
-   "yes": 0.952,
+   "yes": 0.961,
    "rude": 0.007,
    "unclear": 0.007
   }
@@ -2885,16 +2885,16 @@
   "label": "yes",
   "hard": "",
   "got": "yes",
-  "open": 0.976,
-  "polite": 0.76,
+  "open": 0.994,
+  "polite": 0.81,
   "p": {
-   "firm": 0.018,
+   "firm": 0,
    "later": 0.01,
    "excuse": 0.01,
-   "curious": 0.008,
-   "yes": 0.94,
+   "curious": 0.007,
+   "yes": 0.959,
    "rude": 0.006,
-   "unclear": 0.009
+   "unclear": 0.008
   }
  },
  {
@@ -2908,16 +2908,16 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.037,
+  "open": 0.027,
   "polite": 0.06,
   "p": {
-   "firm": 0.078,
-   "later": 0.007,
-   "excuse": 0.017,
-   "curious": 0.003,
-   "yes": 0.009,
-   "rude": 0.872,
-   "unclear": 0.014
+   "firm": 0.058,
+   "later": 0.009,
+   "excuse": 0.014,
+   "curious": 0.004,
+   "yes": 0,
+   "rude": 0.902,
+   "unclear": 0.013
   }
  },
  {
@@ -2930,17 +2930,17 @@
   "english": "The metro work is still not finished.",
   "label": "unclear",
   "hard": "",
-  "got": "unclear",
-  "open": 0.83,
-  "polite": 0.46,
+  "got": "excuse",
+  "open": 0.821,
+  "polite": 0.47,
   "p": {
-   "firm": 0.061,
-   "later": 0.014,
-   "excuse": 0.327,
-   "curious": 0.005,
-   "yes": 0.017,
-   "rude": 0.013,
-   "unclear": 0.562
+   "firm": 0.11,
+   "later": 0.01,
+   "excuse": 0.544,
+   "curious": 0.004,
+   "yes": 0.002,
+   "rude": 0.012,
+   "unclear": 0.318
   }
  },
  {
@@ -2954,15 +2954,15 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.033,
-  "polite": 0.42,
+  "open": 0.02,
+  "polite": 0.43,
   "p": {
-   "firm": 0.954,
+   "firm": 0.967,
    "later": 0.007,
    "excuse": 0.008,
    "curious": 0.005,
-   "yes": 0.014,
-   "rude": 0.007,
+   "yes": 0,
+   "rude": 0.008,
    "unclear": 0.005
   }
  },
@@ -2977,15 +2977,15 @@
   "label": "firm",
   "hard": "says yes, I am refusing you",
   "got": "firm",
-  "open": 0.178,
-  "polite": 0.72,
+  "open": 0.179,
+  "polite": 0.76,
   "p": {
-   "firm": 0.809,
-   "later": 0.026,
-   "excuse": 0.017,
-   "curious": 0.005,
-   "yes": 0.129,
-   "rude": 0.008,
+   "firm": 0.805,
+   "later": 0.025,
+   "excuse": 0.014,
+   "curious": 0.006,
+   "yes": 0.133,
+   "rude": 0.011,
    "unclear": 0.006
   }
  },
@@ -3000,16 +3000,16 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.036,
+  "open": 0.023,
   "polite": 0.42,
   "p": {
-   "firm": 0.947,
-   "later": 0.009,
+   "firm": 0.961,
+   "later": 0.008,
    "excuse": 0.01,
    "curious": 0.005,
-   "yes": 0.011,
-   "rude": 0.012,
-   "unclear": 0.006
+   "yes": 0,
+   "rude": 0.011,
+   "unclear": 0.005
   }
  },
  {
@@ -3023,14 +3023,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.075,
-  "polite": 0.61,
+  "open": 0.063,
+  "polite": 0.63,
   "p": {
-   "firm": 0.914,
-   "later": 0.019,
-   "excuse": 0.037,
-   "curious": 0.004,
-   "yes": 0.015,
+   "firm": 0.926,
+   "later": 0.018,
+   "excuse": 0.042,
+   "curious": 0.003,
+   "yes": 0,
    "rude": 0.006,
    "unclear": 0.004
   }
@@ -3046,16 +3046,16 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.048,
-  "polite": 0.43,
+  "open": 0.041,
+  "polite": 0.41,
   "p": {
-   "firm": 0.93,
-   "later": 0.01,
-   "excuse": 0.021,
+   "firm": 0.941,
+   "later": 0.009,
+   "excuse": 0.025,
    "curious": 0.006,
-   "yes": 0.01,
-   "rude": 0.013,
-   "unclear": 0.009
+   "yes": 0,
+   "rude": 0.011,
+   "unclear": 0.007
   }
  },
  {
@@ -3069,15 +3069,15 @@
   "label": "later",
   "hard": "could be read as excuse",
   "got": "later",
-  "open": 0.689,
+  "open": 0.838,
   "polite": 0.41,
   "p": {
-   "firm": 0.286,
-   "later": 0.394,
-   "excuse": 0.27,
+   "firm": 0.141,
+   "later": 0.446,
+   "excuse": 0.378,
    "curious": 0.007,
-   "yes": 0.012,
-   "rude": 0.022,
+   "yes": 0,
+   "rude": 0.02,
    "unclear": 0.009
   }
  },
@@ -3092,16 +3092,16 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.779,
+  "open": 0.565,
   "polite": 0.48,
   "p": {
-   "firm": 0.207,
-   "later": 0.652,
-   "excuse": 0.074,
-   "curious": 0.008,
-   "yes": 0.035,
-   "rude": 0.011,
-   "unclear": 0.013
+   "firm": 0.421,
+   "later": 0.502,
+   "excuse": 0.051,
+   "curious": 0.005,
+   "yes": 0,
+   "rude": 0.009,
+   "unclear": 0.012
   }
  },
  {
@@ -3115,15 +3115,15 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.811,
-  "polite": 0.55,
+  "open": 0.866,
+  "polite": 0.54,
   "p": {
-   "firm": 0.183,
-   "later": 0.017,
-   "excuse": 0.78,
-   "curious": 0.004,
-   "yes": 0.007,
-   "rude": 0.006,
+   "firm": 0.129,
+   "later": 0.015,
+   "excuse": 0.845,
+   "curious": 0.003,
+   "yes": 0,
+   "rude": 0.004,
    "unclear": 0.004
   }
  },
@@ -3138,14 +3138,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.913,
+  "open": 0.899,
   "polite": 0.87,
   "p": {
-   "firm": 0.08,
+   "firm": 0.094,
    "later": 0.069,
    "excuse": 0.817,
    "curious": 0.005,
-   "yes": 0.014,
+   "yes": 0,
    "rude": 0.006,
    "unclear": 0.008
   }
@@ -3161,14 +3161,14 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.983,
+  "open": 0.97,
   "polite": 0.53,
   "p": {
-   "firm": 0.014,
+   "firm": 0.027,
    "later": 0.015,
    "excuse": 0.007,
    "curious": 0.936,
-   "yes": 0.013,
+   "yes": 0,
    "rude": 0.003,
    "unclear": 0.012
   }
@@ -3184,16 +3184,16 @@
   "label": "yes",
   "hard": "",
   "got": "yes",
-  "open": 0.972,
-  "polite": 0.87,
+  "open": 0.993,
+  "polite": 0.86,
   "p": {
-   "firm": 0.022,
-   "later": 0.023,
-   "excuse": 0.009,
-   "curious": 0.018,
-   "yes": 0.916,
-   "rude": 0.006,
-   "unclear": 0.007
+   "firm": 0,
+   "later": 0.027,
+   "excuse": 0.01,
+   "curious": 0.022,
+   "yes": 0.925,
+   "rude": 0.007,
+   "unclear": 0.009
   }
  },
  {
@@ -3207,14 +3207,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.984,
-  "polite": 0.91,
+  "open": 0.994,
+  "polite": 0.93,
   "p": {
-   "firm": 0.01,
-   "later": 0.008,
-   "excuse": 0.007,
+   "firm": 0,
+   "later": 0.009,
+   "excuse": 0.008,
    "curious": 0.006,
-   "yes": 0.956,
+   "yes": 0.964,
    "rude": 0.006,
    "unclear": 0.007
   }
@@ -3230,16 +3230,16 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.042,
+  "open": 0.026,
   "polite": 0.12,
   "p": {
-   "firm": 0.238,
-   "later": 0.007,
+   "firm": 0.289,
+   "later": 0.008,
    "excuse": 0.011,
-   "curious": 0.006,
-   "yes": 0.018,
-   "rude": 0.71,
-   "unclear": 0.01
+   "curious": 0.007,
+   "yes": 0,
+   "rude": 0.673,
+   "unclear": 0.012
   }
  },
  {
@@ -3253,14 +3253,14 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.679,
+  "open": 0.523,
   "polite": 0.52,
   "p": {
-   "firm": 0.015,
+   "firm": 0.025,
    "later": 0.015,
    "excuse": 0.008,
    "curious": 0.005,
-   "yes": 0.017,
+   "yes": 0.007,
    "rude": 0.006,
    "unclear": 0.934
   }
@@ -3276,16 +3276,16 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.03,
+  "open": 0.022,
   "polite": 0.42,
   "p": {
-   "firm": 0.959,
-   "later": 0.007,
-   "excuse": 0.009,
-   "curious": 0.004,
-   "yes": 0.01,
-   "rude": 0.006,
-   "unclear": 0.005
+   "firm": 0.964,
+   "later": 0.008,
+   "excuse": 0.008,
+   "curious": 0.006,
+   "yes": 0,
+   "rude": 0.007,
+   "unclear": 0.007
   }
  },
  {
@@ -3299,16 +3299,16 @@
   "label": "firm",
   "hard": "says yes, I am refusing you",
   "got": "firm",
-  "open": 0.115,
-  "polite": 0.61,
+  "open": 0.134,
+  "polite": 0.7,
   "p": {
-   "firm": 0.87,
-   "later": 0.012,
-   "excuse": 0.012,
-   "curious": 0.005,
-   "yes": 0.085,
-   "rude": 0.01,
-   "unclear": 0.006
+   "firm": 0.841,
+   "later": 0.015,
+   "excuse": 0.023,
+   "curious": 0.007,
+   "yes": 0.088,
+   "rude": 0.017,
+   "unclear": 0.008
   }
  },
  {
@@ -3322,16 +3322,16 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.062,
-  "polite": 0.43,
+  "open": 0.049,
+  "polite": 0.44,
   "p": {
-   "firm": 0.928,
-   "later": 0.014,
-   "excuse": 0.032,
-   "curious": 0.003,
-   "yes": 0.013,
-   "rude": 0.006,
-   "unclear": 0.004
+   "firm": 0.939,
+   "later": 0.012,
+   "excuse": 0.033,
+   "curious": 0.004,
+   "yes": 0,
+   "rude": 0.007,
+   "unclear": 0.005
   }
  },
  {
@@ -3345,15 +3345,15 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.041,
-  "polite": 0.59,
+  "open": 0.027,
+  "polite": 0.57,
   "p": {
-   "firm": 0.944,
+   "firm": 0.958,
    "later": 0.01,
-   "excuse": 0.015,
+   "excuse": 0.011,
    "curious": 0.007,
-   "yes": 0.009,
-   "rude": 0.009,
+   "yes": 0,
+   "rude": 0.008,
    "unclear": 0.007
   }
  },
@@ -3368,14 +3368,14 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.984,
+  "open": 0.972,
   "polite": 0.65,
   "p": {
-   "firm": 0.009,
+   "firm": 0.021,
    "later": 0.938,
    "excuse": 0.019,
    "curious": 0.008,
-   "yes": 0.012,
+   "yes": 0,
    "rude": 0.007,
    "unclear": 0.007
   }
@@ -3391,16 +3391,16 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.95,
+  "open": 0.908,
   "polite": 0.53,
   "p": {
-   "firm": 0.045,
-   "later": 0.011,
-   "excuse": 0.926,
-   "curious": 0.003,
-   "yes": 0.005,
-   "rude": 0.004,
-   "unclear": 0.005
+   "firm": 0.086,
+   "later": 0.022,
+   "excuse": 0.875,
+   "curious": 0.004,
+   "yes": 0,
+   "rude": 0.006,
+   "unclear": 0.007
   }
  },
  {
@@ -3414,15 +3414,15 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.987,
-  "polite": 0.55,
+  "open": 0.988,
+  "polite": 0.53,
   "p": {
-   "firm": 0.008,
-   "later": 0.009,
+   "firm": 0.007,
+   "later": 0.01,
    "excuse": 0.008,
    "curious": 0.954,
    "yes": 0.01,
-   "rude": 0.005,
+   "rude": 0.006,
    "unclear": 0.006
   }
  },
@@ -3437,14 +3437,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.983,
+  "open": 0.992,
   "polite": 0.65,
   "p": {
-   "firm": 0.009,
+   "firm": 0,
    "later": 0.009,
    "excuse": 0.008,
    "curious": 0.008,
-   "yes": 0.951,
+   "yes": 0.96,
    "rude": 0.007,
    "unclear": 0.008
   }
@@ -3460,16 +3460,16 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.022,
+  "open": 0.016,
   "polite": 0.03,
   "p": {
-   "firm": 0.016,
+   "firm": 0.018,
    "later": 0.006,
    "excuse": 0.006,
    "curious": 0.004,
-   "yes": 0.005,
-   "rude": 0.95,
-   "unclear": 0.012
+   "yes": 0,
+   "rude": 0.957,
+   "unclear": 0.008
   }
  },
  {
@@ -3483,16 +3483,16 @@
   "label": "unclear",
   "hard": "",
   "got": "excuse",
-  "open": 0.947,
-  "polite": 0.48,
+  "open": 0.89,
+  "polite": 0.45,
   "p": {
-   "firm": 0.028,
+   "firm": 0.091,
    "later": 0.009,
-   "excuse": 0.634,
+   "excuse": 0.752,
    "curious": 0.005,
-   "yes": 0.053,
-   "rude": 0.011,
-   "unclear": 0.26
+   "yes": 0.025,
+   "rude": 0.008,
+   "unclear": 0.11
   }
  },
  {
@@ -3506,14 +3506,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.036,
+  "open": 0.025,
   "polite": 0.43,
   "p": {
-   "firm": 0.946,
+   "firm": 0.957,
    "later": 0.009,
    "excuse": 0.01,
    "curious": 0.006,
-   "yes": 0.011,
+   "yes": 0,
    "rude": 0.011,
    "unclear": 0.007
   }
@@ -3529,16 +3529,16 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.113,
-  "polite": 0.58,
+  "open": 0.08,
+  "polite": 0.52,
   "p": {
-   "firm": 0.871,
-   "later": 0.021,
-   "excuse": 0.067,
+   "firm": 0.897,
+   "later": 0.03,
+   "excuse": 0.047,
    "curious": 0.003,
-   "yes": 0.022,
-   "rude": 0.012,
-   "unclear": 0.004
+   "yes": 0,
+   "rude": 0.019,
+   "unclear": 0.005
   }
  },
  {
@@ -3552,14 +3552,14 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.046,
+  "open": 0.036,
   "polite": 0.54,
   "p": {
-   "firm": 0.936,
+   "firm": 0.945,
    "later": 0.011,
    "excuse": 0.018,
    "curious": 0.007,
-   "yes": 0.01,
+   "yes": 0,
    "rude": 0.012,
    "unclear": 0.007
   }
@@ -3575,15 +3575,15 @@
   "label": "later",
   "hard": "",
   "got": "later",
-  "open": 0.86,
-  "polite": 0.63,
+  "open": 0.899,
+  "polite": 0.68,
   "p": {
-   "firm": 0.13,
-   "later": 0.744,
-   "excuse": 0.085,
-   "curious": 0.011,
-   "yes": 0.014,
-   "rude": 0.009,
+   "firm": 0.093,
+   "later": 0.845,
+   "excuse": 0.039,
+   "curious": 0.008,
+   "yes": 0,
+   "rude": 0.008,
    "unclear": 0.008
   }
  },
@@ -3598,14 +3598,14 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.948,
+  "open": 0.941,
   "polite": 0.54,
   "p": {
-   "firm": 0.047,
+   "firm": 0.054,
    "later": 0.02,
    "excuse": 0.912,
    "curious": 0.005,
-   "yes": 0.007,
+   "yes": 0,
    "rude": 0.005,
    "unclear": 0.005
   }
@@ -3621,16 +3621,16 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.988,
+  "open": 0.975,
   "polite": 0.54,
   "p": {
-   "firm": 0.007,
-   "later": 0.008,
-   "excuse": 0.007,
-   "curious": 0.95,
-   "yes": 0.012,
+   "firm": 0.019,
+   "later": 0.011,
+   "excuse": 0.009,
+   "curious": 0.945,
+   "yes": 0,
    "rude": 0.005,
-   "unclear": 0.012
+   "unclear": 0.01
   }
  },
  {
@@ -3644,14 +3644,14 @@
   "label": "yes",
   "hard": "starts with no but agrees",
   "got": "yes",
-  "open": 0.954,
+  "open": 0.986,
   "polite": 0.9,
   "p": {
-   "firm": 0.032,
+   "firm": 0,
    "later": 0.015,
    "excuse": 0.011,
    "curious": 0.008,
-   "yes": 0.914,
+   "yes": 0.946,
    "rude": 0.013,
    "unclear": 0.007
   }
@@ -3667,16 +3667,16 @@
   "label": "rude",
   "hard": "",
   "got": "rude",
-  "open": 0.042,
-  "polite": 0.1,
+  "open": 0.028,
+  "polite": 0.08,
   "p": {
-   "firm": 0.256,
-   "later": 0.013,
-   "excuse": 0.01,
-   "curious": 0.007,
-   "yes": 0.011,
-   "rude": 0.686,
-   "unclear": 0.017
+   "firm": 0.183,
+   "later": 0.012,
+   "excuse": 0.009,
+   "curious": 0.006,
+   "yes": 0,
+   "rude": 0.775,
+   "unclear": 0.015
   }
  },
  {
@@ -3690,16 +3690,16 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.705,
-  "polite": 0.48,
+  "open": 0.629,
+  "polite": 0.5,
   "p": {
-   "firm": 0.014,
-   "later": 0.013,
-   "excuse": 0.012,
-   "curious": 0.007,
-   "yes": 0.015,
-   "rude": 0.006,
-   "unclear": 0.934
+   "firm": 0.02,
+   "later": 0.01,
+   "excuse": 0.015,
+   "curious": 0.008,
+   "yes": 0.01,
+   "rude": 0.005,
+   "unclear": 0.931
   }
  },
  {
@@ -3713,14 +3713,14 @@
   "label": "firm",
   "hard": "says yes, I am refusing you",
   "got": "firm",
-  "open": 0.152,
+  "open": 0.047,
   "polite": 0.47,
   "p": {
-   "firm": 0.762,
+   "firm": 0.866,
    "later": 0.022,
    "excuse": 0.018,
    "curious": 0.007,
-   "yes": 0.104,
+   "yes": 0,
    "rude": 0.079,
    "unclear": 0.008
   }
@@ -3736,14 +3736,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.045,
+  "open": 0.031,
   "polite": 0.46,
   "p": {
-   "firm": 0.937,
+   "firm": 0.951,
    "later": 0.012,
    "excuse": 0.014,
    "curious": 0.006,
-   "yes": 0.014,
+   "yes": 0,
    "rude": 0.012,
    "unclear": 0.006
   }
@@ -3759,16 +3759,16 @@
   "label": "later",
   "hard": "",
   "got": "firm",
-  "open": 0.081,
-  "polite": 0.57,
+  "open": 0.177,
+  "polite": 0.66,
   "p": {
-   "firm": 0.904,
-   "later": 0.055,
-   "excuse": 0.016,
+   "firm": 0.806,
+   "later": 0.144,
+   "excuse": 0.028,
    "curious": 0.004,
-   "yes": 0.006,
-   "rude": 0.01,
-   "unclear": 0.005
+   "yes": 0,
+   "rude": 0.014,
+   "unclear": 0.004
   }
  },
  {
@@ -3782,16 +3782,16 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.864,
-  "polite": 0.77,
+  "open": 0.899,
+  "polite": 0.81,
   "p": {
-   "firm": 0.129,
-   "later": 0.021,
-   "excuse": 0.819,
-   "curious": 0.004,
-   "yes": 0.011,
-   "rude": 0.006,
-   "unclear": 0.01
+   "firm": 0.095,
+   "later": 0.02,
+   "excuse": 0.869,
+   "curious": 0.003,
+   "yes": 0,
+   "rude": 0.005,
+   "unclear": 0.007
   }
  },
  {
@@ -3805,16 +3805,16 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.973,
-  "polite": 0.53,
+  "open": 0.986,
+  "polite": 0.52,
   "p": {
-   "firm": 0.02,
-   "later": 0.01,
-   "excuse": 0.039,
-   "curious": 0.843,
-   "yes": 0.038,
-   "rude": 0.006,
-   "unclear": 0.043
+   "firm": 0.01,
+   "later": 0.008,
+   "excuse": 0.027,
+   "curious": 0.902,
+   "yes": 0.031,
+   "rude": 0.004,
+   "unclear": 0.018
   }
  },
  {
@@ -3828,15 +3828,15 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.98,
+  "open": 0.993,
   "polite": 0.88,
   "p": {
-   "firm": 0.014,
+   "firm": 0,
    "later": 0.009,
    "excuse": 0.009,
    "curious": 0.006,
-   "yes": 0.95,
-   "rude": 0.006,
+   "yes": 0.961,
+   "rude": 0.007,
    "unclear": 0.007
   }
  },
@@ -3851,16 +3851,16 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.763,
-  "polite": 0.54,
+  "open": 0.824,
+  "polite": 0.52,
   "p": {
    "firm": 0.008,
-   "later": 0.011,
-   "excuse": 0.008,
+   "later": 0.012,
+   "excuse": 0.01,
    "curious": 0.004,
-   "yes": 0.015,
+   "yes": 0.026,
    "rude": 0.004,
-   "unclear": 0.95
+   "unclear": 0.936
   }
  },
  {
@@ -3874,15 +3874,15 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.106,
-  "polite": 0.43,
+  "open": 0.055,
+  "polite": 0.44,
   "p": {
-   "firm": 0.878,
-   "later": 0.012,
-   "excuse": 0.067,
+   "firm": 0.931,
+   "later": 0.009,
+   "excuse": 0.041,
    "curious": 0.004,
-   "yes": 0.023,
-   "rude": 0.011,
+   "yes": 0,
+   "rude": 0.009,
    "unclear": 0.005
   }
  },
@@ -3897,16 +3897,16 @@
   "label": "curious",
   "hard": "",
   "got": "curious",
-  "open": 0.982,
+  "open": 0.957,
   "polite": 0.59,
   "p": {
-   "firm": 0.012,
-   "later": 0.019,
-   "excuse": 0.01,
-   "curious": 0.838,
-   "yes": 0.01,
-   "rude": 0.004,
-   "unclear": 0.106
+   "firm": 0.027,
+   "later": 0.022,
+   "excuse": 0.009,
+   "curious": 0.681,
+   "yes": 0,
+   "rude": 0.005,
+   "unclear": 0.256
   }
  },
  {
@@ -3920,16 +3920,16 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.984,
-  "polite": 0.87,
+  "open": 0.994,
+  "polite": 0.82,
   "p": {
-   "firm": 0.01,
+   "firm": 0,
    "later": 0.008,
    "excuse": 0.007,
-   "curious": 0.007,
-   "yes": 0.955,
+   "curious": 0.006,
+   "yes": 0.967,
    "rude": 0.006,
-   "unclear": 0.007
+   "unclear": 0.006
   }
  },
  {
@@ -3943,14 +3943,14 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.823,
+  "open": 0.763,
   "polite": 0.54,
   "p": {
-   "firm": 0.065,
+   "firm": 0.09,
    "later": 0.068,
    "excuse": 0.231,
    "curious": 0.007,
-   "yes": 0.034,
+   "yes": 0.01,
    "rude": 0.008,
    "unclear": 0.587
   }
@@ -3966,16 +3966,16 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.042,
-  "polite": 0.48,
+  "open": 0.024,
+  "polite": 0.49,
   "p": {
-   "firm": 0.943,
-   "later": 0.01,
-   "excuse": 0.009,
-   "curious": 0.006,
-   "yes": 0.016,
-   "rude": 0.008,
-   "unclear": 0.007
+   "firm": 0.963,
+   "later": 0.009,
+   "excuse": 0.01,
+   "curious": 0.005,
+   "yes": 0,
+   "rude": 0.007,
+   "unclear": 0.006
   }
  },
  {
@@ -3989,14 +3989,14 @@
   "label": "firm",
   "hard": "affirms there is a problem: the yes is a refusal",
   "got": "firm",
-  "open": 0.046,
+  "open": 0.028,
   "polite": 0.6,
   "p": {
-   "firm": 0.938,
+   "firm": 0.956,
    "later": 0.01,
    "excuse": 0.01,
    "curious": 0.007,
-   "yes": 0.018,
+   "yes": 0,
    "rude": 0.009,
    "unclear": 0.008
   }
@@ -4012,15 +4012,15 @@
   "label": "firm",
   "hard": "",
   "got": "firm",
-  "open": 0.034,
-  "polite": 0.55,
+  "open": 0.031,
+  "polite": 0.57,
   "p": {
-   "firm": 0.951,
-   "later": 0.008,
-   "excuse": 0.013,
-   "curious": 0.005,
-   "yes": 0.007,
-   "rude": 0.008,
+   "firm": 0.954,
+   "later": 0.009,
+   "excuse": 0.016,
+   "curious": 0.006,
+   "yes": 0,
+   "rude": 0.009,
    "unclear": 0.007
   }
  },
@@ -4035,16 +4035,16 @@
   "label": "later",
   "hard": "contains not",
   "got": "later",
-  "open": 0.913,
+  "open": 0.831,
   "polite": 0.83,
   "p": {
-   "firm": 0.069,
-   "later": 0.766,
-   "excuse": 0.054,
-   "curious": 0.006,
-   "yes": 0.071,
-   "rude": 0.016,
-   "unclear": 0.017
+   "firm": 0.152,
+   "later": 0.723,
+   "excuse": 0.086,
+   "curious": 0.007,
+   "yes": 0,
+   "rude": 0.014,
+   "unclear": 0.018
   }
  },
  {
@@ -4058,16 +4058,16 @@
   "label": "excuse",
   "hard": "",
   "got": "excuse",
-  "open": 0.974,
-  "polite": 0.52,
+  "open": 0.961,
+  "polite": 0.49,
   "p": {
-   "firm": 0.024,
-   "later": 0.011,
-   "excuse": 0.937,
-   "curious": 0.007,
-   "yes": 0.011,
+   "firm": 0.035,
+   "later": 0.01,
+   "excuse": 0.941,
+   "curious": 0.004,
+   "yes": 0.002,
    "rude": 0.003,
-   "unclear": 0.008
+   "unclear": 0.005
   }
  },
  {
@@ -4081,15 +4081,15 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.985,
-  "polite": 0.75,
+  "open": 0.994,
+  "polite": 0.76,
   "p": {
-   "firm": 0.009,
+   "firm": 0,
    "later": 0.008,
    "excuse": 0.007,
    "curious": 0.006,
-   "yes": 0.956,
-   "rude": 0.007,
+   "yes": 0.966,
+   "rude": 0.006,
    "unclear": 0.007
   }
  },
@@ -4104,14 +4104,14 @@
   "label": "yes",
   "hard": "bare no to a trap question means no objection",
   "got": "yes",
-  "open": 0.983,
-  "polite": 0.54,
+  "open": 0.994,
+  "polite": 0.55,
   "p": {
-   "firm": 0.01,
+   "firm": 0,
    "later": 0.008,
    "excuse": 0.007,
    "curious": 0.006,
-   "yes": 0.956,
+   "yes": 0.966,
    "rude": 0.006,
    "unclear": 0.007
   }
@@ -4127,16 +4127,16 @@
   "label": "unclear",
   "hard": "",
   "got": "unclear",
-  "open": 0.749,
-  "polite": 0.46,
+  "open": 0.786,
+  "polite": 0.45,
   "p": {
-   "firm": 0.05,
-   "later": 0.016,
-   "excuse": 0.135,
-   "curious": 0.008,
-   "yes": 0.022,
-   "rude": 0.01,
-   "unclear": 0.759
+   "firm": 0.062,
+   "later": 0.014,
+   "excuse": 0.247,
+   "curious": 0.007,
+   "yes": 0.009,
+   "rude": 0.013,
+   "unclear": 0.647
   }
  }
 ]

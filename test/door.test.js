@@ -98,6 +98,9 @@ test("a second opinion settles which way a no points, and leaves excuses alone",
   assert.equal(verdict(unsure).kind, "yes");
   const excuse = { ...answers({ excuse: 0.9, firm: 0.1 }), ahead: { noul: 0.02 } };
   assert.equal(verdict(excuse).kind, "excuse");
+  // "Okay, let's talk later": he may not go ahead, but nobody has refused either
+  const later = { ...answers({ yes: 0.6, later: 0.35, firm: 0.05 }), ahead: { noul: 0.1 } };
+  assert.equal(verdict(later).kind, "later");
   const p = verdict(no).p;
   assert.ok(Math.abs(Object.values(p).reduce((a, b) => a + b, 0) - 1) < 1e-9);
 });

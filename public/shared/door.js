@@ -69,26 +69,28 @@ export function promptState({ sellerSaid, customerSaid }) {
 /** Read Prism's answers into what the game needs. */
 export function verdict(answers) {
   const p = { ...answers.kind.probabilities };
-  // "The customer clearly refused" is not something you say to a man at your door.
-  const aside = answers.aside?.noul ?? 0;
-  if (aside >= ASIDE) p.unclear = Math.max(p.unclear ?? 0, aside);
   // "No chacha, I won't give it" starts like the "no" that means "no problem". So there is a
-  // second opinion: where Prism is sure he may, or may not, go ahead, it moves weight between
-  // "yes" and "firm". It cannot turn an excuse or a delay into anything else.
+  // second opinion. If Prism is sure the seller may not go ahead, it was not a yes; if it is sure
+  // he may, it was not a no. That reading is set aside, and what is left decides.
   if (answers.ahead) {
     const g = answers.ahead.noul;
-    const halt = clamp(((0.4 - g) / 0.4) * 1.5);
-    const go = clamp(((g - 0.7) / 0.3) * 1.5);
-    const shift = (p.yes ?? 0) * halt - (p.firm ?? 0) * go;
-    p.firm = (p.firm ?? 0) + shift;
-    p.yes = (p.yes ?? 0) - shift;
+    p.yes = (p.yes ?? 0) * (1 - clamp(((0.4 - g) / 0.4) * 1.5));
+    p.firm = (p.firm ?? 0) * (1 - clamp(((g - 0.7) / 0.3) * 1.5));
+  }
+  const total = KINDS.reduce((sum, k) => sum + (p[k] ?? 0), 0) || 1;
+  for (const k of KINDS) p[k] = (p[k] ?? 0) / total;
+  // "The customer clearly refused" is not something you say to a man at your door.
+  const aside = answers.aside?.noul ?? 0;
+  if (aside >= ASIDE && aside > p.unclear) {
+    const rest = (1 - aside) / Math.max(0.001, 1 - p.unclear);
+    for (const k of KINDS) p[k] = k === "unclear" ? aside : p[k] * rest;
   }
   // Leave aside the chance that it was no answer at all, then ask how much of the rest is a no.
-  const refusal = ((p.firm ?? 0) + (p.rude ?? 0)) / Math.max(0.001, 1 - (p.unclear ?? 0));
+  const refusal = (p.firm + p.rude) / Math.max(0.001, 1 - p.unclear);
   const open = clamp(1 - refusal);
   // When the door is open, name the reason it opened, not the refusal that almost happened.
   const soft = ["later", "excuse", "curious", "yes"];
-  const kind = (p.unclear ?? 0) >= UNCLEAR ? "unclear" : open < INSIDE ? ((p.rude ?? 0) > (p.firm ?? 0) ? "rude" : "firm") : soft.reduce((a, b) => (p[b] > p[a] ? b : a));
+  const kind = p.unclear >= UNCLEAR ? "unclear" : open < INSIDE ? (p.rude > p.firm ? "rude" : "firm") : soft.reduce((a, b) => (p[b] > p[a] ? b : a));
   return { kind, open, p, polite: answers.polite ? answers.polite.score / 3 : null };
 }
 

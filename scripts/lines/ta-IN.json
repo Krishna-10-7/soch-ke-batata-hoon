@@ -1,470 +1,470 @@
 {
-  "mehul": {
-    "name": {
-      "text": "மெகுல்",
-      "en": "Mehul"
-    },
-    "lines": {
-      "pitch": {
-        "text": "வணக்கம் சார், மேடம்! சமக் பேங்க்ல இருந்து மெகுல். உங்க எஃப்டி பாவம், சும்மா தூங்குது. ஒரு பிளான் இருக்கு, அஞ்சே வருஷத்துல பணம் டபுள்! ஆரம்பிச்சிடலாமா?",
-        "en": "Good day sir, madam! Mehul from Chamak Bank. Your poor FD is just sleeping. I have a plan, money doubles in only five years! Shall we start?"
-      },
-      "why": {
-        "text": "ஏங்க வேண்டாம்? இந்த மாதிரி சான்ஸ் சும்மா சும்மா வருமா? ஏதாவது பிரச்சனைன்னா சொல்லுங்களேன்.",
-        "en": "But why not? Does a chance like this keep coming? If there is some problem, do tell me."
-      },
-      "trap": {
-        "text": "சரி சரி, ஓகே. அப்போ நான் ஜஸ்ட் ஃபார்ம் மட்டும் ஃபில் பண்ணிடறேன். உங்களுக்கு ஒண்ணும் பிரச்சனை இல்லையே?",
-        "en": "Fine, fine, okay. Then I'll just fill in the form. You have no problem, do you?"
-      },
-      "signed": {
-        "text": "ரொம்ப தேங்க்ஸ்ங்க! இங்க ஒரு சைன்… இங்க ஒண்ணு… அப்புறம் இங்கயும். லாக்-இன் பதினஞ்சே வருஷம் தான்!",
-        "en": "Thanks so much! One sign here… one here… and here too. The lock-in is just fifteen years!"
-      },
-      "leave": {
-        "text": "சரிங்க… எதிர் ஃப்ளாட்ல ட்ரை பண்ணிப் பாக்கறேன்.",
-        "en": "All right then… I'll try the flat opposite."
-      }
-    },
-    "chips": {
-      "pitch": [
-        {
-          "text": "யோசிச்சு சொல்றேன்.",
-          "en": "I'll think about it and tell you.",
-          "back": {
-            "grab": "யோசிச்சு சொல்றேன்",
-            "text": "தாராளமா யோசிங்க! அதுக்குள்ள நான் ஃபார்ம் ஃபில் பண்ணிடறேன்.",
-            "en": "Think all you like! Meanwhile I'll fill in the form."
-          }
-        },
-        {
-          "text": "ரிட்டர்ன் எவ்ளோ வரும்?",
-          "en": "How much return will it give?",
-          "back": {
-            "grab": "ரிட்டர்ன் எவ்ளோ",
-            "text": "ரிட்டர்னா? கால்குலேட்டரே வெக்கப்படற அளவுக்கு! உள்ள உக்காந்து சொல்றேன்.",
-            "en": "Returns? So much that even a calculator would blush! I'll sit inside and tell you."
-          }
-        },
-        {
-          "text": "இல்லைங்க, எனக்கு வேண்டாம்.",
-          "en": "No, I don't want it.",
-          "back": {
-            "grab": "",
-            "text": "ஐயோ… கதவையாச்சும் திறங்க, வெயில்ல நிக்கறேன்!",
-            "en": "Aiyo… at least open the door, I'm standing in the sun!"
-          }
-        }
-      ],
-      "why": [
-        {
-          "text": "இப்போ கொஞ்சம் பணம் டைட்டா இருக்கு.",
-          "en": "Money is a bit tight just now.",
-          "back": {
-            "grab": "பணம் டைட்டா",
-            "text": "டைட்டா? அதுக்குத் தானே இது! மாசம் ரெண்டாயிரம் தான், தெரியவே தெரியாது.",
-            "en": "Tight? That's exactly what this is for! Only two thousand a month, you won't even notice."
-          }
-        },
-        {
-          "text": "அப்பா கிட்ட கேக்கணும்.",
-          "en": "I have to ask Appa.",
-          "back": {
-            "grab": "அப்பா கிட்ட கேக்கணும்",
-            "text": "அப்பா கிட்ட காலைலயே பேசிட்டேன்! அவரும் யோசிச்சிட்டு இருக்காரு.",
-            "en": "I already spoke to Appa this morning! He is thinking about it too."
-          }
-        },
-        {
-          "text": "காரணம் எதுவும் இல்ல. வேண்டாம், அவ்ளோதான்.",
-          "en": "There's no reason. I don't want it, that's all.",
-          "back": {
-            "grab": "",
-            "text": "காரணமே இல்லையா? அப்போ… என் கிட்டயும் பதில் இல்லையே.",
-            "en": "No reason at all? Then… I don't have an answer either."
-          }
-        }
-      ],
-      "trap": [
-        {
-          "text": "இல்ல.",
-          "en": "No.",
-          "back": {
-            "grab": "இல்ல",
-            "text": "சூப்பர்! இல்லன்னு சொல்லிட்டீங்க, அப்போ பிரச்சனையே இல்ல. முடிஞ்சுது!",
-            "en": "Super! You said no, so there's no problem at all. All done!"
-          }
-        },
-        {
-          "text": "இல்ல இல்ல, ஒரு பிரச்சனையும் இல்ல.",
-          "en": "No no, no problem at all.",
-          "back": {
-            "grab": "ஒரு பிரச்சனையும் இல்ல",
-            "text": "இதத் தான் எதிர்பாத்தேன்! இங்க ஒரு சைன் போடுங்க.",
-            "en": "That's just what I was hoping for! Put a sign here."
-          }
-        },
-        {
-          "text": "ஃபார்ம் ஃபில் பண்ணாதீங்க. எனக்கு வேண்டாம்.",
-          "en": "Don't fill in the form. I don't want it.",
-          "back": {
-            "grab": "",
-            "text": "சரிங்க… பேனா மறுபடியும் பாக்கெட்டுக்கே போகுது.",
-            "en": "Okay… the pen goes back into the pocket."
-          }
-        }
-      ]
-    }
+ "mehul": {
+  "name": {
+   "text": "மெகுல்",
+   "en": "Mehul"
   },
-  "uncle": {
-    "name": {
-      "text": "சுந்தரம் அங்கிள்",
-      "en": "Sundaram Uncle"
-    },
-    "lines": {
-      "pitch": {
-        "text": "அடடே கண்ணு! எவ்ளோ பெருசா வளந்துட்ட! ஒரு சூப்பர் பிசினஸ் இருக்கு. பத்து பேர சேத்தா போதும், வீட்ல இருந்தே லட்சம்! சேருவ தானே?",
-        "en": "Hey there, kanna! How you've grown! I've got a super business. Just add ten people and it's lakhs from home! You'll join, won't you?"
-      },
-      "why": {
-        "text": "ஏன் கண்ணு? உங்க அப்பா எவ்ளோ விவரமான ஆளு! உனக்கு என்ன கஷ்டம் சொல்லு?",
-        "en": "Why, kanna? Your father is such a sharp man! What is your difficulty, tell me?"
-      },
-      "trap": {
-        "text": "சரி, ஒரே ஒரு விஷயம் சொல்லு. இந்த அங்கிள் பேச்சத் தட்டற ஐடியா எதுவும் இல்லையே?",
-        "en": "Okay, tell me just one thing. You have no idea of turning this uncle down, do you?"
-      },
-      "signed": {
-        "text": "அது! அப்படிப் போடு! இப்போ நீயும் போய் பத்து அங்கிளப் புடி!",
-        "en": "That's it! That's the way! Now you go and catch ten uncles too!"
-      },
-      "leave": {
-        "text": "சரி விடு… உங்க அப்பா கிட்டயே பேசிக்கறேன்.",
-        "en": "All right, leave it… I'll talk to your father himself."
-      }
-    },
-    "chips": {
-      "pitch": [
-        {
-          "text": "ஆஹா அங்கிள், பாக்கலாம்.",
-          "en": "Aha uncle, let's see.",
-          "back": {
-            "grab": "பாக்கலாம்",
-            "text": "பாக்கலாம் இல்ல கண்ணு, பாத்தாச்சு! இந்தா, மெம்பர் நம்பர் பதினொண்ணு.",
-            "en": "Not let's see, kanna, it's been seen! Here, member number eleven."
-          }
-        },
-        {
-          "text": "இதுல என்ன பண்ணணும் அங்கிள்?",
-          "en": "What does one have to do in this, uncle?",
-          "back": {
-            "grab": "என்ன பண்ணணும்",
-            "text": "ஒண்ணுமே பண்ண வேண்டாம்! ஒண்ணும் பண்ண வேண்டாம்னு பத்து பேருக்குப் புரிய வைக்கணும், அவ்ளோதான்.",
-            "en": "Nothing at all! Just make ten people understand that there is nothing to do, that's all."
-          }
-        },
-        {
-          "text": "இல்ல அங்கிள், எனக்கு இது வேண்டாம்.",
-          "en": "No uncle, I don't want this.",
-          "back": {
-            "grab": "",
-            "text": "அட! சின்ன வயசுல எது கேட்டாலும் சரின்னு தலையாட்டுவியே!",
-            "en": "What! As a child you nodded yes to anything I asked!"
-          }
-        }
-      ],
-      "why": [
-        {
-          "text": "அங்கிள், டைமே கிடைக்க மாட்டேங்குது.",
-          "en": "Uncle, I just don't get the time.",
-          "back": {
-            "grab": "டைமே கிடைக்க மாட்டேங்குது",
-            "text": "டைமா? கண்ணு, பணக்காரனுக்கும் ஒரு நாளைக்கு இருபத்துநாலு மணி நேரம் தான்!",
-            "en": "Time? Kanna, even a rich man gets only twenty-four hours a day!"
-          }
-        },
-        {
-          "text": "முதல்ல அம்மா கிட்ட கேக்கட்டுமா?",
-          "en": "Shall I ask Amma first?",
-          "back": {
-            "grab": "அம்மா கிட்ட கேக்கட்டுமா",
-            "text": "அம்மாவா? அவங்க ஏற்கனவே எனக்குக் கீழ மெம்பர் தான்!",
-            "en": "Amma? She is already a member under me!"
-          }
-        },
-        {
-          "text": "கஷ்டம்லாம் இல்ல அங்கிள். எனக்கு வேண்டாம்.",
-          "en": "It's no difficulty, uncle. I just don't want it.",
-          "back": {
-            "grab": "",
-            "text": "ஒரு கஷ்டமும் இல்லையா… அப்புறம் நான் ஏன் கஷ்டப்படறேன்?",
-            "en": "No difficulty at all… then why am I the one struggling?"
-          }
-        }
-      ],
-      "trap": [
-        {
-          "text": "இல்ல அங்கிள்.",
-          "en": "No uncle.",
-          "back": {
-            "grab": "இல்ல அங்கிள்",
-            "text": "சபாஷ்! அங்கிள் பேச்சத் தட்டல. ஃபீஸ் வெறும் இருபத்தஞ்சாயிரம் தான்!",
-            "en": "Well done! You didn't turn uncle down. The fee is a mere twenty-five thousand!"
-          }
-        },
-        {
-          "text": "ஐயோ இல்ல இல்ல, என்ன அங்கிள் நீங்க!",
-          "en": "Aiyo no no, what are you saying, uncle!",
-          "back": {
-            "grab": "இல்ல இல்ல",
-            "text": "பாத்தியா! இது தான் வளர்ப்புங்கறது. வா, சைன் போடு.",
-            "en": "See that! This is what good upbringing is. Come, sign."
-          }
-        },
-        {
-          "text": "இதுல நான் சேர மாட்டேன் அங்கிள். டீ குடிங்க.",
-          "en": "I won't be joining this, uncle. Have some tea.",
-          "back": {
-            "grab": "",
-            "text": "டீயா? சரி… டீயாவது குடிச்சிட்டுப் போறேன்.",
-            "en": "Tea? Okay… I'll at least drink the tea before I go."
-          }
-        }
-      ]
-    }
+  "lines": {
+   "pitch": {
+    "text": "வணக்கம் சார், மேடம்! சமக் பேங்க்ல இருந்து மெகுல். உங்க எஃப்டி பாவம், சும்மா தூங்குது. ஒரு பிளான் இருக்கு, அஞ்சே வருஷத்துல பணம் டபுள்! ஆரம்பிச்சிடலாமா?",
+    "en": "Good day sir, madam! Mehul from Chamak Bank. Your poor FD is just sleeping. I have a plan, money doubles in only five years! Shall we start?"
+   },
+   "why": {
+    "text": "ஏங்க வேண்டாம்? இந்த மாதிரி சான்ஸ் சும்மா சும்மா வருமா? ஏதாவது பிரச்சனைன்னா சொல்லுங்களேன்.",
+    "en": "But why not? Does a chance like this keep coming? If there is some problem, do tell me."
+   },
+   "trap": {
+    "text": "சரி சரி, ஓகே. அப்போ நான் ஜஸ்ட் ஃபார்ம் மட்டும் ஃபில் பண்ணிடறேன். உங்களுக்கு ஒண்ணும் பிரச்சனை இல்லையே?",
+    "en": "Fine, fine, okay. Then I'll just fill in the form. You have no problem, do you?"
+   },
+   "signed": {
+    "text": "ரொம்ப தேங்க்ஸ்ங்க! இங்க ஒரு சைன்… இங்க ஒண்ணு… அப்புறம் இங்கயும். லாக்-இன் பதினஞ்சே வருஷம் தான்!",
+    "en": "Thanks so much! One sign here… one here… and here too. The lock-in is just fifteen years!"
+   },
+   "leave": {
+    "text": "சரிங்க… எதிர் ஃப்ளாட்ல ட்ரை பண்ணிப் பாக்கறேன்.",
+    "en": "All right then… I'll try the flat opposite."
+   }
   },
-  "pinky": {
-    "name": {
-      "text": "பிங்கி",
-      "en": "Pinky"
+  "chips": {
+   "pitch": [
+    {
+     "text": "யோசிச்சு சொல்றேன்.",
+     "en": "I'll think about it and tell you.",
+     "back": {
+      "grab": "யோசிச்சு சொல்றேன்",
+      "text": "தாராளமா யோசிங்க! அதுக்குள்ள நான் ஃபார்ம் ஃபில் பண்ணிடறேன்.",
+      "en": "Think all you like! Meanwhile I'll fill in the form."
+     }
     },
-    "lines": {
-      "pitch": {
-        "text": "கங்கிராட்ஸ்! நீங்க கோவா ட்ரிப் ஜெயிச்சிருக்கீங்க! ஒரே ஒரு குட்டி லைஃப்டைம் மெம்பர்ஷிப் மட்டும் எடுத்தா போதும். எடுத்துக்கலாமா?",
-        "en": "Congrats! You've won a Goa trip! You just need to take one tiny lifetime membership. Shall we?"
-      },
-      "why": {
-        "text": "ஐயோ! ஃப்ரீ கோவாவ யாராச்சும் வேண்டாம்னு சொல்லுவாங்களா? என்ன ப்ராப்ளம்னு சொல்லுங்க, நான் இருக்கேன்ல!",
-        "en": "Aiyo! Does anyone say no to free Goa? Tell me what the problem is, I'm here, aren't I!"
-      },
-      "trap": {
-        "text": "ஜஸ்ட் ரெண்டே நிமிஷம், உங்க டீடெய்ல்ஸ் எழுதிக்கறேன். உங்களுக்கு ஒண்ணும் அப்ஜெக்ஷன் இல்லையே?",
-        "en": "Just two minutes, I'll note down your details. You have no objection, do you?"
-      },
-      "signed": {
-        "text": "கங்கிராஜுலேஷன்ஸ்! மெயின்டனன்ஸ் ஃபீஸ் வருஷா வருஷம் ஏறும், கோவா… அடுத்த சீசன்ல பாக்கலாம்!",
-        "en": "Congratulations! The maintenance fee goes up every year, and Goa… let's see next season!"
-      },
-      "leave": {
-        "text": "ஓகே… ஆனா கோவா உங்கள ரொம்ப மிஸ் பண்ணும்!",
-        "en": "Okay… but Goa will really miss you!"
-      }
+    {
+     "text": "ரிட்டர்ன் எவ்ளோ வரும்?",
+     "en": "How much return will it give?",
+     "back": {
+      "grab": "ரிட்டர்ன் எவ்ளோ",
+      "text": "ரிட்டர்னா? கால்குலேட்டரே வெக்கப்படற அளவுக்கு! உள்ள உக்காந்து சொல்றேன்.",
+      "en": "Returns? So much that even a calculator would blush! I'll sit inside and tell you."
+     }
     },
-    "chips": {
-      "pitch": [
-        {
-          "text": "நெஜமாவா? ஃபுல்லா ஃப்ரீயா?",
-          "en": "Really? Totally free?",
-          "back": {
-            "grab": "ஃபுல்லா ஃப்ரீயா",
-            "text": "ஃபுல் ஃப்ரீ! ப்ராசஸிங், மெயின்டனன்ஸ், டாக்ஸ், டிக்கெட் மட்டும் உங்களோடது.",
-            "en": "Fully free! Only the processing, maintenance, tax and tickets are yours."
-          }
-        },
-        {
-          "text": "சரி, அப்புறமா பேசலாம்.",
-          "en": "Okay, let's talk later.",
-          "back": {
-            "grab": "அப்புறமா பேசலாம்",
-            "text": "அப்புறம்னா கோவாவே க்ளோஸ் ஆயிடும்! நான் உள்ள வெயிட் பண்றேன்.",
-            "en": "By later, Goa itself will be closed! I'll wait inside."
-          }
-        },
-        {
-          "text": "இல்லைங்க, எனக்கு மெம்பர்ஷிப் வேண்டாம்.",
-          "en": "No, I don't want a membership.",
-          "back": {
-            "grab": "",
-            "text": "ஓ… இவ்ளோ க்ளியரா முடியாதுங்கறீங்களா? இது என் ஸ்கிரிப்ட்லயே இல்லையே.",
-            "en": "Oh… saying no that clearly? That isn't even in my script."
-          }
-        }
-      ],
-      "why": [
-        {
-          "text": "ஆபீஸ்ல லீவு கிடைக்காது.",
-          "en": "I won't get leave at the office.",
-          "back": {
-            "grab": "லீவு கிடைக்காது",
-            "text": "லீவு டென்ஷனா? பாஸ் பேரச் சொல்லுங்க, அவரையும் கோவா ஜெயிக்க வெச்சிடறேன்!",
-            "en": "Leave tension? Tell me your boss's name, I'll make him win Goa too!"
-          }
-        },
-        {
-          "text": "கொஞ்சம் காஸ்ட்லியா தெரியுது.",
-          "en": "It looks a bit costly.",
-          "back": {
-            "grab": "கொஞ்சம் காஸ்ட்லியா",
-            "text": "காஸ்ட்லியா? பன்னெண்டே ஈஸி இஎம்ஐ! அந்த ஈஸிங்கற வார்த்தைய மட்டும் கண்டுக்காதீங்க.",
-            "en": "Costly? Just twelve easy EMIs! Only, pay no attention to that word easy."
-          }
-        },
-        {
-          "text": "ப்ராப்ளம் எதுவும் இல்ல. எனக்கு வேண்டாம், அவ்ளோதான்.",
-          "en": "There's no problem. I don't want it, that's all.",
-          "back": {
-            "grab": "",
-            "text": "வேண்டாம், அவ்ளோதானா? இப்படி நேரா யாருங்க சொல்லுவாங்க!",
-            "en": "Don't want it, that's all? Who on earth says it this straight!"
-          }
-        }
-      ],
-      "trap": [
-        {
-          "text": "இல்ல.",
-          "en": "No.",
-          "back": {
-            "grab": "இல்ல",
-            "text": "தேங்க் யூ! அப்ஜெக்ஷன் இல்லன்னா, மெம்பர்ஷிப் கன்ஃபர்ம்!",
-            "en": "Thank you! If there's no objection, the membership is confirmed!"
-          }
-        },
-        {
-          "text": "இல்ல இல்ல, எழுதிக்கோங்க.",
-          "en": "No no, go ahead and write.",
-          "back": {
-            "grab": "எழுதிக்கோங்க",
-            "text": "எழுதியாச்சு! பேரு, அட்ரஸ்… ஆங், மெம்பர்ஷிப்பும்!",
-            "en": "Written! Name, address… oh, and the membership too!"
-          }
-        },
-        {
-          "text": "எதுவும் எழுதாதீங்க. எனக்கு வேண்டாம். வணக்கம்.",
-          "en": "Don't write anything. I don't want it. Goodbye.",
-          "back": {
-            "grab": "",
-            "text": "ஓகே… டைரி க்ளோஸ். நீங்க செம க்ளியருங்க.",
-            "en": "Okay… diary closed. You are seriously clear."
-          }
-        }
-      ]
+    {
+     "text": "இல்லைங்க, எனக்கு வேண்டாம்.",
+     "en": "No, I don't want it.",
+     "back": {
+      "grab": "",
+      "text": "ஐயோ… கதவையாச்சும் திறங்க, வெயில்ல நிக்கறேன்!",
+      "en": "Aiyo… at least open the door, I'm standing in the sun!"
+     }
     }
-  },
-  "chacha": {
-    "name": {
-      "text": "சித்தப்பா",
-      "en": "Chithappa"
+   ],
+   "why": [
+    {
+     "text": "இப்போ கொஞ்சம் பணம் டைட்டா இருக்கு.",
+     "en": "Money is a bit tight just now.",
+     "back": {
+      "grab": "பணம் டைட்டா",
+      "text": "டைட்டா? அதுக்குத் தானே இது! மாசம் ரெண்டாயிரம் தான், தெரியவே தெரியாது.",
+      "en": "Tight? That's exactly what this is for! Only two thousand a month, you won't even notice."
+     }
     },
-    "lines": {
-      "pitch": {
-        "text": "கண்ணு… ஒரு அம்பதாயிரம் தேவைப்படுது. அடுத்த மாசம் கண்டிப்பா திருப்பிக் குடுத்துடறேன். குடுப்ப தானே?",
-        "en": "Kanna… I need fifty thousand. I'll give it back next month for sure. You'll give it, won't you?"
-      },
-      "why": {
-        "text": "இதுக்குப் போயா? சின்ன வயசுல உன்னத் தோள்ல தூக்கிட்டுச் சுத்துனவன் நான்! என்ன ஆச்சு, சொல்லு?",
-        "en": "Over this? I'm the one who carried you around on my shoulders when you were little! What happened, tell me?"
-      },
-      "trap": {
-        "text": "சரி, அப்போ சாயங்காலத்துக்குள்ள பணம் ரெடி ஆயிடும்ல? உனக்கு ஒண்ணும் சிரமம் இல்லையே?",
-        "en": "Okay, so the money will be ready by evening, right? It's no trouble for you, is it?"
-      },
-      "signed": {
-        "text": "நல்லா இரு கண்ணு! பழைய பாக்கியும்… அடுத்த மாசம் கண்டிப்பா!",
-        "en": "Bless you kanna! And the old dues too… next month for sure!"
-      },
-      "leave": {
-        "text": "சரி… இன்னிக்கு வீட்ல என்ன சமையல்?",
-        "en": "Okay… so what's cooking at home today?"
-      }
+    {
+     "text": "அப்பா கிட்ட கேக்கணும்.",
+     "en": "I have to ask Appa.",
+     "back": {
+      "grab": "அப்பா கிட்ட கேக்கணும்",
+      "text": "அப்பா கிட்ட காலைலயே பேசிட்டேன்! அவரும் யோசிச்சிட்டு இருக்காரு.",
+      "en": "I already spoke to Appa this morning! He is thinking about it too."
+     }
     },
-    "chips": {
-      "pitch": [
-        {
-          "text": "பாக்கலாம் சித்தப்பா.",
-          "en": "Let's see, chithappa.",
-          "back": {
-            "grab": "பாக்கலாம்",
-            "text": "பாக்கலாம்னா சரின்னு தானே! உங்க அப்பாவும் இப்படித் தான் சொல்லுவாரு.",
-            "en": "Let's see means yes, doesn't it! Your father says it just the same way."
-          }
-        },
-        {
-          "text": "இன்னும் சம்பளம் வரல சித்தப்பா.",
-          "en": "My salary hasn't come yet, chithappa.",
-          "back": {
-            "grab": "சம்பளம் வரல",
-            "text": "அதுக்கென்ன! சம்பளம் வர்ற வரைக்கும் இங்கயே உக்காந்துக்கறேன்.",
-            "en": "So what! I'll just sit right here till the salary comes."
-          }
-        },
-        {
-          "text": "இல்ல சித்தப்பா, கடன் தர மாட்டோம்.",
-          "en": "No chithappa, we won't lend.",
-          "back": {
-            "grab": "",
-            "text": "அடேங்கப்பா… பேங்க்காரன் கூட இவ்ளோ பட்டுனு முடியாதுன்னு சொல்ல மாட்டான்!",
-            "en": "Good heavens… even a banker doesn't refuse this bluntly!"
-          }
-        }
-      ],
-      "why": [
-        {
-          "text": "இஎம்ஐ ஓடிட்டு இருக்கு சித்தப்பா.",
-          "en": "I have an EMI running, chithappa.",
-          "back": {
-            "grab": "இஎம்ஐ ஓடிட்டு இருக்கு",
-            "text": "இஎம்ஐயா? கூட ஒண்ணு சேத்துக்கோ கண்ணு, சித்தப்பா இஎம்ஐ!",
-            "en": "An EMI? Add one more, kanna, the chithappa EMI!"
-          }
-        },
-        {
-          "text": "ரெண்டு நாள்ல சொல்றேன் சித்தப்பா.",
-          "en": "I'll tell you in two days, chithappa.",
-          "back": {
-            "grab": "ரெண்டு நாள்ல",
-            "text": "ரெண்டு நாளா? சரி. நான் பாய எங்க விரிக்கட்டும்?",
-            "en": "Two days? Fine. Where shall I spread my sleeping mat?"
-          }
-        },
-        {
-          "text": "ஒண்ணும் ஆகல சித்தப்பா. கடன் தர மாட்டோம்.",
-          "en": "Nothing happened, chithappa. We won't lend.",
-          "back": {
-            "grab": "",
-            "text": "ஒண்ணுமே ஆகலையா? அப்போ… நான் இனி என்னத்தச் சொல்ல?",
-            "en": "Nothing happened at all? Then… what am I to say now?"
-          }
-        }
-      ],
-      "trap": [
-        {
-          "text": "இல்ல சித்தப்பா.",
-          "en": "No chithappa.",
-          "back": {
-            "grab": "இல்ல சித்தப்பா",
-            "text": "நல்லா இரு! சிரமம் இல்லல்ல? அப்போ சாயங்காலம் பாக்கலாம்!",
-            "en": "Bless you! No trouble then, so see you this evening!"
-          }
-        },
-        {
-          "text": "ஐயோ இல்ல சித்தப்பா, உக்காருங்க.",
-          "en": "Aiyo no chithappa, do sit down.",
-          "back": {
-            "grab": "உக்காருங்க",
-            "text": "இதோ, உக்காந்துட்டேன்! இனி பொறுமையா பணத்த எடுத்துட்டு வா.",
-            "en": "There, I've sat! Now take your time and bring the money."
-          }
-        },
-        {
-          "text": "பணம் தர மாட்டோம் சித்தப்பா. சாப்பிட்டுப் போங்க.",
-          "en": "We won't give money, chithappa. Eat before you go.",
-          "back": {
-            "grab": "",
-            "text": "சாப்பாடா? …கறிக் குழம்பு இருக்கா?",
-            "en": "Food? …is there mutton kuzhambu?"
-          }
-        }
-      ]
+    {
+     "text": "காரணம் எதுவும் இல்ல. வேண்டாம், அவ்ளோதான்.",
+     "en": "There's no reason. I don't want it, that's all.",
+     "back": {
+      "grab": "",
+      "text": "காரணமே இல்லையா? அப்போ… என் கிட்டயும் பதில் இல்லையே.",
+      "en": "No reason at all? Then… I don't have an answer either."
+     }
     }
+   ],
+   "trap": [
+    {
+     "text": "இல்ல.",
+     "en": "No.",
+     "back": {
+      "grab": "இல்ல",
+      "text": "சூப்பர்! இல்லன்னு சொல்லிட்டீங்க, அப்போ பிரச்சனையே இல்ல. முடிஞ்சுது!",
+      "en": "Super! You said no, so there's no problem at all. All done!"
+     }
+    },
+    {
+     "text": "இல்ல இல்ல, ஒரு பிரச்சனையும் இல்ல.",
+     "en": "No no, no problem at all.",
+     "back": {
+      "grab": "ஒரு பிரச்சனையும் இல்ல",
+      "text": "இதத் தான் எதிர்பாத்தேன்! இங்க ஒரு சைன் போடுங்க.",
+      "en": "That's just what I was hoping for! Put a sign here."
+     }
+    },
+    {
+     "text": "ஃபார்ம் ஃபில் பண்ணாதீங்க. எனக்கு வேண்டாம்.",
+     "en": "Don't fill in the form. I don't want it.",
+     "back": {
+      "grab": "",
+      "text": "சரிங்க… பேனா மறுபடியும் பாக்கெட்டுக்கே போகுது.",
+      "en": "Okay… the pen goes back into the pocket."
+     }
+    }
+   ]
   }
+ },
+ "uncle": {
+  "name": {
+   "text": "சுந்தரம் அங்கிள்",
+   "en": "Sundaram Uncle"
+  },
+  "lines": {
+   "pitch": {
+    "text": "அடடே கண்ணு! எவ்ளோ பெருசா வளந்துட்ட! ஒரு சூப்பர் பிசினஸ் இருக்கு. பத்து பேர சேத்தா போதும், வீட்ல இருந்தே லட்சம்! சேருவ தானே?",
+    "en": "Hey there, kanna! How you've grown! I've got a super business. Just add ten people and it's lakhs from home! You'll join, won't you?"
+   },
+   "why": {
+    "text": "ஏன் கண்ணு? உங்க அப்பா எவ்ளோ விவரமான ஆளு! உனக்கு என்ன கஷ்டம் சொல்லு?",
+    "en": "Why, kanna? Your father is such a sharp man! What is your difficulty, tell me?"
+   },
+   "trap": {
+    "text": "சரி, ஒரே ஒரு விஷயம் சொல்லு. இந்த அங்கிள் பேச்சத் தட்டற ஐடியா எதுவும் இல்லையே?",
+    "en": "Okay, tell me just one thing. You have no idea of turning this uncle down, do you?"
+   },
+   "signed": {
+    "text": "அது! அப்படிப் போடு! இப்போ நீயும் போய் பத்து அங்கிளப் புடி!",
+    "en": "That's it! That's the way! Now you go and catch ten uncles too!"
+   },
+   "leave": {
+    "text": "சரி விடு… உங்க அப்பா கிட்டயே பேசிக்கறேன்.",
+    "en": "All right, leave it… I'll talk to your father himself."
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "ஆஹா அங்கிள், பாக்கலாம்.",
+     "en": "Aha uncle, let's see.",
+     "back": {
+      "grab": "பாக்கலாம்",
+      "text": "பாக்கலாம் இல்ல கண்ணு, பாத்தாச்சு! இந்தா, மெம்பர் நம்பர் பதினொண்ணு.",
+      "en": "Not let's see, kanna, it's been seen! Here, member number eleven."
+     }
+    },
+    {
+     "text": "இதுல என்ன பண்ணணும் அங்கிள்?",
+     "en": "What does one have to do in this, uncle?",
+     "back": {
+      "grab": "என்ன பண்ணணும்",
+      "text": "ஒண்ணுமே பண்ண வேண்டாம்! ஒண்ணும் பண்ண வேண்டாம்னு பத்து பேருக்குப் புரிய வைக்கணும், அவ்ளோதான்.",
+      "en": "Nothing at all! Just make ten people understand that there is nothing to do, that's all."
+     }
+    },
+    {
+     "text": "இல்ல அங்கிள், எனக்கு இது வேண்டாம்.",
+     "en": "No uncle, I don't want this.",
+     "back": {
+      "grab": "",
+      "text": "அட! சின்ன வயசுல எது கேட்டாலும் சரின்னு தலையாட்டுவியே!",
+      "en": "What! As a child you nodded yes to anything I asked!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "அங்கிள், டைமே கிடைக்க மாட்டேங்குது.",
+     "en": "Uncle, I just don't get the time.",
+     "back": {
+      "grab": "டைமே கிடைக்க மாட்டேங்குது",
+      "text": "டைமா? கண்ணு, பணக்காரனுக்கும் ஒரு நாளைக்கு இருபத்துநாலு மணி நேரம் தான்!",
+      "en": "Time? Kanna, even a rich man gets only twenty-four hours a day!"
+     }
+    },
+    {
+     "text": "முதல்ல அம்மா கிட்ட கேக்கட்டுமா?",
+     "en": "Shall I ask Amma first?",
+     "back": {
+      "grab": "அம்மா கிட்ட கேக்கட்டுமா",
+      "text": "அம்மாவா? அவங்க ஏற்கனவே எனக்குக் கீழ மெம்பர் தான்!",
+      "en": "Amma? She is already a member under me!"
+     }
+    },
+    {
+     "text": "கஷ்டம்லாம் இல்ல அங்கிள். எனக்கு வேண்டாம்.",
+     "en": "It's no difficulty, uncle. I just don't want it.",
+     "back": {
+      "grab": "",
+      "text": "ஒரு கஷ்டமும் இல்லையா… அப்புறம் நான் ஏன் கஷ்டப்படறேன்?",
+      "en": "No difficulty at all… then why am I the one struggling?"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "இல்ல அங்கிள்.",
+     "en": "No uncle.",
+     "back": {
+      "grab": "இல்ல அங்கிள்",
+      "text": "சபாஷ்! அங்கிள் பேச்சத் தட்டல. ஃபீஸ் வெறும் இருபத்தஞ்சாயிரம் தான்!",
+      "en": "Well done! You didn't turn uncle down. The fee is a mere twenty-five thousand!"
+     }
+    },
+    {
+     "text": "ஐயோ இல்ல இல்ல, என்ன அங்கிள் நீங்க!",
+     "en": "Aiyo no no, what are you saying, uncle!",
+     "back": {
+      "grab": "இல்ல இல்ல",
+      "text": "பாத்தியா! இது தான் வளர்ப்புங்கறது. வா, சைன் போடு.",
+      "en": "See that! This is what good upbringing is. Come, sign."
+     }
+    },
+    {
+     "text": "இதுல நான் சேர மாட்டேன் அங்கிள். டீ குடிங்க.",
+     "en": "I won't be joining this, uncle. Have some tea.",
+     "back": {
+      "grab": "",
+      "text": "டீயா? சரி… டீயாவது குடிச்சிட்டுப் போறேன்.",
+      "en": "Tea? Okay… I'll at least drink the tea before I go."
+     }
+    }
+   ]
+  }
+ },
+ "pinky": {
+  "name": {
+   "text": "பிங்கி",
+   "en": "Pinky"
+  },
+  "lines": {
+   "pitch": {
+    "text": "கங்கிராட்ஸ்! நீங்க கோவா ட்ரிப் ஜெயிச்சிருக்கீங்க! ஒரே ஒரு குட்டி லைஃப்டைம் மெம்பர்ஷிப் மட்டும் எடுத்தா போதும். எடுத்துக்கலாமா?",
+    "en": "Congrats! You've won a Goa trip! You just need to take one tiny lifetime membership. Shall we?"
+   },
+   "why": {
+    "text": "ஐயோ! ஃப்ரீ கோவாவ யாராச்சும் வேண்டாம்னு சொல்லுவாங்களா? என்ன ப்ராப்ளம்னு சொல்லுங்க, நான் இருக்கேன்ல!",
+    "en": "Aiyo! Does anyone say no to free Goa? Tell me what the problem is, I'm here, aren't I!"
+   },
+   "trap": {
+    "text": "ஜஸ்ட் ரெண்டே நிமிஷம், உங்க டீடெய்ல்ஸ் எழுதிக்கறேன். உங்களுக்கு ஒண்ணும் அப்ஜெக்ஷன் இல்லையே?",
+    "en": "Just two minutes, I'll note down your details. You have no objection, do you?"
+   },
+   "signed": {
+    "text": "கங்கிராஜுலேஷன்ஸ்! மெயின்டனன்ஸ் ஃபீஸ் வருஷா வருஷம் ஏறும், கோவா… அடுத்த சீசன்ல பாக்கலாம்!",
+    "en": "Congratulations! The maintenance fee goes up every year, and Goa… let's see next season!"
+   },
+   "leave": {
+    "text": "ஓகே… ஆனா கோவா உங்கள ரொம்ப மிஸ் பண்ணும்!",
+    "en": "Okay… but Goa will really miss you!"
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "நெஜமாவா? ஃபுல்லா ஃப்ரீயா?",
+     "en": "Really? Totally free?",
+     "back": {
+      "grab": "ஃபுல்லா ஃப்ரீயா",
+      "text": "ஃபுல் ஃப்ரீ! ப்ராசஸிங், மெயின்டனன்ஸ், டாக்ஸ், டிக்கெட் மட்டும் உங்களோடது.",
+      "en": "Fully free! Only the processing, maintenance, tax and tickets are yours."
+     }
+    },
+    {
+     "text": "சரி, அப்புறமா பேசலாம்.",
+     "en": "Okay, let's talk later.",
+     "back": {
+      "grab": "அப்புறமா பேசலாம்",
+      "text": "அப்புறம்னா கோவாவே க்ளோஸ் ஆயிடும்! நான் உள்ள வெயிட் பண்றேன்.",
+      "en": "By later, Goa itself will be closed! I'll wait inside."
+     }
+    },
+    {
+     "text": "இல்லைங்க, எனக்கு மெம்பர்ஷிப் வேண்டாம்.",
+     "en": "No, I don't want a membership.",
+     "back": {
+      "grab": "",
+      "text": "ஓ… இவ்ளோ க்ளியரா முடியாதுங்கறீங்களா? இது என் ஸ்கிரிப்ட்லயே இல்லையே.",
+      "en": "Oh… saying no that clearly? That isn't even in my script."
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "ஆபீஸ்ல லீவு கிடைக்காது.",
+     "en": "I won't get leave at the office.",
+     "back": {
+      "grab": "லீவு கிடைக்காது",
+      "text": "லீவு டென்ஷனா? பாஸ் பேரச் சொல்லுங்க, அவரையும் கோவா ஜெயிக்க வெச்சிடறேன்!",
+      "en": "Leave tension? Tell me your boss's name, I'll make him win Goa too!"
+     }
+    },
+    {
+     "text": "கொஞ்சம் காஸ்ட்லியா தெரியுது.",
+     "en": "It looks a bit costly.",
+     "back": {
+      "grab": "கொஞ்சம் காஸ்ட்லியா",
+      "text": "காஸ்ட்லியா? பன்னெண்டே ஈஸி இஎம்ஐ! அந்த ஈஸிங்கற வார்த்தைய மட்டும் கண்டுக்காதீங்க.",
+      "en": "Costly? Just twelve easy EMIs! Only, pay no attention to that word easy."
+     }
+    },
+    {
+     "text": "ப்ராப்ளம் எதுவும் இல்ல. எனக்கு வேண்டாம், அவ்ளோதான்.",
+     "en": "There's no problem. I don't want it, that's all.",
+     "back": {
+      "grab": "",
+      "text": "வேண்டாம், அவ்ளோதானா? இப்படி நேரா யாருங்க சொல்லுவாங்க!",
+      "en": "Don't want it, that's all? Who on earth says it this straight!"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "இல்ல.",
+     "en": "No.",
+     "back": {
+      "grab": "இல்ல",
+      "text": "தேங்க் யூ! அப்ஜெக்ஷன் இல்லன்னா, மெம்பர்ஷிப் கன்ஃபர்ம்!",
+      "en": "Thank you! If there's no objection, the membership is confirmed!"
+     }
+    },
+    {
+     "text": "இல்ல இல்ல, எழுதிக்கோங்க.",
+     "en": "No no, go ahead and write.",
+     "back": {
+      "grab": "எழுதிக்கோங்க",
+      "text": "எழுதியாச்சு! பேரு, அட்ரஸ்… ஆங், மெம்பர்ஷிப்பும்!",
+      "en": "Written! Name, address… oh, and the membership too!"
+     }
+    },
+    {
+     "text": "எதுவும் எழுதாதீங்க. எனக்கு வேண்டாம். வணக்கம்.",
+     "en": "Don't write anything. I don't want it. Goodbye.",
+     "back": {
+      "grab": "",
+      "text": "ஓகே… டைரி க்ளோஸ். நீங்க செம க்ளியருங்க.",
+      "en": "Okay… diary closed. You are seriously clear."
+     }
+    }
+   ]
+  }
+ },
+ "chacha": {
+  "name": {
+   "text": "சித்தப்பா",
+   "en": "Chithappa"
+  },
+  "lines": {
+   "pitch": {
+    "text": "கண்ணு… ஒரு அம்பதாயிரம் தேவைப்படுது. அடுத்த மாசம் கண்டிப்பா திருப்பிக் குடுத்துடறேன். குடுப்ப தானே?",
+    "en": "Kanna… I need fifty thousand. I'll give it back next month for sure. You'll give it, won't you?"
+   },
+   "why": {
+    "text": "இதுக்குப் போயா? சின்ன வயசுல உன்னத் தோள்ல தூக்கிட்டுச் சுத்துனவன் நான்! என்ன ஆச்சு, சொல்லு?",
+    "en": "Over this? I'm the one who carried you around on my shoulders when you were little! What happened, tell me?"
+   },
+   "trap": {
+    "text": "சரி, அப்போ சாயங்காலத்துக்குள்ள பணம் ரெடி ஆயிடும்ல? உனக்கு ஒண்ணும் சிரமம் இல்லையே?",
+    "en": "Okay, so the money will be ready by evening, right? It's no trouble for you, is it?"
+   },
+   "signed": {
+    "text": "நல்லா இரு கண்ணு! பழைய பாக்கியும்… அடுத்த மாசம் கண்டிப்பா!",
+    "en": "Bless you kanna! And the old dues too… next month for sure!"
+   },
+   "leave": {
+    "text": "சரி… இன்னிக்கு வீட்ல என்ன சமையல்?",
+    "en": "Okay… so what's cooking at home today?"
+   }
+  },
+  "chips": {
+   "pitch": [
+    {
+     "text": "பாக்கலாம் சித்தப்பா.",
+     "en": "Let's see, chithappa.",
+     "back": {
+      "grab": "பாக்கலாம்",
+      "text": "பாக்கலாம்னா சரின்னு தானே! உங்க அப்பாவும் இப்படித் தான் சொல்லுவாரு.",
+      "en": "Let's see means yes, doesn't it! Your father says it just the same way."
+     }
+    },
+    {
+     "text": "இன்னும் சம்பளம் வரல சித்தப்பா.",
+     "en": "My salary hasn't come yet, chithappa.",
+     "back": {
+      "grab": "சம்பளம் வரல",
+      "text": "அதுக்கென்ன! சம்பளம் வர்ற வரைக்கும் இங்கயே உக்காந்துக்கறேன்.",
+      "en": "So what! I'll just sit right here till the salary comes."
+     }
+    },
+    {
+     "text": "இல்ல சித்தப்பா, கடன் தர மாட்டோம்.",
+     "en": "No chithappa, we won't lend.",
+     "back": {
+      "grab": "",
+      "text": "அடேங்கப்பா… பேங்க்காரன் கூட இவ்ளோ பட்டுனு முடியாதுன்னு சொல்ல மாட்டான்!",
+      "en": "Good heavens… even a banker doesn't refuse this bluntly!"
+     }
+    }
+   ],
+   "why": [
+    {
+     "text": "இஎம்ஐ ஓடிட்டு இருக்கு சித்தப்பா, கையில காசு இல்ல.",
+     "en": "I have an EMI running, chithappa, there's no cash in hand.",
+     "back": {
+      "grab": "இஎம்ஐ ஓடிட்டு இருக்கு",
+      "text": "இஎம்ஐயா? கூட ஒண்ணு சேத்துக்கோ கண்ணு, சித்தப்பா இஎம்ஐ!",
+      "en": "An EMI? Add one more, kanna, the chithappa EMI!"
+     }
+    },
+    {
+     "text": "ரெண்டு நாள்ல சொல்றேன் சித்தப்பா.",
+     "en": "I'll tell you in two days, chithappa.",
+     "back": {
+      "grab": "ரெண்டு நாள்ல",
+      "text": "ரெண்டு நாளா? சரி. நான் பாய எங்க விரிக்கட்டும்?",
+      "en": "Two days? Fine. Where shall I spread my sleeping mat?"
+     }
+    },
+    {
+     "text": "ஒண்ணும் ஆகல சித்தப்பா. கடன் தர மாட்டோம்.",
+     "en": "Nothing happened, chithappa. We won't lend.",
+     "back": {
+      "grab": "",
+      "text": "ஒண்ணுமே ஆகலையா? அப்போ… நான் இனி என்னத்தச் சொல்ல?",
+      "en": "Nothing happened at all? Then… what am I to say now?"
+     }
+    }
+   ],
+   "trap": [
+    {
+     "text": "இல்ல சித்தப்பா.",
+     "en": "No chithappa.",
+     "back": {
+      "grab": "இல்ல சித்தப்பா",
+      "text": "நல்லா இரு! சிரமம் இல்லல்ல? அப்போ சாயங்காலம் பாக்கலாம்!",
+      "en": "Bless you! No trouble then, so see you this evening!"
+     }
+    },
+    {
+     "text": "ஐயோ இல்ல சித்தப்பா, உக்காருங்க.",
+     "en": "Aiyo no chithappa, do sit down.",
+     "back": {
+      "grab": "உக்காருங்க",
+      "text": "இதோ, உக்காந்துட்டேன்! இனி பொறுமையா பணத்த எடுத்துட்டு வா.",
+      "en": "There, I've sat! Now take your time and bring the money."
+     }
+    },
+    {
+     "text": "பணம் தர மாட்டோம் சித்தப்பா. சாப்பிட்டுப் போங்க.",
+     "en": "We won't give money, chithappa. Eat before you go.",
+     "back": {
+      "grab": "",
+      "text": "சாப்பாடா? …கறிக் குழம்பு இருக்கா?",
+      "en": "Food? …is there mutton kuzhambu?"
+     }
+    }
+   ]
+  }
+ }
 }

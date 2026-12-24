@@ -409,8 +409,8 @@
    ],
    "why": [
     {
-     "text": "ഇഎംഐ ഓടുന്നുണ്ട്, ചിറ്റപ്പാ.",
-     "en": "I have an EMI running, Chittappa.",
+     "text": "ഇഎംഐ ഓടുന്നുണ്ട് ചിറ്റപ്പാ, കയ്യിൽ കാശില്ല.",
+     "en": "I have an EMI running, Chittappa, there's no cash in hand.",
      "back": {
       "grab": "ഇഎംഐ ഓടുന്നുണ്ട്",
       "text": "ഇഎംഐയോ? ഒരെണ്ണം കൂടെ ചേർത്തോ കുഞ്ഞേ, ചിറ്റപ്പന്റെ വക!",
