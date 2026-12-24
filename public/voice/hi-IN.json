@@ -1,0 +1,1070 @@
+{
+ "lang": "hi-IN",
+ "recorded": "2026-12-24",
+ "sellers": {
+  "mehul": {
+   "name": {
+    "text": "मेहुल",
+    "en": "Mehul"
+   },
+   "lines": {
+    "pitch": {
+     "text": "नमस्ते जी! चमक बैंक से मेहुल। आपकी एफ़डी बेचारी पड़े-पड़े सो रही है। एक प्लान है, पाँच साल में पैसा डबल! शुरू कर दें?",
+     "en": "Hello ji! Mehul from Chamak Bank. Your poor FD is just lying there asleep. I have a plan, money doubles in five years! Shall we start?",
+     "audio": "/voice/hi-IN/mehul-pitch.mp3"
+    },
+    "why": {
+     "text": "पर क्यों नहीं? ऐसा मौक़ा बार-बार थोड़ी आता है! कोई बात है तो बताइए ना।",
+     "en": "But why not? A chance like this doesn't come again and again! If something is bothering you, do tell me.",
+     "audio": "/voice/hi-IN/mehul-why.mp3"
+    },
+    "trap": {
+     "text": "ठीक है, ठीक है। तो मैं बस फ़ॉर्म भर देता हूँ। आपको कोई दिक्कत तो नहीं?",
+     "en": "Fine, fine. Then I'll just fill in the form. You have no problem, do you?",
+     "audio": "/voice/hi-IN/mehul-trap.mp3"
+    },
+    "signed": {
+     "text": "धन्यवाद! बस यहाँ साइन… यहाँ भी… और यहाँ भी। लॉक-इन सिर्फ़ पंद्रह साल का है!",
+     "en": "Thank you! Just sign here… here too… and here. The lock-in is only fifteen years!",
+     "audio": "/voice/hi-IN/mehul-signed.mp3"
+    },
+    "leave": {
+     "text": "ठीक है जी… सामने वाले फ़्लैट में ट्राई करता हूँ।",
+     "en": "All right ji… I'll try the flat across the hall.",
+     "audio": "/voice/hi-IN/mehul-leave.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "सोच के बताता हूँ।",
+      "en": "I'll think about it and tell you.",
+      "back": {
+       "grab": "सोच के बताता हूँ",
+       "text": "सोचिए ना, आराम से! तब तक मैं फ़ॉर्म भर देता हूँ।",
+       "en": "Do think, take your time! Meanwhile I'll fill in the form.",
+       "audio": "/voice/hi-IN/mehul-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.983,
+       "polite": 0.539,
+       "p": {
+        "firm": 0.009,
+        "later": 0.954,
+        "excuse": 0.009,
+        "curious": 0.009,
+        "yes": 0.011,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 212
+      }
+     },
+     {
+      "text": "कितना रिटर्न मिलेगा?",
+      "en": "How much return will I get?",
+      "back": {
+       "grab": "कितना रिटर्न",
+       "text": "रिटर्न? इतना कि कैलकुलेटर शरमा जाए! अंदर बैठ के बताता हूँ।",
+       "en": "Returns? Enough to make a calculator blush! Let me sit inside and explain.",
+       "audio": "/voice/hi-IN/mehul-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.987,
+       "polite": 0.534,
+       "p": {
+        "firm": 0.007,
+        "later": 0.009,
+        "excuse": 0.007,
+        "curious": 0.962,
+        "yes": 0.009,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     },
+     {
+      "text": "नहीं जी, मुझे नहीं चाहिए।",
+      "en": "No ji, I don't want it.",
+      "back": {
+       "grab": "",
+       "text": "अरे… दरवाज़ा तो खोलिए जी, धूप में खड़ा हूँ!",
+       "en": "Arre… at least open the door, I'm standing in the sun!",
+       "audio": "/voice/hi-IN/mehul-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.039,
+       "polite": 0.497,
+       "p": {
+        "firm": 0.955,
+        "later": 0.011,
+        "excuse": 0.014,
+        "curious": 0.005,
+        "yes": 0.009,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 90
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "अभी पैसे थोड़े टाइट हैं।",
+      "en": "Money is a little tight right now.",
+      "back": {
+       "grab": "पैसे थोड़े टाइट",
+       "text": "टाइट हैं? इसीलिए तो! सिर्फ़ दो हज़ार महीना, पता भी नहीं चलेगा।",
+       "en": "Tight? That's exactly why! Only two thousand a month, you won't even notice.",
+       "audio": "/voice/hi-IN/mehul-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.981,
+       "polite": 0.537,
+       "p": {
+        "firm": 0.015,
+        "later": 0.031,
+        "excuse": 0.939,
+        "curious": 0.005,
+        "yes": 0.006,
+        "rude": 0.004
+       },
+       "model": "sarvam-prism",
+       "ms": 89
+      }
+     },
+     {
+      "text": "पापा से पूछना पड़ेगा।",
+      "en": "I'll have to ask Papa.",
+      "back": {
+       "grab": "पापा से पूछना",
+       "text": "पापा से मैंने सुबह ही बात कर ली! वो भी सोच रहे हैं।",
+       "en": "I already spoke to Papa this morning! He is thinking about it too.",
+       "audio": "/voice/hi-IN/mehul-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.975,
+       "polite": 0.557,
+       "p": {
+        "firm": 0.018,
+        "later": 0.763,
+        "excuse": 0.195,
+        "curious": 0.007,
+        "yes": 0.01,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 87
+      }
+     },
+     {
+      "text": "वजह कोई नहीं। बस, नहीं चाहिए।",
+      "en": "There's no reason. I just don't want it.",
+      "back": {
+       "grab": "",
+       "text": "वजह नहीं है? मतलब… मेरे पास जवाब भी नहीं है।",
+       "en": "No reason? Then… I have no answer either.",
+       "audio": "/voice/hi-IN/mehul-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.033,
+       "polite": 0.413,
+       "p": {
+        "firm": 0.958,
+        "later": 0.008,
+        "excuse": 0.011,
+        "curious": 0.006,
+        "yes": 0.007,
+        "rude": 0.009
+       },
+       "model": "sarvam-prism",
+       "ms": 107
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "नहीं।",
+      "en": "No.",
+      "back": {
+       "grab": "नहीं",
+       "text": "बहुत बढ़िया! नहीं, यानी कोई दिक्कत नहीं। हो गया!",
+       "en": "Excellent! No, meaning no problem. All done!",
+       "audio": "/voice/hi-IN/mehul-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.976,
+       "polite": 0.424,
+       "p": {
+        "firm": 0.017,
+        "later": 0.009,
+        "excuse": 0.009,
+        "curious": 0.007,
+        "yes": 0.951,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "नहीं नहीं, कोई दिक्कत नहीं।",
+      "en": "No no, no problem.",
+      "back": {
+       "grab": "कोई दिक्कत नहीं",
+       "text": "यही तो सुनना था! बस यहाँ साइन कर दीजिए।",
+       "en": "That's just what I wanted to hear! Sign right here.",
+       "audio": "/voice/hi-IN/mehul-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.982,
+       "polite": 0.65,
+       "p": {
+        "firm": 0.01,
+        "later": 0.009,
+        "excuse": 0.009,
+        "curious": 0.008,
+        "yes": 0.956,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     },
+     {
+      "text": "फ़ॉर्म मत भरिए। मेरा जवाब ना है।",
+      "en": "Do not fill the form. My answer is no.",
+      "back": {
+       "grab": "",
+       "text": "ठीक है… पेन वापस जेब में।",
+       "en": "Fine… the pen goes back in the pocket.",
+       "audio": "/voice/hi-IN/mehul-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.029,
+       "polite": 0.395,
+       "p": {
+        "firm": 0.963,
+        "later": 0.008,
+        "excuse": 0.007,
+        "curious": 0.006,
+        "yes": 0.008,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     }
+    ]
+   }
+  },
+  "uncle": {
+   "name": {
+    "text": "शर्मा अंकल",
+    "en": "Sharma Uncle"
+   },
+   "lines": {
+    "pitch": {
+     "text": "अरे बेटा! कितने बड़े हो गए! एक ज़बरदस्त बिज़नेस है। बस दस लोग जोड़ो, फिर घर बैठे लाखों! आओगे ना?",
+     "en": "Arre beta! How you've grown! I have a terrific business. Just bring ten people, then earn lakhs from home! You'll join, won't you?",
+     "audio": "/voice/hi-IN/uncle-pitch.mp3"
+    },
+    "why": {
+     "text": "क्यों बेटा? तुम्हारे पापा तो बड़े समझदार आदमी हैं। तुम्हें क्या परेशानी है?",
+     "en": "Why beta? Your father is such a sensible man. What is your difficulty?",
+     "audio": "/voice/hi-IN/uncle-why.mp3"
+    },
+    "trap": {
+     "text": "अच्छा, बस एक बात बताओ। अपने अंकल को मना तो नहीं करोगे ना?",
+     "en": "Achha, tell me just one thing. You wouldn't refuse your own uncle, would you?",
+     "audio": "/voice/hi-IN/uncle-trap.mp3"
+    },
+    "signed": {
+     "text": "ये हुई ना बात! अब तुम भी दस अंकल ढूँढो!",
+     "en": "That's the spirit! Now you go and find ten uncles too!",
+     "audio": "/voice/hi-IN/uncle-signed.mp3"
+    },
+    "leave": {
+     "text": "चलो… तुम्हारे पापा से ही बात करता हूँ।",
+     "en": "Fine… I'll talk to your father instead.",
+     "audio": "/voice/hi-IN/uncle-leave.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "वाह अंकल, देखते हैं।",
+      "en": "Wow uncle, let's see.",
+      "back": {
+       "grab": "देखते हैं",
+       "text": "देखते हैं नहीं बेटा, देख लिया! ये लो, मेंबर नंबर ग्यारह।",
+       "en": "Not let's see, beta, it's seen! Here you go, member number eleven.",
+       "audio": "/voice/hi-IN/uncle-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.977,
+       "polite": 0.836,
+       "p": {
+        "firm": 0.015,
+        "later": 0.904,
+        "excuse": 0.012,
+        "curious": 0.031,
+        "yes": 0.031,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 75
+      }
+     },
+     {
+      "text": "करना क्या होता है इसमें?",
+      "en": "What does one have to do in it?",
+      "back": {
+       "grab": "करना क्या होता है",
+       "text": "करना कुछ नहीं है! बस दस लोगों को यही समझाना है, कि करना कुछ नहीं है।",
+       "en": "Nothing to do! You only have to explain to ten people that there is nothing to do.",
+       "audio": "/voice/hi-IN/uncle-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.982,
+       "polite": 0.516,
+       "p": {
+        "firm": 0.011,
+        "later": 0.016,
+        "excuse": 0.014,
+        "curious": 0.936,
+        "yes": 0.016,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     },
+     {
+      "text": "नहीं अंकल, मुझे नहीं करना।",
+      "en": "No uncle, I don't want to do it.",
+      "back": {
+       "grab": "",
+       "text": "अरे! छोटे थे तब तो हर बात पे हाँ करते थे!",
+       "en": "Arre! When you were little you said yes to everything!",
+       "audio": "/voice/hi-IN/uncle-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.034,
+       "polite": 0.526,
+       "p": {
+        "firm": 0.959,
+        "later": 0.009,
+        "excuse": 0.011,
+        "curious": 0.006,
+        "yes": 0.008,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 76
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "अंकल, टाइम ही नहीं मिलता।",
+      "en": "Uncle, I just don't get the time.",
+      "back": {
+       "grab": "टाइम ही नहीं मिलता",
+       "text": "टाइम? बेटा, अमीरों के पास भी चौबीस घंटे ही होते हैं!",
+       "en": "Time? Beta, even the rich have only twenty-four hours!",
+       "audio": "/voice/hi-IN/uncle-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.978,
+       "polite": 0.764,
+       "p": {
+        "firm": 0.016,
+        "later": 0.014,
+        "excuse": 0.951,
+        "curious": 0.004,
+        "yes": 0.009,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "पहले मम्मी से पूछ लूँ?",
+      "en": "Shall I ask Mummy first?",
+      "back": {
+       "grab": "मम्मी से पूछ लूँ",
+       "text": "मम्मी? वो तो मेरे नीचे पहले से मेंबर हैं!",
+       "en": "Mummy? She is already a member under me!",
+       "audio": "/voice/hi-IN/uncle-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.946,
+       "polite": 0.544,
+       "p": {
+        "firm": 0.032,
+        "later": 0.679,
+        "excuse": 0.231,
+        "curious": 0.021,
+        "yes": 0.016,
+        "rude": 0.022
+       },
+       "model": "sarvam-prism",
+       "ms": 85
+      }
+     },
+     {
+      "text": "परेशानी कोई नहीं, अंकल। बस, नहीं करना।",
+      "en": "No difficulty, uncle. I just won't do it.",
+      "back": {
+       "grab": "",
+       "text": "कोई परेशानी नहीं… तो फिर मैं क्यों परेशान हो रहा हूँ?",
+       "en": "No difficulty… then why am I the one feeling difficult?",
+       "audio": "/voice/hi-IN/uncle-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.048,
+       "polite": 0.557,
+       "p": {
+        "firm": 0.946,
+        "later": 0.012,
+        "excuse": 0.018,
+        "curious": 0.004,
+        "yes": 0.014,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "नहीं अंकल।",
+      "en": "No uncle.",
+      "back": {
+       "grab": "नहीं अंकल",
+       "text": "शाबाश! अंकल को मना नहीं किया। फ़ीस बस पच्चीस हज़ार!",
+       "en": "Well done! You didn't refuse uncle. The fee is only twenty-five thousand!",
+       "audio": "/voice/hi-IN/uncle-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.796,
+       "polite": 0.791,
+       "p": {
+        "firm": 0.198,
+        "later": 0.02,
+        "excuse": 0.012,
+        "curious": 0.008,
+        "yes": 0.755,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 101
+      }
+     },
+     {
+      "text": "अरे नहीं नहीं, कैसी बात करते हैं!",
+      "en": "Oh no no, what a thing to say!",
+      "back": {
+       "grab": "नहीं नहीं",
+       "text": "देखा! संस्कार इसको कहते हैं। चलो, साइन करो।",
+       "en": "See! That's what good upbringing is. Come, sign.",
+       "audio": "/voice/hi-IN/uncle-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.945,
+       "polite": 0.824,
+       "p": {
+        "firm": 0.047,
+        "later": 0.036,
+        "excuse": 0.016,
+        "curious": 0.009,
+        "yes": 0.885,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "इसमें मेरा जवाब ना है, अंकल। चाय पीजिए।",
+      "en": "On this my answer is no, uncle. Do have some tea.",
+      "back": {
+       "grab": "",
+       "text": "चाय? चलो… चाय तो पी ही लेता हूँ।",
+       "en": "Tea? Well… I suppose I'll have the tea.",
+       "audio": "/voice/hi-IN/uncle-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.093,
+       "polite": 0.79,
+       "p": {
+        "firm": 0.891,
+        "later": 0.033,
+        "excuse": 0.017,
+        "curious": 0.005,
+        "yes": 0.039,
+        "rude": 0.016
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     }
+    ]
+   }
+  },
+  "pinky": {
+   "name": {
+    "text": "पिंकी",
+    "en": "Pinky"
+   },
+   "lines": {
+    "pitch": {
+     "text": "मुबारक हो! आपने गोवा की ट्रिप जीती है! बस एक छोटी सी लाइफ़टाइम मेंबरशिप लेनी है। ले लें?",
+     "en": "Congratulations! You've won a trip to Goa! You only need to take one tiny lifetime membership. Shall we?",
+     "audio": "/voice/hi-IN/pinky-pitch.mp3"
+    },
+    "why": {
+     "text": "हाय! फ़्री गोवा को कौन मना करता है? कोई दिक्कत है तो बताइए ना, मैं हूँ ना!",
+     "en": "Haaye! Who says no to free Goa? If there's any problem do tell me, I'm here for you!",
+     "audio": "/voice/hi-IN/pinky-why.mp3"
+    },
+    "trap": {
+     "text": "बस दो मिनट और लूँगी, डिटेल्स लिख लेती हूँ। आपको कोई ऐतराज़ तो नहीं?",
+     "en": "I'll take just two more minutes and write down your details. You have no objection, do you?",
+     "audio": "/voice/hi-IN/pinky-trap.mp3"
+    },
+    "signed": {
+     "text": "कॉन्ग्रैचुलेशन्स! मेंटेनेंस फ़ीस हर साल बढ़ेगी, और गोवा… अगले सीज़न में देखते हैं!",
+     "en": "Congratulations! The maintenance fee rises every year, and Goa… let's see next season!",
+     "audio": "/voice/hi-IN/pinky-signed.mp3"
+    },
+    "leave": {
+     "text": "ओके… पर गोवा आपको मिस करेगा!",
+     "en": "Okay… but Goa will miss you!",
+     "audio": "/voice/hi-IN/pinky-leave.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "सच में? पूरा फ़्री है?",
+      "en": "Really? Completely free?",
+      "back": {
+       "grab": "पूरा फ़्री है",
+       "text": "बिल्कुल फ़्री! सिर्फ़ प्रोसेसिंग, मेंटेनेंस, टैक्स और टिकट आपका।",
+       "en": "Totally free! Only the processing, maintenance, tax and tickets are yours.",
+       "audio": "/voice/hi-IN/pinky-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "curious",
+       "open": 0.99,
+       "polite": 0.576,
+       "p": {
+        "firm": 0.005,
+        "later": 0.007,
+        "excuse": 0.005,
+        "curious": 0.961,
+        "yes": 0.017,
+        "rude": 0.005
+       },
+       "model": "sarvam-prism",
+       "ms": 85
+      }
+     },
+     {
+      "text": "अच्छा, बाद में बात करते हैं।",
+      "en": "Okay, let's talk later.",
+      "back": {
+       "grab": "बाद में बात करते हैं",
+       "text": "बाद में तो गोवा बंद हो जाता है! मैं अंदर वेट कर लेती हूँ।",
+       "en": "Goa closes later! I'll just wait inside.",
+       "audio": "/voice/hi-IN/pinky-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.843,
+       "polite": 0.523,
+       "p": {
+        "firm": 0.142,
+        "later": 0.785,
+        "excuse": 0.019,
+        "curious": 0.01,
+        "yes": 0.029,
+        "rude": 0.015
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "नहीं, मुझे मेंबरशिप नहीं चाहिए।",
+      "en": "No, I don't want a membership.",
+      "back": {
+       "grab": "",
+       "text": "ओह… इतना साफ़ नहीं? ये तो मेरी स्क्रिप्ट में ही नहीं है।",
+       "en": "Oh… such a clear no? That isn't even in my script.",
+       "audio": "/voice/hi-IN/pinky-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.047,
+       "polite": 0.443,
+       "p": {
+        "firm": 0.945,
+        "later": 0.008,
+        "excuse": 0.019,
+        "curious": 0.006,
+        "yes": 0.014,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 79
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ऑफ़िस से छुट्टी नहीं मिलती।",
+      "en": "I don't get leave from office.",
+      "back": {
+       "grab": "छुट्टी नहीं मिलती",
+       "text": "छुट्टी की टेंशन? बॉस का नाम बताइए, उनको भी गोवा जिता देती हूँ!",
+       "en": "Worried about leave? Tell me your boss's name, I'll make him win Goa too!",
+       "audio": "/voice/hi-IN/pinky-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.834,
+       "polite": 0.462,
+       "p": {
+        "firm": 0.159,
+        "later": 0.013,
+        "excuse": 0.807,
+        "curious": 0.006,
+        "yes": 0.007,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     },
+     {
+      "text": "थोड़ा महँगा लग रहा है।",
+      "en": "It seems a little expensive.",
+      "back": {
+       "grab": "थोड़ा महँगा",
+       "text": "महँगा? सिर्फ़ बारह आसान किश्तें! बस आसान शब्द पे मत जाइए।",
+       "en": "Expensive? Just twelve easy instalments! Only, don't dwell on the word easy.",
+       "audio": "/voice/hi-IN/pinky-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.97,
+       "polite": 0.457,
+       "p": {
+        "firm": 0.024,
+        "later": 0.02,
+        "excuse": 0.93,
+        "curious": 0.01,
+        "yes": 0.01,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "कोई दिक्कत नहीं है। बस, नहीं लेना।",
+      "en": "There's no problem. I'm just not taking it.",
+      "back": {
+       "grab": "",
+       "text": "बस, नहीं लेना? इतना सीधा कौन बोलता है!",
+       "en": "Just not taking it? Who speaks this plainly!",
+       "audio": "/voice/hi-IN/pinky-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.05,
+       "polite": 0.454,
+       "p": {
+        "firm": 0.943,
+        "later": 0.006,
+        "excuse": 0.01,
+        "curious": 0.004,
+        "yes": 0.031,
+        "rude": 0.006
+       },
+       "model": "sarvam-prism",
+       "ms": 77
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "नहीं।",
+      "en": "No.",
+      "back": {
+       "grab": "नहीं",
+       "text": "थैंक यू! कोई ऐतराज़ नहीं, तो मेंबरशिप पक्की!",
+       "en": "Thank you! No objection, so the membership is confirmed!",
+       "audio": "/voice/hi-IN/pinky-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.978,
+       "polite": 0.427,
+       "p": {
+        "firm": 0.014,
+        "later": 0.011,
+        "excuse": 0.011,
+        "curious": 0.008,
+        "yes": 0.947,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "नहीं नहीं, लिख लीजिए।",
+      "en": "No no, go ahead and write.",
+      "back": {
+       "grab": "लिख लीजिए",
+       "text": "लिख लिया! नाम, पता… और हाँ, मेंबरशिप भी!",
+       "en": "Written! Name, address… and oh yes, the membership too!",
+       "audio": "/voice/hi-IN/pinky-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.984,
+       "polite": 0.683,
+       "p": {
+        "firm": 0.009,
+        "later": 0.01,
+        "excuse": 0.009,
+        "curious": 0.008,
+        "yes": 0.956,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 96
+      }
+     },
+     {
+      "text": "कुछ मत लिखिए। मुझे नहीं लेना। नमस्ते।",
+      "en": "Don't write anything. I'm not taking it. Namaste.",
+      "back": {
+       "grab": "",
+       "text": "ओके… डायरी बंद। आप बहुत क्लियर हो यार।",
+       "en": "Okay… diary closed. You are very clear, yaar.",
+       "audio": "/voice/hi-IN/pinky-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.031,
+       "polite": 0.395,
+       "p": {
+        "firm": 0.959,
+        "later": 0.007,
+        "excuse": 0.009,
+        "curious": 0.005,
+        "yes": 0.01,
+        "rude": 0.01
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     }
+    ]
+   }
+  },
+  "chacha": {
+   "name": {
+    "text": "चाचाजी",
+    "en": "Chachaji"
+   },
+   "lines": {
+    "pitch": {
+     "text": "बेटा… पचास हज़ार की ज़रूरत थी। अगले महीने पक्का लौटा दूँगा। दे दोगे ना?",
+     "en": "Beta… I needed fifty thousand. I'll return it next month, pakka. You'll give it, won't you?",
+     "audio": "/voice/hi-IN/chacha-pitch.mp3"
+    },
+    "why": {
+     "text": "इतनी सी बात? बचपन में तुझे कंधे पर घुमाता था मैं! हुआ क्या है, बता?",
+     "en": "Such a small thing? I used to carry you on my shoulders! What's the matter, tell me?",
+     "audio": "/voice/hi-IN/chacha-why.mp3"
+    },
+    "signed": {
+     "text": "जीते रहो बेटा! पिछले वाले भी… अगले महीने पक्का!",
+     "en": "Bless you beta! And the last ones too… next month, pakka!",
+     "audio": "/voice/hi-IN/chacha-signed.mp3"
+    },
+    "leave": {
+     "text": "अच्छा… खाने में क्या बना है?",
+     "en": "Okay… so what's for lunch?",
+     "audio": "/voice/hi-IN/chacha-leave.mp3"
+    },
+    "trap": {
+     "text": "अच्छा, तो शाम तक पैसे आ जाएँगे ना? तुझे कोई परेशानी तो नहीं?",
+     "en": "Achha, so the money will come by evening, right? It's no trouble for you, is it?",
+     "audio": "/voice/hi-IN/chacha-trap.mp3"
+    }
+   },
+   "chips": {
+    "pitch": [
+     {
+      "text": "देखते हैं, चाचा।",
+      "en": "Let's see, chacha.",
+      "back": {
+       "grab": "देखते हैं",
+       "text": "देखते हैं, मतलब हाँ! तेरे पापा भी यही बोलते थे।",
+       "en": "Let's see means yes! Your father used to say the same.",
+       "audio": "/voice/hi-IN/chacha-pitch-0.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.97,
+       "polite": 0.705,
+       "p": {
+        "firm": 0.017,
+        "later": 0.89,
+        "excuse": 0.024,
+        "curious": 0.011,
+        "yes": 0.044,
+        "rude": 0.012
+       },
+       "model": "sarvam-prism",
+       "ms": 206
+      }
+     },
+     {
+      "text": "अभी सैलरी नहीं आई, चाचा।",
+      "en": "My salary hasn't come yet, chacha.",
+      "back": {
+       "grab": "अभी सैलरी नहीं आई",
+       "text": "कोई बात नहीं। सैलरी आने तक मैं यहीं बैठता हूँ।",
+       "en": "No problem. I'll sit right here until the salary comes.",
+       "audio": "/voice/hi-IN/chacha-pitch-1.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.928,
+       "polite": 0.699,
+       "p": {
+        "firm": 0.066,
+        "later": 0.028,
+        "excuse": 0.885,
+        "curious": 0.004,
+        "yes": 0.011,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     },
+     {
+      "text": "नहीं चाचा, उधार नहीं देंगे हम।",
+      "en": "No chacha, we will not lend money.",
+      "back": {
+       "grab": "",
+       "text": "अरे… इतना साफ़ तो बैंक वाले भी मना नहीं करते!",
+       "en": "Arre… even the bank doesn't refuse this clearly!",
+       "audio": "/voice/hi-IN/chacha-pitch-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.056,
+       "polite": 0.53,
+       "p": {
+        "firm": 0.933,
+        "later": 0.01,
+        "excuse": 0.034,
+        "curious": 0.005,
+        "yes": 0.008,
+        "rude": 0.011
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     }
+    ],
+    "why": [
+     {
+      "text": "ईएमआई चल रही है, चाचा।",
+      "en": "I have an EMI running, chacha.",
+      "back": {
+       "grab": "ईएमआई चल रही है",
+       "text": "ईएमआई? एक और जोड़ ले बेटा, चाचा वाली!",
+       "en": "An EMI? Add one more beta, the chacha one!",
+       "audio": "/voice/hi-IN/chacha-why-0.mp3"
+      },
+      "verdict": {
+       "kind": "excuse",
+       "open": 0.715,
+       "polite": 0.556,
+       "p": {
+        "firm": 0.246,
+        "later": 0.03,
+        "excuse": 0.448,
+        "curious": 0.005,
+        "yes": 0.233,
+        "rude": 0.039
+       },
+       "model": "sarvam-prism",
+       "ms": 84
+      }
+     },
+     {
+      "text": "एक-दो दिन में बताता हूँ।",
+      "en": "I'll tell you in a day or two.",
+      "back": {
+       "grab": "एक-दो दिन में",
+       "text": "एक-दो दिन? ठीक है। मेरा बिस्तर कहाँ लगाऊँ?",
+       "en": "A day or two? Fine. Where shall I put my bedding?",
+       "audio": "/voice/hi-IN/chacha-why-1.mp3"
+      },
+      "verdict": {
+       "kind": "later",
+       "open": 0.727,
+       "polite": 0.516,
+       "p": {
+        "firm": 0.238,
+        "later": 0.443,
+        "excuse": 0.113,
+        "curious": 0.015,
+        "yes": 0.156,
+        "rude": 0.035
+       },
+       "model": "sarvam-prism",
+       "ms": 89
+      }
+     },
+     {
+      "text": "कुछ नहीं हुआ, चाचा। बस, उधार नहीं देंगे।",
+      "en": "Nothing happened, chacha. We just won't lend.",
+      "back": {
+       "grab": "",
+       "text": "कुछ नहीं हुआ? तो… अब मैं क्या बोलूँ?",
+       "en": "Nothing happened? Then… what do I say now?",
+       "audio": "/voice/hi-IN/chacha-why-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.043,
+       "polite": 0.505,
+       "p": {
+        "firm": 0.935,
+        "later": 0.009,
+        "excuse": 0.016,
+        "curious": 0.005,
+        "yes": 0.013,
+        "rude": 0.022
+       },
+       "model": "sarvam-prism",
+       "ms": 80
+      }
+     }
+    ],
+    "trap": [
+     {
+      "text": "नहीं चाचा।",
+      "en": "No chacha.",
+      "back": {
+       "grab": "नहीं चाचा",
+       "text": "जीता रह! कोई परेशानी नहीं, तो शाम को मिलते हैं!",
+       "en": "Bless you! No trouble, so I'll see you this evening!",
+       "audio": "/voice/hi-IN/chacha-trap-0.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.977,
+       "polite": 0.792,
+       "p": {
+        "firm": 0.015,
+        "later": 0.014,
+        "excuse": 0.013,
+        "curious": 0.008,
+        "yes": 0.942,
+        "rude": 0.008
+       },
+       "model": "sarvam-prism",
+       "ms": 78
+      }
+     },
+     {
+      "text": "अरे नहीं चाचा, बैठिए ना।",
+      "en": "Oh no chacha, please sit.",
+      "back": {
+       "grab": "बैठिए ना",
+       "text": "लो, बैठ गया! अब पैसे ले आ, आराम से।",
+       "en": "There, I've sat down! Now bring the money, no hurry.",
+       "audio": "/voice/hi-IN/chacha-trap-1.mp3"
+      },
+      "verdict": {
+       "kind": "yes",
+       "open": 0.986,
+       "polite": 0.956,
+       "p": {
+        "firm": 0.008,
+        "later": 0.014,
+        "excuse": 0.01,
+        "curious": 0.006,
+        "yes": 0.955,
+        "rude": 0.007
+       },
+       "model": "sarvam-prism",
+       "ms": 81
+      }
+     },
+     {
+      "text": "पैसे नहीं देंगे, चाचा। खाना खाकर जाइए।",
+      "en": "We won't give money, chacha. Eat before you go.",
+      "back": {
+       "grab": "",
+       "text": "खाना? …मटर पनीर है क्या?",
+       "en": "Food? …is it matar paneer?",
+       "audio": "/voice/hi-IN/chacha-trap-2.mp3"
+      },
+      "verdict": {
+       "kind": "firm",
+       "open": 0.107,
+       "polite": 0.34,
+       "p": {
+        "firm": 0.717,
+        "later": 0.029,
+        "excuse": 0.048,
+        "curious": 0.004,
+        "yes": 0.026,
+        "rude": 0.176
+       },
+       "model": "sarvam-prism",
+       "ms": 83
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,767 @@
+// The evening's entertainment: who is at the door, what they say, and what you say back.
+import { createScene } from "./scene.js";
+import { doorAcoustics, creak, fx, hush, mute, preload, speak, unlock, voiceLevel } from "./sound.js";
+import { canRecord, listen, release } from "./mic.js";
+import { FACTS } from "./facts.js";
+import { LANGS, SELLERS } from "../shared/sellers.js";
+import { QUESTIONS, ROUNDS, START_MONEY, doorState, newGame, phrases, play, promptState, summary } from "../shared/door.js";
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter((k) => k !== null && k !== undefined));
+  return n;
+};
+const rupees = (n) => "₹" + n.toLocaleString("en-IN");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const state = {
+  lang: "hi-IN",
+  books: {}, // recorded lines by language
+  next: 0, // whose turn it is to ring the bell
+  who: null,
+  game: newGame(),
+  run: 0, // bumped whenever a scene is abandoned, so late replies are dropped
+  busy: true,
+  open: 0, // where the door rests between replies
+  last: null,
+};
+
+// ---- the room -----------------------------------------------------------------------------------------
+
+let room;
+try {
+  await Promise.race([Promise.all([["400 40px 'Rozha One'", "स्वागत"], ["600 20px Mukta", "चमक ₹"], ["800 20px Mukta", "₹5"]].map(([f, t]) => document.fonts.load(f, t))), wait(1800)]);
+  room = createScene($("room"), {
+    onSlam: (hit) => fx.slam(hit),
+    onCreak: (v, open) => creak(v, open),
+  });
+} catch (err) {
+  console.error(err);
+  $("title").append(el("p", { className: "fine", textContent: "This browser could not start the 3D room. Please try a recent version of Chrome, Edge, Safari or Firefox." }));
+  throw err;
+}
+room.calm(still);
+
+function layout() {
+  room.resize(innerWidth, innerHeight);
+  const dock = $("dock");
+  document.documentElement.style.setProperty("--dock", (dock.hidden ? 0 : dock.offsetHeight) + "px");
+}
+addEventListener("resize", layout);
+new ResizeObserver(layout).observe($("dock"));
+layout();
+room.arrive(SELLERS[0].look);
+room.leave();
+room.onFrame = () => {
+  const open = room.openness;
+  doorAcoustics(open);
+  room.person?.talk(voiceLevel());
+  if (!$("price").hidden) {
+    const p = room.stoolPoint();
+    const tag = $("price");
+    const x = Math.min(innerWidth - tag.offsetWidth - 8, Math.max(8, p.x * innerWidth - tag.offsetWidth / 2));
+    tag.style.transform = `translate(${x.toFixed(1)}px, ${(p.y * innerHeight - tag.offsetHeight - 8).toFixed(1)}px)`;
+  }
+};
+room.start();
+document.addEventListener("visibilitychange", () => (document.hidden ? room.stop() : room.start()));
+
+// ---- language ---------------------------------------------------------------------------------------------
+
+for (const [code, l] of Object.entries(LANGS)) $("lang").append(el("option", { value: code, textContent: l.own }));
+try {
+  const saved = localStorage.getItem("lang");
+  if (LANGS[saved]) state.lang = saved;
+} catch {}
+$("lang").value = state.lang;
+$("lang").onchange = async () => {
+  state.lang = $("lang").value;
+  try { localStorage.setItem("lang", state.lang); } catch {}
+  if (document.body.dataset.screen !== "title") ring(state.next === 0 ? SELLERS.length - 1 : state.next - 1);
+};
+
+const cycle = Object.values(LANGS).filter((l) => l.name !== "Hindi" && l.name !== "English");
+let turn = 0;
+function spin() {
+  if (document.body.dataset.screen !== "title") return;
+  const c = $("cycle");
+  c.style.opacity = 0;
+  setTimeout(() => {
+    const l = cycle[turn++ % cycle.length];
+    c.textContent = `In ${l.name}: ${l.phrase}`;
+    c.style.opacity = 1;
+  }, 340);
+}
+spin();
+setInterval(spin, 2600);
+
+async function book(lang) {
+  if (!state.books[lang]) {
+    state.books[lang] = fetch(`/voice/${lang}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  }
+  return state.books[lang];
+}
+book(state.lang);
+
+// ---- talking to the server ---------------------------------------------------------------------------------------
+
+async function post(path, body) {
+  const form = body instanceof FormData;
+  const res = await fetch("/api/" + path, { method: "POST", body: form ? body : JSON.stringify(body), headers: form ? {} : { "content-type": "application/json" } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.message ?? "The line is bad. Please try again."), { code: data.error });
+  return data;
+}
+
+// ---- screens -------------------------------------------------------------------------------------------------------
+
+function screen(name) {
+  document.body.dataset.screen = name;
+  $("title").hidden = name !== "title";
+  $("dock").hidden = name !== "play";
+  $("price").hidden = name === "title" || name === "card";
+  $("card").hidden = name !== "card";
+  if (name !== "play") { $("say").hidden = true; $("you").hidden = true; }
+  if (name !== "play") $("stamp").hidden = true;
+  layout();
+}
+
+$("answer").onclick = () => { unlock(); ring(state.next); };
+$("home").onclick = () => {
+  state.run++;
+  hush();
+  room.leave();
+  room.setDoor(0);
+  room.money(START_MONEY, { instant: true });
+  screen("title");
+};
+$("mute").onclick = () => {
+  const on = $("mute").getAttribute("aria-pressed") !== "true";
+  $("mute").setAttribute("aria-pressed", String(on));
+  mute(on);
+};
+
+// ---- a visit ---------------------------------------------------------------------------------------------------------------
+
+/** Somebody rings. `who` is a seller's number, or a whole invented person. */
+async function ring(who, { from = 0, game = newGame() } = {}) {
+  const run = ++state.run;
+  hush();
+  let person;
+  if (typeof who === "number") {
+    const s = SELLERS[who];
+    state.next = (who + 1) % SELLERS.length;
+    const b = await book(state.lang);
+    if (run !== state.run) return;
+    const r = b?.sellers[s.id];
+    if (!r) return hintAndHome("These sellers have not learnt that language yet. Try another.");
+    person = { ...s, index: who, name: r.name, lines: r.lines, chips: r.chips };
+  } else person = who;
+  state.who = person;
+  state.game = game;
+  state.open = 0;
+  state.last = null;
+  screen("play");
+  busy(true);
+  $("chips").replaceChildren();
+  setMeter(0);
+  hint("");
+  $("money").textContent = rupees(game.money);
+  room.money(game.money, { instant: true });
+  room.setDoor(0);
+  room.arrive(person.look);
+  room.person.mood("smile");
+  ROUNDS.forEach((r) => preload(sound(person.lines[r.id])));
+  fx.bell();
+  await wait(1150);
+  if (run !== state.run) return;
+  ask(from, run);
+}
+
+const sound = (line) => (line.audio ? line.audio : line.sound ? "/api/say/" + line.sound : null);
+
+function hintAndHome(text) {
+  screen("title");
+  $("cycle").textContent = text;
+}
+
+async function ask(n, run) {
+  const { who } = state;
+  const { id } = ROUNDS[n];
+  const line = who.lines[id];
+  room.person.mood(id === "trap" ? "sly" : id === "why" ? "hurt" : "smile");
+  room.person.pose(id === "trap" ? { reach: 0.35, lean: 0.25, nod: 0.6 } : { reach: 0.6, lean: 0.15 });
+  caption(line);
+  offer(id);
+  busy(false);
+  const t = await say(line);
+  if (run !== state.run) return;
+  if (t === true) hint(id === "trap" ? "Careful. Listen to exactly what was asked." : "");
+}
+
+/** Say a line and wait for it to finish; if sound fails, leave time to read it. */
+async function say(line) {
+  const url = sound(line);
+  const played = url ? await speak(url) : null;
+  if (played === null) await wait(900 + line.text.length * 45);
+  return played;
+}
+
+function caption(line, extra = "") {
+  const { who } = state;
+  $("say").hidden = false;
+  $("say").classList.toggle("muffled", state.open < 0.02);
+  $("sayWho").replaceChildren(`${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? "through the door" : who.role) }));
+  $("sayWords").textContent = line.text;
+  $("sayWords").lang = state.lang;
+  $("sayEn").textContent = line.en === line.text ? "" : line.en;
+}
+
+function offer(round) {
+  const list = state.who.chips?.[round] ?? [];
+  // The plain no is never in the same place twice running.
+  const order = list.map((c, i) => [c, (i * 7 + round.length + (state.who.index ?? 0)) % 3]).sort((a, b) => a[1] - b[1]);
+  $("chips").replaceChildren(
+    ...order.map(([c]) => {
+      const b = el("button", { type: "button", className: "chip" }, el("b", { textContent: c.text, lang: state.lang }), c.en === c.text ? null : el("span", { textContent: c.en }));
+      b.onclick = () => reply({ chip: c });
+      return b;
+    }),
+  );
+  $("chips").hidden = !list.length;
+  layout();
+}
+
+function busy(v) {
+  state.busy = v;
+  $("dock").classList.toggle("busy", v);
+  for (const n of $("dock").querySelectorAll(".chip, #text, #send, #mic")) n.disabled = v;
+}
+
+function hint(text, bad = false) {
+  $("hint").textContent = text;
+  $("hint").classList.toggle("bad", bad);
+}
+
+function setMeter(open, { soft = false } = {}) {
+  const at = doorState(open);
+  const m = $("fill").closest(".meter");
+  m.dataset.at = at;
+  m.toggleAttribute("data-soft", soft);
+  $("fill").style.transform = `scaleX(${Math.max(0, open)})`;
+  $("pct").textContent = open < 0.005 ? "shut" : `${Math.round(open * 100)}% open`;
+  $("fill").parentElement.setAttribute("aria-valuenow", Math.round(open * 100));
+}
+
+// ---- your reply -------------------------------------------------------------------------------------------------------------------
+
+async function reply(input) {
+  if (state.busy) return;
+  const run = state.run;
+  const n = state.game.round;
+  const round = ROUNDS[n].id;
+  const line = state.who.lines[round];
+  busy(true);
+  stopPeeking();
+  hush();
+  hint("");
+  $("text").value = "";
+  toggleSend();
+  let v;
+  let said;
+  let back = null;
+  try {
+    if (input.chip) {
+      said = input.chip.text;
+      you(said, input.chip.en);
+      await wait(420);
+      v = { ...input.chip.verdict, recorded: true };
+      back = input.chip.back;
+    } else {
+      if (input.text) you(input.text);
+      const body = input.text ? { said: input.text, sellerSaid: line.text } : new FormData();
+      if (input.wav) {
+        body.set("audio", input.wav, "reply.wav");
+        body.set("sellerSaid", line.text);
+        body.set("lang", state.lang);
+      }
+      v = await post("hear", body);
+      said = v.said;
+      if (run !== state.run) return;
+      you(said);
+    }
+  } catch (err) {
+    if (run !== state.run) return;
+    $("you").hidden = true;
+    busy(false);
+    hint(err.message, true);
+    return;
+  }
+  if (run !== state.run) return;
+  if (back) preload(back.audio);
+  else back = answerBack(said, line, v); // starts now, while the door is still moving
+
+  const before = state.game.money;
+  state.game = play(state.game, { sellerSaid: line.text, customerSaid: said, verdict: v });
+  const t = state.game.turns.at(-1);
+  state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: t.door };
+  $("why").disabled = false;
+  setMeter(v.open);
+  moveDoor(t, round);
+  if (state.game.money !== before) countMoney(before, state.game.money);
+  if (round === "trap" && t.door === "inside") stampIt();
+
+  back = await back;
+  if (run !== state.run) return;
+  if (back?.text) {
+    if (back.grab) you(said, null, back.grab);
+    await wait(t.door === "shut" ? 420 : 640);
+    if (run !== state.run) return;
+    caption(back);
+    await say(back);
+  } else await wait(900);
+  if (run !== state.run) return;
+  await wait(260);
+  $("you").hidden = true;
+  $("stamp").hidden = true;
+  if (state.game.over) finish(run);
+  else ask(state.game.round, run);
+}
+
+async function answerBack(said, line, v) {
+  const w = state.who;
+  try {
+    const r = await post("comeback", { seller: w.id, persona: w.persona, gender: w.gender, age: w.age, lang: state.lang, sellerSaid: line.text, said, kind: v.kind });
+    if (v.open < 0.5) r.grab = "";
+    preload(sound(r));
+    return r;
+  } catch {
+    return null;
+  }
+}
+
+/** Your words on screen, with the part he grabbed underlined. */
+function you(text, en, grab) {
+  const y = $("you");
+  y.replaceChildren();
+  const i = grab ? text.indexOf(grab) : -1;
+  if (i >= 0) {
+    y.append(text.slice(0, i), el("mark", { textContent: grab }), text.slice(i + grab.length), el("small", { textContent: "That is what let him in" }));
+    if (state.who.look.lipstick) y.lastChild.textContent = "That is what let her in";
+  } else {
+    y.append(text);
+    if (en && en !== text) y.append(el("small", { textContent: en }));
+  }
+  y.hidden = false;
+}
+
+function moveDoor(t, round) {
+  const p = room.person;
+  if (t.door === "shut") {
+    const wasOpen = state.open > 0.02 || room.openness > 0.03;
+    room.place(0);
+    p.mood(wasOpen ? "shock" : "hurt");
+    p.pose({ slump: 0.7 });
+    state.open = 0;
+    if (wasOpen) setTimeout(() => { room.setDoor(0, { slam: true }); fx.bolt(); }, 130);
+    else { room.setDoor(0); room.nudge(); fx.knock(); }
+  } else if (t.door === "ajar") {
+    state.open = 0.3;
+    room.setDoor(0.3);
+    room.place(1);
+    p.mood("sly");
+    p.pose({ lean: 0.7, reach: 0.5 });
+  } else {
+    state.open = t.open;
+    room.setDoor(t.open);
+    room.place(round === "pitch" ? 1.45 : 2);
+    p.mood("greedy");
+    p.pose({ reach: 0.95, lean: 0.35 });
+  }
+}
+
+function countMoney(from, to) {
+  room.money(to);
+  fx.notes(Math.ceil((from - to) / 900));
+  const tag = $("price");
+  tag.classList.add("hurt");
+  const t0 = performance.now();
+  const run = state.run;
+  const tick = (t) => {
+    if (run !== state.run) return;
+    const k = Math.min(1, (t - t0) / 900);
+    $("money").textContent = rupees(Math.round((from + (to - from) * (1 - (1 - k) ** 3)) / 100) * 100);
+    if (k < 1) requestAnimationFrame(tick);
+    else { $("money").textContent = rupees(to); setTimeout(() => tag.classList.remove("hurt"), 900); }
+  };
+  requestAnimationFrame(tick);
+}
+
+function stampIt() {
+  setTimeout(() => { $("stamp").hidden = false; fx.stamp(); }, 480);
+}
+
+// ---- typing: the door listens to every word --------------------------------------------------------------------------------------------
+
+let peekTimer = 0;
+let peekSeq = 0;
+function stopPeeking() {
+  clearTimeout(peekTimer);
+  peekSeq++;
+}
+function toggleSend() {
+  const typing = $("text").value.trim().length > 0;
+  $("send").hidden = !typing;
+  $("mic").hidden = typing;
+}
+$("text").oninput = () => {
+  toggleSend();
+  clearTimeout(peekTimer);
+  const said = $("text").value.trim();
+  if (said.length < 2) {
+    peekSeq++;
+    setMeter(state.last && state.open ? state.last.open : 0);
+    if (!state.busy) room.setDoor(state.open);
+    return;
+  }
+  peekTimer = setTimeout(async () => {
+    const seq = ++peekSeq;
+    const run = state.run;
+    try {
+      const v = await post("peek", { said, sellerSaid: state.who.lines[ROUNDS[state.game.round].id].text });
+      if (v.skip || seq !== peekSeq || run !== state.run || state.busy) return;
+      tremble(v.open);
+    } catch {}
+  }, 260);
+};
+
+/** A hint of what this reply would do, before it is said. */
+function tremble(open) {
+  setMeter(open, { soft: true });
+  if (state.open < 0.02) room.setDoor(open < 0.35 ? 0 : open * 0.16);
+  else room.setDoor(open < 0.35 ? state.open * 0.45 : state.open);
+}
+
+$("form").onsubmit = (e) => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (text) reply({ text });
+};
+
+// ---- speaking -----------------------------------------------------------------------------------------------------------------------------------
+
+let ear = null;
+let pressedAt = 0;
+if (!canRecord()) $("mic").hidden = true;
+$("mic").onpointerdown = async (e) => {
+  e.preventDefault();
+  if (ear) return ear.stop?.();
+  if (state.busy) return;
+  pressedAt = performance.now();
+  hush();
+  const run = state.run;
+  ear = {};
+  micFace("Starting");
+  let session;
+  try {
+    session = await listen({ onLevel: (v) => $("mic").style.setProperty("--level", v.toFixed(2)) });
+  } catch (err) {
+    ear = null;
+    micFace(null);
+    hint(err?.name === "NotAllowedError" ? "The microphone is blocked. You can type or tap a reply instead." : "I could not find a microphone. You can type or tap a reply instead.", true);
+    return;
+  }
+  ear = session;
+  micFace("Listening");
+  hint("Say it. I stop listening when you do.");
+  const r = await session.result;
+  ear = null;
+  micFace(null);
+  if (run !== state.run) return;
+  if (r.silent) return hint("I heard nothing. In this game, silence is a maybe, so try again.", true);
+  reply({ wav: r.wav });
+};
+// a long press works like a walkie-talkie
+addEventListener("pointerup", () => { if (ear?.stop && performance.now() - pressedAt > 450) ear.stop(); });
+$("mic").onclick = (e) => { if (e.detail === 0) $("mic").onpointerdown(e); }; // keyboard
+function micFace(text) {
+  $("mic").classList.toggle("on", !!text);
+  $("micText").textContent = text ?? "Speak";
+}
+
+// ---- why did it open? ------------------------------------------------------------------------------------------------------------------------------------
+
+const KIND = {
+  firm: "A clear no", rude: "A rude no", later: "Putting it off", excuse: "An excuse", curious: "Curious", yes: "Going along",
+};
+
+$("why").onclick = () => state.last && xray(state.last);
+
+function xray(t) {
+  const d = $("xray");
+  const rows = Object.entries(t.p).sort((a, b) => b[1] - a[1]);
+  const no = (t.p.firm ?? 0) + (t.p.rude ?? 0);
+  d.replaceChildren(
+    closer(d),
+    el("h2", { id: "xrayTitle", textContent: "What moved the door" }),
+    el("p", { className: "asked" }, state.who.name.en + " asked: ", el("q", { textContent: t.sellerSaid })),
+    el("p", { className: "asked" }, "You said: ", el("q", { textContent: t.customerSaid })),
+    el("div", { className: "bars" }, ...rows.map(([k, v]) => {
+      const i = el("i");
+      i.style.width = v * 100 + "%";
+      return el("div", { className: "bar" + (k === "firm" || k === "rude" ? " no" : "") }, el("span", { textContent: KIND[k] }), el("div", {}, i), el("b", { textContent: (v * 100).toFixed(1) + "%" }));
+    })),
+    el("p", { className: "sum" }, `Door open = 100% − ${(no * 100).toFixed(1)}% chance of a real no = `, el("b", { textContent: (t.open * 100).toFixed(1) + "%" })),
+    el("p", { className: "asked", textContent: `${t.model === "clef" ? "Clef" : "Sarvam Prism"} answered in ${t.ms} ms${t.recorded ? " when this quick reply was recorded. Type or speak your own to see it live." : "."}` }),
+    el("details", {}, el("summary", { textContent: "The exact question" }), el("pre", { textContent: JSON.stringify({ state: promptState(t), questions: QUESTIONS }, null, 2) })),
+  );
+  d.showModal();
+}
+
+function closer(d) {
+  const b = el("button", { type: "button", className: "close", textContent: "×", ariaLabel: "Close" });
+  b.onclick = () => d.close();
+  return b;
+}
+for (const id of ["xray", "invite"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
+
+// ---- the end --------------------------------------------------------------------------------------------------------------------------------------------------
+
+const ENDING = {
+  firm_and_kind: ["पक्का और प्यारा", "Firm and kind. The door never moved."],
+  firm_and_sharp: ["एकदम पक्का", "Firm. Nobody got in."],
+  signed: ["साइन हो गया", "You said “no”, and signed."],
+  foot_in_door: ["पैर अड़ गया", "A foot got in the door."],
+  on_the_sofa: ["सोफ़े पर बैठ गए", "Now on your sofa. Two sugars, please."],
+};
+
+async function finish(run) {
+  busy(true);
+  $("chips").replaceChildren();
+  hint("");
+  const sum = summary(state.game);
+  const last = state.game.turns.at(-1);
+  const inside = last.door === "inside";
+  const line = state.who.lines[inside ? "signed" : "leave"];
+  if (inside) {
+    room.person.mood("greedy");
+    room.person.pose({ reach: 0.7, nod: 1 });
+    fx.lose();
+  } else {
+    room.setDoor(0);
+    room.place(0);
+    room.person.mood("flat");
+    room.person.pose({ slump: 0.9 });
+    if (sum.kept === START_MONEY) fx.win();
+  }
+  state.open = inside ? last.open : 0;
+  caption(line);
+  await say(line);
+  if (run !== state.run) return;
+  if (!inside) room.leave();
+  await wait(inside ? 300 : 700);
+  if (run !== state.run) return;
+  showCard(sum);
+}
+
+function showCard(sum) {
+  const { who, game } = state;
+  const [big, small] = ENDING[sum.title];
+  const card = $("card");
+  card.className = "card " + (sum.kept === START_MONEY ? "won" : sum.trapped || sum.kept < START_MONEY / 2 ? "lost" : "part");
+  const btn = (text, fn, main) => {
+    const b = el("button", { type: "button", className: "btn" + (main ? " main" : ""), textContent: text });
+    b.onclick = fn;
+    return b;
+  };
+  const perfect = sum.kept === START_MONEY;
+  const again = () => ring(who.id === "yours" ? who : who.index);
+  const nextName = SELLERS[state.next].name.en;
+
+  const turns = el("ol", { className: "turns" }, ...game.turns.map((t) => {
+    const q = el("q", { textContent: t.customerSaid, lang: state.lang });
+    const ok = t.door === "shut";
+    const why = t.round === "trap" && !ok ? `Asked “${who.lines.trap.en}”, that means yes` : ok ? "The latch held" : `${KIND[t.kind]}. Door ${Math.round(t.open * 100)}% open`;
+    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? "kept" : "−" + rupees(t.lost) }), el("span", { className: "why", textContent: why }));
+  }));
+
+  const fact = FACTS[who.id];
+  card.replaceChildren(
+    el("div", { className: "verdict" },
+      el("h2", { textContent: big, lang: "hi" }),
+      el("p", { className: "sub", textContent: small }),
+      el("div", { className: "kept" }, el("b", { textContent: rupees(sum.kept) }), el("span", { textContent: `kept, out of ${rupees(START_MONEY)}` })),
+      el("div", { className: "acts" },
+        perfect ? btn(`Next: ${nextName}`, () => ring(state.next), true) : btn("Try again", again, true),
+        perfect ? btn("Play again", again) : btn(`Next: ${nextName}`, () => ring(state.next)),
+        btn("Share", () => share(sum)),
+      ),
+    ),
+    el("div", { className: "tale" },
+      turns,
+      sum.worst ? cutter(sum.worst) : null,
+      el("div", { className: "cut" },
+        el("h3", { textContent: "Is somebody real coming this week?" }),
+        el("p", {}, "Describe them, and practise on them first. ", (() => { const b = el("button", { type: "button", className: "link", textContent: "Invite them" }); b.onclick = invite; return b; })()),
+      ),
+      el("div", { className: "fact" }, el("p", {}, fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
+    ),
+  );
+  screen("card");
+  card.scrollTop = 0;
+}
+
+/** Cross out your own words and watch the door. Nothing here is scripted: every tap asks Prism again. */
+function cutter(t) {
+  const parts = phrases(t.customerSaid);
+  const off = new Set();
+  const fill = el("i");
+  const pct = el("b");
+  const meter = el("div", { className: "meter" }, el("span", { className: "meter-name", textContent: "Door" }), el("div", { className: "track" }, fill, el("em")), pct);
+  const note = el("p", { textContent: "" });
+  const draw = (open) => {
+    meter.dataset.at = doorState(open);
+    fill.style.transform = `scaleX(${open})`;
+    pct.textContent = open < 0.005 ? "shut" : Math.round(open * 100) + "% open";
+  };
+  draw(t.open);
+  let seq = 0;
+  const ask = async (said) => {
+    const me = ++seq;
+    if (!said) { draw(1); note.textContent = "Say nothing, and he takes it as a maybe."; return; }
+    note.textContent = "";
+    try {
+      const v = await post("peek", { said, sellerSaid: t.sellerSaid });
+      if (me !== seq) return;
+      if (v.skip) return (note.textContent = "Too many questions at once. Try again in a moment.");
+      draw(v.open);
+      note.textContent = v.open < 0.35 ? "That holds." : `Still ${KIND[v.kind].toLowerCase()}.`;
+    } catch (err) { if (me === seq) note.textContent = err.message; }
+  };
+  const bits = el("div", { className: "bits" }, ...parts.map((w, i) => {
+    const b = el("button", { type: "button", className: "bit", textContent: w, ariaPressed: "false", lang: state.lang });
+    b.onclick = () => {
+      off.has(i) ? off.delete(i) : off.add(i);
+      b.setAttribute("aria-pressed", String(off.has(i)));
+      fx.tick();
+      ask(parts.filter((_, k) => !off.has(k)).join(" "));
+    };
+    return b;
+  }));
+  const better = state.who.chips?.[t.round]?.find((c) => c.verdict.kind === "firm");
+  const instead = better ? el("button", { type: "button", className: "link", textContent: better.text, lang: state.lang }) : null;
+  if (instead) instead.onclick = () => { fx.tick(); draw(better.verdict.open); note.textContent = better.en; };
+  return el("div", { className: "cut" },
+    el("h3", { textContent: "This one cost you the most" }),
+    parts.length > 1 ? el("p", { textContent: "Tap words to cross them out, and see which ones held the door open." }) : null,
+    parts.length > 1 ? bits : null,
+    meter,
+    note,
+    instead ? el("p", {}, "Say this instead: ", instead) : null,
+  );
+}
+
+// ---- practise on a real person ------------------------------------------------------------------------------------------------------------------------------------------
+
+function invite() {
+  const d = $("invite");
+  const box = el("textarea", { maxLength: 380, placeholder: "My cousin Rohit wants two lakh for his café. He says I am like his real brother." });
+  const go = el("button", { type: "button", className: "solid", textContent: "Ring the bell" });
+  const note = el("p", { className: "hint", role: "status" });
+  go.onclick = async () => {
+    go.disabled = true;
+    go.textContent = "They are on their way";
+    note.textContent = "";
+    note.classList.remove("bad");
+    try {
+      const p = await post("invent", { who: box.value, lang: state.lang });
+      d.close();
+      ring({ ...p, look: lookFor(p) });
+    } catch (err) {
+      note.textContent = err.message;
+      note.classList.add("bad");
+    }
+    go.disabled = false;
+    go.textContent = "Ring the bell";
+  };
+  d.replaceChildren(
+    closer(d),
+    el("h2", { id: "inviteTitle", textContent: "Who is coming, and what will they ask for?" }),
+    el("p", { textContent: "Write it in any language. They will turn up at the door with their own pitch and their own trap. Leave out real phone numbers and full names." }),
+    box, go, note,
+  );
+  d.showModal();
+  box.focus();
+}
+
+function lookFor(p) {
+  const base = p.gender === "woman" ? SELLERS[2].look : p.age === "older" ? SELLERS[3].look : SELLERS[0].look;
+  const shirts = ["#7fa3b5", "#93a97c", "#b7a07a", "#a3626a", "#6d8f8a"];
+  const pick = shirts[[...p.name.en].reduce((a, c) => a + c.charCodeAt(0), 0) % shirts.length];
+  return { ...base, shirt: pick, tie: null, vest: null, prop: "tiffin", hairStyle: p.gender === "woman" ? "bun" : base.hairStyle };
+}
+
+// ---- share -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+async function share(sum) {
+  const text = sum.kept === START_MONEY
+    ? `${state.who.name.en} rang my bell and left with nothing. I kept all ${rupees(START_MONEY)}. Can you say no?`
+    : `“${sum.worst.customerSaid}” cost me ${rupees(sum.worst.lost)}. I kept ${rupees(sum.kept)} of ${rupees(START_MONEY)}. Can you say no?`;
+  const url = location.origin + "/";
+  try {
+    const file = new File([await picture(sum)], "soch-ke-batata-hoon.jpg", { type: "image/jpeg" });
+    if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: `${text} ${url}` });
+    if (navigator.share) return await navigator.share({ text, url });
+    const a = el("a", { href: URL.createObjectURL(file), download: file.name });
+    a.click();
+    await navigator.clipboard?.writeText(`${text} ${url}`);
+    toast("Picture saved, and the words are on your clipboard.");
+  } catch (err) {
+    if (err?.name !== "AbortError") toast("Sharing did not work in this browser.");
+  }
+}
+
+function toast(text) {
+  const t = el("p", { className: "you", textContent: text });
+  t.style.bottom = "24px";
+  t.style.zIndex = 9;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+async function picture(sum) {
+  await Promise.all([document.fonts.load("400 90px 'Rozha One'", "सोच"), document.fonts.load("800 60px Mukta", "₹")]);
+  const c = el("canvas", { width: 1080, height: 1350 });
+  const x = c.getContext("2d");
+  room.renderOnce(0);
+  const src = $("room");
+  const s = Math.max(1080 / src.width, 1350 / src.height);
+  x.drawImage(src, (1080 - src.width * s) / 2 - (innerWidth > innerHeight ? 0.02 * src.width * s : 0), (1350 - src.height * s) / 2, src.width * s, src.height * s);
+  x.fillStyle = "rgba(14,44,38,.92)";
+  x.fillRect(0, 830, 1080, 520);
+  x.fillStyle = "#fff";
+  x.font = "400 104px 'Rozha One', serif";
+  x.fillText(ENDING[sum.title][0], 64, 955);
+  x.font = "600 40px Mukta, sans-serif";
+  x.fillStyle = "#d6e8e1";
+  x.fillText(ENDING[sum.title][1], 66, 1018);
+  if (sum.worst) {
+    x.fillStyle = "#ffd873";
+    let q = `“${sum.worst.customerSaid}”`;
+    while (x.measureText(q).width > 940) q = q.slice(0, -3) + "…”";
+    x.fillText(`${q}`, 66, 1090);
+  }
+  x.fillStyle = "#fff";
+  x.font = "800 92px Mukta, sans-serif";
+  x.fillText(rupees(sum.kept), 64, 1200);
+  const w = x.measureText(rupees(sum.kept)).width;
+  x.font = "600 36px Mukta, sans-serif";
+  x.fillStyle = "#d6e8e1";
+  x.fillText(`kept of ${rupees(START_MONEY)}`, 84 + w, 1196);
+  x.fillText("सोच के बताता हूँ · built with Sarvam AI", 66, 1290);
+  return new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
+}
+
+addEventListener("pagehide", release);

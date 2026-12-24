@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=/css/fonts.css><style>body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}</style><canvas id=c></canvas>
+<script type=module>
+import {createScene} from '/js/scene.js'; import {SELLERS} from '/shared/sellers.js';
+const q=new URLSearchParams(location.search); await Promise.all(['400 40px "Rozha One"','600 20px Mukta','800 20px Mukta'].map(f=>document.fonts.load(f,'स्वागत A')));
+const s=createScene(document.getElementById('c')); s.resize(innerWidth,innerHeight,1.25);
+const who=SELLERS.find(x=>x.id===(q.get('who')||'mehul')); s.arrive(who.look); s.renderOnce(.03,60);
+const o=+(q.get('open')||0); s.setDoor(o); s.place(+(q.get('place')||0)); s.person.mood(q.get('mood')||'smile'); s.person.pose({reach:+(q.get('reach')||0),lean:+(q.get('lean')||0),slump:+(q.get('slump')||0)}); if(q.get('money'))s.money(+q.get('money')); for(let i=0;i<+(q.get('n')||70);i++){s.person.talk(+(q.get('talk')||0)); s.renderOnce(.03,1)}
+document.title='READY';
+</script>

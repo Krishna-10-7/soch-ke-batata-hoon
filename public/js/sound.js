@@ -1,0 +1,241 @@
+// All sound. The seller's voice passes through the door: muffled when it is shut, clear when it is not.
+// Everything except the voices is made here with oscillators and noise, so there is nothing to download.
+let ac = null;
+let out, voiceIn, wood, voiceGain, meter, street, streetGain, creakGain, creakTone, noiseBuf;
+let muted = false;
+let current = null;
+const decoded = new Map();
+
+export function unlock() {
+  if (!ac) build();
+  if (ac.state !== "running") ac.resume();
+  return ac;
+}
+
+function build() {
+  ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
+  const squash = ac.createDynamicsCompressor();
+  squash.threshold.value = -14;
+  squash.ratio.value = 4;
+  out = ac.createGain();
+  out.gain.value = muted ? 0 : 1;
+  out.connect(squash).connect(ac.destination);
+
+  noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+  voiceIn = ac.createGain();
+  wood = ac.createBiquadFilter();
+  wood.type = "lowpass";
+  wood.frequency.value = 900;
+  wood.Q.value = 0.4;
+  voiceGain = ac.createGain();
+  meter = ac.createAnalyser();
+  meter.fftSize = 512;
+  voiceIn.connect(meter);
+  voiceIn.connect(wood).connect(voiceGain).connect(out);
+
+  // the street outside, only really heard when the door is open
+  street = ac.createBufferSource();
+  street.buffer = noiseBuf;
+  street.loop = true;
+  const far = ac.createBiquadFilter();
+  far.type = "lowpass";
+  far.frequency.value = 420;
+  streetGain = ac.createGain();
+  streetGain.gain.value = 0.006;
+  street.connect(far).connect(streetGain).connect(out);
+  street.start();
+  birds();
+
+  // hinges
+  creakTone = ac.createOscillator();
+  creakTone.type = "sawtooth";
+  const nasal = ac.createBiquadFilter();
+  nasal.type = "bandpass";
+  nasal.frequency.value = 780;
+  nasal.Q.value = 5;
+  creakGain = ac.createGain();
+  creakGain.gain.value = 0;
+  creakTone.connect(nasal).connect(creakGain).connect(out);
+  creakTone.start();
+}
+
+function birds() {
+  if (!ac) return;
+  const t = ac.currentTime + 0.05;
+  const n = 2 + ((Math.random() * 3) | 0);
+  for (let i = 0; i < n; i++) {
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    const f = 2600 + Math.random() * 1300;
+    const at = t + i * (0.12 + Math.random() * 0.06);
+    o.frequency.setValueAtTime(f, at);
+    o.frequency.exponentialRampToValueAtTime(f * (1.15 + Math.random() * 0.3), at + 0.05);
+    o.frequency.exponentialRampToValueAtTime(f * 0.9, at + 0.1);
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(0.9, at + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, at + 0.11);
+    o.connect(g).connect(streetGain);
+    o.start(at);
+    o.stop(at + 0.13);
+  }
+  setTimeout(birds, 2500 + Math.random() * 6500);
+}
+
+/** Call every frame with how far the door really is open, 0 to 1. */
+export function doorAcoustics(open) {
+  if (!ac) return;
+  const t = ac.currentTime;
+  const o = Math.min(1, open * 2.2);
+  wood.frequency.setTargetAtTime(850 * Math.pow(18, o), t, 0.05);
+  voiceGain.gain.setTargetAtTime(0.95 + (1 - o) * 0.35, t, 0.05);
+  streetGain.gain.setTargetAtTime(0.006 + o * 0.03, t, 0.1);
+}
+
+export function creak(speed, open) {
+  if (!ac) return;
+  const t = ac.currentTime;
+  const on = speed > 0.12 && speed < 5 && open > 0.01;
+  creakTone.frequency.setTargetAtTime(46 + speed * 30 + open * 34 + Math.random() * 14, t, 0.02);
+  creakGain.gain.setTargetAtTime(on ? Math.min(0.1, speed * 0.05) * (0.55 + Math.random() * 0.45) : 0, t, 0.03);
+}
+
+export function mute(v) {
+  muted = v;
+  if (out) out.gain.setTargetAtTime(v ? 0 : 1, ac.currentTime, 0.02);
+}
+
+// ---- voices ----------------------------------------------------------------------------------------
+
+export function preload(url) {
+  if (!url) return Promise.resolve(null);
+  if (!decoded.has(url)) {
+    decoded.set(
+      url,
+      fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("sound " + r.status))))
+        .then((b) => unlock().decodeAudioData(b))
+        .catch(() => { decoded.delete(url); return null; }),
+    );
+  }
+  return decoded.get(url);
+}
+
+export function hush() {
+  if (current) {
+    const c = current;
+    current = null;
+    try { c.src.stop(); } catch {}
+    c.done(false);
+  }
+}
+
+/** Plays a line and resolves when it ends. Resolves false if it was cut off, null if it could not play. */
+export async function speak(url) {
+  hush();
+  const buf = await preload(url);
+  if (!buf) return null;
+  return new Promise((done) => {
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    src.connect(voiceIn);
+    const me = { src, done };
+    current = me;
+    src.onended = () => {
+      if (current === me) current = null;
+      done(true);
+    };
+    src.start();
+  });
+}
+
+const wave = new Uint8Array(512);
+/** Loudness of the voice right now, 0 to 1, for his mouth. */
+export function voiceLevel() {
+  if (!ac || !current) return 0;
+  meter.getByteTimeDomainData(wave);
+  let s = 0;
+  for (let i = 0; i < wave.length; i++) s += ((wave[i] - 128) / 128) ** 2;
+  return Math.min(1, Math.sqrt(s / wave.length) * 4.2);
+}
+
+// ---- things --------------------------------------------------------------------------------------------
+
+function tone(freq, at, len, vol, type = "sine", to = freq) {
+  const o = ac.createOscillator();
+  const g = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, at);
+  o.frequency.exponentialRampToValueAtTime(Math.max(20, to), at + len);
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(vol, at + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+  o.connect(g).connect(out);
+  o.start(at);
+  o.stop(at + len + 0.02);
+}
+
+function hiss(at, len, vol, freq, q = 0.8, type = "bandpass") {
+  const s = ac.createBufferSource();
+  s.buffer = noiseBuf;
+  const f = ac.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  f.Q.value = q;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(vol, at);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+  s.connect(f).connect(g).connect(out);
+  s.start(at, Math.random());
+  s.stop(at + len + 0.02);
+}
+
+export const fx = {
+  bell() {
+    const t = unlock().currentTime + 0.02;
+    for (const [f, d] of [[1318, 0], [1046, 0.42]]) {
+      tone(f, t + d, 1.1, 0.2);
+      tone(f * 2.01, t + d, 0.6, 0.06);
+      tone(f * 3.02, t + d, 0.3, 0.025);
+    }
+  },
+  knock() {
+    const t = unlock().currentTime + 0.02;
+    [0, 0.17, 0.34].forEach((d) => { tone(190, t + d, 0.09, 0.5, "sine", 90); hiss(t + d, 0.04, 0.22, 900); });
+  },
+  slam(hit = 1) {
+    const t = unlock().currentTime;
+    tone(120, t, 0.32, 0.85 * hit, "sine", 38);
+    hiss(t, 0.13, 0.6 * hit, 500, 0.6, "lowpass");
+    hiss(t + 0.015, 0.05, 0.35 * hit, 2600);
+    hiss(t + 0.07, 0.22, 0.09 * hit, 1400);
+  },
+  bolt() {
+    const t = unlock().currentTime + 0.12;
+    hiss(t, 0.12, 0.13, 3200, 3);
+    tone(2100, t + 0.11, 0.07, 0.12, "square", 1500);
+    hiss(t + 0.11, 0.04, 0.35, 4200, 2);
+  },
+  notes(n = 10) {
+    const t = unlock().currentTime;
+    for (let i = 0; i < Math.min(26, n); i++) hiss(t + i * 0.036 + Math.random() * 0.02, 0.05, 0.13, 3000 + Math.random() * 3000, 1.6);
+  },
+  stamp() {
+    const t = unlock().currentTime;
+    tone(150, t, 0.16, 0.9, "sine", 55);
+    hiss(t, 0.06, 0.5, 700, 0.7, "lowpass");
+  },
+  win() {
+    const t = unlock().currentTime + 0.05;
+    [523, 659, 784, 1046, 1318].forEach((f, i) => { tone(f, t + i * 0.095, 0.7, 0.13, "triangle"); tone(f * 2, t + i * 0.095, 0.35, 0.04); });
+  },
+  lose() {
+    const t = unlock().currentTime + 0.05;
+    [392, 370, 349, 294].forEach((f, i) => tone(f, t + i * 0.24, i === 3 ? 0.9 : 0.26, 0.12, "triangle", f * (i === 3 ? 0.9 : 0.985)));
+  },
+  tick() {
+    tone(1500, unlock().currentTime, 0.035, 0.07, "square");
+  },
+};

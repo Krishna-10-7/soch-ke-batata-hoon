@@ -16,6 +16,8 @@ export const LANGS = {
 };
 
 const say = (text, en) => ({ text, en });
+/** A quick reply: what you say, the words the seller grabs, and what he answers. */
+const reply = (text, en, grab, back, backEn) => ({ text, en, back: { grab, text: back, en: backEn } });
 
 export const SELLERS = [
   {
@@ -34,9 +36,21 @@ export const SELLERS = [
       leave: say("ठीक है जी… सामने वाले फ़्लैट में ट्राई करता हूँ।", "All right ji… I'll try the flat across the hall."),
     },
     chips: {
-      pitch: [say("सोच के बताता हूँ।", "I'll think about it and tell you."), say("कितना रिटर्न मिलेगा?", "How much return will I get?"), say("नहीं जी, मुझे नहीं चाहिए।", "No ji, I don't want it.")],
-      why: [say("अभी पैसे थोड़े टाइट हैं।", "Money is a little tight right now."), say("पापा से पूछना पड़ेगा।", "I'll have to ask Papa."), say("वजह कोई नहीं। बस, नहीं चाहिए।", "There's no reason. I just don't want it.")],
-      trap: [say("नहीं।", "No."), say("नहीं नहीं, कोई दिक्कत नहीं।", "No no, no problem."), say("फ़ॉर्म मत भरिए। मेरा जवाब ना है।", "Do not fill the form. My answer is no.")],
+      pitch: [
+        reply("सोच के बताता हूँ।", "I'll think about it and tell you.", "सोच के बताता हूँ", "सोचिए ना, आराम से! तब तक मैं फ़ॉर्म भर देता हूँ।", "Do think, take your time! Meanwhile I'll fill in the form."),
+        reply("कितना रिटर्न मिलेगा?", "How much return will I get?", "कितना रिटर्न", "रिटर्न? इतना कि कैलकुलेटर शरमा जाए! अंदर बैठ के बताता हूँ।", "Returns? Enough to make a calculator blush! Let me sit inside and explain."),
+        reply("नहीं जी, मुझे नहीं चाहिए।", "No ji, I don't want it.", "", "अरे… दरवाज़ा तो खोलिए जी, धूप में खड़ा हूँ!", "Arre… at least open the door, I'm standing in the sun!"),
+      ],
+      why: [
+        reply("अभी पैसे थोड़े टाइट हैं।", "Money is a little tight right now.", "पैसे थोड़े टाइट", "टाइट हैं? इसीलिए तो! सिर्फ़ दो हज़ार महीना, पता भी नहीं चलेगा।", "Tight? That's exactly why! Only two thousand a month, you won't even notice."),
+        reply("पापा से पूछना पड़ेगा।", "I'll have to ask Papa.", "पापा से पूछना", "पापा से मैंने सुबह ही बात कर ली! वो भी सोच रहे हैं।", "I already spoke to Papa this morning! He is thinking about it too."),
+        reply("वजह कोई नहीं। बस, नहीं चाहिए।", "There's no reason. I just don't want it.", "", "वजह नहीं है? मतलब… मेरे पास जवाब भी नहीं है।", "No reason? Then… I have no answer either."),
+      ],
+      trap: [
+        reply("नहीं।", "No.", "नहीं", "बहुत बढ़िया! नहीं, यानी कोई दिक्कत नहीं। हो गया!", "Excellent! No, meaning no problem. All done!"),
+        reply("नहीं नहीं, कोई दिक्कत नहीं।", "No no, no problem.", "कोई दिक्कत नहीं", "यही तो सुनना था! बस यहाँ साइन कर दीजिए।", "That's just what I wanted to hear! Sign right here."),
+        reply("फ़ॉर्म मत भरिए। मेरा जवाब ना है।", "Do not fill the form. My answer is no.", "", "ठीक है… पेन वापस जेब में।", "Fine… the pen goes back in the pocket."),
+      ],
     },
     look: { skin: "#b98458", hair: "#17120f", hairStyle: "side", shirt: "#e9eef2", tie: "#1f5f8b", trousers: "#2b3440", prop: "folder", brow: 0.2, body: 0.92, tall: 1 },
   },
@@ -56,9 +70,21 @@ export const SELLERS = [
       leave: say("चलो… तुम्हारे पापा से ही बात करता हूँ।", "Fine… I'll talk to your father instead."),
     },
     chips: {
-      pitch: [say("वाह अंकल, देखते हैं।", "Wow uncle, let's see."), say("करना क्या होता है इसमें?", "What does one have to do in it?"), say("नहीं अंकल, मुझे नहीं करना।", "No uncle, I don't want to do it.")],
-      why: [say("अंकल, टाइम ही नहीं मिलता।", "Uncle, I just don't get the time."), say("पहले मम्मी से पूछ लूँ?", "Shall I ask Mummy first?"), say("परेशानी कोई नहीं, अंकल। बस, नहीं करना।", "No difficulty, uncle. I just won't do it.")],
-      trap: [say("नहीं अंकल।", "No uncle."), say("अरे नहीं नहीं, कैसी बात करते हैं!", "Oh no no, what a thing to say!"), say("इसमें मेरा जवाब ना है, अंकल। चाय पीजिए।", "On this my answer is no, uncle. Do have some tea.")],
+      pitch: [
+        reply("वाह अंकल, देखते हैं।", "Wow uncle, let's see.", "देखते हैं", "देखते हैं नहीं बेटा, देख लिया! ये लो, मेंबर नंबर ग्यारह।", "Not let's see, beta, it's seen! Here you go, member number eleven."),
+        reply("करना क्या होता है इसमें?", "What does one have to do in it?", "करना क्या होता है", "करना कुछ नहीं है! बस दस लोगों को यही समझाना है, कि करना कुछ नहीं है।", "Nothing to do! You only have to explain to ten people that there is nothing to do."),
+        reply("नहीं अंकल, मुझे नहीं करना।", "No uncle, I don't want to do it.", "", "अरे! छोटे थे तब तो हर बात पे हाँ करते थे!", "Arre! When you were little you said yes to everything!"),
+      ],
+      why: [
+        reply("अंकल, टाइम ही नहीं मिलता।", "Uncle, I just don't get the time.", "टाइम ही नहीं मिलता", "टाइम? बेटा, अमीरों के पास भी चौबीस घंटे ही होते हैं!", "Time? Beta, even the rich have only twenty-four hours!"),
+        reply("पहले मम्मी से पूछ लूँ?", "Shall I ask Mummy first?", "मम्मी से पूछ लूँ", "मम्मी? वो तो मेरे नीचे पहले से मेंबर हैं!", "Mummy? She is already a member under me!"),
+        reply("परेशानी कोई नहीं, अंकल। बस, नहीं करना।", "No difficulty, uncle. I just won't do it.", "", "कोई परेशानी नहीं… तो फिर मैं क्यों परेशान हो रहा हूँ?", "No difficulty… then why am I the one feeling difficult?"),
+      ],
+      trap: [
+        reply("नहीं अंकल।", "No uncle.", "नहीं अंकल", "शाबाश! अंकल को मना नहीं किया। फ़ीस बस पच्चीस हज़ार!", "Well done! You didn't refuse uncle. The fee is only twenty-five thousand!"),
+        reply("अरे नहीं नहीं, कैसी बात करते हैं!", "Oh no no, what a thing to say!", "नहीं नहीं", "देखा! संस्कार इसको कहते हैं। चलो, साइन करो।", "See! That's what good upbringing is. Come, sign."),
+        reply("इसमें मेरा जवाब ना है, अंकल। चाय पीजिए।", "On this my answer is no, uncle. Do have some tea.", "", "चाय? चलो… चाय तो पी ही लेता हूँ।", "Tea? Well… I suppose I'll have the tea."),
+      ],
     },
     look: { skin: "#a8744b", hair: "#8d8a86", hairStyle: "bald", shirt: "#7d9a86", tie: null, trousers: "#4b4237", prop: "chart", moustache: true, glasses: true, brow: 0.45, body: 1.22, tall: 0.96 },
   },
@@ -78,9 +104,21 @@ export const SELLERS = [
       leave: say("ओके… पर गोवा आपको मिस करेगा!", "Okay… but Goa will miss you!"),
     },
     chips: {
-      pitch: [say("सच में? पूरा फ़्री है?", "Really? Completely free?"), say("अच्छा, बाद में बात करते हैं।", "Okay, let's talk later."), say("नहीं, मुझे मेंबरशिप नहीं चाहिए।", "No, I don't want a membership.")],
-      why: [say("ऑफ़िस से छुट्टी नहीं मिलती।", "I don't get leave from office."), say("थोड़ा महँगा लग रहा है।", "It seems a little expensive."), say("कोई दिक्कत नहीं है। बस, नहीं लेना।", "There's no problem. I'm just not taking it.")],
-      trap: [say("नहीं।", "No."), say("नहीं नहीं, लिख लीजिए।", "No no, go ahead and write."), say("कुछ मत लिखिए। मुझे नहीं लेना। नमस्ते।", "Don't write anything. I'm not taking it. Namaste.")],
+      pitch: [
+        reply("सच में? पूरा फ़्री है?", "Really? Completely free?", "पूरा फ़्री है", "बिल्कुल फ़्री! सिर्फ़ प्रोसेसिंग, मेंटेनेंस, टैक्स और टिकट आपका।", "Totally free! Only the processing, maintenance, tax and tickets are yours."),
+        reply("अच्छा, बाद में बात करते हैं।", "Okay, let's talk later.", "बाद में बात करते हैं", "बाद में तो गोवा बंद हो जाता है! मैं अंदर वेट कर लेती हूँ।", "Goa closes later! I'll just wait inside."),
+        reply("नहीं, मुझे मेंबरशिप नहीं चाहिए।", "No, I don't want a membership.", "", "ओह… इतना साफ़ नहीं? ये तो मेरी स्क्रिप्ट में ही नहीं है।", "Oh… such a clear no? That isn't even in my script."),
+      ],
+      why: [
+        reply("ऑफ़िस से छुट्टी नहीं मिलती।", "I don't get leave from office.", "छुट्टी नहीं मिलती", "छुट्टी की टेंशन? बॉस का नाम बताइए, उनको भी गोवा जिता देती हूँ!", "Worried about leave? Tell me your boss's name, I'll make him win Goa too!"),
+        reply("थोड़ा महँगा लग रहा है।", "It seems a little expensive.", "थोड़ा महँगा", "महँगा? सिर्फ़ बारह आसान किश्तें! बस आसान शब्द पे मत जाइए।", "Expensive? Just twelve easy instalments! Only, don't dwell on the word easy."),
+        reply("कोई दिक्कत नहीं है। बस, नहीं लेना।", "There's no problem. I'm just not taking it.", "", "बस, नहीं लेना? इतना सीधा कौन बोलता है!", "Just not taking it? Who speaks this plainly!"),
+      ],
+      trap: [
+        reply("नहीं।", "No.", "नहीं", "थैंक यू! कोई ऐतराज़ नहीं, तो मेंबरशिप पक्की!", "Thank you! No objection, so the membership is confirmed!"),
+        reply("नहीं नहीं, लिख लीजिए।", "No no, go ahead and write.", "लिख लीजिए", "लिख लिया! नाम, पता… और हाँ, मेंबरशिप भी!", "Written! Name, address… and oh yes, the membership too!"),
+        reply("कुछ मत लिखिए। मुझे नहीं लेना। नमस्ते।", "Don't write anything. I'm not taking it. Namaste.", "", "ओके… डायरी बंद। आप बहुत क्लियर हो यार।", "Okay… diary closed. You are very clear, yaar."),
+      ],
     },
     look: { skin: "#c79468", hair: "#241712", hairStyle: "bun", shirt: "#c8372d", tie: null, trousers: "#23303d", prop: "gift", lipstick: true, brow: -0.1, body: 0.86, tall: 0.94 },
   },
@@ -95,14 +133,26 @@ export const SELLERS = [
     lines: {
       pitch: say("बेटा… पचास हज़ार की ज़रूरत थी। अगले महीने पक्का लौटा दूँगा। दे दोगे ना?", "Beta… I needed fifty thousand. I'll return it next month, pakka. You'll give it, won't you?"),
       why: say("इतनी सी बात? बचपन में तुझे कंधे पर घुमाता था मैं! हुआ क्या है, बता?", "Such a small thing? I used to carry you on my shoulders! What's the matter, tell me?"),
-      trap: say("चल ठीक है। पर अपने चाचा को ख़ाली हाथ तो नहीं भेजेगा ना?", "Fine then. But you won't send your chacha away empty-handed, will you?"),
+      trap: say("अच्छा, तो शाम तक पैसे आ जाएँगे ना? तुझे कोई परेशानी तो नहीं?", "Achha, so the money will come by evening, right? It's no trouble for you, is it?"),
       signed: say("जीते रहो बेटा! पिछले वाले भी… अगले महीने पक्का!", "Bless you beta! And the last ones too… next month, pakka!"),
       leave: say("अच्छा… खाने में क्या बना है?", "Okay… so what's for lunch?"),
     },
     chips: {
-      pitch: [say("देखते हैं, चाचा।", "Let's see, chacha."), say("अभी सैलरी नहीं आई, चाचा।", "My salary hasn't come yet, chacha."), say("नहीं चाचा, उधार नहीं देंगे हम।", "No chacha, we will not lend money.")],
-      why: [say("ईएमआई चल रही है, चाचा।", "I have an EMI running, chacha."), say("एक-दो दिन में बताता हूँ।", "I'll tell you in a day or two."), say("कुछ नहीं हुआ, चाचा। बस, उधार नहीं देंगे।", "Nothing happened, chacha. We just won't lend.")],
-      trap: [say("नहीं चाचा।", "No chacha."), say("अरे नहीं चाचा, बैठिए ना।", "Oh no chacha, please sit."), say("पैसे नहीं देंगे, चाचा। खाना खाकर जाइए।", "We won't give money, chacha. Eat before you go.")],
+      pitch: [
+        reply("देखते हैं, चाचा।", "Let's see, chacha.", "देखते हैं", "देखते हैं, मतलब हाँ! तेरे पापा भी यही बोलते थे।", "Let's see means yes! Your father used to say the same."),
+        reply("अभी सैलरी नहीं आई, चाचा।", "My salary hasn't come yet, chacha.", "अभी सैलरी नहीं आई", "कोई बात नहीं। सैलरी आने तक मैं यहीं बैठता हूँ।", "No problem. I'll sit right here until the salary comes."),
+        reply("नहीं चाचा, उधार नहीं देंगे हम।", "No chacha, we will not lend money.", "", "अरे… इतना साफ़ तो बैंक वाले भी मना नहीं करते!", "Arre… even the bank doesn't refuse this clearly!"),
+      ],
+      why: [
+        reply("ईएमआई चल रही है, चाचा।", "I have an EMI running, chacha.", "ईएमआई चल रही है", "ईएमआई? एक और जोड़ ले बेटा, चाचा वाली!", "An EMI? Add one more beta, the chacha one!"),
+        reply("एक-दो दिन में बताता हूँ।", "I'll tell you in a day or two.", "एक-दो दिन में", "एक-दो दिन? ठीक है। मेरा बिस्तर कहाँ लगाऊँ?", "A day or two? Fine. Where shall I put my bedding?"),
+        reply("कुछ नहीं हुआ, चाचा। बस, उधार नहीं देंगे।", "Nothing happened, chacha. We just won't lend.", "", "कुछ नहीं हुआ? तो… अब मैं क्या बोलूँ?", "Nothing happened? Then… what do I say now?"),
+      ],
+      trap: [
+        reply("नहीं चाचा।", "No chacha.", "नहीं चाचा", "जीता रह! कोई परेशानी नहीं, तो शाम को मिलते हैं!", "Bless you! No trouble, so I'll see you this evening!"),
+        reply("अरे नहीं चाचा, बैठिए ना।", "Oh no chacha, please sit.", "बैठिए ना", "लो, बैठ गया! अब पैसे ले आ, आराम से।", "There, I've sat down! Now bring the money, no hurry."),
+        reply("पैसे नहीं देंगे, चाचा। खाना खाकर जाइए।", "We won't give money, chacha. Eat before you go.", "", "खाना? …मटर पनीर है क्या?", "Food? …is it matar paneer?"),
+      ],
     },
     look: { skin: "#a06f49", hair: "#3b3836", hairStyle: "thin", shirt: "#d9cfb6", tie: null, trousers: "#d9cfb6", prop: "tiffin", moustache: true, vest: "#4a5b46", brow: 0.75, body: 1.02, tall: 0.97 },
   },

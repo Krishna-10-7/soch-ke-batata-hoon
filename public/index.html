@@ -1,1 +1,75 @@
-<!doctype html><title>x</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>सोच के बताता हूँ | India's most expensive sentence</title>
+<meta name="description" content="A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no. A voice game in 11 Indian languages, built with Sarvam AI.">
+<meta name="theme-color" content="#24685a">
+<meta property="og:title" content="सोच के बताता हूँ: India's most expensive sentence">
+<meta property="og:description" content="A seller is at your door. All you have to do is say no. How much of your ₹50,000 will you keep?">
+<meta property="og:image" content="/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/RozhaOne-400-devanagari.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/vendor/three.js">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-screen="title">
+<canvas id="room" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header class="top">
+  <button class="wordmark" id="home" type="button" aria-label="Back to the start"><span lang="hi">सोच के बताता हूँ</span></button>
+  <div class="top-right">
+    <label class="lang"><span class="sr">Language the sellers speak</span><select id="lang"></select></label>
+    <button class="round" id="mute" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 8.7a4.7 4.7 0 0 1 0 6.6M18 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="cross" d="M16 9.5l5 5m0-5l-5 5"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="title" id="title">
+    <h1 lang="hi">सोच के<br>बताता हूँ</h1>
+    <p class="aka">“I’ll think about it and tell you.” India’s most expensive sentence.</p>
+    <p class="lead">A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no.</p>
+    <button class="go" id="answer" type="button">Answer the door</button>
+    <p class="fine">Speak, type or tap. Sound helps. <span id="cycle" class="cycle"></span></p>
+  </section>
+
+  <section class="say" id="say" aria-live="polite" hidden>
+    <p class="who" id="sayWho"></p>
+    <p class="words" id="sayWords"></p>
+    <p class="en" id="sayEn"></p>
+  </section>
+
+  <p class="you" id="you" hidden></p>
+  <div class="price" id="price" hidden><b id="money">₹50,000</b><span>your savings</span></div>
+  <div class="stamp" id="stamp" hidden><b lang="hi">साइन हो गया</b><span>SIGNED</span></div>
+
+  <section class="dock" id="dock" hidden aria-label="Your reply">
+    <div class="meter">
+      <span class="meter-name">Door</span>
+      <div class="track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="How far the door is open"><i id="fill"></i><em id="latch"></em></div>
+      <b id="pct">shut</b>
+      <button type="button" class="link" id="why" disabled>Why?</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <form class="row" id="form">
+      <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="send" placeholder="Type your own reply, in any language" aria-label="Type your reply">
+      <button class="send" id="send" type="submit" aria-label="Say it" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
+      <button class="mic" id="mic" type="button" aria-label="Speak your reply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.8v3"/></svg><span id="micText">Speak</span></button>
+    </form>
+    <p class="hint" id="hint" role="status"></p>
+  </section>
+
+  <section class="card" id="card" hidden aria-label="Result"></section>
+</main>
+
+<dialog id="xray" aria-labelledby="xrayTitle"></dialog>
+<dialog id="invite" aria-labelledby="inviteTitle"></dialog>
+<noscript><p class="nojs">This game needs JavaScript and a browser with WebGL.</p></noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
