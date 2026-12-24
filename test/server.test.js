@@ -10,7 +10,7 @@ const usual = {
   prism: () => Response.json({ answers: { kind: { probabilities: { firm: 0.02, rude: 0.01, later: 0.95, excuse: 0.01, curious: 0.01, yes: 0 } }, polite: { score: 2 } }, usage: { input_tokens: 300 } }),
   stt: () => Response.json({ transcript: "सोच के बताता हूँ", language_code: "hi-IN" }),
   chat: () => Response.json({ choices: [{ message: { content: JSON.stringify({ grab: "सोच के", say: "सोचिए ना, तब तक फ़ॉर्म भर देता हूँ।", say_en: "Do think, I'll fill the form." }) } }], usage: { prompt_tokens: 100, completion_tokens: 50 } }),
-  tts: () => Response.json({ audios: [btoa("mp3")] }),
+  tts: () => new Response("mp3", { headers: { "content-type": "audio/mpeg" } }),
 };
 
 let mf;
@@ -24,7 +24,7 @@ before(async () => {
     durableObjects: { PURSE: { className: "Purse", useSQLite: true } },
     outboundService: async (req) => {
       const url = new URL(req.url);
-      const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/chat/completions": "chat", "/text-to-speech": "tts" }[url.pathname];
+      const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/chat/completions": "chat", "/text-to-speech/stream": "tts" }[url.pathname];
       const type = req.headers.get("content-type") ?? "";
       const body = type.includes("json") ? await req.json() : null;
       const form = type.includes("form-data") ? await req.formData() : null;

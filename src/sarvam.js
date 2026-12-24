@@ -100,25 +100,14 @@ export class Sarvam {
 
   /** Bulbul v4 Flash. Returns encoded audio bytes. */
   async speak(text, { speaker, lang = "hi-IN", pace = 1, pitch = 0, model = "bulbul:v4-flash", codec = "mp3", rate = 24000 }) {
-    const { res, ms } = await this.json(
-      "tts",
-      "/text-to-speech",
-      {
-        text,
-        speaker,
-        language_code: lang,
-        model,
-        pace,
-        pitch,
-        speech_sample_rate: rate,
-        output_audio_codec: codec,
-        enable_preprocessing: true,
-      },
-      { timeoutMs: 25000, retries: 2 },
-    );
-    const data = await res.json();
+    const body = { text, speaker, language_code: lang, model, pace, pitch, speech_sample_rate: rate, output_audio_codec: codec, enable_preprocessing: true };
+    // The streaming endpoint sends plain bytes, which saves a small server the work of decoding
+    // base64. A WAV needs its length in the header, so those come from the other one.
+    const plain = codec === "mp3";
+    const { res, ms } = await this.json("tts", plain ? "/text-to-speech/stream" : "/text-to-speech", body, { timeoutMs: 25000, retries: 2 });
+    const bytes = plain ? new Uint8Array(await res.arrayBuffer()) : fromBase64((await res.json()).audios[0]);
     this.onSpend({ api: model, rupees: text.length * (model === "bulbul:v3" ? PRICE.ttsV3Char : PRICE.ttsChar), ms });
-    return fromBase64(data.audios[0]);
+    return bytes;
   }
 
   /** Saaras v4 on a clip of up to 30 seconds. */
