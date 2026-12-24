@@ -80,8 +80,8 @@
      "en": "There's no reason. I just don't want it.",
      "back": {
       "grab": "",
-      "text": "कारणच नाही? म्हणजे… माझ्याकडे उत्तरच नाही.",
-      "en": "No reason at all? Then… I have no answer at all."
+      "text": "कारणच नाही? म्हणजे… माझ्याकडे पण काही उत्तर नाही.",
+      "en": "No reason at all? Then… I don't have any answer either."
      }
     }
    ],
@@ -168,7 +168,7 @@
      "en": "No uncle, I don't want to do this.",
      "back": {
       "grab": "",
-      "text": "अरे! लहानपणी तर प्रत्येक गोष्टीला हो म्हणायचास!",
+      "text": "अरे! लहानपणी तर प्रत्येक गोष्टीला हो म्हणायचंस!",
       "en": "Arre! As a child you said yes to everything!"
      }
     }
@@ -208,8 +208,8 @@
      "en": "No uncle.",
      "back": {
       "grab": "नाही अंकल",
-      "text": "शाब्बास! अंकलला नाही म्हणालं नाही पोर. फी फक्त पंचवीस हजार!",
-      "en": "Well done! The kid didn't say no to uncle. The fee is only twenty-five thousand!"
+      "text": "शाब्बास! आपल्या अंकलला नाकारलं नाही. फी फक्त पंचवीस हजार!",
+      "en": "Well done! You didn't turn down your own uncle. The fee is only twenty-five thousand!"
      }
     },
     {
@@ -285,7 +285,7 @@
      "en": "No, I don't want a membership.",
      "back": {
       "grab": "",
-      "text": "ओह… इतकं स्पष्ट नाही? हे तर माझ्या स्क्रिप्टमध्येच नाहीये.",
+      "text": "ओह… इतका स्पष्ट नकार? हे तर माझ्या स्क्रिप्टमध्येच नाहीये.",
       "en": "Oh… such a clear no? This isn't even in my script."
      }
     }
@@ -402,7 +402,7 @@
      "en": "No kaka, I will not lend.",
      "back": {
       "grab": "",
-      "text": "अरे… इतकं स्पष्ट तर बँकवाले पण नाही म्हणत नाहीत!",
+      "text": "अरे… इतका स्पष्ट नकार तर बँकवाले पण देत नाहीत!",
       "en": "Arre… even bank people don't refuse this clearly!"
      }
     }

@@ -7,6 +7,8 @@ const BASE = "https://api.sarvam.ai";
 export const PRICE = {
   chatIn: 10 / 1e6,
   chatOut: 25 / 1e6,
+  gemmaIn: 35 / 1e6,
+  gemmaOut: 90 / 1e6,
   prismIn: 4 / 1e6,
   clefIn: 20 / 1e6,
   ttsChar: 2 / 1000,
@@ -82,7 +84,7 @@ export class Sarvam {
     const { res, ms } = await this.json("chat", "/v2/chat/completions", body, { timeoutMs });
     const data = await res.json();
     const u = data.usage ?? {};
-    this.onSpend({ api: model, rupees: (u.prompt_tokens ?? 0) * PRICE.chatIn + (u.completion_tokens ?? 0) * PRICE.chatOut, ms });
+    this.onSpend({ api: model, rupees: (u.prompt_tokens ?? 0) * (model === "gemma4" ? PRICE.gemmaIn : PRICE.chatIn) + (u.completion_tokens ?? 0) * (model === "gemma4" ? PRICE.gemmaOut : PRICE.chatOut), ms });
     const text = data.choices?.[0]?.message?.content ?? "";
     return schema ? parseJson(text) : text.trim();
   }

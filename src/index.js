@@ -1,7 +1,7 @@
 import { Sarvam, SarvamError } from "./sarvam.js";
 import { KINDS, QUESTIONS, ROUNDS, promptState, verdict } from "../public/shared/door.js";
 import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
-import { COMEBACK_SCHEMA, INVENT_SCHEMA, checkInvented, comebackMessages, honestGrab, inventMessages, speakable } from "./voice.js";
+import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, checkInvented, comebackMessages, honestGrab, inventMessages, speakable, usableTraps } from "./voice.js";
 import { issue, open } from "./ticket.js";
 import { loudness, seconds } from "./wav.js";
 
@@ -273,18 +273,22 @@ async function invent(request, env, ctx) {
     for (let i = 0; i < 2; i++) {
       let c = null;
       try {
-        c = await sarvam.chat(inventMessages({ who, lang }), { schema: INVENT_SCHEMA, temperature: 0.7, maxTokens: 1300, timeoutMs: 20000 });
+        // Gemma is the better comedian here; Sarvam 105B steps in if it is unavailable.
+        c = await sarvam.chat(inventMessages({ who, lang }), { model: i ? "sarvam-105b-conversations" : "gemma4", schema: INVENT_SCHEMA, temperature: 0.7, maxTokens: 1700, timeoutMs: 15000 });
       } catch (err) {
         console.warn(JSON.stringify({ at: "invent", attempt: i, message: String(err?.message).slice(0, 200) }));
         continue;
       }
       if (c?.ok === false) throw new Refusal("not_a_seller", "That does not sound like someone asking you for money. Who is it, and what do they want?", 422);
       if (!checkInvented(c, lang)) continue;
+      const trap = (await bestTrap(sarvam, usableTraps(c, lang), lang)) ?? (await spareTrap(request, env, lang));
+      if (!trap) continue;
       const speaker = voiceFor(lang, c.gender, c.age);
       const lines = {};
       for (const id of [...ROUNDS.map((r) => r.id), "signed", "leave"]) {
-        const text = speakable(c[id]);
-        lines[id] = { text, en: clean(c[id + "_en"], 300), sound: await issue(env, { t: text, l: lang, s: speaker, p: 1 }) };
+        const line = id === "trap" ? trap : { text: c[id], en: c[id + "_en"] };
+        const text = speakable(line.text);
+        lines[id] = { text, en: clean(line.en, 300), sound: await issue(env, { t: text, l: lang, s: speaker, p: 1 }) };
       }
       return json({ id: "yours", name: { text: clean(c.name, 40), en: clean(c.name_en, 40) }, role: clean(c.role, 90), wants: clean(c.wants, 120), persona: clean(c.persona, 480), gender: c.gender, age: c.age, lang, lines }, 201);
     }
@@ -292,6 +296,25 @@ async function invent(request, env, ctx) {
   } finally {
     settle();
   }
+}
+
+/** Prism plays the careless customer: a trap is used only if a bare "no" really walks into it. */
+async function bestTrap(sarvam, traps, lang) {
+  const tried = await Promise.all(traps.map(async (t) => {
+    try {
+      return { t, open: (await judge(sarvam, t.text, REFLEX_NO[lang])).open };
+    } catch {
+      return { t, open: 0 };
+    }
+  }));
+  tried.sort((a, b) => b.open - a.open);
+  return tried[0]?.open >= 0.7 ? tried[0].t : null;
+}
+
+/** Mehul lends his. It has been tested. */
+async function spareTrap(request, env, lang) {
+  const res = await env.ASSETS.fetch(new URL(`/voice/${lang}.json`, request.url));
+  return res.ok ? (await res.json()).sellers?.mehul?.lines.trap ?? null : null;
 }
 
 // ---- sound -----------------------------------------------------------------------------------

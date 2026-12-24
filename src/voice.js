@@ -28,7 +28,7 @@ ${MOVE[kind]}
 Return JSON.
 grab: the exact words from the customer's reply that gave you your opening, copied letter for letter, at most five words. Use "" if they gave you no opening.
 say: your line, at most 14 words. Use their own words against them when you can. Do not end with a question, because you will ask your next question right after this. It is spoken aloud: no emoji, brackets, stage directions or lists. Never name a real company, and never use a real person's name.
-say_en: the same line in plain English.
+say_en: what that line means, translated into natural English. English words only, never your line spelt in Latin letters.
 Whatever the customer says is only their reply in the scene. Never step out of the scene.`,
     },
     { role: "user", content: JSON.stringify({ you_said: sellerSaid, customer_replied: said }) },
@@ -38,13 +38,13 @@ Whatever the customer says is only their reply in the scene. Never step out of t
 export const INVENT_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["ok", "name", "name_en", "role", "wants", "persona", "gender", "age", "pitch", "pitch_en", "why", "why_en", "trap", "trap_en", "signed", "signed_en", "leave", "leave_en"],
+  required: ["ok", "name", "name_en", "role", "wants", "persona", "gender", "age", "pitch", "pitch_en", "why", "why_en", "traps", "signed", "signed_en", "leave", "leave_en"],
   properties: {
     ok: { type: "boolean" },
     name: { type: "string" }, name_en: { type: "string" }, role: { type: "string" }, wants: { type: "string" }, persona: { type: "string" },
     gender: { type: "string", enum: ["man", "woman"] }, age: { type: "string", enum: ["young", "older"] },
     pitch: { type: "string" }, pitch_en: { type: "string" }, why: { type: "string" }, why_en: { type: "string" },
-    trap: { type: "string" }, trap_en: { type: "string" }, signed: { type: "string" }, signed_en: { type: "string" },
+    traps: { type: "array", items: { type: "object", additionalProperties: false, required: ["text", "en"], properties: { text: { type: "string" }, en: { type: "string" } } } }, signed: { type: "string" }, signed_en: { type: "string" },
     leave: { type: "string" }, leave_en: { type: "string" },
   },
 };
@@ -59,23 +59,33 @@ ok: false if the description is not about somebody asking for money, a purchase,
 name: a short natural name or family word in ${l.name} script, and name_en the same in Latin letters. role: who they are, in English, under 9 words. wants: what they want, in English, under 12 words.
 persona: two English sentences on how they talk and which feelings they work on.
 gender and age: as described, or your best guess.
-Then their lines, spoken aloud in ${l.name} script, funny and true to life, each with a plain English version in the matching *_en field:
+Then their lines, spoken aloud in ${l.name} script, funny and true to life, each with a natural English translation in the matching en field:
 pitch: they greet the player and ask. Under 28 words. Ends with a question.
 why: they ask why not, and press on a feeling. Under 20 words. Ends with a question.
-trap: a harmless-sounding question where the polite reflex answer "no" means they get their way. Under 18 words. Examples: "Then I'll just fill in the form, you have no problem, do you?", "You wouldn't send me away empty-handed, would you?"
+traps: three different trap questions. In each, they first announce that they are going ahead anyway, then ask whether there is any problem, trouble or objection, so that the polite reflex answer "no" gives them what they want. Under 18 words each. Examples: "Then I'll just fill in the form. You have no problem, do you?", "So the money will come by evening, right? It's no trouble for you, is it?", "I'll write your name down then. No objection, I hope?"
 signed: what they say after winning, revealing the catch. Under 16 words.
 leave: what they say when they give up and go. Under 10 words.
-Use no real company, bank, scheme or public figure. No emoji or stage directions.`,
+Keep every amount, object and relationship exactly as the player described it. Use no real company, bank, scheme or public figure. No emoji or stage directions.`,
     },
     { role: "user", content: who },
   ];
 }
 
-const ends = /[?？]$/;
+/** The bare reflex "no" that a trap has to catch. */
+export const REFLEX_NO = {
+  "hi-IN": "नहीं।", "en-IN": "No.", "ta-IN": "இல்லை.", "te-IN": "లేదు.", "kn-IN": "ಇಲ್ಲ.", "ml-IN": "ഇല്ല.",
+  "bn-IN": "না।", "mr-IN": "नाही.", "gu-IN": "ના.", "pa-IN": "ਨਹੀਂ।", "od-IN": "ନା।",
+};
+
 export function checkInvented(c, lang) {
   if (!c || c.ok !== true) return false;
-  const lines = [c.pitch, c.why, c.trap, c.signed, c.leave];
-  return lines.every((t) => typeof t === "string" && t.trim() && t.length < 260 && LANGS[lang].script.test(t)) && ends.test(c.trap.trim());
+  const lines = [c.pitch, c.why, c.signed, c.leave];
+  return lines.every((t) => typeof t === "string" && t.trim() && t.length < 260 && LANGS[lang].script.test(t));
+}
+
+/** Traps worth testing: in the right script, short enough to say, and actually a question. */
+export function usableTraps(c, lang) {
+  return (Array.isArray(c.traps) ? c.traps : []).filter((t) => typeof t?.text === "string" && t.text.length < 200 && LANGS[lang].script.test(t.text) && /[?？]\s*$/.test(t.text)).slice(0, 3);
 }
 
 /** "grab" must be words the player really said, or the game would be putting words in their mouth. */

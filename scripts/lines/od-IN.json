@@ -226,7 +226,7 @@
      "en": "On this it's a straight no from me, uncle. Do have tea.",
      "back": {
       "grab": "",
-      "text": "ଚା'? ହଉ… ଚା'ଟା ତ ପିଇଦିଏ।",
+      "text": "ଚା'? ହଉ… ଚା'ଟା ତ ପିଇଦେଉଛି।",
       "en": "Tea? Well… I might as well drink the tea."
      }
     }
@@ -248,7 +248,7 @@
     "en": "Haaye! Who says no to free Goa? If there's any problem do tell me, I'm right here!"
    },
    "trap": {
-    "text": "ବାସ୍ ଆଉ ଦି' ମିନିଟ୍ ନେବି, ଡିଟେଲ୍ସ ଲେଖି ନେଉଛି। ଆପଣଙ୍କର କିଛି ଆପତ୍ତି ନାହିଁ ତ?",
+    "text": "ଖାଲି ଆଉ ଦି' ମିନିଟ୍ ନେବି, ଡିଟେଲ୍ସ ଲେଖି ନେଉଛି। ଆପଣଙ୍କର କିଛି ଆପତ୍ତି ନାହିଁ ତ?",
     "en": "I'll take just two more minutes and note down your details. You have no objection, do you?"
    },
    "signed": {
@@ -296,7 +296,7 @@
      "en": "I don't get leave from office.",
      "back": {
       "grab": "ଛୁଟି ମିଳେନି",
-      "text": "ଛୁଟି ଟେନସନ୍? ବସଙ୍କ ନାଁ କୁହନ୍ତୁ, ତାଙ୍କୁ ବି ଗୋଆ ଜିତେଇ ଦେବି!",
+      "text": "ଛୁଟି ପାଇଁ ଟେନସନ୍? ବସଙ୍କ ନାଁ କୁହନ୍ତୁ, ତାଙ୍କୁ ବି ଗୋଆ ଜିତେଇ ଦେବି!",
       "en": "Leave tension? Tell me your boss's name, I'll make them win Goa too!"
      }
     },

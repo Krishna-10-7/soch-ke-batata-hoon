@@ -131,8 +131,8 @@
         "en": "Why, kanna? Your father is such a sharp man! What is your difficulty, tell me?"
       },
       "trap": {
-        "text": "சரி, ஒரே ஒரு விஷயம் சொல்லு. இந்த அங்கிளுக்கு முடியாதுன்னு சொல்ல மாட்டியே?",
-        "en": "Okay, tell me just one thing. You won't say no to this uncle, will you?"
+        "text": "சரி, ஒரே ஒரு விஷயம் சொல்லு. இந்த அங்கிள் பேச்சத் தட்டற ஐடியா எதுவும் இல்லையே?",
+        "en": "Okay, tell me just one thing. You have no idea of turning this uncle down, do you?"
       },
       "signed": {
         "text": "அது! அப்படிப் போடு! இனிமே நீயும் பத்து அங்கிள்ஸத் தேடு!",
@@ -193,8 +193,8 @@
           }
         },
         {
-          "text": "கஷ்டம் ஒண்ணும் இல்ல அங்கிள். நான் சேரல.",
-          "en": "No difficulty, uncle. I'm not joining.",
+          "text": "கஷ்டம்லாம் இல்ல அங்கிள். எனக்கு வேண்டாம்.",
+          "en": "It's no difficulty, uncle. I just don't want it.",
           "back": {
             "grab": "",
             "text": "ஒரு கஷ்டமும் இல்லையா… அப்புறம் நான் ஏன் கஷ்டப்படறேன்?",

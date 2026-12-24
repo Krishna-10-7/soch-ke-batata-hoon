@@ -56,8 +56,7 @@ function layout() {
 addEventListener("resize", layout);
 new ResizeObserver(layout).observe($("dock"));
 layout();
-room.arrive(SELLERS[0].look);
-room.leave();
+greet();
 room.onFrame = () => {
   const open = room.openness;
   doorAcoustics(open);
@@ -71,6 +70,12 @@ room.onFrame = () => {
 };
 room.start();
 document.addEventListener("visibilitychange", () => (document.hidden ? room.stop() : room.start()));
+
+/** Before anyone rings, the next seller is already out there, checking his hair in your peephole. */
+function greet() {
+  room.arrive(SELLERS[state.next].look);
+  room.peephole(true);
+}
 
 // ---- language ---------------------------------------------------------------------------------------------
 
@@ -136,10 +141,11 @@ $("answer").onclick = () => { unlock(); ring(state.next); };
 $("home").onclick = () => {
   state.run++;
   hush();
-  room.leave();
   room.setDoor(0);
+  greet();
   room.money(START_MONEY, { instant: true });
   screen("title");
+  spin();
 };
 $("mute").onclick = () => {
   const on = $("mute").getAttribute("aria-pressed") !== "true";
@@ -167,6 +173,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   state.game = game;
   state.open = 0;
   state.last = null;
+  $("why").disabled = true;
   screen("play");
   busy(true);
   $("chips").replaceChildren();

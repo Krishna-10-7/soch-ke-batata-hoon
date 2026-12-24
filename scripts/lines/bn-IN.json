@@ -131,8 +131,8 @@
     "en": "Why? Your father is such an understanding man. So where is your difficulty?"
    },
    "trap": {
-    "text": "আচ্ছা, একটা কথা শুধু বল। নিজের কাকুকে তুই ফিরিয়ে দিবি না তো?",
-    "en": "Okay, just tell me one thing. You won't turn your own uncle away, will you?"
+    "text": "আচ্ছা, একটা কথা শুধু বল। নিজের কাকুকে তুই নিশ্চয়ই ফিরিয়ে দিবি না, তাই তো?",
+    "en": "Okay, just tell me one thing. Surely you won't turn your own uncle away, right?"
    },
    "signed": {
     "text": "এই তো চাই! এবার তুইও দশটা কাকু খুঁজে বার কর!",
@@ -310,12 +310,12 @@
      }
     },
     {
-     "text": "কোনো প্রবলেম নেই। এমনিই, নেব না।",
-     "en": "There's no problem. I'm just not taking it.",
+     "text": "প্রবলেম কিছু নেই। আমি নেব না, ব্যস।",
+     "en": "There's no problem. I'm not taking it, that's all.",
      "back": {
       "grab": "",
-      "text": "এমনিই নেবেন না? এত সোজাসুজি কে বলে!",
-      "en": "Just not taking it? Who says it that straight!"
+      "text": "নেবেন না, ব্যস? এত সোজাসুজি কে বলে!",
+      "en": "Not taking it, that's all? Who says it that straight!"
      }
     }
    ],
@@ -409,8 +409,8 @@
    ],
    "why": [
     {
-     "text": "একটা ইএমআই চলছে, ছোটকা।",
-     "en": "I have an EMI running, Chhotka.",
+     "text": "আসলে একটা ইএমআই চলছে যে, ছোটকা।",
+     "en": "Actually, I've got an EMI running, Chhotka.",
      "back": {
       "grab": "ইএমআই চলছে",
       "text": "ইএমআই? আর একটা জুড়ে নে, ছোটকা স্পেশাল!",
