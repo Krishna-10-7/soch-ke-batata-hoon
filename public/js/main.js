@@ -177,6 +177,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   room.setDoor(0);
   room.arrive(person.look);
   room.person.mood("smile");
+  room.peephole(true);
   ROUNDS.forEach((r) => preload(sound(person.lines[r.id])));
   fx.bell();
   await wait(1150);
@@ -456,6 +457,39 @@ $("form").onsubmit = (e) => {
 
 // ---- speaking -----------------------------------------------------------------------------------------------------------------------------------
 
+/**
+ * While you talk, the sound also goes to Saaras realtime, and Prism judges the half-finished
+ * sentence, so the door starts to give before you have finished giving in. If this line drops,
+ * nothing is lost: the reply that counts is judged from the full recording.
+ */
+function liveLine(run) {
+  let ws = null;
+  const early = [];
+  try {
+    const q = new URLSearchParams({ lang: state.lang, said: state.who.lines[ROUNDS[state.game.round].id].text });
+    ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/live?${q}`);
+    ws.binaryType = "arraybuffer";
+    ws.onopen = () => early.splice(0).forEach((b) => ws.send(b));
+    ws.onmessage = ({ data }) => {
+      const m = JSON.parse(data);
+      if (run !== state.run || state.busy) return;
+      you(m.said);
+      if (m.open !== undefined) tremble(m.open);
+    };
+    ws.onerror = () => (ws = null);
+  } catch { ws = null; }
+  return {
+    push(samples) {
+      if (!ws || ws.readyState > 1) return;
+      const pcm = new Int16Array(samples.length);
+      for (let i = 0; i < samples.length; i++) pcm[i] = Math.max(-1, Math.min(1, samples[i] * 1.6)) * 32767;
+      if (ws.readyState === 1) ws.send(pcm.buffer);
+      else early.push(pcm.buffer);
+    },
+    end() { try { ws?.send("end"); ws?.close(); } catch {} },
+  };
+}
+
 let ear = null;
 let pressedAt = 0;
 if (!canRecord()) $("mic").hidden = true;
@@ -469,8 +503,24 @@ $("mic").onpointerdown = async (e) => {
   ear = {};
   micFace("Starting");
   let session;
+  let line = null;
+  let pack = [];
   try {
-    session = await listen({ onLevel: (v) => $("mic").style.setProperty("--level", v.toFixed(2)) });
+    session = await listen({
+      onLevel: (v) => $("mic").style.setProperty("--level", v.toFixed(2)),
+      onChunk: (c) => {
+        // the microphone hands over 8 ms at a time; send a tenth of a second
+        pack.push(c);
+        const n = pack.reduce((a, b) => a + b.length, 0);
+        if (n < 1600) return;
+        const all = new Float32Array(n);
+        let at = 0;
+        for (const b of pack) { all.set(b, at); at += b.length; }
+        pack = [];
+        line?.push(all);
+      },
+    });
+    line = liveLine(run);
   } catch (err) {
     ear = null;
     micFace(null);
@@ -481,9 +531,15 @@ $("mic").onpointerdown = async (e) => {
   micFace("Listening");
   hint("Say it. I stop listening when you do.");
   const r = await session.result;
+  line.end();
   ear = null;
   micFace(null);
   if (run !== state.run) return;
+  if (r.silent) {
+    $("you").hidden = true;
+    room.setDoor(state.open);
+    setMeter(state.last && state.open ? state.last.open : 0);
+  }
   if (r.silent) return hint("I heard nothing. In this game, silence is a maybe, so try again.", true);
   reply({ wav: r.wav });
 };
@@ -605,7 +661,7 @@ function showCard(sum) {
     ),
     el("div", { className: "tale" },
       turns,
-      sum.worst ? cutter(sum.worst) : null,
+      sum.worst ? cutter(game.turns.filter((t) => t.lost && phrases(t.customerSaid).length > 1).sort((a, b) => b.lost - a.lost)[0] ?? sum.worst, sum.worst) : null,
       el("div", { className: "cut" },
         el("h3", { textContent: "Is somebody real coming this week?" }),
         el("p", {}, "Describe them, and practise on them first. ", (() => { const b = el("button", { type: "button", className: "link", textContent: "Invite them" }); b.onclick = invite; return b; })()),
@@ -618,7 +674,7 @@ function showCard(sum) {
 }
 
 /** Cross out your own words and watch the door. Nothing here is scripted: every tap asks Prism again. */
-function cutter(t) {
+function cutter(t, worst) {
   const parts = phrases(t.customerSaid);
   const off = new Set();
   const fill = el("i");
@@ -658,7 +714,7 @@ function cutter(t) {
   const instead = better ? el("button", { type: "button", className: "link", textContent: better.text, lang: state.lang }) : null;
   if (instead) instead.onclick = () => { fx.tick(); draw(better.verdict.open); note.textContent = better.en; };
   return el("div", { className: "cut" },
-    el("h3", { textContent: "This one cost you the most" }),
+    el("h3", { textContent: t === worst ? "This one cost you the most" : "Try this one again" }),
     parts.length > 1 ? el("p", { textContent: "Tap words to cross them out, and see which ones held the door open." }) : null,
     parts.length > 1 ? bits : null,
     meter,

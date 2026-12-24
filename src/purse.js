@@ -43,6 +43,8 @@ export class Purse extends DurableObject {
   record(who, entries) {
     const sql = this.ctx.storage.sql;
     const day = indianDay();
+    // One bad number must never stop the counting.
+    entries = entries.filter((e) => Number.isFinite(e.rupees) && e.rupees >= 0);
     const total = entries.reduce((a, e) => a + e.rupees, 0);
     for (const key of ["*", who]) {
       sql.exec(

@@ -37,6 +37,7 @@ const json = (body, status = 200) => Response.json(body, { status, headers: { "c
 
 async function route(request, env, ctx, path) {
   if (request.method === "GET" && path === "health") return json({ ok: true });
+  if (request.method === "GET" && path === "live") return live(request, env, ctx);
   if (request.method === "GET" && path.startsWith("say/")) return sayAloud(request, env, ctx, path.slice(4));
   if (request.method === "POST") {
     if (path === "hear") return hear(request, env, ctx);
@@ -61,6 +62,7 @@ async function sarvamFor(request, env, ctx, turn = true) {
   const sarvam = new Sarvam(env.SARVAM_API_KEY, { onSpend: (e) => entries.push({ api: e.api, rupees: e.rupees }) });
   return {
     sarvam,
+    charge: (entry) => entries.push(entry),
     settle: () => {
       const batch = entries.splice(0);
       if (batch.length) ctx.waitUntil(purse.record(who, batch));
@@ -148,6 +150,79 @@ async function peek(request, env, ctx) {
   } finally {
     settle();
   }
+}
+
+/**
+ * The door while you are still speaking. The browser streams 16 kHz PCM here, Saaras realtime
+ * sends back half-finished sentences, and Prism judges each one. This only makes the door
+ * tremble: the reply that counts is judged once, from the whole recording, in hear().
+ */
+async function live(request, env, ctx) {
+  if (request.headers.get("upgrade") !== "websocket") throw new Refusal("bad_request", "This address is for live audio.", 426);
+  const url = new URL(request.url);
+  const lang = LANGS[url.searchParams.get("lang")] ? url.searchParams.get("lang") : "hi-IN";
+  const sellerSaid = clean(url.searchParams.get("said"), 400);
+  const { sarvam, settle, charge } = await sarvamFor(request, env, ctx, false);
+  const query = new URLSearchParams({ model: "saaras:v4", language_code: lang === "od-IN" ? "or-IN" : lang, stream_type: "fast", encoding: "linear16", sample_rate: "16000", silence_duration_ms: "900" });
+  const up = await fetch("https://api.sarvam.ai/speech-to-text-realtime/ws?" + query, { headers: { upgrade: "websocket", "api-subscription-key": env.SARVAM_API_KEY } });
+  const saaras = up.webSocket;
+  if (!saaras) throw new Refusal("no_live", "Live listening is not available right now.", 502);
+  const [browser, server] = Object.values(new WebSocketPair());
+  server.binaryType = "arraybuffer"; // newer Workers hand over a Blob otherwise
+  saaras.accept();
+  server.accept();
+  let bytes = 0;
+  let closed = false;
+  let judging = false;
+  let latest = "";
+  let judged = "";
+  let before = ""; // finished utterances, if they pause in the middle
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    charge({ api: "saaras:v4 realtime", rupees: (bytes / 32000) * (0.49 / 60) });
+    settle();
+    for (const s of [saaras, server]) try { s.close(1000); } catch {}
+  };
+  const send = (m) => { if (!closed) try { server.send(JSON.stringify(m)); } catch { close(); } };
+  const look = async () => {
+    if (judging || closed || latest === judged) return;
+    judging = true;
+    judged = latest;
+    try {
+      const v = await judge(sarvam, sellerSaid, judged);
+      send({ said: judged, open: v.open, kind: v.kind });
+    } catch {} // a missed glance does not matter
+    judging = false;
+    look();
+  };
+  server.addEventListener("message", ({ data }) => {
+    if (typeof data === "string") return close();
+    bytes += data.byteLength;
+    if (bytes > 32000 * 15) return close();
+    try { saaras.send(JSON.stringify({ event: "audio_input", audio: base64(new Uint8Array(data)) })); } catch { close(); }
+  });
+  saaras.addEventListener("message", ({ data }) => {
+    let m;
+    try { m = JSON.parse(data); } catch { return; }
+    if (m.event === "error" && m.is_fatal) return close();
+    if (!m.text || !/^transcript/.test(m.event ?? "")) return;
+    latest = clean(`${before} ${m.text}`, MAX_SAID);
+    if (m.event === "transcript.final") before = latest;
+    send({ said: latest });
+    look();
+  });
+  server.addEventListener("close", close);
+  saaras.addEventListener("close", close);
+  server.addEventListener("error", close);
+  saaras.addEventListener("error", close);
+  return new Response(null, { status: 101, webSocket: browser });
+}
+
+function base64(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(s);
 }
 
 // ---- the seller talks back ------------------------------------------------------------------

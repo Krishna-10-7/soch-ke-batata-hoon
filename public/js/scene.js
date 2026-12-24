@@ -357,8 +357,54 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   // ---- the person outside -----------------------------------------------------------------------------------------
   let person = null;
   // where he stands, from the landing (0) through the gap (1) to your rug (2)
-  const SPOTS = [new THREE.Vector3(0.2, 0, -0.82), new THREE.Vector3(0.3, 0, -0.36), new THREE.Vector3(0.36, 0, 0.62)];
+  const SPOTS = [new THREE.Vector3(0.12, 0, -0.98), new THREE.Vector3(0.3, 0, -0.36), new THREE.Vector3(0.36, 0, 0.62)];
   const at = { s: 0, want: 0, gone: 0, wantGone: 1 };
+
+  // ---- the peephole: a round, bulging view of whoever is still out there ----------------------------------------------
+  const lensTarget = new THREE.WebGLRenderTarget(384, 384, { samples: 4 });
+  const lensCam = new THREE.PerspectiveCamera(66, 1, 0.05, 12);
+  const lens = new THREE.Group();
+  lens.position.set(DOOR_W / 2 - 0.03, 1.52, 0.082);
+  hinge.add(lens);
+  const bulge = new THREE.Mesh(
+    new THREE.CircleGeometry(0.3, 64),
+    new THREE.ShaderMaterial({
+      uniforms: { view: { value: lensTarget.texture } },
+      vertexShader: "varying vec2 p; void main() { p = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: `uniform sampler2D view; varying vec2 p;
+        void main() {
+          float r = length(p);
+          vec2 q = p * (0.52 + 0.48 * r * r);           // barrel distortion, like real door glass
+          vec3 c = texture2D(view, q * 0.5 + 0.5).rgb;
+          c *= smoothstep(1.02, 0.72, r) * 0.9 + 0.1;
+          c += vec3(0.9, 0.97, 1.0) * smoothstep(0.34, 0.0, length(p - vec2(-0.42, 0.5))) * 0.16;
+          gl_FragColor = vec4(c, 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    }),
+  );
+  lens.add(bulge);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.307, 0.023, 16, 64), metal);
+  rim.castShadow = true;
+  lens.add(rim);
+  lens.scale.setScalar(0.001);
+  let lensAt = 0;
+  let lensWant = 0;
+  function renderLens() {
+    if (lensAt < 0.03 || !person) return;
+    const head = 1.44 * person.root.scale.y;
+    lensCam.position.set(0.04, 1.5, -0.12);
+    lensCam.lookAt(person.root.position.x * 0.9, head, person.root.position.z);
+    const shown = [hinge.visible, beam.visible, wall.visible];
+    hinge.visible = beam.visible = wall.visible = false;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(lensTarget);
+    renderer.render(scene, lensCam);
+    renderer.setRenderTarget(null);
+    renderer.shadowMap.autoUpdate = true;
+    [hinge.visible, beam.visible, wall.visible] = shown;
+  }
 
   // ---- motion --------------------------------------------------------------------------------------------------------
   const door = { angle: 0, v: 0, target: 0, hold: 0 };
@@ -412,6 +458,11 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       person.root.visible = at.gone < 0.97;
       person.update(dt, t);
     }
+
+    const peep = person && door.angle < 0.05 && at.gone < 0.9 ? lensWant : 0;
+    lensAt += (peep - lensAt) * (1 - Math.exp(-dt * 9));
+    lens.scale.setScalar(Math.max(0.001, lensAt * (1 + Math.sin(t * 2) * 0.006)));
+    lens.visible = lensAt > 0.02;
 
     shake *= Math.exp(-dt * 7);
     toranKick *= Math.exp(-dt * 1.7);
@@ -497,6 +548,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     elapsed += dt;
     onFrame?.(dt, elapsed);
     step(dt, elapsed);
+    renderLens();
     renderer.render(scene, camera);
   }
 
@@ -508,6 +560,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     setDoor,
     get openness() { return door.angle / WIDE; },
     calm: (v) => (calm = v),
+    /** Look through the glass while the door is shut. */
+    peephole: (v) => (lensWant = v ? 1 : 0),
     /** Somebody new comes up the stairs. */
     arrive(look) {
       if (person) { scene.remove(person.root); person.dispose(); }
@@ -555,6 +609,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     /** Draw one frame right now, for tests and pictures. */
     renderOnce(dt = 0.016, n = 1) {
       for (let i = 0; i < n; i++) step(dt, (elapsed += dt));
+      renderLens();
       renderer.render(scene, camera);
     },
     renderer,

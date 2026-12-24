@@ -163,7 +163,8 @@ textarea { width: 100%; min-height: 104px; margin-top: 12px; border-radius: 12px
   .row input { font-size: 16px; height: 48px; padding: 0 12px; } .mic, .send { height: 48px; } .mic { padding: 0 15px; }
   .mic.on { min-width: 118px; }
   .meter { font-size: 14px; } .meter b { min-width: 62px; }
-  .you { font-size: 18px; }
+  .you { font-size: 18px; left: 12px; transform: none; max-width: 62vw; padding: 8px 15px; }
+  .you small { font-size: 14px; }
   .price b { font-size: 19px; }
   .card { grid-template-columns: 1fr; max-height: calc(100dvh - 74px); top: 58px; margin-top: 0; }
   .verdict { padding: 20px 20px 18px; border-radius: 20px 20px 0 0; } .verdict h2 { font-size: 40px; } .kept { padding-top: 12px; } .kept b { font-size: 40px; } .acts { margin-top: 14px; }
