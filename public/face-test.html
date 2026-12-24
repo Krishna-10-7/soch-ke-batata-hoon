@@ -1,4 +1,0 @@
-<!doctype html><meta charset=utf-8><style>body{margin:0;background:#b98458;display:flex;flex-wrap:wrap}canvas{width:320px;height:320px}</style><script type=module>
-import * as P from '/js/person.js'; import {SELLERS} from '/shared/sellers.js';
-for(const [i,m] of [[0,{lid:.28,smile:1,brow:.3,tilt:-.35,look:0,open:.9}],[0,{lid:.12,smile:.75,brow:.1,tilt:.1,look:0,open:0}],[1,{lid:.22,smile:-.65,brow:.35,tilt:.85,look:0,open:0}],[2,{lid:.12,smile:.9,brow:.1,tilt:.1,look:0,open:.5}]]){const c=document.createElement('canvas');c.width=c.height=512;c.style.background=SELLERS[i].look.skin;document.body.append(c);P.paintFace(c.getContext('2d'),SELLERS[i].look,m)}
-document.title='READY'</script>

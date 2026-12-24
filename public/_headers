@@ -1,0 +1,14 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(self), camera=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws: wss: blob:; object-src 'none'; base-uri 'none'; form-action 'self'
+
+/fonts/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/vendor/*
+  Cache-Control: public, max-age=86400
+
+/voice/*
+  Cache-Control: public, max-age=3600
