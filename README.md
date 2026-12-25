@@ -10,6 +10,14 @@ Ask around, and every language in India has a polite way of not saying it: *dekh
 
 Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), track **Save More Money**.
 
+## Demo video (early build)
+
+This is an **early / starting-phase demo video** recorded while the project is still actively being built and improved. It is not the final version — more features, fixes, and polish are still in progress.
+
+[![Watch the early demo video (2:20, sound on)](docs/open.jpg)](docs/demo.mp4)
+
+[Watch / download early demo video (`docs/demo.mp4` — 2:20, 34 MB, turn sound on)](docs/demo.mp4)
+
 ## Try it in ten seconds
 
 1. Press **Answer the door**.
