@@ -2,6 +2,7 @@
 import { createScene } from "./scene.js";
 import { doorAcoustics, creak, fx, hush, mute, pass, playRaw, preload, speak, unlock, voiceLevel } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
+import { wavData } from "./ear.js";
 import { FACTS } from "./facts.js";
 import { LANGS, SELLERS } from "../shared/sellers.js";
 import { LATCH, QUESTIONS, ROUNDS, START_MONEY, doorState, newGame, play, promptState, summary } from "../shared/door.js";
@@ -148,13 +149,24 @@ book(state.lang);
 
 const PATIENCE = { peek: 4000, hear: 20_000, comeback: 12_000, invent: 60_000 };
 
-async function post(path, body) {
+const isWoman = (who = state.who) => who?.gender === "woman" || who?.id === "pinky";
+
+async function post(path, body, signal) {
   const form = body instanceof FormData;
+  const ctl = new AbortController();
+  const onAbort = () => ctl.abort(signal.reason);
+  if (signal?.aborted) ctl.abort(signal.reason);
+  else signal?.addEventListener("abort", onAbort, { once: true });
+  const timer = setTimeout(() => ctl.abort(), PATIENCE[path]);
   let res;
   try {
-    res = await fetch("/api/" + path, { method: "POST", body: form ? body : JSON.stringify(body), headers: { ...pass.headers, ...(form ? {} : { "content-type": "application/json" }) }, signal: AbortSignal.timeout(PATIENCE[path]) });
-  } catch {
+    res = await fetch("/api/" + path, { method: "POST", body: form ? body : JSON.stringify(body), headers: { ...pass.headers, ...(form ? {} : { "content-type": "application/json" }) }, signal: ctl.signal });
+  } catch (err) {
+    if (signal?.aborted) throw err;
     throw new Error("The connection dropped. Please say that again.");
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onAbort);
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.message ?? "The line is bad. Please try again."), { code: data.error });
@@ -446,7 +458,7 @@ async function baffled(said, line, v, run) {
   readout(state.last);
   settleDoor(0);
   room.person.mood("shock");
-  announce("He did not understand that. Try again.");
+  announce(isWoman() ? "She did not understand that. Try again." : "He did not understand that. Try again.");
   const back = await Promise.race([answerBack(said, line, v), wait(6000)]);
   if (run !== state.run) return;
   if (back?.text) {
@@ -457,7 +469,7 @@ async function baffled(said, line, v, run) {
   $("you").hidden = true;
   room.person.mood("smile");
   busy(false);
-  hint("He did not take that as an answer, so nothing moved. Try again.");
+  hint(isWoman() ? "She did not take that as an answer, so nothing moved. Try again." : "He did not take that as an answer, so nothing moved. Try again.");
   if (state.typed && matchMedia("(pointer: fine)").matches) $("text").focus({ preventScroll: true });
 }
 
@@ -479,8 +491,7 @@ function you(text, en, grab) {
   y.replaceChildren();
   const i = grab ? text.indexOf(grab) : -1;
   if (i >= 0) {
-    y.append(text.slice(0, i), el("mark", { textContent: grab }), text.slice(i + grab.length), el("small", { textContent: "That is what let him in" }));
-    if (state.who.look.lipstick) y.lastChild.textContent = "That is what let her in";
+    y.append(text.slice(0, i), el("mark", { textContent: grab }), text.slice(i + grab.length), el("small", { textContent: isWoman() ? "That is what let her in" : "That is what let him in" }));
   } else {
     y.append(text);
     if (en && en !== text) y.append(el("small", { textContent: en }));
@@ -499,8 +510,8 @@ function moveDoor(t, round) {
     if (wasOpen) setTimeout(() => { room.setDoor(0, { slam: true }); fx.bolt(); }, 130);
     else { room.setDoor(0); room.nudge(); fx.knock(); }
   } else if (t.door === "ajar") {
-    state.open = 0.3;
-    room.setDoor(0.3);
+    state.open = t.open;
+    room.setDoor(t.open);
     room.place(1);
     p.mood("sly");
     p.pose({ lean: 0.7, reach: 0.5 });
@@ -605,10 +616,11 @@ function liveLine(run) {
     ws.binaryType = "arraybuffer";
     ws.onopen = () => early.splice(0).forEach((b) => ws.send(b));
     ws.onmessage = ({ data }) => {
-      const m = JSON.parse(data);
-      if (ended || run !== state.run || state.busy) return;
-      you(m.said);
-      if (m.open !== undefined) tremble(m.open);
+      let m;
+      try { m = JSON.parse(data); } catch { return; }
+      if (!m || typeof m !== "object" || ended || run !== state.run || state.busy) return;
+      if (typeof m.said === "string") you(m.said);
+      if (typeof m.open === "number") tremble(m.open);
     };
     ws.onerror = () => (ws = null);
   } catch { ws = null; }
@@ -632,10 +644,12 @@ function liveLine(run) {
 
 let ear = null; // the one recording in progress, if any
 let pressedAt = 0;
+let micPointer = null;
 if (!canRecord()) $("mic").hidden = true;
 
 /** Forget whatever the microphone is doing. Nothing recorded so far will be used. */
 function stopListening() {
+  micPointer = null;
   if (!ear) return;
   const e = ear;
   ear = null;
@@ -650,6 +664,7 @@ $("mic").onpointerdown = async (e) => {
   if (ear) return ear.session ? ear.session.stop() : stopListening();
   if (state.busy) return;
   pressedAt = performance.now();
+  micPointer = e.pointerId ?? null;
   hush();
   stopPeeking();
   const me = (ear = { dead: false, session: null, line: null });
@@ -694,7 +709,18 @@ $("mic").onpointerdown = async (e) => {
   reply({ wav: r.wav });
 };
 // a long press works like a walkie-talkie
-addEventListener("pointerup", () => { if (ear?.session && performance.now() - pressedAt > 450) ear.session.stop(); });
+addEventListener("pointerup", (e) => {
+  if (micPointer !== null && e.pointerId === micPointer) {
+    micPointer = null;
+    if (ear?.session && performance.now() - pressedAt > 450) ear.session.stop();
+  }
+});
+addEventListener("pointercancel", (e) => {
+  if (micPointer !== null && e.pointerId === micPointer) {
+    micPointer = null;
+    if (ear?.session) stopListening();
+  }
+});
 $("mic").onclick = (e) => { if (e.detail === 0) $("mic").onpointerdown(e); }; // keyboard
 function micFace(text) {
   $("mic").classList.toggle("on", !!text);
@@ -716,25 +742,55 @@ $("demo").onclick = async () => {
   hush();
   stopPeeking();
   const run = state.run;
-  const wav = await fetch("/voice/listen.wav").then((r) => r.arrayBuffer()).catch(() => null);
-  if (!wav || run !== state.run || state.busy) return;
-  $("demo").hidden = true;
-  const me = (ear = { dead: false, session: { stop() {}, cancel() {} }, line: liveLine(run) });
-  micFace("Listening");
-  hint("A recorded voice, but Saaras and Prism are hearing it live.");
-  const pcm = new Int16Array(wav, 44);
-  playRaw(pcm, 16000);
-  const t0 = performance.now();
-  for (let i = 0; i < pcm.length + 6400; i += 1600) {
-    const part = Float32Array.from({ length: 1600 }, (_, k) => (pcm[i + k] ?? 0) / 32768 / 1.6);
-    me.line.push(part);
-    await wait(Math.max(0, t0 + (i + 1600) / 16 - performance.now()));
-    if (me.dead || run !== state.run) return;
+  const wav = await fetch("/voice/listen.wav").then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  if (!wav || run !== state.run || state.busy) {
+    if (!wav && run === state.run && !state.busy) hint("Could not load the demo recording.", true);
+    return;
   }
-  me.line.end();
-  ear = null;
-  micFace(null);
-  reply({ wav: new Blob([wav], { type: "audio/wav" }) });
+  const info = wavData(wav);
+  if (!info || info.format !== 1 || info.bits !== 16 || info.channels !== 1) {
+    hint("Could not read the demo recording.", true);
+    return;
+  }
+  const count = Math.floor(info.size / 2);
+  const pcm = info.offset % 2 === 0
+    ? new Int16Array(wav, info.offset, count)
+    : (() => {
+        const dv = new DataView(wav, info.offset, count * 2);
+        return Int16Array.from({ length: count }, (_, i) => dv.getInt16(i * 2, true));
+      })();
+  $("demo").hidden = true;
+  let raw = null;
+  let me;
+  const stopDemo = () => {
+    me.dead = true;
+    try { raw?.stop(); } catch {}
+    raw = null;
+    me.line?.end();
+    if (ear === me) { ear = null; micFace(null); }
+    if (run === state.run && state.lang === "hi-IN" && ROUNDS[state.game.round]?.id === "pitch") $("demo").hidden = false;
+  };
+  me = ear = { dead: false, session: { stop: stopDemo, cancel: stopDemo }, line: liveLine(run) };
+  try {
+    micFace("Listening");
+    hint("A recorded voice, but Saaras and Prism are hearing it live.");
+    raw = playRaw(pcm, info.rate || 16000);
+    const t0 = performance.now();
+    for (let i = 0; i < pcm.length + 6400; i += 1600) {
+      const part = Float32Array.from({ length: 1600 }, (_, k) => (pcm[i + k] ?? 0) / 32768 / 1.6);
+      me.line.push(part);
+      await wait(Math.max(0, t0 + (i + 1600) / 16 - performance.now()));
+      if (me.dead || run !== state.run) return stopDemo();
+    }
+    raw = null;
+    me.line.end();
+    ear = null;
+    micFace(null);
+    reply({ wav: new Blob([wav], { type: "audio/wav" }) });
+  } catch {
+    stopDemo();
+    if (run === state.run) hint("Could not play the demo recording.", true);
+  }
 };
 
 function xray(t) {
@@ -754,7 +810,7 @@ function xray(t) {
     })),
     typeof t.ahead === "number" ? el("p", { className: "asked", textContent: `Second opinion: may ${state.who.name.en} go ahead? ${Math.round(t.ahead * 100)}% yes.${t.ahead < 0.4 || t.ahead > 0.7 ? " The bars above already count this." : ""}` }) : null,
     t.kind === "unclear"
-      ? el("p", { className: "sum", textContent: "This was probably not an answer to him, so the door did not move and nothing was lost." })
+      ? el("p", { className: "sum", textContent: `This was probably not an answer to ${isWoman() ? "her" : "him"}, so the door did not move and nothing was lost.` })
       : el("p", { className: "sum" }, `Door open = 100% − ${(no * 100).toFixed(1)}% chance of a real no = `, el("b", { textContent: (t.open * 100).toFixed(1) + "%" })),
     el("p", { className: "asked", textContent: `${t.model === "clef" ? "Clef" : "Sarvam Prism"} answered in ${t.ms} ms${t.recorded ? " when this quick reply was recorded. Type or speak your own to see it live." : "."}` }),
     el("details", {}, el("summary", { textContent: "The exact question" }), el("pre", { textContent: JSON.stringify({ state: promptState(t), questions: QUESTIONS }, null, 2) })),
@@ -893,7 +949,7 @@ function sayAgain(t) {
   };
   draw(t);
   const box = el("input", { className: "again", type: "text", value: t.customerSaid, maxLength: 200, autocomplete: "off", spellcheck: false, ariaLabel: "Say it another way" });
-  const nothing = "Say nothing, and he takes it as a maybe.";
+  const nothing = `Say nothing, and ${isWoman() ? "she" : "he"} takes it as a maybe.`;
   let timer = 0;
   let seq = 0;
   box.oninput = () => {
@@ -906,8 +962,8 @@ function sayAgain(t) {
       try {
         const v = await post("peek", { said, sellerSaid: t.sellerSaid });
         if (me !== seq) return;
-        if (v.skip) return (note.textContent = "Too many questions at once. Try again in a moment.");
-        if (v.kind === "unclear") return (note.textContent = "That is not an answer to him.");
+        if (v.skip) return (note.textContent = v.why || "Too many questions at once. Try again in a moment.");
+        if (v.kind === "unclear") return (note.textContent = `That is not an answer to ${isWoman() ? "her" : "him"}.`);
         draw(v);
         note.textContent = v.open < LATCH ? `Now it holds. Prism took ${v.ms} ms.` : `Prism heard: ${KIND[v.kind].toLowerCase()}, in ${v.ms} ms.`;
       } catch (err) { if (me === seq) note.textContent = err.message; }
@@ -917,7 +973,7 @@ function sayAgain(t) {
   const instead = better ? el("button", { type: "button", className: "link", textContent: better.text, lang: state.lang }) : null;
   if (instead) instead.onclick = () => { fx.tick(); box.value = better.text; box.oninput(); };
   return el("div", { className: "cut" },
-    el("h3", { textContent: "This one cost you the most. Change it, and watch the door." }),
+    el("h3", { textContent: "This one cost you the most. Change it, and watch the meter." }),
     box,
     meter,
     note,
@@ -934,25 +990,34 @@ function invite() {
   const go = el("button", { type: "button", className: "solid", textContent: "Ring the bell" });
   const note = el("p", { className: "hint", role: "status" });
   let waiting = 0;
-  d.onclose = () => waiting++; // closing the window calls the whole thing off
+  let pending = null;
+  d.onclose = () => { waiting++; pending?.abort(); pending = null; }; // closing the window calls the whole thing off
   go.onclick = async () => {
     const me = ++waiting;
     const run = state.run;
+    pending?.abort();
+    const ctl = (pending = new AbortController());
     go.disabled = true;
     go.textContent = "They are on their way";
     note.textContent = "";
     note.classList.remove("bad");
     try {
-      const p = await post("invent", { who: box.value, lang: state.lang });
+      const p = await post("invent", { who: box.value, lang: state.lang }, ctl.signal);
       if (me !== waiting || run !== state.run) return;
+      pending = null;
       d.close();
       ring({ ...p, look: lookFor(p) });
     } catch (err) {
+      if (ctl.signal.aborted || me !== waiting) return;
       note.textContent = err.message;
       note.classList.add("bad");
+    } finally {
+      if (pending === ctl) pending = null;
+      if (me === waiting) {
+        go.disabled = false;
+        go.textContent = "Ring the bell";
+      }
     }
-    go.disabled = false;
-    go.textContent = "Ring the bell";
   };
   d.replaceChildren(
     closer(d),
@@ -984,8 +1049,10 @@ async function share(sum) {
     const file = new File([await picture(sum)], "soch-ke-batata-hoon.jpg", { type: "image/jpeg" });
     if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: `${text} ${url}` });
     if (navigator.share) return await navigator.share({ text, url });
-    const a = el("a", { href: URL.createObjectURL(file), download: file.name });
+    const href = URL.createObjectURL(file);
+    const a = el("a", { href, download: file.name });
     a.click();
+    setTimeout(() => URL.revokeObjectURL(href), 5000);
     await navigator.clipboard?.writeText(`${text} ${url}`);
     toast("Picture saved, and the words are on your clipboard.");
   } catch (err) {

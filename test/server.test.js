@@ -47,7 +47,21 @@ const post = async (path, body, ip = `10.0.0.${++visitor}`, extra = {}) => {
   return { status: res.status, ...(await res.json()) };
 };
 const wav = (level, secs = 1) => {
-  const b = Buffer.alloc(44 + 32000 * secs);
+  const pcmBytes = 32000 * secs;
+  const b = Buffer.alloc(44 + pcmBytes);
+  b.write("RIFF", 0, "ascii");
+  b.writeUInt32LE(36 + pcmBytes, 4);
+  b.write("WAVE", 8, "ascii");
+  b.write("fmt ", 12, "ascii");
+  b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20); // PCM
+  b.writeUInt16LE(1, 22); // mono
+  b.writeUInt32LE(16000, 24);
+  b.writeUInt32LE(32000, 28); // byte rate
+  b.writeUInt16LE(2, 32); // block align
+  b.writeUInt16LE(16, 34); // bits per sample
+  b.write("data", 36, "ascii");
+  b.writeUInt32LE(pcmBytes, 40);
   for (let i = 44; i < b.length; i += 2) b.writeInt16LE(Math.round(Math.sin(i / 9) * 32767 * level), i);
   const f = new FormData();
   f.set("audio", new Blob([b], { type: "audio/wav" }), "a.wav");
@@ -203,4 +217,46 @@ test("nonsense requests are refused politely", async () => {
   assert.equal((await post("hear", { said: "x".repeat(9000), sellerSaid: "?" })).status, 413);
   assert.equal((await post("hear", { said: { toString: 1 }, sellerSaid: "?" })).error, "silence");
   assert.equal((await post("comeback", { seller: "mehul", lang: "constructor", said: "नहीं", sellerSaid: "?" })).status, 200);
+});
+
+test("null or malformed Origin is rejected with 403, not 500", async () => {
+  sarvam = { ...usual };
+  assert.equal((await post("hear", no, undefined, { origin: "null" })).status, 403);
+  assert.equal((await post("hear", no, undefined, { origin: "not a url" })).status, 403);
+});
+
+test("non-WAV audio is rejected safely before reaching Saaras", async () => {
+  sarvam = { ...usual };
+  const f = new FormData();
+  f.set("audio", new Blob([Buffer.alloc(4000, 0xaa)], { type: "audio/mpeg" }), "fake.mp3");
+  f.set("sellerSaid", "शुरू कर दें?");
+  const r = await post("hear", f);
+  assert.equal(r.status, 400);
+  assert.equal(r.error, "silence");
+  assert.equal(calls.length, 0);
+});
+
+test("empty TTS response is not cached as immutable", async () => {
+  sarvam = { ...usual, tts: () => new Response(new Uint8Array(0), { headers: { "content-type": "audio/mpeg" } }) };
+  const r = await post("comeback", { seller: "mehul", lang: "hi-IN", said: "सोच के बताता हूँ", sellerSaid: "?", kind: "later" });
+  const first = await mf.dispatchFetch("http://game.test/api/say/" + r.sound);
+  assert.equal(first.status, 502);
+  sarvam = { ...usual };
+  const second = await mf.dispatchFetch("http://game.test/api/say/" + r.sound);
+  assert.equal(second.status, 200);
+});
+
+test("judge does not double-timeout via Clef when Prism times out (status 0)", async () => {
+  sarvam = { ...usual, prism: () => { throw new TypeError("aborted"); } };
+  const r = await post("hear", no);
+  assert.equal(r.status, 502);
+  assert.ok(calls.every((c) => c.body.model === "sarvam-prism"));
+});
+
+test("a noisy visitor hitting peek does not block another visitor", async () => {
+  sarvam = { ...usual };
+  let noisy;
+  for (let i = 0; i < 26; i++) noisy = await post("peek", no, "10.6.6.6");
+  assert.equal(noisy.skip, true);
+  assert.equal((await post("peek", no, "10.6.6.7")).kind, "later");
 });

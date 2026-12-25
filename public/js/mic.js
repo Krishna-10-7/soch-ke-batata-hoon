@@ -18,7 +18,16 @@ async function open() {
   }
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
-    await ac.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" })));
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+    try {
+      await ac.audioWorklet.addModule(url);
+    } catch (err) {
+      ac.close?.().catch?.(() => {});
+      ac = null;
+      throw err;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
   }
   await ac.resume();
 }

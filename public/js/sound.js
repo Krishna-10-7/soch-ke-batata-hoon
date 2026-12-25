@@ -4,6 +4,8 @@ let ac = null;
 let out, voiceIn, wood, voiceGain, meter, street, streetGain, creakGain, creakTone, noiseBuf;
 let muted = false;
 let current = null;
+let rawSrc = null;
+let birdTimer = 0;
 let turn = 0; // goes up whenever somebody is told to be quiet, so a line still loading knows it is too late
 const decoded = new Map();
 
@@ -18,6 +20,7 @@ export function unlock() {
     build();
   }
   if (ac.state !== "running") ac.resume();
+  scheduleBirds();
   return ac;
 }
 
@@ -66,7 +69,9 @@ function build() {
   streetGain.gain.value = 0.006;
   street.connect(far).connect(streetGain).connect(out);
   street.start();
-  birds();
+  ac.addEventListener("statechange", () => (ac.state === "running" ? scheduleBirds() : stopBirds()));
+  document.addEventListener("visibilitychange", () => (document.hidden ? stopBirds() : scheduleBirds()));
+  scheduleBirds();
 
   // hinges
   creakTone = ac.createOscillator();
@@ -81,8 +86,19 @@ function build() {
   creakTone.start();
 }
 
+function stopBirds() {
+  clearTimeout(birdTimer);
+  birdTimer = 0;
+}
+
+function scheduleBirds() {
+  if (!ac || birdTimer || document.hidden || muted || ac.state !== "running") return;
+  birdTimer = setTimeout(birds, 2500 + Math.random() * 6500);
+}
+
 function birds() {
-  if (!ac) return;
+  birdTimer = 0;
+  if (!ac || document.hidden || muted || ac.state !== "running") return;
   const t = ac.currentTime + 0.05;
   const n = 2 + ((Math.random() * 3) | 0);
   for (let i = 0; i < n; i++) {
@@ -100,7 +116,7 @@ function birds() {
     o.start(at);
     o.stop(at + 0.13);
   }
-  setTimeout(birds, 2500 + Math.random() * 6500);
+  scheduleBirds();
 }
 
 /** Call every frame with how far the door really is open, 0 to 1. */
@@ -125,6 +141,8 @@ export function creak(speed, open) {
 export function mute(v) {
   muted = v;
   if (out) out.gain.setTargetAtTime(v ? 0 : 1, ac.currentTime, 0.02);
+  if (v) stopBirds();
+  else scheduleBirds();
 }
 
 /** Set by the page when it was opened with a guest link. */
@@ -156,6 +174,11 @@ export function hush() {
     try { c.src.stop(); } catch {}
     c.done(false);
   }
+  if (rawSrc) {
+    const r = rawSrc;
+    rawSrc = null;
+    try { r.stop(); } catch {}
+  }
 }
 
 /** Plays a line and resolves when it ends. Resolves false if it was cut off, null if it could not play. */
@@ -182,13 +205,23 @@ export async function speak(url) {
 /** Plays plain samples straight to the speakers, for the "watch it listen" voice. */
 export function playRaw(int16, rate) {
   unlock();
+  if (rawSrc) {
+    const prev = rawSrc;
+    rawSrc = null;
+    try { prev.stop(); } catch {}
+  }
   const buf = ac.createBuffer(1, int16.length, rate);
   const ch = buf.getChannelData(0);
   for (let i = 0; i < int16.length; i++) ch[i] = int16[i] / 32768;
   const src = ac.createBufferSource();
   src.buffer = buf;
   src.connect(out);
+  rawSrc = src;
+  src.onended = () => {
+    if (rawSrc === src) rawSrc = null;
+  };
   src.start();
+  return src;
 }
 
 const wave = new Uint8Array(512);

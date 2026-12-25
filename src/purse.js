@@ -5,15 +5,18 @@ import { DurableObject } from "cloudflare:workers";
 // price when it ends, so a hundred requests at once cannot slip past the limit together.
 
 const MINUTE = 60_000;
+const DAY = 24 * 3600 * 1000;
 const WINDOW = 10 * MINUTE;
 const HOLD_FOR = 2 * MINUTE; // a crashed request gives its estimate back after this
+// Rolling 30-day IST window so TOTAL_RUPEES caps sustained spend without bricking the deployment forever.
+export const TOTAL_DAYS = 30;
 
 /** What a request may cost at most, and how often one visitor may make it in ten minutes. */
 export const FARES = {
   turn: { hold: 0.35, often: 45 },
-  peek: { hold: 0.01, often: 260, perMinute: 75 }, // keeps room under Prism's shared 120 a minute
+  peek: { hold: 0.01, often: 260, perMinute: 90, perVisitorMinute: 25 }, // per-visitor cap stops one noisy caller; global cap keeps headroom under Prism's shared 120/min
   comeback: { hold: 0.06, often: 90 },
-  say: { hold: 0.5, often: 160 },
+  say: { hold: 0.6, often: 160 }, // covers max 259-char invented line (259 * ₹0.002 = ₹0.518) with margin
   invent: { hold: 0.6, often: 12 },
   live: { hold: 0.15, often: 45, atOnce: 2 },
 };
@@ -47,11 +50,13 @@ export class Purse extends DurableObject {
     sql.exec("DELETE FROM requests WHERE at < ?", now - WINDOW);
     sql.exec("DELETE FROM holds WHERE at < ?", now - HOLD_FOR);
     if (one("SELECT COUNT(*) AS n FROM requests WHERE who = ? AND fare = ?", who, fare) >= f.often) return { ok: false, reason: "too_fast" };
+    if (f.perVisitorMinute && one("SELECT COUNT(*) AS n FROM requests WHERE who = ? AND fare = ? AND at > ?", who, fare, now - MINUTE) >= f.perVisitorMinute) return { ok: false, reason: "too_fast" };
     if (f.perMinute && one("SELECT COUNT(*) AS n FROM requests WHERE fare = ? AND at > ?", fare, now - MINUTE) >= f.perMinute) return { ok: false, reason: "busy" };
     if (f.atOnce && one("SELECT COUNT(*) AS n FROM holds WHERE who = ? AND fare = ?", who, fare) >= f.atOnce) return { ok: false, reason: "too_fast" };
+    const totalSince = indianDay(now - (TOTAL_DAYS - 1) * DAY);
     const spent = (key) => one("SELECT SUM(rupees) AS n FROM spend WHERE day = ? AND who = ?", day, key);
     const held = (col, key) => one(`SELECT SUM(rupees) AS n FROM holds WHERE ${col} = ?`, key);
-    if (one("SELECT SUM(rupees) AS n FROM spend WHERE who LIKE 'pool:%'") + one("SELECT SUM(rupees) AS n FROM holds") + f.hold > limits.total) return { ok: false, reason: "day_over" };
+    if (one("SELECT SUM(rupees) AS n FROM spend WHERE day >= ? AND who LIKE 'pool:%'", totalSince) + one("SELECT SUM(rupees) AS n FROM holds") + f.hold > limits.total) return { ok: false, reason: "day_over" };
     if (spent("pool:" + pool) + held("pool", pool) + f.hold > limits.pool) return { ok: false, reason: "day_over" };
     if (spent(who) + held("who", who) + f.hold > limits.visitor) return { ok: false, reason: "visitor_over" };
     sql.exec("INSERT INTO requests (who, fare, at) VALUES (?, ?, ?)", who, fare, now);

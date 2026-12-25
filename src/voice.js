@@ -80,15 +80,27 @@ export const REFLEX_NO = {
   "bn-IN": "না।", "mr-IN": "नाही.", "gu-IN": "ના.", "pa-IN": "ਨਹੀਂ।", "od-IN": "ନା।",
 };
 
+const UNSAFE_TO_SAY = /https?:|www\.|\.(com|in|org)\b|@|\d{6,}/i;
+
 export function checkInvented(c, lang) {
   if (!c || c.ok !== true) return false;
   const lines = [c.pitch, c.why, c.signed, c.leave];
-  return lines.every((t) => typeof t === "string" && t.trim() && t.length < 260 && LANGS[lang].script.test(t) && !/https?:|www\.|@|\d{9,}/i.test(t));
+  return lines.every((t) => {
+    if (typeof t !== "string" || t.length >= 260 || UNSAFE_TO_SAY.test(t)) return false;
+    const s = speakable(t);
+    return !!s && LANGS[lang].script.test(s) && fitToSay(s, 259);
+  });
 }
 
-/** Traps worth testing: in the right script, short enough to say, and actually a question. */
+/** Traps worth testing: in the right script, short enough to say, safe, and actually a question. */
 export function usableTraps(c, lang) {
-  return (Array.isArray(c.traps) ? c.traps : []).filter((t) => typeof t?.text === "string" && t.text.length < 200 && LANGS[lang].script.test(t.text) && /[?？]\s*$/.test(t.text)).slice(0, 3);
+  return (Array.isArray(c.traps) ? c.traps : [])
+    .filter((t) => {
+      if (typeof t?.text !== "string" || t.text.length >= 200 || UNSAFE_TO_SAY.test(t.text)) return false;
+      const s = speakable(t.text);
+      return !!s && LANGS[lang].script.test(s) && /[?？]\s*$/.test(s) && fitToSay(s, 199);
+    })
+    .slice(0, 3);
 }
 
 /** "grab" must be words the player really said, or the game would be putting words in their mouth. */
@@ -98,7 +110,10 @@ export function honestGrab(grab, said) {
 }
 
 /** A seller may be silly. He may not read out a link, an account or a number to pay. */
-export const fitToSay = (t) => t.length <= 190 && !/https?:|www\.|\.(com|in|org)\b|@|\d{6,}/i.test(t);
+export const fitToSay = (t, max = 190) => {
+  const s = typeof t === "string" ? speakable(t) : "";
+  return !!s && s.length <= max && !UNSAFE_TO_SAY.test(s);
+};
 
 const ROMAN_HINDI = /\b(hai|hain|nahi|nahin|kya|toh|aap|aapka|mein|main|karo|kar|dijiye|lijiye|abhi|bas|ghar|baithe|lo|ho|ka|ki|ke|ko|se|yeh|woh|bhi|aur|mat|kyun|kuch)\b/gi;
 /** The model sometimes spells its line in Latin letters instead of translating it. */

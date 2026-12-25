@@ -26,6 +26,20 @@ export class SarvamError extends Error {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Parse Retry-After (delay-seconds or HTTP-date), clamped cleanly to [0, 4000] ms. */
+export function retryAfterMs(header, fallbackMs) {
+  const fallback = Math.max(0, Math.min(4000, fallbackMs));
+  const raw = typeof header === "string" ? header.trim() : "";
+  if (!raw || /^-\d+(\.\d+)?$/.test(raw)) return fallback;
+  if (/^\d+(\.\d+)?$/.test(raw)) {
+    const secs = Number(raw);
+    if (Number.isFinite(secs)) return Math.max(0, Math.min(4000, Math.round(secs * 1000)));
+  }
+  const when = Date.parse(raw);
+  if (Number.isFinite(when)) return Math.max(0, Math.min(4000, when - Date.now()));
+  return fallback;
+}
+
 export class Sarvam {
   /**
    * @param {string} key  api-subscription-key
@@ -38,16 +52,19 @@ export class Sarvam {
     this.fetch = opts.fetch ?? ((...a) => fetch(...a));
   }
 
-  async request(api, path, init, { timeoutMs = 20000, retries = 1 } = {}) {
+  async request(api, path, init, { timeoutMs = 20000, retries = 1, budgetMs } = {}) {
+    const deadline = Date.now() + (budgetMs ?? Math.min(Math.round(timeoutMs * 1.5), timeoutMs + 10_000));
     let last;
     let limited = 0; // rate-limit waits are counted apart from real failures
     for (let attempt = 0; attempt <= retries; attempt++) {
+      const remaining = deadline - Date.now();
+      if (remaining < 500 && last) break;
       const started = Date.now();
       try {
         const res = await this.fetch(BASE + path, {
           ...init,
           headers: { ...(init.headers ?? {}), "api-subscription-key": this.key },
-          signal: AbortSignal.timeout(timeoutMs),
+          signal: AbortSignal.timeout(Math.max(500, Math.min(timeoutMs, remaining))),
         });
         if (res.ok) return { res, ms: Date.now() - started };
         const detail = (await res.text()).slice(0, 300);
@@ -56,15 +73,21 @@ export class Sarvam {
         if (res.status !== 429 && res.status < 500) throw last;
         if (res.status === 429 && limited < 3) {
           limited++;
+          const wait = retryAfterMs(res.headers.get("retry-after"), 1000 * limited);
+          if (Date.now() + wait + 500 >= deadline) break;
           attempt--;
-          await sleep(Math.min(4000, 1000 * Number(res.headers.get("retry-after") || limited)));
+          await sleep(wait);
           continue;
         }
       } catch (err) {
         if (err instanceof SarvamError && err.status !== 429 && err.status < 500) throw err;
         last = err instanceof SarvamError ? err : new SarvamError(api, 0, String(err?.message ?? err));
       }
-      if (attempt < retries) await sleep(350 * (attempt + 1));
+      if (attempt < retries) {
+        const wait = 350 * (attempt + 1);
+        if (Date.now() + wait + 500 >= deadline) break;
+        await sleep(wait);
+      }
     }
     throw last;
   }
@@ -79,10 +102,10 @@ export class Sarvam {
   }
 
   /** Sarvam 105B Conversations by default: no reasoning step, answers in about a second. */
-  async chat(messages, { model = "sarvam-105b-conversations", schema, maxTokens = 900, temperature = 0.7, timeoutMs } = {}) {
+  async chat(messages, { model = "sarvam-105b-conversations", schema, maxTokens = 900, temperature = 0.7, timeoutMs, retries } = {}) {
     const body = { model, messages, max_tokens: maxTokens, temperature };
     if (schema) body.response_format = { type: "json_schema", json_schema: { name: "result", strict: true, schema } };
-    const { res, ms } = await this.json("chat", "/v2/chat/completions", body, { timeoutMs });
+    const { res, ms } = await this.json("chat", "/v2/chat/completions", body, { timeoutMs, retries });
     const data = await res.json();
     const u = data.usage ?? {};
     this.onSpend({ api: model, rupees: (u.prompt_tokens ?? 0) * (model === "gemma4" ? PRICE.gemmaIn : PRICE.chatIn) + (u.completion_tokens ?? 0) * (model === "gemma4" ? PRICE.gemmaOut : PRICE.chatOut), ms });
@@ -91,8 +114,8 @@ export class Sarvam {
   }
 
   /** Sarvam Prism: typed questions in, calibrated probabilities out. */
-  async decide(state, questions, { model = "sarvam-prism" } = {}) {
-    const { res, ms } = await this.json("prism", "/v2/systemone", { model, state, questions }, { timeoutMs: 8000 });
+  async decide(state, questions, { model = "sarvam-prism", retries } = {}) {
+    const { res, ms } = await this.json("prism", "/v2/systemone", { model, state, questions }, { timeoutMs: 8000, retries });
     const data = await res.json();
     this.onSpend({ api: model, rupees: (data.usage?.input_tokens ?? 0) * (model === "clef" ? PRICE.clefIn : PRICE.prismIn), ms });
     return data.answers;

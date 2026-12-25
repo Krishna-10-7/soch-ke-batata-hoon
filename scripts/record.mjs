@@ -81,7 +81,7 @@ await Promise.all(
               } catch {}
             }
             const audio = back ? await speak(back.text, speaker, pace, `${x.id}-${round}-${i}.mp3`, pitch) : null;
-            chips[round][i] = { ...c, verdict: { kind: v.kind, open: +v.open.toFixed(3), polite: +v.polite.toFixed(3), p: Object.fromEntries(Object.entries(v.p).map(([a, b]) => [a, +b.toFixed(3)])), model: "sarvam-prism", ms }, back: back && { ...back, audio } };
+            chips[round][i] = { ...c, verdict: { kind: v.kind, open: +v.open.toFixed(3), ahead: typeof v.ahead === "number" ? +v.ahead.toFixed(3) : null, polite: +v.polite.toFixed(3), p: Object.fromEntries(Object.entries(v.p).map(([a, b]) => [a, +b.toFixed(3)])), model: "sarvam-prism", ms }, back: back && { ...back, audio } };
           })(),
         ),
       );

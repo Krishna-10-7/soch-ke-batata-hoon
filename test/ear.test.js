@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { test } from "node:test";
-import { RATE, detector, shrinker, wavBytes } from "../public/js/ear.js";
+import { RATE, detector, shrinker, wavBytes, wavData } from "../public/js/ear.js";
 
 const tone = (seconds, rate, { hz = 200, loud = 0.2 } = {}) => Float32Array.from({ length: Math.round(seconds * rate) }, (_, i) => Math.sin((2 * Math.PI * hz * i) / rate) * loud);
 const pieces = (all, size) => Array.from({ length: Math.ceil(all.length / size) }, (_, i) => all.subarray(i * size, (i + 1) * size));
@@ -51,4 +52,22 @@ test("a quiet microphone is made louder, and silence is not", () => {
   assert.ok(top(wavBytes(tone(0.2, RATE, { loud: 0.1 }))) > 0.55);
   assert.ok(top(wavBytes(tone(0.2, RATE, { loud: 0.01 }))) < 0.011);
   assert.equal(new TextDecoder().decode(wavBytes(new Float32Array(4)).slice(0, 4)), "RIFF");
+});
+
+test("wavData finds the real data chunk past metadata and rejects invalid files", () => {
+  const raw = fs.readFileSync(new URL("../public/voice/listen.wav", import.meta.url));
+  const listen = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
+  const info = wavData(listen);
+  assert.deepEqual({ offset: info?.offset, size: info?.size, format: info?.format, channels: info?.channels, bits: info?.bits }, { offset: 78, size: 104260, format: 1, channels: 1, bits: 16 });
+  // odd-sized metadata chunk must skip its pad byte before reading data
+  const padded = new Uint8Array(12 + 24 + 12 + 12);
+  const v = new DataView(padded.buffer);
+  const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, padded.length - 8, true); str(8, "WAVE");
+  str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, "JUNK"); v.setUint32(40, 3, true);
+  str(48, "data"); v.setUint32(52, 4, true);
+  assert.deepEqual(wavData(padded.buffer), { offset: 56, size: 4, format: 1, channels: 1, rate: RATE, bits: 16 });
+  assert.equal(wavData(new TextEncoder().encode("not a wav file at all").buffer), null);
+  assert.equal(wavData(padded.buffer.slice(0, 50)), null);
 });
