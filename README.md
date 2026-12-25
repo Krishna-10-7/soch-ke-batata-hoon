@@ -14,9 +14,9 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 This is an **early / starting-phase demo video** recorded while the project is still actively being built and improved. It is not the final version — more features, fixes, and polish are still in progress.
 
-[![Watch the early demo video (2:20, sound on)](docs/open.jpg)](docs/demo.mp4)
+[![Watch the early demo on YouTube (turn sound on)](docs/open.jpg)](https://youtu.be/WZa8AMKBeDc)
 
-[Watch / download early demo video (`docs/demo.mp4` — 2:20, 34 MB, turn sound on)](docs/demo.mp4)
+[Watch the early demo on YouTube (turn sound on)](https://youtu.be/WZa8AMKBeDc)
 
 ## Try it in ten seconds
 
