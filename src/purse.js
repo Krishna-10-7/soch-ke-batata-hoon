@@ -15,9 +15,10 @@ export const TOTAL_DAYS = 30;
 export const FARES = {
   turn: { hold: 0.35, often: 45 },
   peek: { hold: 0.01, often: 260, perMinute: 90, perVisitorMinute: 25 }, // per-visitor cap stops one noisy caller; global cap keeps headroom under Prism's shared 120/min
-  comeback: { hold: 0.06, often: 90 },
+  comeback: { hold: 0.45, often: 90 }, // the caption may need translating
   say: { hold: 0.6, often: 160 }, // covers max 259-char invented line (259 * ₹0.002 = ₹0.518) with margin
   invent: { hold: 0.6, often: 12 },
+  read: { hold: 3, often: 5, atOnce: 1 }, // one page through Document AI, and its small print into one language
   live: { hold: 0.15, often: 45, atOnce: 2 },
 };
 

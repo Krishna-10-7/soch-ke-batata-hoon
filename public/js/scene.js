@@ -839,6 +839,16 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   });
   canvas.addEventListener("webglcontextrestored", () => {
     lost = false;
+    // the graphics chip forgot every picture it was given, so hand them all over again
+    const again = reflections(renderer);
+    scene.traverse((o) => {
+      for (const m of [o.material].flat()) {
+        if (!m) continue;
+        if (m.map) m.map.needsUpdate = true;
+        if (m.envMap) m.envMap = again;
+        m.needsUpdate = true;
+      }
+    });
     renderer.setPixelRatio(ratio * quality);
     renderer.setSize(view.w, view.h, false);
     if (!document.hidden && !raf) { last = performance.now(); frame(); }
@@ -915,6 +925,13 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     wait(v) { idle = v; if (!v && film) endFilm(), (idle = false); },
     leave() { idle = false; walk.gone = true; walk.hurry = 1.35; },
     get person() { return person; },
+    /** Put a real page in his hand. */
+    paper(picture) {
+      const t = new THREE.CanvasTexture(picture);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      person?.prop.show?.(t, picture.width / picture.height);
+    },
     /** Move the camera: "lean", "close", "money", "low" or "wide". With a time, it comes back by itself. */
     shot(name, seconds = 0) {
       if (seconds) shotThen = shot === SHOTS.money ? shotThen : shot;

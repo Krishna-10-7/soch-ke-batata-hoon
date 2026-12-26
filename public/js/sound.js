@@ -158,6 +158,7 @@ export function preload(url) {
     decoded.set(
       url,
       fetch(url, { signal: AbortSignal.timeout(12_000), headers: url.startsWith("/api/") ? pass.headers : {} })
+        .then((r) => { made.set(url, Number(r.headers.get("x-made-in")) || 0); return r; })
         .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("sound " + r.status))))
         .then((b) => unlock().decodeAudioData(b))
         .catch(() => { decoded.delete(url); return null; }),
@@ -165,6 +166,10 @@ export function preload(url) {
   }
   return decoded.get(url);
 }
+
+const made = new Map();
+/** How long Bulbul took over a live line, in ms. */
+export const madeIn = (url) => made.get(url) ?? 0;
 
 export function hush() {
   turn++;

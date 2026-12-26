@@ -13,3 +13,7 @@ await build({
   outfile: "public/vendor/three.js", banner: { js: "/* three.js, MIT licence, see three-LICENSE.txt */" },
 });
 console.log([...used].length, "parts,", Math.round(fs.statSync("public/vendor/three.js").size / 1024), "KB");
+
+// The PDF reader is copied as it is, and only fetched by somebody who hands over a PDF.
+for (const [from, to] of [["pdf.min.mjs", "pdf.js"], ["pdf.worker.min.mjs", "pdf.worker.js"]]) fs.copyFileSync(new URL(`../node_modules/pdfjs-dist/build/${from}`, import.meta.url), new URL(`../public/vendor/${to}`, import.meta.url));
+fs.copyFileSync(new URL("../node_modules/pdfjs-dist/LICENSE", import.meta.url), new URL("../public/vendor/pdfjs-LICENSE.txt", import.meta.url));

@@ -14,6 +14,8 @@ export const PRICE = {
   ttsChar: 2 / 1000,
   ttsV3Char: 3 / 1000,
   sttSecond: 0.49 / 60,
+  translateChar: 20 / 10_000, // per character
+  page: 1, // Document AI Extract, basic mode
 };
 
 export class SarvamError extends Error {
@@ -147,6 +149,39 @@ export class Sarvam {
     const data = await res.json();
     this.onSpend({ api: "saaras:v4", rupees: seconds * PRICE.sttSecond, ms });
     return { text: data.transcript ?? "", lang: data.language_code ?? null, sure: data.language_probability ?? null, words: data.words ?? [] };
+  }
+
+  /** Mayura, for one short line. `gender` is the speaker's, which Hindi and Marathi verbs need. */
+  async translate(input, { from, to, gender, mode = "modern-colloquial", timeoutMs = 4000 } = {}) {
+    const text = input.slice(0, 950);
+    const body = { input: text, source_language_code: from, target_language_code: to, model: "mayura:v1", mode, ...(gender ? { speaker_gender: gender === "woman" ? "Female" : "Male" } : {}) };
+    const { res, ms } = await this.json("translate", "/translate", body, { timeoutMs, retries: 0 });
+    const out = (await res.json()).translated_text ?? "";
+    this.onSpend({ api: "mayura:v1", rupees: text.length * PRICE.translateChar, ms });
+    return out;
+  }
+
+  /**
+   * Document AI: hand over one page and a list of questions, get the answers and where each was
+   * found. It is a job, so this waits for it, usually about five seconds.
+   */
+  async readPage(bytes, { mime, schema, waitMs = 26_000, every = 700 }) {
+    const form = new FormData();
+    form.set("file", new Blob([bytes], { type: mime }), mime === "image/png" ? "page.png" : "page.jpg");
+    form.set("schema", JSON.stringify(schema));
+    const started = Date.now();
+    const { res } = await this.request("doc-ai", "/doc-ai/v1/job/extract", { method: "POST", body: form }, { timeoutMs: 12_000, retries: 0 });
+    const { job_id: job } = await res.json();
+    this.onSpend({ api: "doc-ai extract", rupees: PRICE.page, ms: 0 });
+    const ask = async (what) => (await this.request("doc-ai", `/doc-ai/v1/job/${encodeURIComponent(job)}/${what}`, { method: "GET" }, { timeoutMs: 6000, retries: 1 })).res.json();
+    for (;;) {
+      await sleep(every);
+      const { status } = await ask("status");
+      if (status === "completed" || status === "partially_completed") break;
+      if (status === "failed" || status === "rejected") throw new SarvamError("doc-ai", 422, status);
+      if (Date.now() - started > waitMs) throw new SarvamError("doc-ai", 0, "still reading");
+    }
+    return { ...(await ask("results")), ms: Date.now() - started };
   }
 }
 

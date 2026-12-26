@@ -1,9 +1,11 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { createScene } from "./scene.js";
-import { doorAcoustics, creak, fx, hush, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
+import { doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
 import { wavData } from "./ear.js";
 import { FACTS } from "./facts.js";
+import { ENDS, SCENERY, parts, t, useWords } from "./words.js";
+import { readPage, ringed } from "./paper.js";
 import { LANGS, SELLERS } from "../shared/sellers.js";
 import { LATCH, QUESTIONS, ROUNDS, START_MONEY, doorState, newGame, play, promptState, summary } from "../shared/door.js";
 
@@ -19,6 +21,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const state = {
   lang: "hi-IN",
+  own: false, // buttons and hints in the sellers' language too, instead of English
   books: {}, // recorded lines by language
   next: 0, // whose turn it is to ring the bell
   who: null,
@@ -27,6 +30,8 @@ const state = {
   busy: true,
   open: 0, // where the door rests between replies
   last: null,
+  line: null, // the question being answered, which after a soft first answer is a new one
+  callback: null,
 };
 
 // What this browser remembers: the best result against each seller, and the soft thing you said last time.
@@ -91,9 +96,12 @@ if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", (e) =
 /** Before anyone rings, the next seller is already out there, checking his hair in your peephole. */
 function greet() {
   state.greeted = SELLERS[state.next].id;
-  room.arrive(SELLERS[state.next].look, { here: true, waiting: true });
+  room.arrive(dressed(SELLERS[state.next].look), { here: true, waiting: true });
   room.peephole(true);
 }
+
+/** What is written on the papers he carries follows the language too. */
+const dressed = (look) => ({ ...look, words: SCENERY[state.lang].chart, font: state.lang === "en-IN" || state.lang === "hi-IN" || state.lang === "mr-IN" ? "Mukta" : "Anek" });
 
 /** Once a visit: he comes up the stairs, reads the notice, and rings anyway. Any key, click or tap ends it. */
 async function opening() {
@@ -101,6 +109,7 @@ async function opening() {
   try { seen = !!sessionStorage.getItem("opened"); sessionStorage.setItem("opened", "1"); } catch {}
   if (seen || still || document.hidden) return;
   document.body.dataset.film = "on";
+  await Promise.race([sceneReady, wait(700)]); // the notice on the door should be in the right language
   const cut = () => room.skip();
   for (const e of ["pointerdown", "keydown"]) addEventListener(e, cut, { once: true });
   document.activeElement?.blur?.();
@@ -119,31 +128,95 @@ try {
 // a challenge link can name the seller and the language: /?who=uncle&lang=ta-IN
 const asked = new URLSearchParams(location.search);
 if (LANGS[asked.get("lang")]) state.lang = asked.get("lang");
+// The buttons start in English, unless this browser is set to the language the sellers speak.
+state.own = (() => {
+  try { const v = localStorage.getItem("own"); if (v) return v === "yes"; } catch {}
+  return state.lang !== "en-IN" && (navigator.languages ?? []).slice(0, 1).some((l) => l.startsWith(state.lang.slice(0, 2)));
+})();
 const guest = asked.get("guest");
 if (guest) pass.headers = { "x-guest": guest };
 const named = SELLERS.findIndex((s) => s.id === asked.get("who"));
 if (named >= 0) state.next = named;
+
+const scenery = () => SCENERY[state.lang];
+const devanagari = () => ["hi-IN", "mr-IN"].includes(state.lang);
+const screenLang = () => (state.own ? state.lang : "en-IN");
+
+/** The title, the stamp and everything painted in the room, in the language the sellers speak. */
+async function scene() {
+  const lang = state.lang;
+  const sc = scenery();
+  const anek = !devanagari() && lang !== "en-IN";
+  document.body.dataset.type = anek ? "anek" : "rozha";
+  $("big").replaceChildren(...sc.title.map((x) => el("span", { textContent: x })));
+  $("small").textContent = sc.title.join(" ");
+  $("signed").textContent = sc.signed;
+  $("signedEn").hidden = lang === "en-IN";
+  for (const id of ["big", "small", "signed"]) $(id).lang = lang;
+  $("tongue").hidden = lang === "en-IN";
+  $("tongue").firstElementChild.textContent = LANGS[lang].own[0];
+  if (anek) await Promise.race([document.fonts.load("800 60px Anek", sc.title.join("") + sc.mat), wait(2500)]);
+  if (lang !== state.lang) return;
+  fitTitle();
+  room.signs({ ...sc, homeEn: lang === "hi-IN" ? "HAANJI NIWAS" : "", awayEn: lang === "en-IN" ? "" : SCENERY["en-IN"].away, loud: anek ? "Anek, sans-serif" : "'Rozha One', serif", loudWeight: anek ? 800 : 400, body: anek ? "Mukta, Anek, sans-serif" : "Mukta, sans-serif", locale: lang === "od-IN" ? "or-IN" : lang });
+}
+/** Some languages take a much longer breath to say it. */
+function fitTitle() {
+  const h = $("big");
+  h.style.fontSize = "";
+  const widest = Math.max(...[...h.children].map((x) => { x.style.display = "inline-block"; const w = x.offsetWidth; x.style.display = ""; return w; }));
+  if (widest > h.clientWidth && h.clientWidth) h.style.fontSize = `${Math.floor((parseFloat(getComputedStyle(h).fontSize) * h.clientWidth) / widest)}px`;
+}
+addEventListener("resize", fitTitle);
+
+/** Buttons, labels and hints. */
+async function chrome() {
+  const lang = screenLang();
+  await useWords(lang);
+  if (lang !== screenLang()) return;
+  document.documentElement.lang = lang;
+  for (const n of document.querySelectorAll("[data-t]")) n.textContent = t(n.dataset.t);
+  $("answer").textContent = t("answer");
+  $("real").textContent = t("real");
+  $("text").placeholder = t("type");
+  $("tongue").setAttribute("aria-pressed", String(state.own));
+  document.body.dataset.own = state.own ? "yes" : "no";
+  if (document.body.dataset.screen === "play") { readout(state.last); progress(); setMeter(state.game.turns.length && state.open ? state.game.turns.at(-1).open : 0); }
+  layout();
+}
+const sceneReady = scene();
+chrome();
 greet();
 opening();
+
 $("lang").value = state.lang;
 $("lang").onchange = () => {
   state.lang = $("lang").value;
   try { localStorage.setItem("lang", state.lang); } catch {}
   book(state.lang);
+  scene();
+  chrome();
   // In the middle of a visit the seller starts again in the new language. An invented person
   // only knows the one they came with, so they leave. A finished result stays on screen.
   if (document.body.dataset.screen === "play") state.who.id === "yours" ? goHome() : ring(state.who.index);
+  else if (document.body.dataset.screen === "title") greet();
+};
+$("tongue").onclick = () => {
+  state.own = !state.own;
+  try { localStorage.setItem("own", state.own ? "yes" : "no"); } catch {}
+  chrome();
 };
 
-const cycle = Object.values(LANGS).filter((l) => l.name !== "Hindi" && l.name !== "English");
-let turn = 0;
+const cycle = Object.values(LANGS).filter((l) => l.name !== "English");
+let turn = 1;
 function spin() {
   if (document.body.dataset.screen !== "title") return;
   const c = $("cycle");
   c.style.opacity = 0;
   setTimeout(() => {
-    const l = cycle[turn++ % cycle.length];
-    c.textContent = `In ${l.name}: ${l.phrase}`;
+    let l = cycle[turn++ % cycle.length];
+    if (l === LANGS[state.lang]) l = cycle[turn++ % cycle.length];
+    c.textContent = `${l.own}: ${l.phrase}`;
     c.style.opacity = 1;
   }, 340);
 }
@@ -157,6 +230,7 @@ async function book(lang) {
       .catch(() => null)
       .then((b) => {
         if (!b) delete state.books[lang]; // a bad connection now should not matter later
+        else if (lang === state.lang) state.books.ready = b; // for names, which are needed at once
         return b;
       });
   }
@@ -166,7 +240,7 @@ book(state.lang);
 
 // ---- talking to the server ---------------------------------------------------------------------------------------
 
-const PATIENCE = { peek: 4000, hear: 20_000, comeback: 12_000, invent: 60_000 };
+const PATIENCE = { peek: 4000, hear: 20_000, comeback: 12_000, invent: 60_000, read: 45_000 };
 
 const isWoman = (who = state.who) => who?.gender === "woman";
 
@@ -182,13 +256,13 @@ async function post(path, body, signal) {
     res = await fetch("/api/" + path, { method: "POST", body: form ? body : JSON.stringify(body), headers: { ...pass.headers, ...(form ? {} : { "content-type": "application/json" }) }, signal: ctl.signal });
   } catch (err) {
     if (signal?.aborted) throw err;
-    throw new Error("The connection dropped. Please say that again.");
+    throw new Error(t("dropped"));
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener("abort", onAbort);
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data.message ?? "The line is bad. Please try again."), { code: data.error });
+  if (!res.ok) throw Object.assign(new Error(data.error === "silence" ? t("heard_nothing") : data.message ?? t("dropped")), { code: data.error });
   return data;
 }
 
@@ -206,7 +280,7 @@ function screen(name) {
 }
 
 $("answer").onclick = () => { unlock(); ring(state.next); };
-$("answer").textContent = "Answer the door";
+$("answer").textContent = t("answer");
 $("answer").disabled = false;
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
@@ -250,7 +324,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
     const r = b?.sellers[s.id];
     if (!r) {
       if (document.body.dataset.screen === "play") goHome();
-      return toast("The sellers did not arrive. Check your connection and try again.");
+      return toast(t("no_sellers"));
     }
     state.next = (who + 1) % SELLERS.length;
     person = { ...s, index: who, name: r.name, lines: r.lines, chips: r.chips };
@@ -260,6 +334,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   state.game = game;
   state.open = 0;
   state.last = null;
+  state.callback = null;
   readout(null);
   screen("play");
   busy(true);
@@ -269,9 +344,10 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   $("money").textContent = rupees(game.money);
   room.money(game.money, { instant: true });
   room.setDoor(0);
-  if (!waiting) room.arrive(person.look);
+  if (!waiting) room.arrive(dressed(person.look));
   else room.wait(false);
   state.greeted = null;
+  if (person.paper) room.paper(person.paper.picture);
   room.person.mood("smile");
   room.person.stance("rest");
   room.peephole(true);
@@ -292,7 +368,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
     room.person.mood("greedy");
     room.person.stance("sell");
     room.person.act("greet");
-    caption(line, "back again");
+    caption(line, t("back"));
     await say(line);
     if (run !== state.run) return;
     await wait(200);
@@ -316,7 +392,10 @@ const sound = (line) => (line.audio ? line.audio : line.sound ? "/api/say/" + li
 async function ask(n, run) {
   const { who } = state;
   const { id } = ROUNDS[n];
-  const line = who.lines[id];
+  // After a soft first answer his second question is a new one, made out of your own words.
+  const line = (state.line = (n === 1 && state.callback) || who.lines[id]);
+  state.callback = null;
+  progress();
   room.person.mood(id === "trap" ? "sly" : id === "why" ? "hurt" : "smile");
   const wedged = state.open > 0.02 && state.open < 0.5;
   room.person.stance(wedged ? "wedge" : id === "trap" ? "sly" : id === "why" ? "plead" : "sell");
@@ -328,9 +407,9 @@ async function ask(n, run) {
   // give people their place back: the text box to those who type, the first reply to those who tab
   if (state.typed && matchMedia("(pointer: fine)").matches) $("text").focus({ preventScroll: true });
   else if (byKeyboard && document.activeElement === document.body) $("chips").querySelector("button")?.focus();
-  const t = await say(line);
+  const heard = await say(line);
   if (run !== state.run) return;
-  if (t === true && !state.busy && !ear) hint(id === "trap" ? "Careful. Listen to exactly what was asked." : state.tapped === 1 ? "That answer was recorded. Type your own, and the door moves before you press send." : "");
+  if (heard !== false && !state.busy && !ear) hint(id === "trap" ? t("careful") : n > 0 && state.tapped ? t("own_words") : "");
 }
 
 /** Say a line and wait for it to finish; if sound fails, leave time to read it. */
@@ -341,17 +420,26 @@ async function say(line) {
   return played;
 }
 
+/** Which round it is, and what it can cost. */
+function progress() {
+  const n = Math.min(state.game.round, ROUNDS.length - 1);
+  $("pips").setAttribute("aria-label", t("round", { n: n + 1 }));
+  $("pips").title = t("round", { n: n + 1 });
+  [...$("pips").children].forEach((p, i) => (p.className = i < n ? "done" : i === n ? "now" : ""));
+  $("stake").textContent = state.game.over ? t("savings") : t("stake", { money: rupees(Math.min(state.game.money, ROUNDS[n].stake)) });
+}
+
 function caption(line, extra = "") {
   const { who } = state;
   $("say").hidden = false;
   $("say").classList.toggle("muffled", state.open < 0.02);
-  $("sayWho").replaceChildren(`${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? "through the door" : who.role) }));
+  $("sayWho").replaceChildren(`${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? t("through") : who.role) }));
   $("sayWords").textContent = line.text;
   $("sayWords").lang = state.lang;
   // southern scripts run wide and tall, so long lines get smaller type and his face stays in view
   const width = line.text.length * (/[\u0B80-\u0D7F]/.test(line.text) ? 1.35 : 1);
   $("say").dataset.size = width > 125 ? "s" : width > 85 ? "m" : "l";
-  $("sayEn").textContent = line.en === line.text ? "" : line.en;
+  $("sayEn").textContent = state.own || line.en === line.text ? "" : line.en;
 }
 
 function offer(round) {
@@ -360,13 +448,14 @@ function offer(round) {
   const order = list.map((c, i) => [c, (i * 7 + round.length + (state.who.index ?? 0)) % 3]).sort((a, b) => a[1] - b[1]);
   $("chips").replaceChildren(
     ...order.map(([c]) => {
-      const b = el("button", { type: "button", className: "chip" }, el("b", { textContent: c.text, lang: state.lang }), c.en === c.text ? null : el("span", { textContent: c.en }));
-      b.onclick = () => reply({ chip: c });
+      const b = el("button", { type: "button", className: "chip" }, el("b", { textContent: c.text, lang: state.lang }), state.own || c.en === c.text ? null : el("span", { textContent: c.en }));
+      // a recorded verdict belongs to the recorded question; a new question gets a live one
+      b.onclick = () => reply(state.line === state.who.lines[round] ? { chip: c } : { text: c.text, tapped: true });
       return b;
     }),
   );
   $("chips").hidden = !list.length;
-  $("demo").hidden = state.lang !== "hi-IN" || round !== "pitch" || !list.length;
+  $("demo").hidden = round !== "pitch" || !list.length;
   layout();
 }
 
@@ -384,11 +473,14 @@ function hint(text, bad = false) {
 /** What Prism just heard, in one line, with the way in to the details. */
 function readout(v) {
   $("why").hidden = !v;
-  if (!v) return ($("read").textContent = "Prism judges your words, even half a sentence.");
+  if (!v) return ($("read").textContent = t("idle"));
   const sure = Math.round((KIND_SHARE[v.kind] ?? ((p) => p[v.kind] ?? 0))(v.p) * 100);
-  $("read").replaceChildren(`${v.model === "clef" ? "Clef" : "Prism"} heard: `, el("b", { textContent: KIND[v.kind].toLowerCase() }), `, ${sure}% sure${v.recorded ? " (recorded)" : ` in ${v.ms} ms`}.`);
+  const [before, after = ""] = parts(v.recorded ? "heard_recorded" : "heard", "kind", { model: v.model === "clef" ? "Clef" : "Prism", sure, ms: v.ms });
+  $("read").replaceChildren(before, el("b", { textContent: state.own ? kind(v.kind) : kind(v.kind).toLowerCase() }), after);
 }
 const KIND_SHARE = { firm: (p) => (p.firm ?? 0) + (p.rude ?? 0) };
+
+const howOpen = (open) => (open < 0.005 ? t("shut") : t("open", { n: Math.round(open * 100) }));
 
 function setMeter(open, { soft = false } = {}) {
   const at = doorState(open);
@@ -396,7 +488,7 @@ function setMeter(open, { soft = false } = {}) {
   m.dataset.at = at;
   m.toggleAttribute("data-soft", soft);
   $("fill").style.transform = `scaleX(${Math.max(0, open)})`;
-  $("pct").textContent = open < 0.005 ? "shut" : `${Math.round(open * 100)}% open`;
+  $("pct").textContent = howOpen(open);
   $("fill").parentElement.setAttribute("aria-valuenow", Math.round(open * 100));
 }
 
@@ -407,9 +499,9 @@ async function reply(input) {
   const run = state.run;
   const n = state.game.round;
   const round = ROUNDS[n].id;
-  const line = state.who.lines[round];
+  const line = state.line;
   busy(true);
-  state.typed = !!input.text;
+  state.typed = !!input.text && !input.tapped;
   state.tapped = (state.tapped ?? 0) + (input.chip ? 1 : 0);
   stopPeeking();
   if (!input.wav) stopListening();
@@ -444,7 +536,7 @@ async function reply(input) {
     if (run !== state.run) return;
     $("you").hidden = true;
     settleDoor();
-    if (input.text) { $("text").value = input.text; toggleSend(); } // do not make them type it twice
+    if (state.typed) { $("text").value = input.text; toggleSend(); } // do not make them type it twice
     busy(false);
     hint(err.message, true);
     return;
@@ -452,29 +544,30 @@ async function reply(input) {
   if (run !== state.run) return;
   if (v.kind === "unclear") return baffled(said, line, v, run);
   if (back) preload(back.audio);
-  else back = answerBack(said, line, v); // starts now, while the door is still moving
+  else back = answerBack(said, line, v, round); // starts now, while the door is still moving
 
   const before = state.game.money;
   state.game = play(state.game, { sellerSaid: line.text, customerSaid: said, verdict: v });
-  const t = state.game.turns.at(-1);
-  state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: t.door };
+  const now = state.game.turns.at(-1);
+  state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: now.door, steps: steps(v) };
   readout(state.last);
   setMeter(v.open);
-  moveDoor(t, round);
+  moveDoor(now, round);
   if (state.game.money !== before) countMoney(before, state.game.money);
-  announce(t.door === "shut" ? `The door stays shut. You keep ${rupees(state.game.money)}.` : `The door opens ${Math.round(t.open * 100)} percent. You lose ${rupees(t.lost)} and have ${rupees(state.game.money)} left.`);
-  if (round === "trap" && t.door === "inside") stampIt();
+  announce(now.door === "shut" ? `The door stays shut. You keep ${rupees(state.game.money)}.` : `The door opens ${Math.round(now.open * 100)} percent. You lose ${rupees(now.lost)} and have ${rupees(state.game.money)} left.`);
+  if (round === "trap" && now.door === "inside") stampIt();
 
-  const slow = setTimeout(() => run === state.run && hint(`${state.who.name.en} is thinking of an answer`), 1600);
+  const slow = setTimeout(() => run === state.run && hint(t("thinking", { who: whoName() })), 1600);
   back = await Promise.race([back, wait(8000)]);
   clearTimeout(slow);
   if (run !== state.run) return;
   hint("");
   if (back?.text) {
     if (back.grab) you(said, null, back.grab);
-    await wait(t.door === "shut" ? 420 : 640);
+    await wait(now.door === "shut" ? 420 : 640);
     if (run !== state.run) return;
     caption(back);
+    if (back.ask && round === "pitch") { state.callback = back.ask; preload(sound(back.ask)); }
     await say(back);
   } else await wait(900);
   if (run !== state.run) return;
@@ -487,7 +580,7 @@ async function reply(input) {
 
 /** That was not an answer. He says so, and asks to hear it again. Nothing is lost. */
 async function baffled(said, line, v, run) {
-  state.last = { ...v, sellerSaid: line.text, customerSaid: said };
+  state.last = { ...v, sellerSaid: line.text, customerSaid: said, steps: steps(v) };
   readout(state.last);
   settleDoor(0);
   room.person.mood("shock");
@@ -503,21 +596,32 @@ async function baffled(said, line, v, run) {
   $("you").hidden = true;
   room.person.mood("smile");
   busy(false);
-  hint(isWoman() ? "She did not take that as an answer, so nothing moved. Try again." : "He did not take that as an answer, so nothing moved. Try again.");
+  hint(t(isWoman() ? "not_answer_her" : "not_answer_him"));
   if (state.typed && matchMedia("(pointer: fine)").matches) $("text").focus({ preventScroll: true });
 }
 
-async function answerBack(said, line, v) {
+async function answerBack(said, line, v, round) {
   const w = state.who;
+  const mine = state.run;
   try {
-    const r = await post("comeback", { seller: w.id, card: w.card, lang: state.lang, sellerSaid: line.text, said, kind: v.kind });
+    const r = await post("comeback", { seller: w.id, card: w.card, lang: state.lang, sellerSaid: line.text, said, kind: v.kind, next: round === "pitch" && v.open >= 0.5 });
     if (v.open < 0.5) r.grab = "";
-    preload(sound(r));
+    note("Sarvam 105B", "s_write", r.chatMs);
+    preload(sound(r)).then(() => note("Bulbul v4 Flash", "s_say", madeIn(sound(r))));
     return r;
   } catch {
     return null;
   }
+  /** One more line on the slip in "Why?", if this is still the reply being looked at. */
+  function note(who, what, ms) {
+    if (mine !== state.run || state.last?.customerSaid !== said || !state.last.steps || !(ms > 0)) return;
+    state.last.steps.push({ who, what, ms });
+    if ($("xray").open && $("xray").dataset.of === said) xray(state.last);
+  }
 }
+const whoName = () => (state.own ? state.who.name.text : state.who.name.en);
+/** The slip starts with who heard the reply and who judged it. */
+const steps = (v) => (v.recorded ? null : [v.hearMs ? { who: "Saaras v4", what: "s_hear", ms: v.hearMs } : null, { who: v.model === "clef" ? "Clef" : "Sarvam Prism", what: "s_judge", ms: v.ms }].filter(Boolean));
 
 /** Your words on screen, with the part he grabbed underlined. */
 function you(text, en, grab) {
@@ -525,10 +629,10 @@ function you(text, en, grab) {
   y.replaceChildren();
   const i = grab ? text.indexOf(grab) : -1;
   if (i >= 0) {
-    y.append(text.slice(0, i), el("mark", { textContent: grab }), text.slice(i + grab.length), el("small", { textContent: isWoman() ? "That is what let her in" : "That is what let him in" }));
+    y.append(text.slice(0, i), el("mark", { textContent: grab }), text.slice(i + grab.length), el("small", { textContent: t(isWoman() ? "let_her" : "let_him") }));
   } else {
     y.append(text);
-    if (en && en !== text) y.append(el("small", { textContent: en }));
+    if (en && en !== text && !state.own) y.append(el("small", { textContent: en }));
   }
   y.hidden = false;
 }
@@ -608,7 +712,7 @@ $("text").oninput = () => {
     const seq = ++peekSeq;
     const run = state.run;
     try {
-      const v = await post("peek", { said, sellerSaid: state.who.lines[ROUNDS[state.game.round].id].text });
+      const v = await post("peek", { said, sellerSaid: state.line.text });
       if (v.skip || seq !== peekSeq || run !== state.run || state.busy) return;
       tremble(v.open);
     } catch {}
@@ -617,8 +721,8 @@ $("text").oninput = () => {
 
 /** Back to where the last answer left it. */
 function settleDoor() {
-  const t = state.game.turns.at(-1);
-  setMeter(t && state.open ? t.open : 0);
+  const was = state.game.turns.at(-1);
+  setMeter(was && state.open ? was.open : 0);
   room.setDoor(state.open);
 }
 
@@ -647,7 +751,7 @@ function liveLine(run) {
   let ended = false;
   const early = [];
   try {
-    const q = new URLSearchParams({ lang: state.lang, said: state.who.lines[ROUNDS[state.game.round].id].text });
+    const q = new URLSearchParams({ lang: state.lang, said: state.line.text });
     if (guest) q.set("guest", guest);
     ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/live?${q}`);
     ws.binaryType = "arraybuffer";
@@ -705,7 +809,7 @@ $("mic").onpointerdown = async (e) => {
   hush();
   stopPeeking();
   const me = (ear = { dead: false, session: null, line: null });
-  micFace("Starting");
+  micFace(t("starting"));
   let pack = [];
   try {
     me.session = await listen({
@@ -726,13 +830,13 @@ $("mic").onpointerdown = async (e) => {
     if (me.dead) return;
     ear = null;
     micFace(null);
-    hint(err?.name === "NotAllowedError" ? "The microphone is blocked. You can type or tap a reply instead." : "I could not find a microphone. You can type or tap a reply instead.", true);
+    hint(t(err?.name === "NotAllowedError" ? "mic_blocked" : "no_mic"), true);
     return;
   }
   if (me.dead) return me.session.cancel(); // they changed their mind while the browser was asking
   me.line = liveLine(state.run);
-  micFace("Listening");
-  hint("Say it. I stop listening when you do.");
+  micFace(t("listening"));
+  hint(t("say_it"));
   const r = await me.session.result;
   if (me.dead || r.cancelled) return;
   me.line.end();
@@ -741,7 +845,7 @@ $("mic").onpointerdown = async (e) => {
   if (r.silent) {
     $("you").hidden = true;
     settleDoor();
-    return hint("I heard nothing. In this game, silence is a maybe, so try again.", true);
+    return hint(t("heard_nothing"), true);
   }
   reply({ wav: r.wav });
 };
@@ -761,14 +865,12 @@ addEventListener("pointercancel", (e) => {
 $("mic").onclick = (e) => { if (e.detail === 0) $("mic").onpointerdown(e); }; // keyboard
 function micFace(text) {
   $("mic").classList.toggle("on", !!text);
-  $("micText").textContent = text ?? "Speak";
+  $("micText").textContent = text ?? t("speak");
 }
 
 // ---- why did it open? ------------------------------------------------------------------------------------------------------------------------------------
 
-const KIND = {
-  firm: "A clear no", rude: "A rude no", later: "Putting it off", excuse: "An excuse", curious: "Curious", yes: "Going along", unclear: "Not an answer",
-};
+const kind = (k) => t("k_" + k);
 
 $("why").onclick = () => state.last && xray(state.last);
 
@@ -779,14 +881,14 @@ $("demo").onclick = async () => {
   hush();
   stopPeeking();
   const run = state.run;
-  const wav = await fetch("/voice/listen.wav").then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const wav = await fetch(`/voice/listen/${state.lang}.wav`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
   if (!wav || run !== state.run || state.busy) {
-    if (!wav && run === state.run && !state.busy) hint("Could not load the demo recording.", true);
+    if (!wav && run === state.run && !state.busy) hint(t("demo_lost"), true);
     return;
   }
   const info = wavData(wav);
   if (!info || info.format !== 1 || info.bits !== 16 || info.channels !== 1) {
-    hint("Could not read the demo recording.", true);
+    hint(t("demo_lost"), true);
     return;
   }
   const count = Math.floor(info.size / 2);
@@ -805,12 +907,12 @@ $("demo").onclick = async () => {
     raw = null;
     me.line?.end();
     if (ear === me) { ear = null; micFace(null); }
-    if (run === state.run && state.lang === "hi-IN" && !state.busy && ROUNDS[state.game.round]?.id === "pitch") $("demo").hidden = false;
+    if (run === state.run && !state.busy && ROUNDS[state.game.round]?.id === "pitch") $("demo").hidden = false;
   };
   me = ear = { dead: false, session: { stop: stopDemo, cancel: stopDemo }, line: liveLine(run) };
   try {
-    micFace("Listening");
-    hint("A recorded voice, but Saaras and Prism are hearing it live.");
+    micFace(t("listening"));
+    hint(t("demo_note"));
     raw = playRaw(pcm, info.rate || 16000);
     const t0 = performance.now();
     for (let i = 0; i < pcm.length + 6400; i += 1600) {
@@ -826,51 +928,50 @@ $("demo").onclick = async () => {
     reply({ wav: new Blob([wav], { type: "audio/wav" }) });
   } catch {
     stopDemo();
-    if (run === state.run) hint("Could not play the demo recording.", true);
+    if (run === state.run) hint(t("demo_lost"), true);
   }
 };
 
-function xray(t) {
+function xray(x) {
   const d = $("xray");
-  const rows = Object.entries(t.p).sort((a, b) => b[1] - a[1]);
-  const none = t.p.unclear ?? 0;
-  const no = ((t.p.firm ?? 0) + (t.p.rude ?? 0)) / Math.max(0.001, 1 - none);
+  d.dataset.of = x.customerSaid;
+  const rows = Object.entries(x.p).sort((a, b) => b[1] - a[1]);
+  const none = x.p.unclear ?? 0;
+  const no = ((x.p.firm ?? 0) + (x.p.rude ?? 0)) / Math.max(0.001, 1 - none);
+  const longest = Math.max(1, ...(x.steps ?? []).map((s) => s.ms));
   d.replaceChildren(...[
     closer(d),
-    el("h2", { id: "xrayTitle", textContent: "What moved the door" }),
-    el("p", { className: "asked" }, state.who.name.en + " asked: ", el("q", { textContent: t.sellerSaid })),
-    el("p", { className: "asked" }, "You said: ", el("q", { textContent: t.customerSaid })),
+    el("h2", { id: "xrayTitle", textContent: t("x_title") }),
+    el("p", { className: "asked" }, t("x_asked", { who: whoName() }) + " ", el("q", { textContent: x.sellerSaid, lang: state.lang })),
+    el("p", { className: "asked" }, t("x_said") + " ", el("q", { textContent: x.customerSaid })),
     el("div", { className: "bars" }, ...rows.map(([k, v]) => {
       const i = el("i");
       i.style.width = v * 100 + "%";
-      return el("div", { className: "bar" + (k === "firm" || k === "rude" ? " no" : "") }, el("span", { textContent: KIND[k] }), el("div", {}, i), el("b", { textContent: (v * 100).toFixed(1) + "%" }));
+      return el("div", { className: "bar" + (k === "firm" || k === "rude" ? " no" : "") }, el("span", { textContent: kind(k) }), el("div", {}, i), el("b", { textContent: (v * 100).toFixed(1) + "%" }));
     })),
-    typeof t.ahead === "number" ? el("p", { className: "asked", textContent: `Second opinion: may ${state.who.name.en} go ahead? ${Math.round(t.ahead * 100)}% yes.${t.ahead < 0.4 || t.ahead > 0.7 ? " The bars above already count this." : ""}` }) : null,
-    t.kind === "unclear"
-      ? el("p", { className: "sum", textContent: `This was probably not an answer to ${isWoman() ? "her" : "him"}, so the door did not move and nothing was lost.` })
-      : el("p", { className: "sum" }, `Door open = 100% − ${(no * 100).toFixed(1)}% chance of a real no = `, el("b", { textContent: (t.open * 100).toFixed(1) + "%" })),
-    el("p", { className: "asked", textContent: `${t.model === "clef" ? "Clef" : "Sarvam Prism"} answered in ${t.ms} ms${t.recorded ? " when this quick reply was recorded. Type or speak your own to see it live." : "."}` }),
-    el("details", {}, el("summary", { textContent: "The exact question" }), el("pre", { textContent: JSON.stringify({ state: promptState(t), questions: QUESTIONS }, null, 2) })),
+    typeof x.ahead === "number" ? el("p", { className: "asked", textContent: t("x_second", { who: whoName(), n: Math.round(x.ahead * 100) }) }) : null,
+    x.kind === "unclear"
+      ? el("p", { className: "sum", textContent: t("x_none") })
+      : el("p", { className: "sum" }, t("x_sum", { no: (no * 100).toFixed(1) }) + " ", el("b", { textContent: (x.open * 100).toFixed(1) + "%" })),
+    // the work slip: every model that touched this reply, in order, and how long each one took
+    el("div", { className: "slip" },
+      el("h3", { textContent: t("x_slip") }),
+      x.steps
+        ? el("ol", {}, ...x.steps.map((s) => { const i = el("i"); i.style.width = Math.max(3, (s.ms / longest) * 100) + "%"; return el("li", {}, el("b", { textContent: s.who }), el("span", { textContent: t(s.what) }), el("em", {}, i), el("strong", { textContent: `${Math.round(s.ms)} ms` })); }))
+        : el("p", { textContent: t("x_slip_recorded") })),
+    el("details", {}, el("summary", { textContent: t("x_exact") }), el("pre", { textContent: JSON.stringify({ state: promptState(x), questions: QUESTIONS }, null, 2) })),
   ].filter(Boolean));
-  d.showModal();
+  if (!d.open) d.showModal();
 }
 
 function closer(d) {
-  const b = el("button", { type: "button", className: "close", textContent: "×", ariaLabel: "Close" });
+  const b = el("button", { type: "button", className: "close", textContent: "×", ariaLabel: t("close") });
   b.onclick = () => d.close();
   return b;
 }
 for (const id of ["xray", "invite"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
 
 // ---- the end --------------------------------------------------------------------------------------------------------------------------------------------------
-
-const ENDING = {
-  firm_and_kind: ["पक्का और प्यारा", "Firm and kind. The door never moved."],
-  firm_and_sharp: ["एकदम पक्का", "Firm. Nobody got in."],
-  signed: ["साइन हो गया", "You said “no”, and signed."],
-  foot_in_door: ["पैर अड़ गया", "A foot got in the door."],
-  on_the_sofa: ["सोफ़े पर बैठ गए", "Now on your sofa. Two sugars, please."],
-};
 
 async function finish(run) {
   release(); // the browser's recording light goes out as soon as the talking is over
@@ -911,7 +1012,8 @@ function showCard(sum) {
   const soft = game.turns.filter((t) => t.door === "inside" && t.round !== "trap").at(-1);
   const best = Math.max(sum.kept, memory.read()[who.id]?.best ?? 0);
   if (who.id !== "yours") memory.write(who.id, { best, said: soft?.customerSaid ?? null, asked: soft?.sellerSaid ?? null, lang: state.lang });
-  const [big, small] = ENDING[sum.title];
+  const big = scenery().ends[ENDS.indexOf(sum.title)];
+  const small = t("e_" + sum.title);
   const card = $("card");
   card.className = "card " + (sum.kept === START_MONEY ? "won" : sum.trapped || sum.kept < START_MONEY / 2 ? "lost" : "part");
   const btn = (text, fn, main) => {
@@ -922,36 +1024,38 @@ function showCard(sum) {
   const perfect = sum.kept === START_MONEY;
   const spoke = state.lang;
   const again = () => (who.id !== "yours" ? ring(who.index) : spoke === state.lang ? ring(who) : invite());
-  const nextName = SELLERS[state.next].name.en;
+  const nextSeller = SELLERS[state.next];
+  const nextName = (state.own && state.books.ready?.sellers[nextSeller.id]?.name.text) || nextSeller.name.en;
 
-  const turns = el("ol", { className: "turns" }, ...game.turns.map((t) => {
-    const q = el("q", { textContent: t.customerSaid, lang: state.lang });
-    const ok = t.door === "shut";
-    const why = t.round === "trap" && !ok ? `Asked “${who.lines.trap.en}”, that means yes` : ok ? "The latch held" : `${KIND[t.kind]}. Door ${Math.round(t.open * 100)}% open`;
-    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? "kept" : "−" + rupees(t.lost) }), el("span", { className: "why", textContent: why }));
+  const turns = el("ol", { className: "turns" }, ...game.turns.map((x) => {
+    const q = el("q", { textContent: x.customerSaid, lang: state.lang });
+    const ok = x.door === "shut";
+    const why = x.round === "trap" && !ok ? t("means_yes", { trap: state.own ? who.lines.trap.text : who.lines.trap.en }) : ok ? t("latch_held") : t("opened", { kind: kind(x.kind), n: Math.round(x.open * 100) });
+    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why }));
   }));
 
   const fact = FACTS[who.id];
   card.replaceChildren(
     el("div", { className: "verdict" },
-      el("h2", { textContent: big, lang: "hi", tabIndex: -1 }),
+      el("h2", { textContent: big, lang: state.lang, tabIndex: -1 }),
       el("p", { className: "sub", textContent: small }),
-      el("div", { className: "kept" }, el("b", { textContent: rupees(sum.kept) }), el("span", { textContent: `kept, out of ${rupees(START_MONEY)}` })),
+      el("div", { className: "kept" }, el("b", { textContent: rupees(sum.kept) }), el("span", { textContent: t("kept_of", { money: rupees(START_MONEY) }) })),
       el("div", { className: "acts" },
-        perfect ? btn(`Next: ${nextName}`, () => ring(state.next), true) : btn("Try again", again, true),
-        perfect ? btn("Play again", again) : btn(`Next: ${nextName}`, () => ring(state.next)),
-        btn("Share", () => share(sum)),
+        perfect ? btn(t("next", { who: nextName }), () => ring(state.next), true) : btn(t("try_again"), again, true),
+        perfect ? btn(t("play_again"), again) : btn(t("next", { who: nextName }), () => ring(state.next)),
+        btn(t("share"), () => share(sum)),
       ),
     ),
     el("div", { className: "tale" },
       turns,
+      who.paper ? smallPrint(who.paper.found) : null,
       sum.worst ? sayAgain(sum.worst) : null,
       street(),
       el("div", { className: "cut" },
-        el("h3", { textContent: "Is somebody real coming this week?" }),
-        el("p", {}, "Describe them, and practise on them first. ", (() => { const b = el("button", { type: "button", className: "link", textContent: "Practise on somebody real" }); b.onclick = invite; return b; })()),
+        el("h3", { textContent: t("coming") }),
+        el("p", {}, t("describe") + " ", (() => { const b = el("button", { type: "button", className: "link", textContent: t("real") }); b.onclick = invite; return b; })()),
       ),
-      el("div", { className: "fact" }, el("p", {}, fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
+      el("div", { className: "fact" }, el("p", {}, state.own ? t("fact_" + who.id) : fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
     ),
   );
   screen("card");
@@ -967,9 +1071,9 @@ function street() {
   const kept = SELLERS.reduce((a, s) => a + (m[s.id]?.best ?? 0), 0);
   const met = SELLERS.filter((s) => m[s.id]?.best !== undefined).length;
   return el("div", { className: "street" },
-    el("p", { textContent: met === SELLERS.length ? `Best so far: ${rupees(kept)} of ${rupees(START_MONEY * SELLERS.length)} kept` : "Who should ring next?" }),
+    el("p", { textContent: met === SELLERS.length ? t("best", { a: rupees(kept), b: rupees(START_MONEY * SELLERS.length) }) : t("who_next") }),
     el("div", {}, ...SELLERS.map((s, i) => {
-      const b = el("button", { type: "button" }, el("b", { textContent: s.name.en }), el("span", { textContent: m[s.id]?.best !== undefined ? rupees(m[s.id].best) : "not met" }));
+      const b = el("button", { type: "button" }, el("b", { textContent: (state.own && state.books.ready?.sellers[s.id]?.name.text) || s.name.en }), el("span", { textContent: m[s.id]?.best !== undefined ? rupees(m[s.id].best) : t("not_met") }));
       if (m[s.id]?.best === START_MONEY) b.className = "all";
       b.onclick = () => ring(i);
       return b;
@@ -977,20 +1081,28 @@ function street() {
   );
 }
 
+/** What was in the small print of the paper they brought. */
+function smallPrint(found) {
+  const rows = PRINT.filter((k) => found[k]);
+  if (!rows.length) return null;
+  return el("div", { className: "cut print" }, el("h3", { textContent: t("small_print") }), el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", { textContent: (state.own && found[k].own) || found[k].text })])));
+}
+const PRINT = ["price", "lock_in", "later_costs", "refund", "not_included", "consent", "pressure"];
+
 /** Your own costly sentence, ready to be changed. Every pause in the typing asks Prism again. */
-function sayAgain(t) {
+function sayAgain(x) {
   const fill = el("i");
   const pct = el("b");
-  const meter = el("div", { className: "meter" }, el("span", { className: "meter-name", textContent: "Door" }), el("div", { className: "track" }, fill, el("em")), pct);
+  const meter = el("div", { className: "meter" }, el("span", { className: "meter-name", textContent: t("door") }), el("div", { className: "track" }, fill, el("em")), pct);
   const note = el("p", { role: "status" });
   const draw = (v) => {
     meter.dataset.at = doorState(v.open);
     fill.style.transform = `scaleX(${v.open})`;
-    pct.textContent = v.open < 0.005 ? "shut" : Math.round(v.open * 100) + "% open";
+    pct.textContent = howOpen(v.open);
   };
-  draw(t);
-  const box = el("input", { className: "again", type: "text", value: t.customerSaid, maxLength: 200, autocomplete: "off", spellcheck: false, ariaLabel: "Say it another way" });
-  const nothing = `Say nothing, and ${isWoman() ? "she" : "he"} takes it as a maybe.`;
+  draw(x);
+  const box = el("input", { className: "again", type: "text", value: x.customerSaid, maxLength: 200, autocomplete: "off", spellcheck: false, ariaLabel: "Say it another way" });
+  const nothing = t("a_maybe");
   let timer = 0;
   let seq = 0;
   box.oninput = () => {
@@ -1001,24 +1113,24 @@ function sayAgain(t) {
     if (note.textContent === nothing) note.textContent = "\u00a0"; // they are saying something now
     timer = setTimeout(async () => {
       try {
-        const v = await post("peek", { said, sellerSaid: t.sellerSaid });
+        const v = await post("peek", { said, sellerSaid: x.sellerSaid });
         if (me !== seq) return;
-        if (v.skip) return (note.textContent = v.why || "Too many questions at once. Try again in a moment.");
-        if (v.kind === "unclear") return (note.textContent = `That is not an answer to ${isWoman() ? "her" : "him"}.`);
+        if (v.skip) return (note.textContent = v.why || t("dropped"));
+        if (v.kind === "unclear") return (note.textContent = t("not_an_answer"));
         draw(v);
-        note.textContent = v.open < LATCH ? `Now it holds. Prism took ${v.ms} ms.` : `Prism heard: ${KIND[v.kind].toLowerCase()}, in ${v.ms} ms.`;
+        note.textContent = v.open < LATCH ? t("holds", { ms: v.ms }) : `${kind(v.kind)}. ${howOpen(v.open)}.`;
       } catch (err) { if (me === seq) note.textContent = err.message; }
     }, 260);
   };
-  const better = state.who.chips?.[t.round]?.find((c) => c.verdict.kind === "firm");
+  const better = state.who.chips?.[x.round]?.find((c) => c.verdict.kind === "firm");
   const instead = better ? el("button", { type: "button", className: "link", textContent: better.text, lang: state.lang }) : null;
   if (instead) instead.onclick = () => { fx.tick(); box.value = better.text; box.oninput(); };
   return el("div", { className: "cut" },
-    el("h3", { textContent: "This one cost you the most. Change it, and watch the meter." }),
+    el("h3", { textContent: t("worst") }),
     box,
     meter,
     note,
-    instead ? el("p", {}, "Or try: ", instead) : null,
+    instead ? el("p", {}, t("or_try") + " ", instead) : null,
   );
 }
 
@@ -1026,80 +1138,138 @@ function sayAgain(t) {
 
 function invite() {
   const d = $("invite");
-  const samples = [["A cousin with a café", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["A gym trainer", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["A favourite aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
-  const box = el("textarea", { maxLength: 380, placeholder: "My cousin Rohit wants two lakh for his café. He says I am like his real brother." });
-  const go = el("button", { type: "button", className: "solid", textContent: "Ring the bell" });
+  const samples = [["i_cafe", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["i_gym", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["i_aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
+  const box = el("textarea", { maxLength: 380, placeholder: samples[0][1] });
+  const go = el("button", { type: "button", className: "solid", textContent: t("i_ring") });
   const note = el("p", { className: "hint", role: "status" });
   let waiting = 0;
   let pending = null;
+  let paper = null; // { found, paper, picture } once a page has been read
+  const start = () => { pending?.abort(); note.textContent = ""; note.classList.remove("bad"); return [++waiting, (pending = new AbortController())]; };
+  const fail = (err) => { note.textContent = err.message; note.classList.add("bad"); };
   d.onclose = () => { waiting++; pending?.abort(); pending = null; }; // closing the window calls the whole thing off
+
   go.onclick = async () => {
-    const me = ++waiting;
     const run = state.run;
-    pending?.abort();
-    const ctl = (pending = new AbortController());
+    const [me, ctl] = start();
     go.disabled = true;
-    go.textContent = "They are on their way";
-    note.textContent = "";
-    note.classList.remove("bad");
+    go.textContent = t("i_way");
     try {
-      const p = await post("invent", { who: box.value, lang: state.lang }, ctl.signal);
+      const p = await post("invent", { who: box.value, paper: paper?.paper, lang: state.lang }, ctl.signal);
       if (me !== waiting || run !== state.run) return;
       pending = null;
       d.close();
-      ring({ ...p, look: lookFor(p) });
+      ring({ ...p, paper, look: lookFor(p) });
     } catch (err) {
-      if (ctl.signal.aborted || me !== waiting) return;
-      note.textContent = err.message;
-      note.classList.add("bad");
+      if (!ctl.signal.aborted && me === waiting) fail(err);
     } finally {
-      if (pending === ctl) pending = null;
-      if (me === waiting) {
-        go.disabled = false;
-        go.textContent = "Ring the bell";
-      }
+      if (me === waiting) { go.disabled = false; go.textContent = t("i_ring"); }
     }
   };
+
+  // or hand over the paper itself
+  const file = el("input", { type: "file", accept: "image/*,application/pdf", hidden: true });
+  const add = el("button", { type: "button", className: "ghost", textContent: t("p_add") });
+  const sample = el("button", { type: "button", className: "link", textContent: t("p_sample") });
+  const desk = el("div", { className: "paper" });
+  const plain = () => desk.replaceChildren(el("h3", { textContent: t("p_or") }), el("div", { className: "samples" }, add, sample), el("p", { className: "tiny", textContent: t("p_note") }), file);
+  add.onclick = () => file.click();
+  file.onchange = () => file.files[0] && read(file.files[0]);
+  sample.onclick = async () => {
+    const blob = await fetch("/img/flyer.jpg").then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+    if (blob) read(blob);
+    else fail(new Error(t("dropped")));
+  };
+  async function read(blob) {
+    const [me, ctl] = start();
+    paper = null;
+    go.disabled = true;
+    let page;
+    try {
+      page = await readPage(blob);
+      if (me !== waiting) return;
+      const sheet = el("div", { className: "sheet reading" }, page.canvas);
+      desk.replaceChildren(sheet, el("div", { className: "found" }, el("h3", { textContent: t("p_reading") })));
+      const form = new FormData();
+      form.set("page", page.blob, "page.jpg");
+      form.set("lang", screenLang());
+      const got = await post("read", form, ctl.signal);
+      if (me !== waiting) return;
+      paper = { ...got, picture: page.canvas };
+      sheet.className = "sheet";
+      const rows = PRINT.filter((k) => got.found[k]);
+      sheet.append(ringed(page.canvas, rows.filter((k) => k !== "price").map((k) => got.found[k].box)));
+      const other = el("button", { type: "button", className: "link", textContent: t("p_other") });
+      other.onclick = () => { paper = null; plain(); };
+      desk.replaceChildren(sheet, el("div", { className: "found" },
+        el("h3", { textContent: got.found.what?.text ?? t("p_found") }),
+        rows.length > (got.found.price ? 1 : 0) ? el("p", { className: "tiny", textContent: t("p_found") }) : el("p", { className: "tiny", textContent: t("p_none") }),
+        el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", { textContent: (state.own && got.found[k].own) || got.found[k].text })])),
+        other));
+      go.focus({ preventScroll: true });
+      go.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    } catch (err) {
+      if (ctl.signal.aborted || me !== waiting) return;
+      plain();
+      fail(err);
+    } finally {
+      if (me === waiting) go.disabled = false;
+    }
+  }
+  plain();
+
   d.replaceChildren(
     closer(d),
-    el("h2", { id: "inviteTitle", textContent: "Who is coming, and what will they ask for?" }),
-    el("p", { textContent: "Write it in any language. They will turn up at the door with their own pitch and their own trap. Leave out real phone numbers and full names." }),
+    el("h2", { id: "inviteTitle", textContent: t("i_title") }),
+    el("p", { textContent: t("i_text") }),
     box,
-    el("div", { className: "samples" }, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: name }); b.onclick = () => { box.value = text; box.focus(); }; return b; })),
-    go, note,
+    el("div", { className: "samples" }, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: t(name) }); b.onclick = () => { box.value = text; box.focus(); }; return b; })),
+    desk, note, go,
   );
   d.showModal();
-  box.focus();
+  if (matchMedia("(pointer: fine)").matches) box.focus();
 }
 
+/** Clothes, hair and luggage for somebody who was invented a second ago. The same person always looks the same. */
 function lookFor(p) {
-  const base = p.gender === "woman" ? SELLERS[2].look : p.age === "older" ? SELLERS[3].look : SELLERS[0].look;
-  const shirts = ["#7fa3b5", "#93a97c", "#b7a07a", "#a3626a", "#6d8f8a"];
-  const pick = shirts[[...p.name.en].reduce((a, c) => a + c.charCodeAt(0), 0) % shirts.length];
-  return { ...base, shirt: pick, tie: null, vest: null, prop: "tiffin", hairStyle: p.gender === "woman" ? "bun" : base.hairStyle };
+  const n = [...p.name.en].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const pick = (list, k) => list[(n >>> k) % list.length];
+  const woman = p.gender === "woman", older = p.age === "older";
+  const base = woman ? SELLERS[2].look : older ? pick([SELLERS[3].look, SELLERS[1].look], 3) : SELLERS[0].look;
+  return {
+    ...base, tie: null, vest: older && !woman ? pick([null, "#5a4a3a", "#4a5d4e"], 5) : null,
+    shirt: pick(woman ? ["#2f7f86", "#8c4a7c", "#c4793a", "#4c6fa5", "#a3423c"] : ["#7fa3b5", "#93a97c", "#b7a07a", "#a3626a", "#6d8f8a", "#d8d2c0"], 2),
+    trousers: pick(["#2b3440", "#4b4237", "#39424a"], 7), skin: pick(["#a8744b", "#b98458", "#8f5f3d", "#c9976a"], 9),
+    hair: woman && older ? "#8d8a86" : base.hair, glasses: older && n % 3 !== 0, moustache: !woman && (older ? n % 2 === 0 : n % 5 === 0),
+    prop: { papers: "paper", gift: "gift", phone: "phone", bag: "tiffin" }[p.brings] ?? "paper",
+  };
 }
 
 // ---- share -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 async function share(sum) {
+  const vow = newYear() ? ` I am practising saying no to ${state.who.name.en} before 2027.` : "";
   const text = sum.kept === START_MONEY
     ? `${state.who.name.en} rang my bell and left with nothing. I kept all ${rupees(START_MONEY)}. Can you say no?`
     : `“${sum.worst.customerSaid}” cost me ${rupees(sum.worst.lost)}. I kept ${rupees(sum.kept)} of ${rupees(START_MONEY)}. Can you say no?`;
   const url = `${location.origin}/${state.who.id === "yours" ? "" : `?who=${state.who.id}&lang=${state.lang}`}`;
   try {
     const file = new File([await picture(sum)], "soch-ke-batata-hoon.jpg", { type: "image/jpeg" });
-    if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: `${text} ${url}` });
-    if (navigator.share) return await navigator.share({ text, url });
+    if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: `${text}${vow} ${url}` });
+    if (navigator.share) return await navigator.share({ text: text + vow, url });
     const href = URL.createObjectURL(file);
     const a = el("a", { href, download: file.name });
     a.click();
     setTimeout(() => URL.revokeObjectURL(href), 5000);
-    await navigator.clipboard?.writeText(`${text} ${url}`);
-    toast("Picture saved, and the words are on your clipboard.");
+    await navigator.clipboard?.writeText(`${text}${vow} ${url}`);
+    toast(t("copied"));
   } catch (err) {
-    if (err?.name !== "AbortError") toast("Sharing did not work in this browser.");
+    if (err?.name !== "AbortError") toast(t("no_share"));
   }
 }
+
+/** The week when everybody is promising themselves something. */
+const newYear = () => new Date() < new Date(2027, 0, 1);
 
 function toast(text) {
   const t = el("p", { className: "you", textContent: text });
@@ -1110,7 +1280,10 @@ function toast(text) {
 }
 
 async function picture(sum) {
-  await Promise.all([document.fonts.load("400 90px 'Rozha One'", "सोच"), document.fonts.load("800 60px Mukta", "₹")]);
+  const big = scenery().ends[ENDS.indexOf(sum.title)];
+  const loud = document.body.dataset.type === "anek" ? "800 {}px Anek, Mukta, sans-serif" : "400 {}px 'Rozha One', serif";
+  const font = (size) => loud.replace("{}", size);
+  await Promise.all([document.fonts.load(font(90), big), document.fonts.load("800 60px Mukta", "₹"), document.fonts.load("600 40px Anek", sum.worst?.customerSaid ?? big)]);
   const c = el("canvas", { width: 1080, height: 1350 });
   const x = c.getContext("2d");
   room.renderOnce(0);
@@ -1120,11 +1293,12 @@ async function picture(sum) {
   x.fillStyle = "rgba(14,44,38,.92)";
   x.fillRect(0, 830, 1080, 520);
   x.fillStyle = "#fff";
-  x.font = "400 104px 'Rozha One', serif";
-  x.fillText(ENDING[sum.title][0], 64, 955);
-  x.font = "600 40px Mukta, sans-serif";
+  let size = 104;
+  do x.font = font(size); while (x.measureText(big).width > 950 && (size -= 4) > 40);
+  x.fillText(big, 64, 955);
+  x.font = "600 40px Mukta, Anek, sans-serif";
   x.fillStyle = "#d6e8e1";
-  x.fillText(ENDING[sum.title][1], 66, 1018);
+  x.fillText(t("e_" + sum.title), 66, 1018);
   if (sum.worst) {
     x.fillStyle = "#ffd873";
     let q = `“${sum.worst.customerSaid}”`;
@@ -1133,12 +1307,14 @@ async function picture(sum) {
   }
   x.fillStyle = "#fff";
   x.font = "800 92px Mukta, sans-serif";
-  x.fillText(rupees(sum.kept), 64, 1200);
+  x.fillText(rupees(sum.kept), 64, 1186);
   const w = x.measureText(rupees(sum.kept)).width;
   x.font = "600 36px Mukta, sans-serif";
   x.fillStyle = "#d6e8e1";
-  x.fillText(`kept of ${rupees(START_MONEY)}`, 84 + w, 1196);
-  x.fillText("सोच के बताता हूँ · built with Sarvam AI", 66, 1290);
+  x.fillText(`kept of ${rupees(START_MONEY)}`, 84 + w, 1182);
+  if (newYear()) { x.fillStyle = "#ffd873"; x.fillText(`I’m practising saying no to ${state.who.name.en} before 2027.`, 66, 1252); x.fillStyle = "#d6e8e1"; }
+  x.font = "600 32px Mukta, Anek, sans-serif";
+  x.fillText(`${scenery().title.join(" ")} · built with Sarvam AI`, 66, 1306);
   return new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
 }
 

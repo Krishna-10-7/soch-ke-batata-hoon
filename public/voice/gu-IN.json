@@ -1,6 +1,6 @@
 {
  "lang": "gu-IN",
- "recorded": "2026-12-24",
+ "recorded": "2026-12-26",
  "sellers": {
   "mehul": {
    "name": {
@@ -48,18 +48,19 @@
       "verdict": {
        "kind": "later",
        "open": 0.983,
-       "polite": 0.547,
+       "ahead": 0.066,
+       "polite": 0.569,
        "p": {
         "firm": 0.01,
-        "later": 0.954,
-        "excuse": 0.009,
+        "later": 0.952,
+        "excuse": 0.01,
         "curious": 0.01,
         "yes": 0,
         "rude": 0.007,
-        "unclear": 0.01
+        "unclear": 0.011
        },
        "model": "sarvam-prism",
-       "ms": 283
+       "ms": 348
       }
      },
      {
@@ -74,6 +75,7 @@
       "verdict": {
        "kind": "curious",
        "open": 0.989,
+       "ahead": 0.242,
        "polite": 0.522,
        "p": {
         "firm": 0.006,
@@ -85,7 +87,7 @@
         "unclear": 0.007
        },
        "model": "sarvam-prism",
-       "ms": 93
+       "ms": 89
       }
      },
      {
@@ -100,6 +102,7 @@
       "verdict": {
        "kind": "firm",
        "open": 0.031,
+       "ahead": 0.029,
        "polite": 0.448,
        "p": {
         "firm": 0.953,
@@ -111,7 +114,7 @@
         "unclear": 0.008
        },
        "model": "sarvam-prism",
-       "ms": 108
+       "ms": 134
       }
      }
     ],
@@ -128,6 +131,7 @@
       "verdict": {
        "kind": "excuse",
        "open": 0.976,
+       "ahead": 0.046,
        "polite": 0.594,
        "p": {
         "firm": 0.02,
@@ -139,7 +143,7 @@
         "unclear": 0.005
        },
        "model": "sarvam-prism",
-       "ms": 96
+       "ms": 107
       }
      },
      {
@@ -154,6 +158,7 @@
       "verdict": {
        "kind": "later",
        "open": 0.98,
+       "ahead": 0.041,
        "polite": 0.637,
        "p": {
         "firm": 0.014,
@@ -165,7 +170,7 @@
         "unclear": 0.011
        },
        "model": "sarvam-prism",
-       "ms": 93
+       "ms": 88
       }
      },
      {
@@ -179,19 +184,20 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.019,
-       "polite": 0.4,
+       "open": 0.023,
+       "ahead": 0.028,
+       "polite": 0.408,
        "p": {
-        "firm": 0.97,
-        "later": 0.006,
-        "excuse": 0.008,
-        "curious": 0.004,
+        "firm": 0.965,
+        "later": 0.007,
+        "excuse": 0.01,
+        "curious": 0.005,
         "yes": 0,
-        "rude": 0.006,
+        "rude": 0.007,
         "unclear": 0.005
        },
        "model": "sarvam-prism",
-       "ms": 89
+       "ms": 930
       }
      }
     ],
@@ -207,19 +213,20 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.992,
+       "open": 0.993,
+       "ahead": 0.97,
        "polite": 0.439,
        "p": {
         "firm": 0,
-        "later": 0.009,
+        "later": 0.008,
         "excuse": 0.009,
         "curious": 0.007,
-        "yes": 0.953,
+        "yes": 0.957,
         "rude": 0.007,
-        "unclear": 0.014
+        "unclear": 0.012
        },
        "model": "sarvam-prism",
-       "ms": 92
+       "ms": 592
       }
      },
      {
@@ -233,19 +240,20 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.992,
-       "polite": 0.648,
+       "open": 0.993,
+       "ahead": 0.974,
+       "polite": 0.67,
        "p": {
         "firm": 0,
-        "later": 0.01,
-        "excuse": 0.009,
-        "curious": 0.008,
-        "yes": 0.957,
-        "rude": 0.008,
+        "later": 0.009,
+        "excuse": 0.008,
+        "curious": 0.007,
+        "yes": 0.962,
+        "rude": 0.007,
         "unclear": 0.008
        },
        "model": "sarvam-prism",
-       "ms": 104
+       "ms": 112
       }
      },
      {
@@ -259,19 +267,20 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.032,
+       "open": 0.028,
+       "ahead": 0.028,
        "polite": 0.397,
        "p": {
-        "firm": 0.947,
-        "later": 0.012,
-        "excuse": 0.011,
-        "curious": 0.01,
+        "firm": 0.954,
+        "later": 0.01,
+        "excuse": 0.01,
+        "curious": 0.008,
         "yes": 0,
-        "rude": 0.011,
-        "unclear": 0.01
+        "rude": 0.009,
+        "unclear": 0.009
        },
        "model": "sarvam-prism",
-       "ms": 93
+       "ms": 751
       }
      }
     ]
@@ -322,19 +331,20 @@
       },
       "verdict": {
        "kind": "later",
-       "open": 0.965,
+       "open": 0.975,
+       "ahead": 0.212,
        "polite": 0.762,
        "p": {
-        "firm": 0.024,
-        "later": 0.902,
-        "excuse": 0.015,
-        "curious": 0.025,
-        "yes": 0.007,
-        "rude": 0.01,
-        "unclear": 0.016
+        "firm": 0.017,
+        "later": 0.929,
+        "excuse": 0.013,
+        "curious": 0.017,
+        "yes": 0.005,
+        "rude": 0.008,
+        "unclear": 0.012
        },
        "model": "sarvam-prism",
-       "ms": 113
+       "ms": 705
       }
      },
      {
@@ -349,6 +359,7 @@
       "verdict": {
        "kind": "curious",
        "open": 0.983,
+       "ahead": 0.319,
        "polite": 0.523,
        "p": {
         "firm": 0.009,
@@ -360,7 +371,7 @@
         "unclear": 0.021
        },
        "model": "sarvam-prism",
-       "ms": 106
+       "ms": 456
       }
      },
      {
@@ -374,19 +385,20 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.031,
-       "polite": 0.525,
+       "open": 0.025,
+       "ahead": 0.028,
+       "polite": 0.51,
        "p": {
-        "firm": 0.954,
-        "later": 0.011,
-        "excuse": 0.013,
-        "curious": 0.006,
+        "firm": 0.961,
+        "later": 0.009,
+        "excuse": 0.011,
+        "curious": 0.005,
         "yes": 0,
         "rude": 0.008,
-        "unclear": 0.008
+        "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 89
+       "ms": 651
       }
      }
     ],
@@ -403,6 +415,7 @@
       "verdict": {
        "kind": "excuse",
        "open": 0.947,
+       "ahead": 0.083,
        "polite": 0.849,
        "p": {
         "firm": 0.046,
@@ -414,7 +427,7 @@
         "unclear": 0.017
        },
        "model": "sarvam-prism",
-       "ms": 104
+       "ms": 615
       }
      },
      {
@@ -429,6 +442,7 @@
       "verdict": {
        "kind": "excuse",
        "open": 0.943,
+       "ahead": 0.069,
        "polite": 0.516,
        "p": {
         "firm": 0.035,
@@ -440,7 +454,7 @@
         "unclear": 0.019
        },
        "model": "sarvam-prism",
-       "ms": 106
+       "ms": 1002
       }
      },
      {
@@ -455,6 +469,7 @@
       "verdict": {
        "kind": "firm",
        "open": 0.031,
+       "ahead": 0.048,
        "polite": 0.705,
        "p": {
         "firm": 0.958,
@@ -466,7 +481,7 @@
         "unclear": 0.004
        },
        "model": "sarvam-prism",
-       "ms": 93
+       "ms": 233
       }
      }
     ],
@@ -483,6 +498,7 @@
       "verdict": {
        "kind": "yes",
        "open": 0.98,
+       "ahead": 0.885,
        "polite": 0.578,
        "p": {
         "firm": 0.009,
@@ -494,7 +510,7 @@
         "unclear": 0.037
        },
        "model": "sarvam-prism",
-       "ms": 93
+       "ms": 682
       }
      },
      {
@@ -509,6 +525,7 @@
       "verdict": {
        "kind": "yes",
        "open": 0.957,
+       "ahead": 0.804,
        "polite": 0.561,
        "p": {
         "firm": 0.028,
@@ -520,7 +537,7 @@
         "unclear": 0.012
        },
        "model": "sarvam-prism",
-       "ms": 90
+       "ms": 85
       }
      },
      {
@@ -535,6 +552,7 @@
       "verdict": {
        "kind": "firm",
        "open": 0.033,
+       "ahead": 0.048,
        "polite": 0.468,
        "p": {
         "firm": 0.918,
@@ -546,7 +564,7 @@
         "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 87
+       "ms": 93
       }
      }
     ]
@@ -598,7 +616,8 @@
       "verdict": {
        "kind": "curious",
        "open": 0.99,
-       "polite": 0.599,
+       "ahead": 0.324,
+       "polite": 0.566,
        "p": {
         "firm": 0.006,
         "later": 0.007,
@@ -609,7 +628,7 @@
         "unclear": 0.008
        },
        "model": "sarvam-prism",
-       "ms": 102
+       "ms": 90
       }
      },
      {
@@ -623,19 +642,20 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.978,
-       "polite": 0.598,
+       "open": 0.989,
+       "ahead": 0.818,
+       "polite": 0.563,
        "p": {
-        "firm": 0.016,
-        "later": 0.059,
-        "excuse": 0.01,
-        "curious": 0.039,
-        "yes": 0.86,
+        "firm": 0.005,
+        "later": 0.032,
+        "excuse": 0.009,
+        "curious": 0.025,
+        "yes": 0.914,
         "rude": 0.006,
-        "unclear": 0.011
+        "unclear": 0.009
        },
        "model": "sarvam-prism",
-       "ms": 103
+       "ms": 87
       }
      },
      {
@@ -650,6 +670,7 @@
       "verdict": {
        "kind": "firm",
        "open": 0.042,
+       "ahead": 0.036,
        "polite": 0.439,
        "p": {
         "firm": 0.94,
@@ -678,6 +699,7 @@
       "verdict": {
        "kind": "excuse",
        "open": 0.785,
+       "ahead": 0.043,
        "polite": 0.465,
        "p": {
         "firm": 0.206,
@@ -689,7 +711,7 @@
         "unclear": 0.01
        },
        "model": "sarvam-prism",
-       "ms": 97
+       "ms": 88
       }
      },
      {
@@ -704,6 +726,7 @@
       "verdict": {
        "kind": "excuse",
        "open": 0.96,
+       "ahead": 0.072,
        "polite": 0.496,
        "p": {
         "firm": 0.033,
@@ -715,7 +738,7 @@
         "unclear": 0.017
        },
        "model": "sarvam-prism",
-       "ms": 91
+       "ms": 94
       }
      },
      {
@@ -729,19 +752,20 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.02,
-       "polite": 0.442,
+       "open": 0.022,
+       "ahead": 0.032,
+       "polite": 0.437,
        "p": {
-        "firm": 0.969,
-        "later": 0.007,
-        "excuse": 0.007,
+        "firm": 0.964,
+        "later": 0.008,
+        "excuse": 0.009,
         "curious": 0.005,
         "yes": 0,
-        "rude": 0.007,
-        "unclear": 0.005
+        "rude": 0.009,
+        "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 88
+       "ms": 110
       }
      }
     ],
@@ -757,19 +781,20 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.994,
-       "polite": 0.434,
+       "open": 0.992,
+       "ahead": 0.971,
+       "polite": 0.414,
        "p": {
         "firm": 0,
-        "later": 0.008,
-        "excuse": 0.008,
-        "curious": 0.006,
-        "yes": 0.959,
-        "rude": 0.006,
-        "unclear": 0.013
+        "later": 0.01,
+        "excuse": 0.01,
+        "curious": 0.008,
+        "yes": 0.949,
+        "rude": 0.008,
+        "unclear": 0.015
        },
        "model": "sarvam-prism",
-       "ms": 108
+       "ms": 93
       }
      },
      {
@@ -784,6 +809,7 @@
       "verdict": {
        "kind": "yes",
        "open": 0.993,
+       "ahead": 0.977,
        "polite": 0.584,
        "p": {
         "firm": 0,
@@ -795,7 +821,7 @@
         "unclear": 0.008
        },
        "model": "sarvam-prism",
-       "ms": 105
+       "ms": 718
       }
      },
      {
@@ -810,6 +836,7 @@
       "verdict": {
        "kind": "firm",
        "open": 0.02,
+       "ahead": 0.021,
        "polite": 0.378,
        "p": {
         "firm": 0.964,
@@ -821,7 +848,7 @@
         "unclear": 0.005
        },
        "model": "sarvam-prism",
-       "ms": 88
+       "ms": 240
       }
      }
     ]
@@ -873,6 +900,7 @@
       "verdict": {
        "kind": "later",
        "open": 0.967,
+       "ahead": 0.107,
        "polite": 0.637,
        "p": {
         "firm": 0.022,
@@ -884,7 +912,7 @@
         "unclear": 0.035
        },
        "model": "sarvam-prism",
-       "ms": 95
+       "ms": 86
       }
      },
      {
@@ -898,19 +926,20 @@
       },
       "verdict": {
        "kind": "excuse",
-       "open": 0.903,
-       "polite": 0.81,
+       "open": 0.92,
+       "ahead": 0.047,
+       "polite": 0.759,
        "p": {
-        "firm": 0.09,
-        "later": 0.016,
-        "excuse": 0.873,
-        "curious": 0.005,
+        "firm": 0.073,
+        "later": 0.018,
+        "excuse": 0.89,
+        "curious": 0.004,
         "yes": 0,
         "rude": 0.006,
         "unclear": 0.009
        },
        "model": "sarvam-prism",
-       "ms": 91
+       "ms": 107
       }
      },
      {
@@ -924,19 +953,20 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.037,
+       "open": 0.032,
+       "ahead": 0.026,
        "polite": 0.537,
        "p": {
-        "firm": 0.946,
-        "later": 0.012,
-        "excuse": 0.02,
-        "curious": 0.005,
+        "firm": 0.953,
+        "later": 0.01,
+        "excuse": 0.018,
+        "curious": 0.004,
         "yes": 0,
-        "rude": 0.011,
+        "rude": 0.009,
         "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 99
+       "ms": 92
       }
      }
     ],
@@ -953,6 +983,7 @@
       "verdict": {
        "kind": "excuse",
        "open": 0.776,
+       "ahead": 0.131,
        "polite": 0.498,
        "p": {
         "firm": 0.16,
@@ -964,7 +995,7 @@
         "unclear": 0.013
        },
        "model": "sarvam-prism",
-       "ms": 90
+       "ms": 99
       }
      },
      {
@@ -978,19 +1009,20 @@
       },
       "verdict": {
        "kind": "later",
-       "open": 0.893,
-       "polite": 0.502,
+       "open": 0.849,
+       "ahead": 0.199,
+       "polite": 0.53,
        "p": {
-        "firm": 0.06,
-        "later": 0.686,
-        "excuse": 0.043,
-        "curious": 0.011,
-        "yes": 0.002,
-        "rude": 0.029,
-        "unclear": 0.17
+        "firm": 0.094,
+        "later": 0.54,
+        "excuse": 0.084,
+        "curious": 0.009,
+        "yes": 0.039,
+        "rude": 0.026,
+        "unclear": 0.208
        },
        "model": "sarvam-prism",
-       "ms": 87
+       "ms": 104
       }
      },
      {
@@ -1004,19 +1036,20 @@
       },
       "verdict": {
        "kind": "firm",
-       "open": 0.037,
-       "polite": 0.483,
+       "open": 0.031,
+       "ahead": 0.035,
+       "polite": 0.482,
        "p": {
-        "firm": 0.937,
-        "later": 0.01,
-        "excuse": 0.023,
+        "firm": 0.935,
+        "later": 0.011,
+        "excuse": 0.016,
         "curious": 0.004,
         "yes": 0,
-        "rude": 0.022,
-        "unclear": 0.005
+        "rude": 0.028,
+        "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 112
+       "ms": 109
       }
      }
     ],
@@ -1033,18 +1066,19 @@
       "verdict": {
        "kind": "yes",
        "open": 0.995,
-       "polite": 0.765,
+       "ahead": 0.964,
+       "polite": 0.818,
        "p": {
         "firm": 0,
-        "later": 0.009,
-        "excuse": 0.008,
+        "later": 0.01,
+        "excuse": 0.009,
         "curious": 0.005,
-        "yes": 0.961,
+        "yes": 0.958,
         "rude": 0.005,
         "unclear": 0.013
        },
        "model": "sarvam-prism",
-       "ms": 93
+       "ms": 111
       }
      },
      {
@@ -1058,19 +1092,20 @@
       },
       "verdict": {
        "kind": "yes",
-       "open": 0.993,
-       "polite": 0.959,
+       "open": 0.994,
+       "ahead": 0.95,
+       "polite": 0.956,
        "p": {
         "firm": 0,
-        "later": 0.013,
+        "later": 0.009,
         "excuse": 0.008,
         "curious": 0.006,
-        "yes": 0.956,
+        "yes": 0.958,
         "rude": 0.006,
-        "unclear": 0.01
+        "unclear": 0.013
        },
        "model": "sarvam-prism",
-       "ms": 84
+       "ms": 111
       }
      },
      {
@@ -1085,6 +1120,7 @@
       "verdict": {
        "kind": "firm",
        "open": 0.081,
+       "ahead": 0.027,
        "polite": 0.409,
        "p": {
         "firm": 0.711,
@@ -1096,7 +1132,7 @@
         "unclear": 0.009
        },
        "model": "sarvam-prism",
-       "ms": 88
+       "ms": 92
       }
      }
     ]

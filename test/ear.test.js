@@ -55,10 +55,12 @@ test("a quiet microphone is made louder, and silence is not", () => {
 });
 
 test("wavData finds the real data chunk past metadata and rejects invalid files", () => {
-  const raw = fs.readFileSync(new URL("../public/voice/listen.wav", import.meta.url));
-  const listen = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
-  const info = wavData(listen);
-  assert.deepEqual({ offset: info?.offset, size: info?.size, format: info?.format, channels: info?.channels, bits: info?.bits }, { offset: 78, size: 104260, format: 1, channels: 1, bits: 16 });
+  for (const f of fs.readdirSync(new URL("../public/voice/listen/", import.meta.url))) {
+    const raw = fs.readFileSync(new URL("../public/voice/listen/" + f, import.meta.url));
+    const info = wavData(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+    assert.deepEqual([info?.format, info?.channels, info?.bits, info?.rate], [1, 1, 16, RATE], f);
+    assert.ok(info.size > RATE * 2 && info.offset + info.size <= raw.length, f + " holds more than a second of sound");
+  }
   // odd-sized metadata chunk must skip its pad byte before reading data
   const padded = new Uint8Array(12 + 24 + 12 + 12);
   const v = new DataView(padded.buffer);

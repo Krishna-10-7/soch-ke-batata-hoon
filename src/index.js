@@ -1,18 +1,20 @@
 import { Sarvam, SarvamError } from "./sarvam.js";
 import { KINDS, ROUNDS } from "../public/shared/door.js";
 import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
-import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, SPARE_TRAP, checkInvented, comebackMessages, fitToSay, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
+import { CALLBACK_SCHEMA, COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, SPARE_TRAP, checkInvented, comebackMessages, fitToSay, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
 import { issue, open } from "./ticket.js";
 import { hearReply } from "./hear.js";
 import { judge } from "./judge.js";
+import { PAPER_SCHEMA, SMALL_PRINT, describe, findings, imageType } from "./paper.js";
+import { clean } from "./text.js";
 import { loudness } from "./wav.js";
-
 import { indianDay } from "./purse.js";
 
 export { Purse } from "./purse.js";
 
 const MAX_AUDIO = 700_000; // about 20 seconds of 16 kHz mono WAV
 const MAX_SAID = 280;
+const MAX_PAGE = 2_500_000; // the browser shrinks a photo to well under this
 
 export default {
   async fetch(request, env, ctx) {
@@ -62,6 +64,7 @@ async function route(request, env, ctx, path) {
     if (path === "peek") return peek(request, env, ctx);
     if (path === "comeback") return comeback(request, env, ctx);
     if (path === "invent") return invent(request, env, ctx);
+    if (path === "read") return readPaper(request, env, ctx);
   }
   throw new Refusal("not_found", "Nobody lives at this address.", 404);
 }
@@ -290,16 +293,27 @@ async function comeback(request, env, ctx) {
   if (!said || !persona) throw new Refusal("bad_request", "Something is missing from that reply.");
   const role = known ? known.id : voiceRoleFor(guest.gender, guest.age);
   const speaker = LANGS[lang].voices[role];
+  // After a soft answer to his first question, his second one is made out of it.
+  const next = body.next === true && ["later", "excuse", "curious", "yes"].includes(kind);
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "comeback");
   try {
     for (let i = 0; i < 2; i++) {
       try {
-        const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind }), { schema: COMEBACK_SCHEMA, temperature: 0.8, maxTokens: 260, timeoutMs: 8000, retries: 0 });
+        const started = Date.now();
+        const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind, next }), { schema: next ? CALLBACK_SCHEMA : COMEBACK_SCHEMA, temperature: 0.8, maxTokens: next ? 420 : 260, timeoutMs: 8000, retries: 0 });
+        const chatMs = Date.now() - started;
         const text = speakable(r.say ?? "");
         if (!text || !LANGS[lang].script.test(text) || !fitToSay(text)) continue;
-        const sound = await issue(env, "line", { t: text, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: pitchOf(lang, role) });
-        const en = lang === "en-IN" ? text : isEnglish(r.say_en) ? clean(r.say_en, 300) : await inEnglish(sarvam, text, lang);
-        return json({ grab: honestGrab(r.grab, said), text, en, sound });
+        const voiced = (t) => issue(env, "line", { t, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: pitchOf(lang, role) });
+        const caption = async (t, en) => (lang === "en-IN" ? t : isEnglish(en) ? clean(en, 300) : inEnglish(sarvam, t, lang, role));
+        const question = next ? speakable(r.ask ?? "") : "";
+        const asks = question && LANGS[lang].script.test(question) && /[?？]\s*$/.test(question) && fitToSay(question, 170);
+        const [sound, en, ask] = await Promise.all([
+          voiced(text),
+          caption(text, r.say_en),
+          asks ? Promise.all([voiced(question), caption(question, r.ask_en)]).then(([sound, en]) => ({ text: question, en, sound })) : null,
+        ]);
+        return json({ grab: honestGrab(r.grab, said), text, en, sound, ask, chatMs });
       } catch (err) {
         console.warn(JSON.stringify({ at: "comeback", attempt: i, message: String(err?.message).slice(0, 200) }));
       }
@@ -310,9 +324,10 @@ async function comeback(request, env, ctx) {
   }
 }
 
-async function inEnglish(sarvam, text, lang) {
+/** The chat model usually writes its own English caption. When it does not, Sarvam Translate does. */
+async function inEnglish(sarvam, text, lang, role) {
   try {
-    const en = await sarvam.chat([{ role: "system", content: `Translate this line of ${LANGS[lang].name} comedy dialogue into natural spoken English. Reply with the English only.` }, { role: "user", content: text }], { temperature: 0.2, maxTokens: 120, timeoutMs: 3500, retries: 0 });
+    const en = await sarvam.translate(text, { from: lang, to: "en-IN", gender: role === "pinky" ? "woman" : "man", timeoutMs: 3500 });
     return isEnglish(en) ? clean(en, 300) : "";
   } catch {
     return "";
@@ -328,7 +343,8 @@ function voiceRoleFor(gender, age) {
 async function invent(request, env, ctx) {
   const body = await readJson(request);
   const lang = languageOf(body.lang, "hi-IN");
-  const who = clean(body.who, 400);
+  const paper = (await open(env, "paper", body.paper))?.terms ?? null;
+  const who = clean(body.who, 400) || (paper ? describe(paper) : "");
   if (who.length < 8) throw new Refusal("too_short", "Say a little more. Who is coming, and what will they ask for?");
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "invent");
   try {
@@ -336,7 +352,7 @@ async function invent(request, env, ctx) {
       let c = null;
       try {
         // Gemma is the better comedian here; Sarvam 105B steps in if it is unavailable.
-        c = await sarvam.chat(inventMessages({ who, lang }), { model: i ? "sarvam-105b-conversations" : "gemma4", schema: INVENT_SCHEMA, temperature: 0.7, maxTokens: 1700, timeoutMs: 12000, retries: 0 });
+        c = await sarvam.chat(inventMessages({ who, lang, paper: paper && Object.fromEntries(Object.entries(paper).map(([k, v]) => [k, v.text])) }), { model: i ? "sarvam-105b-conversations" : "gemma4", schema: INVENT_SCHEMA, temperature: 0.7, maxTokens: 1700, timeoutMs: 12000, retries: 0 });
       } catch (err) {
         console.warn(JSON.stringify({ at: "invent", attempt: i, message: String(err?.message).slice(0, 200) }));
         continue;
@@ -355,9 +371,9 @@ async function invent(request, env, ctx) {
         lines[id] = { text, en: clean(line.en, 300), sound: await issue(env, "line", { t: text, l: lang, s: speaker, p: 1, i: pitch }) };
       }
       if (!lines) continue;
-      const persona = clean(c.persona, 480);
+      const persona = clean(`${clean(c.persona, 420)} What they want from the customer: ${clean(c.wants, 120)}.`, 580);
       const card = await issue(env, "person", { persona, gender: c.gender, age: c.age });
-      return json({ id: "yours", card, name: { text: clean(c.name, 40), en: clean(c.name_en, 40) }, role: clean(c.role, 90), wants: clean(c.wants, 120), gender: c.gender, age: c.age, lang, lines }, 201);
+      return json({ id: "yours", card, name: { text: clean(c.name, 40), en: clean(c.name_en, 40) }, role: clean(c.role, 90), wants: clean(c.wants, 120), gender: c.gender, age: c.age, brings: paper ? "papers" : c.brings, lang, lines }, 201);
     }
     throw new Refusal("no_idea", "I could not picture them. Try saying it another way.", 502);
   } finally {
@@ -378,6 +394,44 @@ async function bestTrap(sarvam, traps, lang) {
   return tried[0]?.open >= 0.7 ? tried[0].t : null;
 }
 
+// ---- the paper in their hand ------------------------------------------------------------------
+
+/**
+ * One page of whatever they want you to sign. Document AI finds the price and the small print, and
+ * says where on the page each one is, so the browser can draw a red ring round it. The picture is
+ * passed on to be read and is not kept here.
+ */
+async function readPaper(request, env, ctx) {
+  const raw = await readCapped(request, MAX_PAGE + 4096, "That picture is too big. One clear photo of one page is enough.");
+  const form = await new Response(raw, { headers: { "content-type": request.headers.get("content-type") ?? "" } }).formData().catch(() => null);
+  const file = form?.get("page");
+  if (!file || typeof file === "string" || file.size < 2000) throw new Refusal("no_page", "Choose a photo of one page first.");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const mime = imageType(bytes); // only single pictures: a long PDF would be charged by the page
+  if (!mime) throw new Refusal("not_a_picture", "I can read a JPEG or PNG picture of a page.");
+  const lang = languageOf(form.get("lang"), "en-IN");
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "read");
+  try {
+    const reply = await sarvam.readPage(bytes, { mime, schema: PAPER_SCHEMA });
+    const found = findings(reply);
+    if (!found.what && !found.price) throw new Refusal("nothing_there", "I could not find an offer on that page. Try a clearer photo, or describe the person instead.", 422);
+    const terms = Object.fromEntries(Object.entries(found).map(([k, v]) => [k, { text: v.text }]));
+    if (lang !== "en-IN") {
+      // the small print in the player's own language, which is half the point of reading it
+      await Promise.all(SMALL_PRINT.filter((k) => found[k]).map(async (k) => {
+        const own = await sarvam.translate(found[k].text.slice(0, 160), { from: "en-IN", to: lang, mode: "formal" }).catch(() => "");
+        if (LANGS[lang].script.test(own)) found[k].own = clean(own, 300);
+      }));
+    }
+    return json({ found, paper: await issue(env, "paper", { terms }), ms: reply.ms }, 201);
+  } catch (err) {
+    if (err instanceof SarvamError && (err.status === 422 || err.status === 0)) throw new Refusal("unreadable", "That page could not be read. Try a sharper, straighter photo.", 422);
+    throw err;
+  } finally {
+    settle();
+  }
+}
+
 // ---- sound -----------------------------------------------------------------------------------
 
 /** Only lines this Worker wrote and signed can be spoken, so nobody can use it as free text to speech. */
@@ -392,8 +446,9 @@ async function sayAloud(request, env, ctx, ticket) {
   if (hit) return hit;
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "say");
   try {
+    const started = Date.now();
     const bytes = await sarvam.speak(text, { speaker: line.s, lang: line.l, pace: line.p, pitch: line.i ?? 0 });
-    const res = new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=604800, immutable" } });
+    const res = new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=604800, immutable", "x-made-in": String(Date.now() - started) } });
     ctx.waitUntil(cache.put(key, res.clone()));
     return res;
   } finally {
@@ -439,5 +494,3 @@ async function readJson(request) {
   if (!body || typeof body !== "object") throw new Refusal("bad_request", "That was not readable.");
   return body;
 }
-
-const clean = (v, n) => (typeof v === "string" ? v : "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);

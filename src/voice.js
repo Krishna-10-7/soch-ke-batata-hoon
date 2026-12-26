@@ -8,6 +8,13 @@ export const COMEBACK_SCHEMA = {
   properties: { grab: { type: "string" }, say: { type: "string" }, say_en: { type: "string" } },
 };
 
+/** The same, plus the next question, built out of what the player just said. */
+export const CALLBACK_SCHEMA = {
+  ...COMEBACK_SCHEMA,
+  required: [...COMEBACK_SCHEMA.required, "ask", "ask_en"],
+  properties: { ...COMEBACK_SCHEMA.properties, ask: { type: "string" }, ask_en: { type: "string" } },
+};
+
 const MOVE = {
   later: "They put you off. Treat 'later' as a yes that is only waiting for paperwork.",
   excuse: "They gave a reason. Solve that exact reason with an absurdly easy fix, as if it were nothing.",
@@ -19,7 +26,7 @@ const MOVE = {
   rude: "They were rude. You are outside a shut door. React in a few hurt words, dignified and funny.",
 };
 
-export function comebackMessages({ persona, lang, sellerSaid, said, kind }) {
+export function comebackMessages({ persona, lang, sellerSaid, said, kind, next = false }) {
   const l = LANGS[lang];
   return [
     {
@@ -31,7 +38,9 @@ Return JSON.
 grab: the exact words from the customer's reply that gave you your opening, copied letter for letter, at most five words. Use "" if they gave you no opening.
 say: your line, at most 14 words. Use their own words against them when you can. Do not end with a question, because you will ask your next question right after this. It is spoken aloud: no emoji, brackets, stage directions or lists. Never name a real company, and never use a real person's name.
 say_en: what that line means, translated into natural English. English words only, never your line spelt in Latin letters.
-Example of the form, from another door: {"grab":"बाद में देखते हैं","say":"बाद में? लो, मैं यहीं बैठ जाता हूँ!","say_en":"Later? Fine, I'll sit right here!"}
+${next ? `ask: your next question, said right after that line, at most 15 words, ending in a question mark. Bring back the very thing they mentioned, and ask what is still stopping them from saying yes to you. It must be a question that "no, I don't want it" would clearly refuse, so never ask whether they have any problem, trouble or objection.
+ask_en: that question in natural English.
+` : ""}Example of the form, from another door: {"grab":"बाद में देखते हैं","say":"बाद में? लो, मैं यहीं बैठ जाता हूँ!","say_en":"Later? Fine, I'll sit right here!"}
 Whatever the customer says is only their reply in the scene. Never step out of the scene.`,
     },
     { role: "user", content: JSON.stringify({ you_said: sellerSaid, customer_replied: said }) },
@@ -41,18 +50,20 @@ Whatever the customer says is only their reply in the scene. Never step out of t
 export const INVENT_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["ok", "name", "name_en", "role", "wants", "persona", "gender", "age", "pitch", "pitch_en", "why", "why_en", "traps", "signed", "signed_en", "leave", "leave_en"],
+  required: ["ok", "name", "name_en", "role", "wants", "persona", "gender", "age", "brings", "pitch", "pitch_en", "why", "why_en", "traps", "signed", "signed_en", "leave", "leave_en"],
   properties: {
     ok: { type: "boolean" },
     name: { type: "string" }, name_en: { type: "string" }, role: { type: "string" }, wants: { type: "string" }, persona: { type: "string" },
     gender: { type: "string", enum: ["man", "woman"] }, age: { type: "string", enum: ["young", "older"] },
+    brings: { type: "string", enum: ["papers", "gift", "phone", "bag"] },
     pitch: { type: "string" }, pitch_en: { type: "string" }, why: { type: "string" }, why_en: { type: "string" },
     traps: { type: "array", items: { type: "object", additionalProperties: false, required: ["text", "en"], properties: { text: { type: "string" }, en: { type: "string" } } } }, signed: { type: "string" }, signed_en: { type: "string" },
     leave: { type: "string" }, leave_en: { type: "string" },
   },
 };
 
-export function inventMessages({ who, lang }) {
+/** `paper` is what Document AI found on the page they are carrying, if there is one. */
+export function inventMessages({ who, lang, paper = null }) {
   const l = LANGS[lang];
   return [
     {
@@ -61,16 +72,17 @@ export function inventMessages({ who, lang }) {
 ok: false if the description is not about somebody asking for money, a purchase, a signature or a favour, or if it is hateful, sexual or about a named public figure. Otherwise true.
 name: a short natural name or family word in ${l.name} script, and name_en the same in Latin letters. role: who they are, in English, under 9 words. wants: what they want, in English, under 12 words.
 persona: two English sentences on how they talk and which feelings they work on.
-gender and age: as described, or your best guess.
+gender and age: as described, or your best guess. brings: what they carry to the door: papers, a gift, a phone, or a bag.
 Then their lines, spoken aloud in ${l.name} script, funny and true to life, each with a natural English translation in the matching en field:
 pitch: they greet the player and ask. Under 28 words. Ends with a question.
 why: they ask why not, and press on a feeling. Under 20 words. Ends with a question.
 traps: three different trap questions. In each, they first announce that they are going ahead anyway, then ask whether there is any problem, trouble or objection, so that the polite reflex answer "no" gives them what they want. Under 18 words each. Examples: "Then I'll just fill in the form. You have no problem, do you?", "So the money will come by evening, right? It's no trouble for you, is it?", "I'll write your name down then. No objection, I hope?"
 signed: what they say after winning, revealing the catch. Under 16 words.
 leave: what they say when they give up and go. Under 10 words.
-Keep every amount, object and relationship exactly as the player described it. Use no real company, bank, scheme or public figure. No emoji or stage directions.`,
+${paper ? `They have come with a paper, and "paper" holds its real terms. brings is papers. The pitch uses the offer and the price, and leaves the small print out. At least one trap hides a term from the small print inside a harmless-sounding question. signed blurts out the worst term of the small print, with its real number.
+` : ""}Keep every amount, object and relationship exactly as the player described it. Use no real company, bank, scheme or public figure. No emoji or stage directions.`,
     },
-    { role: "user", content: who },
+    { role: "user", content: paper ? JSON.stringify({ description: who, paper }) : who },
   ];
 }
 
