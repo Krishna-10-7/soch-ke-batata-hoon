@@ -64,6 +64,7 @@
   </section>
 
   <section class="say" id="say" aria-live="polite" hidden>
+    <button id="captions" aria-pressed="true" aria-label="English captions" type="button" hidden>EN</button>
     <p class="who" id="sayWho"></p>
     <p class="words" id="sayWords"></p>
     <p class="en" id="sayEn"></p>
@@ -86,11 +87,15 @@
       <div><strong id="step"></strong><button type="button" class="link" id="exitTour" data-t="close">Close</button></div>
       <p id="instruction" role="status"></p>
     </div>
+    <div class="reply-tools">
+      <button type="button" id="quick" data-t="quick" aria-controls="chips" aria-expanded="false">Quick replies</button>
+      <button type="button" id="keyboard" data-t="type_short" aria-controls="text" aria-expanded="false">Type</button>
+    </div>
     <div class="chips" id="chips"></div>
     <form class="row" id="form">
       <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="send" placeholder="Or type, in any language" aria-label="Type your reply">
       <button class="send" id="send" type="submit" aria-label="Say it" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
-      <button class="mic" id="mic" type="button" aria-label="Speak your reply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.8v3"/></svg><span id="micText" data-t="speak">Speak</span></button>
+      <button class="mic" id="mic" type="button" aria-label="Speak your reply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.8v3"/></svg><span id="wave" aria-hidden="true"></span><span id="micText" data-t="speak">Speak</span></button>
     </form>
     <div class="foot"><p class="hint" id="hint" role="status"></p><button type="button" class="link" id="demo" data-t="watch" hidden>No microphone? Watch it listen</button></div>
   </section>

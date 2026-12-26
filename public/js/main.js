@@ -239,6 +239,7 @@ async function chrome() {
   document.body.dataset.own = state.own ? "yes" : "no";
   if (document.body.dataset.screen === "play") { readout(state.last); progress(); setMeter(state.game.turns.length && state.open ? state.game.turns.at(-1).open : 0); }
   if (state.guided && !state.busy && !state.game.over) instructions();
+  if (document.body.dataset.screen === "play") toggleCaptions();
   layout();
 }
 let sceneReady = scene();
@@ -533,7 +534,7 @@ async function ask(n, run) {
   offer(id);
   busy(false);
   // give people their place back: the text box to those who type, the first reply to those who tab
-  if (state.typed && matchMedia("(pointer: fine)").matches) $("text").focus({ preventScroll: true });
+  if (state.typed && (innerWidth <= 860 || matchMedia("(pointer: fine)").matches)) $("text").focus({ preventScroll: true });
   else if (byKeyboard && document.activeElement === document.body) $("chips").querySelector("button")?.focus();
   const heard = await say(line);
   if (run !== state.run) return;
@@ -567,7 +568,43 @@ function caption(line, extra = "") {
   // southern scripts run wide and tall, so long lines get smaller type and his face stays in view
   const width = line.text.length * (/[\u0B80-\u0D7F]/.test(line.text) ? 1.35 : 1);
   $("say").dataset.size = width > 125 ? "s" : width > 85 ? "m" : "l";
-  $("sayEn").textContent = state.own || line.en === line.text ? "" : line.en;
+  $("sayEn").textContent = line.en === line.text ? "" : line.en;
+  $("captions").hidden = !$("sayEn").textContent;
+  toggleCaptions();
+}
+
+let englishCaptions;
+function toggleCaptions() {
+  const show = englishCaptions ?? (!state.own && innerWidth > 860);
+  $("captions").setAttribute("aria-pressed", String(show));
+  $("sayEn").hidden = !show;
+  $("dock").classList.toggle("no-english", !show);
+}
+$("captions").onclick = () => {
+  englishCaptions = $("captions").getAttribute("aria-pressed") !== "true";
+  toggleCaptions();
+};
+function replyMode(mode) {
+  $("dock").dataset.mode = mode;
+  $("quick").setAttribute("aria-expanded", String(mode === "quick"));
+  $("keyboard").setAttribute("aria-expanded", String(mode === "type"));
+  if (mode === "type" && innerWidth <= 860) $("text").focus({ preventScroll: true });
+  $("dock").scrollTop = 0;
+}
+$("quick").onclick = () => replyMode($("dock").dataset.mode === "quick" ? "voice" : "quick");
+$("keyboard").onclick = () => replyMode($("dock").dataset.mode === "type" ? "voice" : "type");
+const levels = Array.from({ length: 13 }, () => el("i"));
+$("wave").append(...levels);
+let lastLevel = 0;
+function showLevel(v) {
+  const now = performance.now();
+  if (v && now - lastLevel < 42) return;
+  lastLevel = now;
+  $("mic").style.setProperty("--level", v.toFixed(2));
+  for (let i = 0; i < levels.length; i++) {
+    const bar = levels[i];
+    bar.style.height = i === levels.length - 1 ? (4 + 22 * Math.min(1, v * 1.6)) + "px" : levels[i + 1].style.height || "4px";
+  }
 }
 
 function instructions() {
@@ -585,13 +622,14 @@ function offer(round) {
   const order = list.map((c, i) => [c, (i * 7 + round.length + (state.who.index ?? 0)) % 3]).sort((a, b) => a[1] - b[1]);
   $("chips").replaceChildren(
     ...order.map(([c]) => {
-      const b = el("button", { type: "button", className: "chip" }, el("b", { textContent: c.text, lang: state.lang }), state.own || c.en === c.text ? null : el("span", { textContent: c.en }));
+      const b = el("button", { type: "button", className: "chip" }, el("b", { textContent: c.text, lang: state.lang }), c.en === c.text ? null : el("span", { textContent: c.en }));
       // a recorded verdict belongs to the recorded question; a new question gets a live one
       b.onclick = () => reply(state.line === state.who.lines[round] ? { chip: c } : { text: c.text, tapped: true });
       return b;
     }),
   );
-  $("chips").hidden = !list.length;
+  $("chips").hidden = $("quick").hidden = !list.length;
+  replyMode(state.typed ? "type" : !canRecord() && list.length ? "quick" : "voice");
   $("demo").hidden = state.guided || state.ready === false || round !== "pitch" || !list.length;
   layout();
 }
@@ -987,7 +1025,7 @@ $("mic").onpointerdown = async (e) => {
   let pack = [];
   try {
     me.session = await listen({
-      onLevel: (v) => $("mic").style.setProperty("--level", v.toFixed(2)),
+      onLevel: showLevel,
       onChunk: (c) => {
         // the microphone hands over 8 ms at a time; send a tenth of a second
         pack.push(c);
@@ -1004,10 +1042,11 @@ $("mic").onpointerdown = async (e) => {
     if (me.dead) return;
     ear = null;
     micFace(null);
+    replyMode($("chips").hidden ? "type" : "quick");
     hint(t(err?.name === "NotAllowedError" ? "mic_blocked" : "no_mic"), true);
     return;
   }
-  if (me.dead) return me.session.cancel(); // they changed their mind while the browser was asking
+  if (me.dead) { me.session.cancel(); release(); return; } // they changed their mind while the browser was asking
   me.line = liveLine(state.run);
   micFace(t("listening"));
   hint(t("say_it"));

@@ -639,3 +639,31 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
   .replay-head { padding: 6px 10px; }
   .replay-cash { font-size: 19px; }
 }
+
+/* Compact voice controls. The existing chip tray remains open in recorded play. */
+#say:has(#captions:not([hidden])) :is(.who,.words) { padding-right: 46px; }
+#captions { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #c9b987; background: transparent; color: var(--blue); font-size: 13px; font-weight: 800; }
+#captions[aria-pressed=true] { color: var(--cream); background: var(--blue); border-color: var(--blue); }
+#sayEn:not([hidden]):not(:empty) { display: block; }
+.no-english .chip span, .reply-tools, #wave { display: none; }
+.mic.on #wave { display: inline-flex; align-items: center; height: 28px; gap: 2px; }
+#wave i { height: 4px; width: 3px; border-radius: 2px; background: currentColor; }
+@media (max-width: 860px) {
+  .dock:not(.busy):has(#form:not([hidden])) .reply-tools { display: flex; clear: both; gap: 8px; margin: 6px 0; }
+  .reply-tools button { flex: 1; border: 1px solid #ffffff4d; color: var(--cream); background: #ffffff09; border-radius: 12px; min-height: 44px; font-weight: 600; }
+  .reply-tools button[aria-expanded=true] { background: var(--cream); color: var(--night); }
+  #quick::after { content: " ⌃"; }
+  #quick[aria-expanded=true]::after { content: " ⌄"; }
+  .dock:has(#form:not([hidden])):not([data-mode=quick]) .chips,
+  .dock:not([data-mode=type]) .row input, .dock:not([data-mode=type]) .row .send { display: none; }
+  .dock:not([data-mode=type]) .row .mic { display: flex !important; flex: 1; height: 54px; font-size: 20px; }
+  .dock[data-mode=type] .mic { padding: 0 12px; }
+  .dock[data-mode=type] .mic:not(.on) #micText { display: none; }
+  .dock[data-mode=type] .mic.on #wave { display: none; }
+  #sayEn:not([hidden]):not(:empty) { max-height: 8dvh; overflow-y: auto; }
+  .dock .foot { flex-wrap: wrap; gap: 2px; justify-content: center; }
+  .foot .hint:not(:empty) { flex-basis: 100%; text-align: center; }
+  .foot .hint:empty { display: none; }
+  .dock .read { min-height: 0; }
+  body[data-screen=play] .wordmark { max-width: 28vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
