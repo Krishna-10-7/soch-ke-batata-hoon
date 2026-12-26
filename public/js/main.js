@@ -334,6 +334,10 @@ $("exitTour").onclick = goHome;
 $("answer").onclick = () => { unlock(); ring(state.next); };
 $("answer").textContent = t("protect");
 $("answer").disabled = false;
+$("frontDoor").onclick = () => { unlock(); ring(1); };
+$("bankVisit").onclick = () => { unlock(); ring(0); };
+$("familyVisit").onclick = () => { unlock(); ring(3); };
+$("emiVisit").onclick = () => { unlock(); invite({ shop: true }); };
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
 $("scan").onclick = () => { unlock(); invite({ scan: true }); };
@@ -343,9 +347,8 @@ fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
   if (!h) return;
   state.ready = h.ready;
   state.calls = !!h.calls;
-  $("callBtn").hidden = !state.calls;
-  $("scan").disabled = $("real").disabled = h.ready === false;
-  if (!h.ready && !state.calls && $("intro").hidden) $("more").hidden = true;
+  $("callBtn").disabled = !state.calls;
+  $("scan").disabled = $("real").disabled = $("emiVisit").disabled = h.ready === false;
   if ($("guide").open) productGuide();
   if (state.ready === false) {
     $("form").hidden = $("demo").hidden = true;
@@ -1702,11 +1705,12 @@ const PRINT = ["price", "lock_in", "later_costs", "refund", "not_included", "con
 
 // ---- practise on a real person ------------------------------------------------------------------------------------------------------------------------------------------
 
-function invite({ scan = false, useSample = false } = {}) {
+function invite({ scan = false, useSample = false, shop = false } = {}) {
   stopRehearsal();
   const d = $("invite");
   const samples = [["i_cafe", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["i_gym", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["i_aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
   const box = el("textarea", { ariaLabel: t("i_title"), maxLength: 380, placeholder: samples[0][1] });
+  if (shop) box.value = t("emiPitch");
   const go = el("button", { type: "button", className: "solid", textContent: t("i_ring") });
   const note = el("p", { className: "hint", role: "status" });
   let waiting = 0;

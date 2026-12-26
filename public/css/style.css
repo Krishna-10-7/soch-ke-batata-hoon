@@ -99,11 +99,28 @@ body:not([data-screen=title]) .products { display: none; }
 #more::after, .route:enabled strong::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .route:enabled strong::after { float: right; transform: rotate(-45deg); margin: 7px 3px; }
 #tour:hover, #more:hover, .products:hover { color: var(--gold); }
-#modes { width: min(420px, calc(100vw - 24px)); background: var(--cream); }
-.modes { display: grid; gap: 10px; margin-top: 18px; }
-.modes button { font-size: 18px; text-align: left; background: var(--night); border-radius: 12px; padding: 14px; }
-.modes button:hover { background: #155c54; }
-.modes button:disabled { opacity: .55; cursor: default; }
+#modes { width: min(730px, calc(100vw - 22px)); background: var(--cream); padding: clamp(15px, 3vw, 26px); }
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+.modes button { font-size: 18px; background: var(--night); border-radius: 12px; padding: 10px; overflow-wrap: anywhere; justify-content: center; }
+.modes button:enabled:hover { background: #155c54; color: var(--gold); }
+.modes button:disabled { background: #485d59; cursor: default; }
+.modes button:enabled small { display: none; }
+.modes small { font-size: 14px; font-weight: 500; color: var(--cream); }
+.modes .scene-choice { display: flex; flex-direction: column; justify-content: start; overflow: hidden; padding: 0 0 12px; border-radius: 52% 52% 12px 12px / 32px 32px 12px 12px; gap: 6px; }
+.scene-choice svg { width: 100%; stroke: none; margin-bottom: 4px; }
+.scene-choice:disabled svg { filter: grayscale(.85); }
+.scene-choice span { margin-block: auto; padding-inline: 6px; }
+.modes #scan { grid-column: 1 / 3; flex-wrap: wrap; }
+.modes #scan:last-child, .modes #scan:has(+ [hidden]) { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-choice g { transition: transform .22s; transform-origin: 50% 85%; }
+  .scene-choice:enabled:is(:hover,:focus-visible) g { transform: scale(1.07); }
+}
+@media (max-width: 580px) {
+  .modes { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  .modes button { font-size: 16px; }
+  .modes #scan { grid-column: auto; }
+}
 #intro::before { content: "▶"; width: 27px; text-align: center; }
 @media (max-width: 860px), (max-aspect-ratio: 85/100) {
   .title { text-align: center; }

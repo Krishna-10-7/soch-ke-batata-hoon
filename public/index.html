@@ -61,7 +61,7 @@
         <span data-t="tour">Guided demo</span>
       </button>
     </div>
-    <button id="more" type="button" aria-haspopup="dialog" aria-controls="modes" data-t="more" disabled>More ways to play</button>
+    <button id="more" type="button" aria-haspopup="dialog" aria-controls="modes" data-t="choose" disabled>Choose a scene</button>
   </section>
 
   <section class="say" id="say" aria-live="polite" hidden>
@@ -108,19 +108,101 @@
 <button type="button" class="skip" id="skip" data-t="skip" tabindex="-1">Skip</button>
 
 <dialog id="modes" aria-labelledby="modeTitle">
-  <h2 id="modeTitle" data-t="more">More ways to play</h2>
+  <h2 id="modeTitle" data-t="choose">Choose a scene</h2>
   <div class="modes">
+    <button id="frontDoor" type="button" class="scene-choice">
+      <svg viewBox="0 0 200 104" aria-hidden="true">
+        <path fill="#82ad8a" d="M0 0h200v104H0z"/><path fill="#20332e" opacity=".18" d="M0 86h200v18H0z"/>
+        <g><path fill="#653c30" d="M61 102V10h78v92"/>
+        <path fill="#2475a0" d="M67 102V16h66v86"/>
+        <path fill="none" stroke="#124767" stroke-width="3" d="M73 22h54v36H73zM73 66h54v31H73z"/>
+        <circle fill="#ffbd3c" cx="100" cy="42" r="12"/>
+        <circle fill="#153839" cx="100" cy="42" r="8"/>
+        <path stroke="#ffc74e" stroke-width="5" d="M113 62h16"/>
+        <path fill="none" stroke="#ff922a" stroke-dasharray="1 7" stroke-width="9" d="M56 11Q76 33 100 11Q124 33 144 11"/>
+        <path fill="#235a38" d="M45 80Q9 48 42 65Q38 20 50 63Q77 40 45 80"/>
+        <path fill="#d95426" d="M30 75h28l-4 24H34z"/></g>
+      </svg>
+      <span data-t="doorScene">At the door</span>
+    </button>
+    <button id="bankVisit" type="button" class="scene-choice">
+      <svg viewBox="0 0 200 104" aria-hidden="true">
+        <path fill="#79b9c4" d="M0 0h200v104H0z"/><path fill="#20332e" opacity=".18" d="M0 86h200v18H0z"/>
+        <g><path fill="#205779" d="M27 91V30l73-26 73 26v61"/>
+        <path fill="#fcdf96" d="M22 33l78-26 78 26v7H22zM28 86h144v8H28zM20 94h160v6H20z"/>
+        <path stroke="#fff4cb" stroke-width="10" d="M39 42v42m19 0V42m84 0v42m19 0V42"/>
+        <circle fill="#246076" cx="100" cy="25" r="11"/>
+        <path stroke="#ffe49d" stroke-width="2" d="M95 20h10m-10 4h10m-6-4q9 6-3 7l7 6"/>
+        <path fill="#123d51" d="M77 86V49h46v37"/>
+        <path fill="#e69c47" d="M70 68h60v18H70z"/>
+        <path stroke="white" stroke-width="3" d="M78 64h15m16 0h13"/></g>
+      </svg>
+      <span data-t="bankScene">Bank counter</span>
+    </button>
+    <button id="familyVisit" type="button" class="scene-choice">
+      <svg viewBox="0 0 200 104" aria-hidden="true">
+        <path fill="#f6c471" d="M0 0h200v104H0z"/><path fill="#20332e" opacity=".18" d="M0 86h200v18H0z"/>
+        <g><path fill="#945143" d="M75 7h55v36H75z"/>
+        <path fill="#ffe4a3" d="M79 11h47v28H79z"/>
+        <circle fill="#ed6a35" cx="113" cy="22" r="7"/>
+        <path fill="#4e8369" d="M79 39V26l20-6 27 16v3"/>
+        <path stroke="#66442d" stroke-width="4" d="M31 41v52m-10 0h21m23-6v10m82-10v10"/>
+        <path fill="#fff2b8" d="M9 43l10-25h23l10 25"/>
+        <rect x="51" y="47" width="109" height="42" rx="12" fill="#ac3437"/>
+        <rect x="45" y="63" width="122" height="29" rx="9" fill="#cf4631"/>
+        <path fill="#ef7750" d="M60 69h91v12H60z"/>
+        <path fill="#f9da77" d="M65 52l22 3-3 18-22-3m82-18-22 3 3 18 22-3"/></g>
+      </svg>
+      <span data-t="familyScene">Living room</span>
+    </button>
+    <button id="callBtn" type="button" class="scene-choice" disabled>
+      <svg viewBox="0 0 200 104" aria-hidden="true">
+        <path fill="#8dcfb7" d="M0 0h200v104H0z"/><path fill="#20332e" opacity=".18" d="M0 86h200v18H0z"/>
+        <g><g transform="rotate(10 100 55)"><rect x="73" y="5" width="54" height="95" rx="9" fill="#102f3d"/>
+        <rect x="77" y="10" width="46" height="84" rx="6" fill="#17635a"/>
+        <circle cx="100" cy="35" r="11" fill="#ffc45a"/>
+        <path fill="#ffc45a" d="M83 58q16-24 34 0"/>
+        <circle cx="89" cy="79" r="7" fill="#ff6747"/>
+        <circle cx="111" cy="79" r="7" fill="#9cdd72"/>
+        </g><path stroke="#fcf7bf" stroke-width="5" fill="none" d="M55 32q-15 11-5 29M43 22Q19 39 35 67m110-24q15 13 5 29m9-39q22 19 5 45"/></g>
+      </svg>
+      <span data-t="callback">Take Mehul’s call</span>
+      <small data-t="unavailable">Unavailable here</small>
+    </button>
+    <button id="emiVisit" type="button" class="scene-choice">
+      <svg viewBox="0 0 200 104" aria-hidden="true">
+        <path fill="#f29b72" d="M0 0h200v104H0z"/><path fill="#20332e" opacity=".18" d="M0 86h200v18H0z"/>
+        <g><path fill="#244f57" d="M28 23h144v71H28z"/>
+        <path fill="#ffd483" d="M19 26l12-21h138l12 21v6H19z"/>
+        <path fill="#b33f2b" d="M18 26 30 5h17l-9 21v8H18zm41 0 7-21h16l-3 21v8H59zm42 0V5h19l2 21v8h-21zm42 0-6-21h17l9 21v8h-20z"/>
+        <path fill="#e4b160" d="M21 79h158v18H21z"/>
+        <path stroke="#ffd780" stroke-width="5" d="M18 78h164"/>
+        <path fill="#6bdbce" d="M48 47h19v28H48z"/>
+        <path fill="#ffa753" d="M80 41h19v34H80z"/>
+        <path fill="#ec7b60" d="M112 49h19v26h-19z"/>
+        <circle fill="#fdce3a" cx="151" cy="53" r="16"/>
+        <path stroke="#99462a" stroke-width="4" d="M145 59l12-12m-12 1v1m12 8v1"/></g>
+      </svg>
+      <span data-t="shopScene">Phone on EMI</span>
+      <small data-t="unavailable">Unavailable here</small>
+    </button>
+    <button id="real" type="button" class="scene-choice" disabled>
+      <svg viewBox="0 0 200 104" aria-hidden="true">
+        <path fill="#a7b4dc" d="M0 0h200v104H0z"/><path fill="#20332e" opacity=".18" d="M0 86h200v18H0z"/>
+        <g><path fill="#554667" d="M15 96V65h42v31m85 0V52h41v44"/>
+        <path fill="#fff1cf" d="M19 32q0-17 16-17h32q12 0 12 16v9q0 12-14 12h-5v12L44 52H35q-16 0-16-20"/>
+        <path stroke="#37517a" stroke-width="4" d="M32 28h34M32 37h21"/>
+        <rect x="86" y="15" width="30" height="51" rx="15" fill="#124b50"/>
+        <path stroke="#ffd360" fill="none" stroke-width="6" d="M78 48a23 23 0 0 0 46 0m-23 24v20m-16 0h32"/>
+        <path stroke="#b1dcd1" stroke-width="3" d="M87 31h12m-12 8h12m-12 8h12"/>
+        <path fill="#ffbc42" d="M152 7q0 22 23 22-23 0-23 22 0-22-23-22 23 0 23-22"/></g>
+      </svg>
+      <span data-t="real">Practise on somebody real</span>
+      <small data-t="unavailable">Unavailable here</small>
+    </button>
     <button id="scan" type="button" disabled>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M2 12h20M9 8h6m-6 8h6"/></svg>
-      <span data-t="scan">Scan an offer</span>
-    </button>
-    <button id="real" type="button" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 6 0 0 1 13-3m3-5v6m-3-3h6"/></svg>
-      <span data-t="real">Practise on somebody real</span>
-    </button>
-    <button id="callBtn" type="button" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1Q4 18 3 6q0-3 1-3Z"/></svg>
-      <span data-t="callback">Take Mehul’s call</span>
+      <span data-t="scan">Scan an offer</span><small data-t="unavailable">Unavailable here</small>
     </button>
     <button id="intro" type="button" data-t="intro">Watch the intro</button>
   </div>
