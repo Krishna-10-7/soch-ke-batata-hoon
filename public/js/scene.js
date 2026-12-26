@@ -17,6 +17,7 @@ const SIGNS = { mat: "स्वागत", bank: "चमक बैंक", motto
 
 export function createScene(canvas, { onSlam, onCreak } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const compact = matchMedia("(max-width: 860px)").matches || navigator.connection?.saveData;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -43,17 +44,17 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
 
   // ---- light: a warm room, and a bright morning waiting outside ------------------------------
   scene.add(new THREE.HemisphereLight("#eaf3f5", "#5b6a5e", 0.95));
-  const lamp = new THREE.PointLight("#ffe2b0", 7.5, 9, 1.7);
-  lamp.position.set(-0.9, 2.75, 2.1);
+  const lamp = new THREE.PointLight("#ffdda0", 6.8, 9, 1.7);
+  lamp.position.set(1.45, 2.25, 1.65);
   scene.add(lamp);
-  const fill = new THREE.DirectionalLight("#fff3df", 0.85);
-  fill.position.set(1.6, 2.6, 4.2);
+  const fill = new THREE.DirectionalLight("#fff3df", 1.18);
+  fill.position.set(-2.6, 2.6, 3.2);
   scene.add(fill);
   const sun = new THREE.DirectionalLight("#fff0cf", 5.2);
   sun.position.set(1.7, 3.3, -3.4);
   sun.target.position.set(-0.15, 0.1, 1.1);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(3072, 1024);
+  sun.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 512 : 1024);
   Object.assign(sun.shadow.camera, { left: -6.5, right: 6.5, top: 2.8, bottom: -2.6, near: 0.5, far: 11 });
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.025;
@@ -63,16 +64,28 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   // ---- the room ---------------------------------------------------------------------------------
   const wallTex = canvasTexture(1024, 1024, (x, w, h) => {
     const r = rnd(7);
-    const line = h * (1 - 1.18 / 3.4);
-    x.fillStyle = "#cfe2d6"; x.fillRect(0, 0, w, h);
-    x.fillStyle = "#24685a"; x.fillRect(0, line, w, h - line);
-    for (let i = 0; i < 900; i++) {
-      const y = r() * h;
-      x.fillStyle = y > line ? `rgba(${r() > 0.5 ? "255,255,255" : "0,30,25"},${0.012 + r() * 0.02})` : `rgba(${r() > 0.5 ? "255,255,255" : "60,90,75"},${0.02 + r() * 0.035})`;
-      x.fillRect(r() * w, y, 40 + r() * 190, 3 + r() * 12);
+    // Bake the window light into plaster so it costs no extra draw calls.
+    const plaster = x.createLinearGradient(0, 0, w, 0);
+    plaster.addColorStop(0, "#0b2828");
+    plaster.addColorStop(0.48, "#20534f");
+    plaster.addColorStop(0.7, "#356158");
+    plaster.addColorStop(1, "#103431");
+    x.fillStyle = plaster;
+    x.fillRect(0, 0, w, h);
+    x.save();
+    x.translate(w * 0.65, h * 0.52);
+    x.scale(w / 6, h / 3.4);
+    x.transform(1, -0.78, 0, 1, 0, 0);
+    x.filter = "blur(9px)";
+    x.fillStyle = "#ffb55765";
+    for (let i = 0; i < 3; i++) x.fillRect(-0.3, i * 0.31, 1.3, 0.21);
+    x.restore();
+    const grain = x.getImageData(0, 0, w, h);
+    for (let i = 0; i < grain.data.length; i += 4) {
+      const v = (r() - 0.5) * 18;
+      for (let j = i; j < i + 3; j++) grain.data[j] += v;
     }
-    x.fillStyle = "#f3efe2"; x.fillRect(0, line - 7, w, 9);
-    x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(0, line + 2, w, 3);
+    x.putImageData(grain, 0, 0);
   }, [1 / 6, 1 / 3.4]);
   const wallShape = new THREE.Shape();
   wallShape.moveTo(-9, 0); wallShape.lineTo(9, 0); wallShape.lineTo(9, 3.4); wallShape.lineTo(-9, 3.4); wallShape.closePath();
@@ -113,7 +126,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   box(DOOR_W + 0.04, 0.012, 0.24, std("#8f8a7d", 0.5), 0, 0.0, -0.1);
 
   // frame, with a moulding on both faces
-  const wood = std("#4b3022", 0.55);
+  const wood = std("#683822", 0.55);
   for (const s of [-1, 1]) {
     round(0.085, DOOR_H + 0.08, 0.27, 0.012, wood, s * (hw + 0.03), DOOR_H / 2 + 0.02, -0.095);
     for (const z of [0.045, -0.235]) round(0.05, DOOR_H + 0.12, 0.02, 0.008, std("#5b3c2b", 0.5), s * (hw + 0.062), DOOR_H / 2 + 0.03, z);
@@ -138,7 +151,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   hinge.position.set(-DOOR_W / 2, 0, -0.02);
   scene.add(hinge);
   const strokes = (x, w, h) => {
-    x.fillStyle = "#2c6ca3"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#1366a0"; x.fillRect(0, 0, w, h);
     const r = rnd(9);
     for (let i = 0; i < 700; i++) { x.fillStyle = r() > 0.5 ? "rgba(255,255,255,.03)" : "rgba(0,20,50,.05)"; x.fillRect(r() * w, r() * h, 1.5 + r() * 3, 60 + r() * 240); }
   };
@@ -225,20 +238,37 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   leafShape.moveTo(0, 0); leafShape.bezierCurveTo(0.036, -0.045, 0.03, -0.14, 0, -0.2); leafShape.bezierCurveTo(-0.03, -0.14, -0.036, -0.045, 0, 0);
   const leafGeo = new THREE.ShapeGeometry(leafShape, 8);
   const swing = [];
-  for (let i = 0; i < 13; i++) {
-    const u = i / 12;
-    const y = -(Math.sin(u * Math.PI * 3) ** 2) * 0.045;
-    const px = (u - 0.5) * (DOOR_W + 0.16);
-    const l = new THREE.Mesh(leafGeo, std(i % 2 ? "#4b8a3f" : "#3b7436", 0.6, { side: THREE.DoubleSide }));
-    l.position.set(px, y, 0.012);
-    l.castShadow = true;
-    toran.add(l);
-    swing.push(l);
-    const f = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), std("#efc02f", 0.9));
-    f.position.set(px, y, 0.02);
-    f.scale.z = 0.8;
-    toran.add(f);
+  // Three scallops. Hundreds of petals share one geometry and one draw call.
+  const sag = (u) => -0.105 * Math.abs(Math.sin(u * Math.PI * 3));
+  const petalsPerBloom = 13;
+  const flowers = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 7, 5), std("#fff", 0.95), 25 * petalsPerBloom);
+  const petal = new THREE.Object3D();
+  const random = rnd(82);
+  const orange = ["#e3540a", "#ff9416", "#ffaf16", "#ff7305"].map((c) => new THREE.Color(c));
+  for (let i = 0; i < 25; i++) {
+    const u = i / 24;
+    const px = (u - 0.5) * (DOOR_W + 0.2);
+    const y = sag(u);
+    if (i % 2 === 0) {
+      const leaf = new THREE.Mesh(leafGeo, std(i % 4 ? "#679238" : "#3d702c", 0.6, { side: THREE.DoubleSide }));
+      leaf.position.set(px, y, 0.012);
+      leaf.scale.set(1.15, 0.74 + random() * 0.34, 1);
+      toran.add(leaf);
+      swing.push(leaf);
+    }
+    for (let j = 0; j < petalsPerBloom; j++) {
+      const n = i * petalsPerBloom + j;
+      const angle = n * 2.4;
+      const radius = Math.sqrt(j / petalsPerBloom) * 0.038;
+      petal.position.set(px + radius * Math.cos(angle), y + radius * Math.sin(angle), 0.072 - radius * 0.72);
+      petal.rotation.z = angle;
+      petal.scale.set(0.016 + random() * 0.005, 0.013, 0.019);
+      petal.updateMatrix();
+      flowers.setMatrixAt(n, petal.matrix);
+      flowers.setColorAt(n, orange[Math.floor(random() * orange.length)]);
+    }
   }
+  toran.add(flowers);
 
   // switchboard, calendar, slippers
   round(0.17, 0.23, 0.018, 0.01, std("#efeadb", 0.4), 0.93, 1.4, 0.012).castShadow = false;
@@ -310,6 +340,25 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
 
   const things = belongings(scene, env);
+  // A pot at the bright edge of the room. One instanced canopy, one pot.
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.135, 0.33, 24), std("#bc5129"));
+  pot.position.set(1.32, 0.16, 0.22);
+  scene.add(pot);
+  contact(scene, 0.6, 0.55, 1.32, 0.22);
+  const canopy = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), std("#7ba138", 0.52), 18);
+  const blade = new THREE.Object3D();
+  for (let i = 0; i < canopy.count; i++) {
+    const angle = i * 2.4;
+    const length = 0.22 + random() * 0.27;
+    blade.rotation.set(0, angle, 0.12 + (i / canopy.count) * 1.1, "YXZ");
+    blade.position.set(0, length * 0.76, 0).applyEuler(blade.rotation);
+    blade.scale.set(0.035 + random() * 0.045, length, 0.024);
+    blade.updateMatrix();
+    canopy.setMatrixAt(i, blade.matrix);
+    canopy.setColorAt(i, new THREE.Color(i % 3 ? "#88bd86" : "#f0ff96"));
+  }
+  canopy.position.set(1.32, 0.29, 0.22);
+  scene.add(canopy);
 
   // ---- your savings --------------------------------------------------------------------------------------------
   const stool = new THREE.Group();
@@ -337,7 +386,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const edge = canvasTexture(64, 64, (x) => { for (let i = 0; i < 64; i += 2) { x.fillStyle = i % 4 ? "#b9c0b0" : "#8d988c"; x.fillRect(0, i, 64, 2); } });
   const side = new THREE.MeshStandardMaterial({ map: edge, roughness: 0.95 });
   const face = new THREE.MeshStandardMaterial({ map: noteTex, roughness: 0.85 });
-  const band = std("#f4efe0", 0.8);
+  const band = std("#fff4d2", 0.8);
   const bundles = [];
   const rl = rnd(12);
   for (let i = 0; i < 10; i++) {
@@ -346,7 +395,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     box(0.034, 0.036, 0.0925, band, 0, 0, 0, g);
     const col = i % 2, row = i >> 1;
     g.position.set(col ? 0.012 : -0.008, 0.56 + row * 0.0365, col ? 0.056 : -0.05);
-    g.rotation.y = (rl() - 0.5) * 0.16;
+    g.rotation.y = -0.36 + (rl() - 0.5) * 0.28;
     g.userData.home = g.position.clone();
     stool.add(g);
     bundles.push(g);
@@ -473,8 +522,9 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const ground = new THREE.Vector3();
 
   // ---- the peephole: a round, bulging view of whoever is still out there ----------------------------------------------
-  const lensTarget = new THREE.WebGLRenderTarget(384, 384, { samples: 4 });
-  const lensCam = new THREE.PerspectiveCamera(66, 1, 0.05, 12);
+  const lensTarget = new THREE.WebGLRenderTarget(compact ? 256 : 384, compact ? 256 : 384);
+  const gaze = new THREE.Vector3();
+  const lensCam = new THREE.PerspectiveCamera(57, 1, 0.05, 12);
   const lens = new THREE.Group();
   lens.position.set(DOOR_W / 2 - 0.03, 1.52, 0.082);
   hinge.add(lens);
@@ -486,7 +536,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       fragmentShader: `uniform sampler2D view; varying vec2 p;
         void main() {
           float r = length(p);
-          vec2 q = p * (0.52 + 0.48 * r * r);           // barrel distortion, like real door glass
+          vec2 q = p * (0.7 + 0.3 * r * r);           // barrel distortion, like real door glass
           vec3 c = texture2D(view, q * 0.5 + 0.5).rgb;
           c *= smoothstep(1.02, 0.72, r) * 0.9 + 0.1;
           c += vec3(0.9, 0.97, 1.0) * smoothstep(0.34, 0.0, length(p - vec2(-0.42, 0.5))) * 0.16;
@@ -500,14 +550,27 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.307, 0.023, 16, 64), metal);
   rim.castShadow = true;
   lens.add(rim);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.336, 0.007, 8, 64), metal);
+  lens.add(lip);
+  const marks = new THREE.Group();
+  const yellow = new THREE.MeshBasicMaterial({ color: "#ffb311" });
+  for (const a of [0.17, 0.49]) {
+    const stroke = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.054, 4, 8), yellow);
+    stroke.position.set(0.406 * Math.cos(a), 0.406 * Math.sin(a), 0);
+    stroke.rotation.z = a - Math.PI / 2;
+    marks.add(stroke);
+  }
+  lens.add(marks);
   lens.scale.setScalar(0.001);
   let lensAt = 0;
   let lensWant = 0;
   function renderLens() {
     if (lensAt < 0.03 || !person || film?.outside) return;
-    const head = 1.44 * person.root.scale.y;
-    lensCam.position.set(0.04, 1.5, -0.12);
-    lensCam.lookAt(person.root.position.x * 0.9, head, Math.min(-0.5, person.root.position.z));
+    // Follow his head as he leans in. Keep some motion inside the rim.
+    person.headPoint(gaze);
+    lensCam.position.set(gaze.x - 0.075, gaze.y + 0.014, gaze.z + 0.555 * person.root.scale.y);
+    gaze.y = 0.78 * gaze.y + 0.22 * 1.49 * person.root.scale.y;
+    lensCam.lookAt(gaze);
     const shown = [hinge.visible, beam.visible, wall.visible, motes.visible];
     hinge.visible = beam.visible = wall.visible = motes.visible = false;
     renderer.shadowMap.autoUpdate = false;
@@ -622,7 +685,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     person.update(dt, t);
 
     // left alone at the glass, he passes the time
-    if (idle && !walk.gone && !person.acting && pace < 0.1) {
+    if (idle && !calm && !walk.gone && !person.acting && pace < 0.1) {
       idleWait -= dt;
       if (idleWait < 0) {
         const bits = [["peer", "smile"], ["comb", "smile"], ["watch", "flat"], ["peer", "sly"], ["think", "sly"], ["knock", "smile"], ["tie", "greedy"]];
@@ -696,6 +759,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     lensAt += (outThere - lensAt) * (1 - Math.exp(-dt * 9));
     lens.scale.setScalar(Math.max(0.001, lensAt * (1 + Math.sin(t * 2) * 0.006 + lensJiggle.to(0, dt) * 0.4)));
     lens.visible = lensAt > 0.02;
+    marks.visible = idle;
+    marks.scale.setScalar(calm ? 1 : 1 + 0.04 * Math.sin(t * 5));
 
     shake *= Math.exp(-dt * 7);
     toranKick *= Math.exp(-dt * 1.7);
@@ -777,14 +842,19 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   // slower phones get fewer pixels rather than fewer frames
   let quality = 1;
   let slow = 0;
+  let fast = 0;
   function pace(ms) {
-    slow = Math.max(0, slow + (ms > 30 ? 1 : -0.5));
-    if (slow > 45 && quality > 0.5) {
-      quality -= 0.25;
-      slow = 0;
-      renderer.setPixelRatio(ratio * quality);
-      renderer.setSize(view.w, view.h, false);
-    }
+    slow = idle ? 0 : Math.max(0, slow + (ms > 30 ? 1 : -0.5));
+    fast = ms < 22 ? fast + 1 : 0;
+    // Keep the landing sharp. Limit frame rate before sacrificing detail.
+    // A brief slowdown during a transition must not permanently blur the game.
+    const minimum = Math.min(1, 0.8 / ratio);
+    const next = idle ? 1 : slow > 45 ? Math.max(minimum, quality - 0.15)
+      : fast > 120 ? Math.min(1, quality + 0.15) : quality;
+    if (quality === next) return;
+    quality = next;
+    fast = slow = 0;
+    renderer.setPixelRatio(ratio * quality);
   }
 
   // ---- framing: a tall phone and a wide laptop both need the door and the stool --------------------------------------
@@ -797,7 +867,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   let ratio = 1;
   function resize(w, h, { covered = 0, aside = false, side = 0, instant = false } = {}) {
     const aspect = w / h;
-    const portrait = aspect < 0.85;
+    const portrait = aspect <= 0.85 || (w <= 860 && h > 500);
+    const titleSide = aside && !portrait;
+    things.clutter.visible = cal.visible = !aside;
+    canopy.visible = pot.visible = !portrait;
     const dpr = window.devicePixelRatio || 1;
     ratio = Math.min(dpr, portrait ? 1.75 : 1.5);
     renderer.setPixelRatio(ratio * quality);
@@ -805,13 +878,14 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     camera.aspect = aspect;
     Object.assign(view, { w, h, x: portrait ? 0.1 : 0.22, lx: portrait ? 0.06 : 0.3, close: portrait ? 0.5 : side ? 0.4 : 1 });
     // the door and the money have to fit in what is left above the controls
-    const needW = portrait ? 1.74 : side ? 2.0 / (1 - side) : 3.0;
-    const needH = 2.72 / Math.max(0.55, 1 - covered * (aside ? 0.45 : portrait ? 0.76 : 0.62));
+    const needW = titleSide ? 3.8 : portrait ? 1.74 : side ? 2.0 / (1 - side) : 3.0;
+    const needH = titleSide ? 2.49 : 2.72 / Math.max(0.55, 1 - covered * (aside ? 0.45 : portrait ? 0.76 : 0.62));
     view.wantFov = (Math.atan(Math.max(needH / 2, needW / 2 / aspect) / view.z) * 360) / Math.PI;
-    view.wantX = side ? side * 0.4 : aside && !portrait ? -0.13 : 0;
-    view.wantY = 0.03 + covered * (aside ? 0.34 : portrait ? 0.15 : 0.3);
+    view.wantX = side ? side * 0.4 : titleSide ? -0.19 - view.lx / Math.max(needW, needH * aspect) : 0;
+    view.wantY = titleSide ? 0.008 : aside ? Math.min(0.14, 0.01 + covered * 0.28) : 0.03 + covered * (portrait ? 0.15 : 0.3);
     if (instant || view.fov === 36) Object.assign(view, { ox: view.wantX, oy: view.wantY, fov: view.wantFov });
-    stool.position.set(portrait ? 0.52 : side ? 0.82 : 1.02, 0, portrait ? 0.98 : 0.72);
+    stool.position.set(portrait ? (aside ? 0.48 : 0.52) : side ? 0.82 : titleSide ? 0.82 : 1.02, 0, portrait ? 0.98 : 0.72);
+    stool.scale.setScalar(aside && portrait ? 1.32 : 1);
     frameUp(instant ? 1 : 0, 0);
   }
   function frameUp(k, zoom = 0) {
@@ -857,7 +931,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     if (lost) { raf = 0; return; }
     raf = requestAnimationFrame(frame);
     const now = performance.now();
-    if (now - last < 500) pace(now - last);
+    if (idle && now - last < 1000 / 31) return;
+    if (idle || now - last < 500) pace(now - last);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     elapsed += dt;
@@ -888,6 +963,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       if (film) endFilm();
       if (person) { scene.remove(person.root); person.dispose(); }
       person = createPerson(look);
+      if (waiting) lensAt = 1;
       scene.add(person.root);
       Object.assign(walk, { place: 0, gone: false, hurry: 2.3, shoved: false });
       walk.v.set(0, 0, 0);

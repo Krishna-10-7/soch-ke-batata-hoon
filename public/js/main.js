@@ -60,10 +60,12 @@ try {
     onCreak: (v, open) => creak(v, open),
   });
 } catch (err) {
-  console.error(err);
-  $("answer").hidden = true;
-  $("title").append(el("p", { className: "fine", textContent: "This browser could not start the 3D room. Please try a recent version of Chrome, Edge, Safari or Firefox." }));
-  throw err;
+  console.warn("Using the lightweight door", err);
+  const { flatRoom } = await import("./flat.js");
+  const canvas = $("room").cloneNode();
+  $("room").replaceWith(canvas);
+  room = flatRoom(canvas);
+  document.body.classList.add("flat");
 }
 room.calm(still);
 
@@ -109,11 +111,9 @@ function greet() {
 /** What is written on the papers he carries follows the language too. */
 const dressed = (look) => ({ ...look, words: SCENERY[state.lang].chart, font: state.lang === "en-IN" || state.lang === "hi-IN" || state.lang === "mr-IN" ? "Mukta" : "Anek" });
 
-/** Once a visit: he comes up the stairs, reads the notice, and rings anyway. Any key, click or tap ends it. */
+/** Optional intro: he comes up the stairs, reads the notice, and rings anyway. Any key, click or tap ends it. */
 async function opening() {
-  let seen = false;
-  try { seen = !!sessionStorage.getItem("opened"); sessionStorage.setItem("opened", "1"); } catch {}
-  if (seen || still || document.hidden) return;
+  if (document.hidden) return;
   document.body.dataset.film = "on";
   await Promise.race([sceneReady, wait(700)]); // the notice on the door should be in the right language
   const cut = () => room.skip();
@@ -182,6 +182,9 @@ async function chrome() {
   if (lang !== screenLang()) return;
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll("[data-t]")) n.textContent = t(n.dataset.t);
+  const [first, second = ""] = parts("challenge", "break");
+  const [before, after = ""] = second.split("{money}");
+  $("lead").replaceChildren(first, el("br"), before, el("strong", { textContent: rupees(START_MONEY) }), after);
   $("answer").textContent = t("answer");
   $("text").placeholder = t("type");
   const ownName = LANGS[state.lang].name;
@@ -196,7 +199,6 @@ async function chrome() {
 const sceneReady = scene();
 chrome();
 greet();
-opening();
 
 $("lang").value = state.lang;
 $("lang").onchange = () => {
@@ -220,22 +222,6 @@ $("tongue").onclick = () => {
   try { localStorage.setItem("own", state.own ? "yes" : "no"); } catch {}
   chrome();
 };
-
-const cycle = Object.values(LANGS).filter((l) => l.name !== "English");
-let turn = 1;
-function spin() {
-  if (document.body.dataset.screen !== "title") return;
-  const c = $("cycle");
-  c.style.opacity = 0;
-  setTimeout(() => {
-    let l = cycle[turn++ % cycle.length];
-    if (l === LANGS[state.lang]) l = cycle[turn++ % cycle.length];
-    c.textContent = `${l.own}: ${l.phrase}`;
-    c.style.opacity = 1;
-  }, 340);
-}
-spin();
-setInterval(spin, 2600);
 
 async function book(lang) {
   if (!state.books[lang]) {
@@ -309,12 +295,27 @@ fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
   state.ready = h.ready;
   state.calls = !!h.calls;
   $("callBtn").hidden = !state.calls;
+  $("scan").disabled = $("real").disabled = h.ready === false;
+  if (!h.ready && !state.calls && $("intro").hidden) $("more").hidden = true;
   if ($("guide").open) productGuide();
   if (state.ready === false) {
     $("form").hidden = $("demo").hidden = true;
     if (document.body.dataset.screen === "play") readout(state.last);
   }
 }).catch(() => {});
+
+const modes = $("modes");
+$("more").disabled = false;
+$("more").onclick = () => {
+  modes.querySelector(".close")?.remove();
+  modes.prepend(closer(modes));
+  modes.showModal();
+};
+modes.querySelector(".modes").addEventListener("click", (e) => {
+  if (e.target.closest("button")) modes.close();
+}, true);
+$("intro").hidden = still || room.flat === true;
+$("intro").onclick = () => { unlock(); opening(); };
 
 $("products").disabled = false;
 $("products").onclick = productGuide;
@@ -364,7 +365,6 @@ function goHome() {
   room.money(START_MONEY, { instant: true });
   screen("title");
   fitTitle();
-  spin();
 }
 $("mute").onclick = () => {
   const on = $("mute").getAttribute("aria-pressed") !== "true";
@@ -1080,7 +1080,7 @@ function closer(d) {
   b.onclick = () => d.close();
   return b;
 }
-for (const id of ["xray", "invite", "guide"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
+for (const id of ["xray", "invite", "guide", "modes"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
 
 // ---- the end --------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -1214,6 +1214,9 @@ function showCard(sum) {
       el("h2", { textContent: big, lang: state.lang, tabIndex: -1 }),
       el("p", { className: "sub", textContent: small }),
       el("div", { className: "kept" }, el("b", { textContent: rupees(sum.kept) }), el("span", { textContent: t("kept_of", { money: rupees(START_MONEY) }) })),
+      el("dl", { className: "debits" }, ...game.turns.map((turn, i) =>
+        el("div", {}, el("dt", { textContent: t("round", { n: i + 1 }) }),
+          el("dd", { textContent: (turn.lost ? "−" : "") + rupees(turn.lost) })))),
       el("div", { className: "acts" },
         ...actions,
         state.calls ? btn(t("callback"), () => openCall(sum)) : null,

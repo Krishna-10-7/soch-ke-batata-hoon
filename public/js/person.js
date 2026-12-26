@@ -408,6 +408,7 @@ export function createPerson(look) {
     jolt: (v) => (jelly.v += v),
     prop,
     /** Where his free hand is in the room, for money to fly to. */
+    headPoint: (v) => head.getWorldPosition(v),
     grip: (v) => arms[1].wrist.getWorldPosition(v),
     dispose() {
       root.traverse((o) => {
@@ -434,7 +435,8 @@ function buildHair(look, hair, head, shape) {
   if (look.hairStyle === "side") {
     cap(1.05, 1.36, -0.5, 0.012, -0.012);
     tuft(0.055, 0.178, 0.112, 2.0, 0.85, 1.2, -0.26);
-    tuft(-0.07, 0.168, 0.118, 1.35, 0.75, 1.1, 0.42);
+    tuft(-0.062, 0.168, 0.118, 1.52, 0.8, 1.1, 0.38);
+    tuft(-0.086, 0.146, 0.132, 1.38, 0.48, 0.86, 0.39);
     for (const s of [-1, 1]) tuft(0.192 * s, 0.045, 0.045, 0.34, 1.15, 0.7);
   } else if (look.hairStyle === "bald") {
     // hair only around the sides and back
@@ -599,7 +601,7 @@ export function paintFace(x, look, f) {
   // eyes
   for (const s of [-1, 1]) {
     const ex = 256 + s * gap;
-    const rx = 41, ry = 46;
+    const rx = 48, ry = 49;
     const cock = s > 0 ? f.cock ?? 0 : 0;
     const openness = Math.max(0, Math.min(1.12, 1 - f.lid + cock * 0.22));
     x.save();
@@ -702,7 +704,18 @@ export function paintFace(x, look, f) {
     x.stroke();
   }
 
-  if (look.moustache) {
+  if (look.hairStyle === "side" && look.tie) {
+    // Mehul's pencil moustache curls with his smile.
+    x.fillStyle = look.hair;
+    const y = 329 - f.open * 8;
+    for (const s of [-1, 1]) {
+      x.beginPath();
+      x.moveTo(256, y);
+      x.bezierCurveTo(256 + 22*s, y - 12, 256 + 69*s, y + 10, 256 + 93*s, y - 18*f.smile);
+      x.bezierCurveTo(256 + 69*s, y + 28, 256 + 12*s, y + 19, 256, y + 8);
+      x.fill();
+    }
+  } else if (look.moustache) {
     const lift = f.open * -7;
     const g = x.createLinearGradient(0, 306, 0, 352);
     const tone = look.hairStyle === "bald" ? "#8d8a86" : look.hair;
