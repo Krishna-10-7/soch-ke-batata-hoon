@@ -139,6 +139,7 @@ test("if everything is down, the player gets a plain sentence and no details", a
 test("the comeback can be played, a forged or altered ticket cannot", async () => {
   sarvam = { ...usual };
   const r = await post("comeback", { seller: "mehul", lang: "hi-IN", said: "सोच के बताता हूँ", sellerSaid: "?", kind: "later" });
+  assert.equal(r.translateMs, undefined, "an existing caption should not be attributed to Mayura");
   assert.equal(r.grab, "सोच के");
   const get = (t) => mf.dispatchFetch("http://game.test/api/say/" + t);
   assert.equal((await get(r.sound)).status, 200);
@@ -156,6 +157,13 @@ test("an invented person returns as a signed card, never as free text for the pr
   const v = await post("invent", { who: "My friend Vicky wants to sell his bike", lang: "hi-IN" });
   assert.equal(v.status, 201);
   assert.equal(v.persona, undefined);
+  assert.equal(v.model, "gemma4");
+  const valid = sarvam.chat;
+  sarvam.chat = (body) => body.model === "gemma4"
+    ? Response.json({ choices: [{ message: { content: "{}" } }] })
+    : valid();
+  const fallback = await post("invent", { who: "My friend Vicky wants to sell his bike", lang: "hi-IN" });
+  assert.equal(fallback.model, "sarvam-105b-conversations");
   sarvam = { ...usual };
   const ask = { seller: "yours", lang: "hi-IN", said: "देखते हैं", sellerSaid: "?", kind: "later" };
   assert.equal((await post("comeback", { ...ask, card: v.card })).status, 200);
@@ -357,6 +365,7 @@ test("a caption the chat model forgot comes from Sarvam Translate", async () => 
   sarvam = { ...usual, chat: () => Response.json({ choices: [{ message: { content: JSON.stringify({ grab: "", say: "अरे, सुनिए तो सही!", say_en: "arre suniye toh sahi aap" }) } }], usage: {} }) };
   const r = await post("comeback", { seller: "pinky", lang: "hi-IN", said: "देखते हैं", sellerSaid: "?", kind: "later" });
   assert.equal(r.en, "Said in English by the translator.");
+  assert.ok(Number.isFinite(r.translateMs));
   assert.equal(calls.find((c) => c.kind === "translate").body.speaker_gender, "Female");
 });
 

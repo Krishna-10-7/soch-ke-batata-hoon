@@ -55,11 +55,26 @@
     <p class="lead" data-t="lead">A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no.</p>
     <div class="starts">
       <button class="go" id="answer" type="button" disabled>Hanging the door…</button>
-      <button class="go second" id="scan" type="button" disabled>Scan an offer (PDF)</button>
+      <button class="go second" id="scan" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M2 12h20M9 8h6m-6 8h6"/></svg>
+        <span data-t="scan">Scan an offer</span>
+      </button>
     </div>
-    <p class="alt-start"><button class="link light" id="real" type="button" disabled>Practise on somebody real</button><span id="callSep" class="alt-sep" hidden> · </span><button class="link light" id="callBtn" type="button" hidden>Take Mehul’s callback</button></p>
-    <p class="fine"><span data-t="fine">Speak, type or tap. Sarvam listens, judges and answers.</span> <span id="cycle" class="cycle"></span></p>
-    <p class="stack-line" id="stackLine">Saaras v4 · Sarvam Prism · 105B · Bulbul v4 · Token Factory · Document AI · Mayura</p>
+    <div class="alt-start">
+      <button id="real" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 6 0 0 1 13-3m3-5v6m-3-3h6"/></svg>
+        <span data-t="real">Practise on somebody real</span>
+      </button>
+      <button id="callBtn" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1Q4 18 3 6q0-3 1-3Z"/></svg>
+        <span data-t="callback">Take Mehul’s call</span>
+      </button>
+    </div>
+    <button class="products" id="products" type="button" aria-haspopup="dialog" aria-controls="guide" disabled>
+      <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-13v16m5-12v8m4-5v2"/></svg>
+      <span data-t="products">Explore 8 Sarvam products</span>
+    </button>
+    <span id="cycle" class="cycle"></span>
   </section>
 
   <section class="say" id="say" aria-live="polite" hidden>
@@ -79,6 +94,7 @@
       <div class="track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="How far the door is open"><i id="fill"></i><em id="latch"></em></div>
       <b id="pct">shut</b>
     </div>
+    <div id="activity" class="activity" role="status" hidden></div>
     <p class="read"><span id="read">Prism judges every word. Stay left of the mark and the latch holds.</span> <button type="button" class="link" id="why" data-t="why" hidden>Why?</button></p>
     <div class="chips" id="chips"></div>
     <form class="row" id="form">
@@ -94,6 +110,7 @@
 
 <button type="button" class="skip" id="skip" data-t="skip" tabindex="-1">Skip</button>
 
+<dialog id="guide" aria-labelledby="guideTitle"></dialog>
 <dialog id="xray" aria-labelledby="xrayTitle"></dialog>
 <dialog id="invite" aria-labelledby="inviteTitle"></dialog>
 <dialog id="call" aria-labelledby="callTitle"></dialog>

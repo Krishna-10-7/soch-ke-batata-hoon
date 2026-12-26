@@ -32,6 +32,7 @@ const state = {
   last: null,
   line: null, // the question being answered, which after a soft first answer is a new one
   callback: null,
+  ready: null, // an unknown health response should not block live requests
   calls: false, // set true when /api/health reports Sarvam Voice Agents is configured
 };
 
@@ -75,7 +76,9 @@ function layout() {
   document.documentElement.style.setProperty("--dock", high + "px");
 }
 addEventListener("resize", layout);
-new ResizeObserver(layout).observe($("dock"));
+const bounds = new ResizeObserver(layout);
+bounds.observe($("dock"));
+bounds.observe($("title"));
 layout();
 room.onFrame = () => {
   const open = room.openness;
@@ -178,7 +181,6 @@ async function chrome() {
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll("[data-t]")) n.textContent = t(n.dataset.t);
   $("answer").textContent = t("answer");
-  $("real").textContent = t("real");
   $("text").placeholder = t("type");
   const ownName = LANGS[state.lang].name;
   $("tongue").setAttribute("aria-pressed", String(state.own));
@@ -297,12 +299,46 @@ $("scan").onclick = () => { unlock(); invite({ scan: true }); };
 $("scan").disabled = false;
 $("callBtn").onclick = () => { unlock(); openCall(); };
 fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
-  if (!h?.calls) return;
-  state.calls = true;
-  $("callSep").hidden = false;
-  $("callBtn").hidden = false;
-  $("stackLine").textContent = "Saaras v4 · Sarvam Prism · 105B · Bulbul v4 · Token Factory · Document AI · Mayura · Voice Agents";
+  if (!h) return;
+  state.ready = h.ready;
+  state.calls = !!h.calls;
+  $("callBtn").hidden = !state.calls;
+  if ($("guide").open) productGuide();
+  if (state.ready === false) {
+    $("form").hidden = $("demo").hidden = true;
+    if (document.body.dataset.screen === "play") readout(state.last);
+  }
 }).catch(() => {});
+
+$("products").disabled = false;
+$("products").onclick = productGuide;
+
+// Group the eight integrations by the action that exercises them. Viewing the guide
+// never opens a microphone or spends from the purse.
+function productGuide() {
+  const d = $("guide");
+  const group = (target, label, entries, available = true) => {
+    const button = el("button", { type: "button", disabled: !available, className: "route" },
+      el("strong", {}, t(label), available ? null : el("span", { textContent: " · " + t("unavailable") })),
+      ...entries.map(([name, role]) => el("span", {}, el("b", { textContent: name }), el("span", { textContent: t(role) }))));
+    button.onclick = () => { d.close(); $(target).click(); };
+    return button;
+  };
+  const live = state.ready !== false;
+  d.replaceChildren(
+    closer(d),
+    el("h2", { id: "guideTitle", textContent: t("products") }),
+    el("p", { textContent: t(live ? "fine" : "offline") }),
+    group("answer", "answer", [
+      ["Saaras v4", "ai_stt"], ["Sarvam Prism", "ai_door"],
+      ["Sarvam 105B", "ai_chat"], ["Bulbul v4 Flash", "ai_voice"],
+    ]),
+    group("scan", "scan", [["Document AI", "ai_read"], ["Mayura / Sarvam Translate", "ai_translate"]], live),
+    group("real", "real", [["Token Factory · Gemma 4", "ai_seller"]], live),
+    group("callBtn", "callback", [["Voice Agents", "ai_call"]], state.calls),
+  );
+  if (!d.open) d.showModal();
+}
 
 /** For people who cannot see the door. */
 const announce = (text) => ($("announce").textContent = text);
@@ -400,7 +436,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
 /** "So… have you finished thinking?" A seller you were soft with opens with your own words. */
 async function remembers(person) {
   const m = memory.read()[person.id];
-  if (!m?.said || m.lang !== state.lang || person.id === "yours") return null;
+  if (state.ready === false || !m?.said || m.lang !== state.lang || person.id === "yours") return null;
   try {
     const r = await post("comeback", { seller: person.id, lang: state.lang, sellerSaid: m.asked, said: m.said, kind: "returning" });
     await preload(sound(r));
@@ -476,7 +512,7 @@ function offer(round) {
     }),
   );
   $("chips").hidden = !list.length;
-  $("demo").hidden = round !== "pitch" || !list.length;
+  $("demo").hidden = state.ready === false || round !== "pitch" || !list.length;
   layout();
 }
 
@@ -491,10 +527,29 @@ function hint(text, bad = false) {
   $("hint").classList.toggle("bad", bad);
 }
 
+// A compact receipt for the current turn. The full timings are in “Why?”.
+function activity(...labels) {
+  const row = $("activity");
+  row.hidden = !labels.length;
+  row.replaceChildren(...labels.map((textContent) => el("span", { textContent })));
+}
+
+function judgeName(v) {
+  return v.model === "clef" ? "Clef" : "Sarvam Prism";
+}
+
+function receipt(v) {
+  if (v?.recorded) return activity(t("recorded"));
+  if (v?.steps) return activity(...v.steps.map((s) => s.who));
+  if (state.who?.model) return activity(state.who.model === "gemma4" ? "Token Factory · Gemma 4" : "Sarvam 105B");
+  activity();
+}
+
 /** What Prism just heard, in one line, with the way in to the details. */
 function readout(v) {
+  receipt(v);
   $("why").hidden = !v;
-  if (!v) return ($("read").textContent = t("idle"));
+  if (!v) return ($("read").textContent = t(state.ready === false ? "offline" : "idle"));
   const sure = Math.round((KIND_SHARE[v.kind] ?? ((p) => p[v.kind] ?? 0))(v.p) * 100);
   const [before, after = ""] = parts(v.recorded ? "heard_recorded" : "heard", "kind", { model: v.model === "clef" ? "Clef" : "Prism", sure, ms: v.ms });
   $("read").replaceChildren(before, el("b", { textContent: state.own ? kind(v.kind) : kind(v.kind).toLowerCase() }), after);
@@ -548,6 +603,7 @@ async function reply(input) {
         body.set("sellerSaid", line.text);
         body.set("lang", state.lang);
       }
+      activity(input.wav ? "Saaras…" : "Sarvam…");
       v = await post("hear", body);
       said = v.said;
       if (run !== state.run) return;
@@ -557,6 +613,7 @@ async function reply(input) {
     if (run !== state.run) return;
     $("you").hidden = true;
     settleDoor();
+    receipt(state.last);
     if (state.typed) { $("text").value = input.text; toggleSend(); } // do not make them type it twice
     busy(false);
     hint(err.message, true);
@@ -564,14 +621,14 @@ async function reply(input) {
   }
   if (run !== state.run) return;
   if (v.kind === "unclear") return baffled(said, line, v, run);
-  if (back) preload(back.audio);
-  else back = answerBack(said, line, v, round); // starts now, while the door is still moving
 
   const before = state.game.money;
   state.game = play(state.game, { sellerSaid: line.text, customerSaid: said, verdict: v });
   const now = state.game.turns.at(-1);
   state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: now.door, steps: steps(v) };
   readout(state.last);
+  if (back) preload(back.audio);
+  else back = answerBack(said, line, v, round);
   setMeter(v.open);
   moveDoor(now, round);
   if (state.game.money !== before) countMoney(before, state.game.money);
@@ -623,26 +680,32 @@ async function baffled(said, line, v, run) {
 
 async function answerBack(said, line, v, round) {
   const w = state.who;
+  const turn = state.last;
   const mine = state.run;
   try {
     const r = await post("comeback", { seller: w.id, card: w.card, lang: state.lang, sellerSaid: line.text, said, kind: v.kind, next: round === "pitch" && v.open >= 0.5 });
     if (v.open < 0.5) r.grab = "";
+    if (!r.text) return null;
     note("Sarvam 105B", "s_write", r.chatMs);
-    preload(sound(r)).then(() => note("Bulbul v4 Flash", "s_say", madeIn(sound(r))));
+    if (r.translateMs != null) note("Mayura", "s_translate", r.translateMs);
+    preload(sound(r)).then((audio) => {
+      if (audio && madeIn(sound(r)) > 0) note("Bulbul v4 Flash", "s_say", madeIn(sound(r)));
+    });
     return r;
   } catch {
     return null;
   }
   /** One more line on the slip in "Why?", if this is still the reply being looked at. */
   function note(who, what, ms) {
-    if (mine !== state.run || state.last?.customerSaid !== said || !state.last.steps || !(ms > 0)) return;
-    state.last.steps.push({ who, what, ms });
+    if (mine !== state.run || state.last !== turn || !turn?.steps || !Number.isFinite(ms)) return;
+    turn.steps.push({ who, what, ms });
+    receipt(turn);
     if ($("xray").open && $("xray").dataset.of === said) xray(state.last);
   }
 }
 const whoName = () => (state.own ? state.who.name.text : state.who.name.en);
 /** The slip starts with who heard the reply and who judged it. */
-const steps = (v) => (v.recorded ? null : [v.hearMs ? { who: "Saaras v4", what: "s_hear", ms: v.hearMs } : null, { who: v.model === "clef" ? "Clef" : "Sarvam Prism", what: "s_judge", ms: v.ms }].filter(Boolean));
+const steps = (v) => (v.recorded ? null : [v.hearMs != null ? { who: "Saaras v4", what: "s_hear", ms: v.hearMs } : null, { who: judgeName(v), what: "s_judge", ms: v.ms }].filter(Boolean));
 
 /** Your words on screen, with the part he grabbed underlined. */
 function you(text, en, grab) {
@@ -726,7 +789,7 @@ $("text").oninput = () => {
   const said = $("text").value.trim();
   if (said.length < 2) {
     peekSeq++;
-    if (!state.busy) settleDoor();
+    if (!state.busy) { settleDoor(); receipt(state.last); }
     return;
   }
   peekTimer = setTimeout(async () => {
@@ -735,6 +798,7 @@ $("text").oninput = () => {
     try {
       const v = await post("peek", { said, sellerSaid: state.line.text });
       if (v.skip || seq !== peekSeq || run !== state.run || state.busy) return;
+      activity(judgeName(v) + " · " + v.ms + " ms");
       tremble(v.open);
     } catch {}
   }, 260);
@@ -782,7 +846,10 @@ function liveLine(run) {
       try { m = JSON.parse(data); } catch { return; }
       if (!m || typeof m !== "object" || ended || run !== state.run || state.busy) return;
       if (typeof m.said === "string") you(m.said);
-      if (typeof m.open === "number") tremble(m.open);
+      if (typeof m.open === "number") {
+        activity("Saaras v4", judgeName(m) + " · " + m.ms + " ms");
+        tremble(m.open);
+      } else if (m.said) activity("Saaras v4");
     };
     ws.onerror = () => (ws = null);
   } catch { ws = null; }
@@ -885,6 +952,7 @@ addEventListener("pointercancel", (e) => {
 });
 $("mic").onclick = (e) => { if (e.detail === 0) $("mic").onpointerdown(e); }; // keyboard
 function micFace(text) {
+  if (!text) receipt(state.last);
   $("mic").classList.toggle("on", !!text);
   $("micText").textContent = text ?? t("speak");
 }
@@ -990,7 +1058,7 @@ function closer(d) {
   b.onclick = () => d.close();
   return b;
 }
-for (const id of ["xray", "invite"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
+for (const id of ["xray", "invite", "guide"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
 
 // ---- the end --------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -1066,7 +1134,7 @@ function showCard(sum) {
         perfect ? btn(t("next", { who: nextName }), () => ring(state.next), true) : btn(t("try_again"), again, true),
         perfect ? btn(t("play_again"), again) : btn(t("next", { who: nextName }), () => ring(state.next)),
         btn(t("share"), () => share(sum)),
-        state.calls ? btn("Take the callback", () => openCall(sum)) : null,
+        state.calls ? btn(t("callback"), () => openCall(sum)) : null,
       ),
     ),
     el("div", { className: "tale" },
@@ -1200,16 +1268,18 @@ function invite({ scan = false } = {}) {
   // or hand over the paper itself
   const file = el("input", { type: "file", accept: "image/*,application/pdf", hidden: true });
   const add = el("button", { type: "button", className: "ghost", textContent: t("p_add") });
-  const sample = el("button", { type: "button", className: "link", textContent: t("p_sample") });
+  const sample = el("button", { type: "button", className: "ghost sample", textContent: t("p_sample") });
   const desk = el("div", { className: "paper" });
   const plain = () => {
     d.classList.remove("has-paper");
-    desk.replaceChildren(el("h3", { textContent: t("p_or") }), el("div", { className: "samples" }, add, sample), el("p", { className: "tiny", textContent: t("p_note") }), file);
+    desk.replaceChildren(el("h3", { textContent: "Document AI · " + t("p_or") }), el("div", { className: "samples" }, add, sample), el("p", { className: "tiny", textContent: t("p_note") }), file);
   };
   add.onclick = () => file.click();
   file.onchange = () => file.files[0] && read(file.files[0]);
   sample.onclick = async () => {
-    const blob = await fetch("/img/flyer.jpg").then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+    const [me, ctl] = start();
+    const blob = await fetch("/img/flyer.jpg", { signal: ctl.signal }).then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+    if (me !== waiting || !d.open) return;
     if (blob) read(blob);
     else fail(new Error(t("dropped")));
   };
@@ -1223,7 +1293,7 @@ function invite({ scan = false } = {}) {
       if (me !== waiting) return;
       d.classList.add("has-paper");
       const sheet = el("div", { className: "sheet reading" }, page.canvas);
-      desk.replaceChildren(sheet, el("div", { className: "found" }, el("h3", { textContent: t("p_reading") })));
+      desk.replaceChildren(sheet, el("div", { className: "found" }, el("h3", { textContent: "Document AI · " + t("p_reading") })));
       const form = new FormData();
       form.set("page", page.blob, "page.jpg");
       form.set("lang", state.lang);
@@ -1236,6 +1306,10 @@ function invite({ scan = false } = {}) {
       const other = el("button", { type: "button", className: "link", textContent: t("p_other") });
       other.onclick = () => { paper = null; plain(); };
       desk.replaceChildren(sheet, el("div", { className: "found" },
+        el("b", { className: "source", textContent: [
+          "Document AI", Number.isFinite(got.ms) ? got.ms + " ms" : null,
+          Object.values(got.found).some((f) => f.own) ? "Mayura" : null,
+        ].filter(Boolean).join(" · ") }),
         el("h3", { textContent: got.found.what?.text ?? t("p_found") }),
         rows.length > (got.found.price ? 1 : 0) ? el("p", { className: "tiny", textContent: t("p_found") }) : el("p", { className: "tiny", textContent: t("p_none") }),
         el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", { textContent: (state.own && got.found[k].own) || got.found[k].text })])),
@@ -1251,7 +1325,11 @@ function invite({ scan = false } = {}) {
     }
   }
   plain();
-  const prompt = el("p", { textContent: t("i_text") });
+  const prompt = el("p", {}, el("b", { textContent: "Token Factory · Gemma 4" }), " · ", t("i_text"));
+  if (state.ready === false) {
+    go.disabled = box.disabled = sample.disabled = add.disabled = true;
+    note.textContent = t("unavailable") + " · " + t("offline");
+  }
   const chips = el("div", { className: "samples" }, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: t(name) }); b.onclick = () => { box.value = text; box.focus(); }; return b; }));
   d.classList.toggle("scan-first", scan);
   const body = scan
@@ -1260,7 +1338,7 @@ function invite({ scan = false } = {}) {
 
   d.replaceChildren(
     closer(d),
-    el("h2", { id: "inviteTitle", textContent: scan ? "Scan a shady offer or brochure" : t("i_title") }),
+    el("h2", { id: "inviteTitle", textContent: scan ? t("scan") : t("i_title") }),
     ...body,
     el("div", { className: "invite-foot" }, note, go),
   );
@@ -1288,13 +1366,14 @@ function lookFor(p) {
 async function openCall(sum = null) {
   hush();
   const d = $("call");
+  const ctl = new AbortController();
   let active = null;
   let muted = false;
   let ended = false;
   const status = el("p", { className: "call-state", role: "status", textContent: "Connecting to Mehul…" });
   const orb = el("div", { className: "call-orb", ariaHidden: "true" }, el("span", { textContent: "M" }));
   const log = el("div", { className: "call-log" });
-  const muteBtn = el("button", { type: "button", className: "ghost", textContent: "Mute" });
+  const muteBtn = el("button", { type: "button", disabled: true, className: "ghost", textContent: "Mute" });
   const hangBtn = el("button", { type: "button", className: "solid call-end", textContent: "Hang up" });
   const note = el("p", { className: "tiny", textContent: "Fictional practice call powered by Sarvam Voice Agents. Never share real OTPs or bank details." });
 
@@ -1335,6 +1414,7 @@ async function openCall(sum = null) {
     d.close();
   };
   d.onclose = () => {
+    ctl.abort();
     if (!ended && active) active.hangUp();
     active = null;
   };
@@ -1344,6 +1424,7 @@ async function openCall(sum = null) {
     el("div", { className: "call-head" },
       orb,
       el("div", {},
+        el("b", { className: "source", textContent: "Sarvam Voice Agents" }),
         el("h2", { id: "callTitle", textContent: "Mehul · Chamak Bank" }),
         status,
       ),
@@ -1356,6 +1437,7 @@ async function openCall(sum = null) {
 
   try {
     const mod = await import("./call.js");
+    if (ctl.signal.aborted) return;
     mergeFn = mod.mergeLine;
     const context = sum ? {
       kept_money: String(sum.kept ?? START_MONEY),
@@ -1363,6 +1445,7 @@ async function openCall(sum = null) {
       ...(state.who?.paper?.found?.what?.text ? { flyer_offer: state.who.paper.found.what.text.slice(0, 120) } : {}),
     } : undefined;
     active = await mod.startCall({
+      signal: ctl.signal,
       lang: state.lang,
       context,
       onState: (s) => {
@@ -1381,6 +1464,7 @@ async function openCall(sum = null) {
         hangBtn.classList.remove("call-end");
       },
     });
+    muteBtn.disabled = ended;
   } catch (err) {
     ended = true;
     orb.dataset.state = "ended";

@@ -270,7 +270,7 @@ async function live(request, env, ctx) {
     judged = latest;
     try {
       const v = await judge(sarvam, sellerSaid, judged);
-      send({ said: judged, open: v.open, kind: v.kind });
+      send({ said: judged, open: v.open, kind: v.kind, model: v.model, ms: v.ms });
     } catch {} // a missed glance does not matter
     judging = false;
     look();
@@ -331,7 +331,16 @@ async function comeback(request, env, ctx) {
         const text = speakable(r.say ?? "");
         if (!text || !LANGS[lang].script.test(text) || !fitToSay(text)) continue;
         const voiced = (t) => issue(env, "line", { t, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: pitchOf(lang, role) });
-        const caption = async (t, en) => (lang === "en-IN" ? t : isEnglish(en) ? clean(en, 300) : inEnglish(sarvam, t, lang, role));
+        let translateMs;
+        const caption = async (t, en) => {
+          if (lang === "en-IN") return t;
+          if (isEnglish(en)) return clean(en, 300);
+          const start = Date.now();
+          const translated = await inEnglish(sarvam, t, lang, role);
+          // Both captions can translate concurrently. Report the slower successful call.
+          if (translated) translateMs = Math.max(translateMs ?? 0, Date.now() - start);
+          return translated;
+        };
         const question = next ? speakable(r.ask ?? "") : "";
         const asks = question && LANGS[lang].script.test(question) && /[?？]\s*$/.test(question) && fitToSay(question, 170);
         const [sound, en, ask] = await Promise.all([
@@ -339,7 +348,7 @@ async function comeback(request, env, ctx) {
           caption(text, r.say_en),
           asks ? Promise.all([voiced(question), caption(question, r.ask_en)]).then(([sound, en]) => ({ text: question, en, sound })) : null,
         ]);
-        return json({ grab: honestGrab(r.grab, said), text, en, sound, ask, chatMs });
+        return json({ grab: honestGrab(r.grab, said), text, en, sound, ask, chatMs, translateMs });
       } catch (err) {
         console.warn(JSON.stringify({ at: "comeback", attempt: i, message: String(err?.message).slice(0, 200) }));
       }
@@ -375,10 +384,11 @@ async function invent(request, env, ctx) {
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "invent");
   try {
     for (let i = 0; i < 2; i++) {
+      const model = i ? "sarvam-105b-conversations" : "gemma4";
       let c = null;
       try {
         // Gemma is the better comedian here; Sarvam 105B steps in if it is unavailable.
-        c = await sarvam.chat(inventMessages({ who, lang, paper: paper && Object.fromEntries(Object.entries(paper).map(([k, v]) => [k, v.text])) }), { model: i ? "sarvam-105b-conversations" : "gemma4", schema: INVENT_SCHEMA, temperature: 0.7, maxTokens: 1700, timeoutMs: 12000, retries: 0 });
+        c = await sarvam.chat(inventMessages({ who, lang, paper: paper && Object.fromEntries(Object.entries(paper).map(([k, v]) => [k, v.text])) }), { model, schema: INVENT_SCHEMA, temperature: 0.7, maxTokens: 1700, timeoutMs: 12000, retries: 0 });
       } catch (err) {
         console.warn(JSON.stringify({ at: "invent", attempt: i, message: String(err?.message).slice(0, 200) }));
         continue;
@@ -399,7 +409,7 @@ async function invent(request, env, ctx) {
       if (!lines) continue;
       const persona = clean(`${clean(c.persona, 420)} What they want from the customer: ${clean(c.wants, 120)}.`, 580);
       const card = await issue(env, "person", { persona, gender: c.gender, age: c.age });
-      return json({ id: "yours", card, name: { text: clean(c.name, 40), en: clean(c.name_en, 40) }, role: clean(c.role, 90), wants: clean(c.wants, 120), gender: c.gender, age: c.age, brings: paper ? "papers" : c.brings, lang, lines }, 201);
+      return json({ id: "yours", model, card, name: { text: clean(c.name, 40), en: clean(c.name_en, 40) }, role: clean(c.role, 90), wants: clean(c.wants, 120), gender: c.gender, age: c.age, brings: paper ? "papers" : c.brings, lang, lines }, 201);
     }
     throw new Refusal("no_idea", "I could not picture them. Try saying it another way.", 502);
   } finally {
