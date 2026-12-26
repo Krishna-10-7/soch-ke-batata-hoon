@@ -1,6 +1,6 @@
 # सोच के बताता हूँ
 
-**[Play it: soch-ke-batata-hoon.pages.dev](https://soch-ke-batata-hoon.pages.dev)** · [New demo film, 2 minutes](https://github.com/Krishna-10-7/soch-ke-batata-hoon/releases/tag/demo) · [Early demo on YouTube](https://youtu.be/WZa8AMKBeDc) (before the new opening and animation) · [Submission](submission)
+**[Play it: soch-ke-batata-hoon.pages.dev](https://soch-ke-batata-hoon.pages.dev)** · [Demo on YouTube](https://youtu.be/U3d5Xm7oMjY) · [Short on YouTube](https://youtube.com/shorts/5vCWuhwwnnc) · [Download MP4s](https://github.com/Krishna-10-7/soch-ke-batata-hoon/releases/tag/demo) · [Submission](submission)
 
 **“I’ll think about it and tell you.” India’s most expensive sentence.**
 
