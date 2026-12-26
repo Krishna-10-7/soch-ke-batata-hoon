@@ -554,3 +554,32 @@ dt { font-weight: 800; max-width: 128px; } dd { margin: 0; color: #2b3d44; overf
 }
 .flat .price { left: auto; right: 6%; top: 44%; }
 @media (max-width: 860px) { .flat .price { right: 12px; top: 39%; } }
+
+/* Keep replies reachable with a short screen or the software keyboard up. */
+.top .round, .close, .wordmark, .mic, .send, .row input, .btn, .solid {
+  min-width: 44px; min-height: 44px;
+}
+.dock .read:has(#read:empty):has(#why[hidden]) { display: none; }
+.dock .link, #lesson .link { min-height: 44px; min-width: 44px; }
+.dock .read:has(#why:not([hidden])) { display: flex; align-items: center; gap: 12px; }
+.dock .activity:not([hidden]) { float: right; max-width: 58%; justify-content: end; }
+.dock .chips, #lesson { clear: both; }
+.dock .row input { min-width: 0; }
+@media (max-width: 860px) and (orientation: portrait) {
+  .dock, .dock:has(#lesson:not([hidden])) { max-height: 53dvh; overflow: auto; overscroll-behavior: contain; }
+  .dock:focus-within:has(input:focus) .chips { display: none; }
+  .dock:has(input:focus) .row { position: sticky; bottom: 0; background: var(--night); }
+  .say { overflow: auto; }
+  .say .words { flex-shrink: 0; overflow: visible; }
+  .foot .link { white-space: normal; }
+}
+@media (max-width: 345px) {
+  .top .wordmark { padding: 0; }
+  .top .products svg { display: none; }
+  .top .products { min-width: 0; }
+  .dock .activity span { font-size: 12px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .dock .row input { font-size: 16px; }
+  .price { left: 0; top: 0; }
+}

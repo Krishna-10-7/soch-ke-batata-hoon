@@ -1,6 +1,6 @@
 // The room: one front door, a stool with your savings on it, and whoever is outside.
 import * as THREE from "../vendor/three.js";
-import { createPerson, soft } from "./person.js";
+import { createPerson, loadFace, soft } from "./person.js";
 import { belongings, canvasTexture, contact, landing, morning, reflections, rnd, std } from "./decor.js";
 import { Spring, ease, ramp } from "./rig.js";
 
@@ -797,11 +797,12 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     if (idle && !calm && !walk.gone && !person.acting && pace < 0.1) {
       idleWait -= dt;
       if (idleWait < 0) {
-        const bits = [["peer", "smile"], ["comb", "smile"], ["watch", "flat"], ["peer", "sly"], ["think", "sly"], ["knock", "smile"], ["tie", "greedy"]];
+        const bits = [["peer", "smile"], [person.idleMoves[0], "smile"], ["watch", "flat"], ["peer", "sly"], ["think", "sly"], ["knock", "smile"], [person.idleMoves[1], "greedy"]];
         const [name, mood] = bits[idleTurn++ % bits.length];
         person.act(name);
         person.mood(mood);
-        if (name === "knock") setTimeout(() => { if (idle) { toranKick = 0.25; lensJiggle.v += 1; } }, 320);
+        const visitor = person;
+        if (name === "knock") setTimeout(() => { if (idle && visitor === person) { toranKick = 0.25; lensJiggle.v += 1; } }, 320);
         idleWait = 0.7 + Math.random() * 1.1;
       }
     }
@@ -853,11 +854,11 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     eyes.x += (eyes.wx - eyes.x) * (1 - Math.exp(-dt * 4));
     eyes.y += (eyes.wy - eyes.y) * (1 - Math.exp(-dt * 4));
     const zoom = punch.to(0, dt);
-    if (Math.abs(view.wantX - view.ox) + Math.abs(view.wantY - view.oy) + Math.abs(view.wantFov - view.fov) + Math.abs(zoom) > 0.0005 || film) frameUp(1 - Math.exp(-dt * 5), zoom);
+    if (Math.abs(view.wantX - view.ox) + Math.abs(view.wantY - view.oy) + Math.abs(view.wantFov - view.fov) + Math.abs(zoom) > 0.0005 || film) frameUp(calm ? 1 : 1 - Math.exp(-dt * 5), zoom);
     const sx = calm ? 0 : Math.sin(sway * 0.35) * 0.018 + (Math.random() - 0.5) * shake * 0.045 + eyes.x * 0.085;
     const sy = calm ? 0 : Math.sin(sway * 0.5) * 0.009 + (Math.random() - 0.5) * shake * 0.045 - eyes.y * 0.04;
     camera.position.set(view.x + cam.x.p + sx, view.y + cam.y.p + sy, view.z + cam.z.p);
-    look.set(view.lx + cam.lx.p + eyes.x * 0.02, view.ly + cam.ly.p, 0);
+    look.set(view.lx + cam.lx.p + (calm ? 0 : eyes.x * .02), view.ly + cam.ly.p, 0);
     if (film) stepFilm(dt, t);
     camera.lookAt(look);
   }
@@ -868,7 +869,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
 
     const outThere = person && door.angle < 0.05 && !walk.gone && person.root.position.x < 1.2 ? lensWant : 0;
     lensAt += (outThere - lensAt) * (1 - Math.exp(-dt * 9));
-    lens.scale.setScalar(Math.max(0.001, lensAt * (1 + Math.sin(t * 2) * 0.006 + lensJiggle.to(0, dt) * 0.4)));
+    const jiggle = calm ? 1 : 1 + Math.sin(t * 2) * .006 + lensJiggle.to(0, dt) * .4;
+    lens.scale.setScalar(Math.max(.001, lensAt * jiggle));
     lens.visible = lensAt > 0.02;
     marks.visible = idle;
     marks.scale.setScalar(calm ? 1 : 1 + 0.04 * Math.sin(t * 5));
@@ -1073,6 +1075,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       if (film) endFilm();
       if (person) { scene.remove(person.root); person.dispose(); }
       person = createPerson(look);
+      const visitor = person;
+      loadFace()?.then((geometry) => {
+        if (person === visitor && (idle || !this.there || !visitor.acting)) visitor.enhance(geometry);
+      });
       if (waiting) lensAt = 1;
       scene.add(person.root);
       Object.assign(walk, { place: 0, gone: false, hurry: 2.3, shoved: false });
@@ -1135,7 +1141,13 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     money(rupees, { instant = false } = {}) {
       const before = shown;
       shown = Math.ceil(rupees / NOTES_PER_BUNDLE);
-      if (instant) return bundles.forEach((b, i) => b.scale.setScalar(i < shown ? 1 : 0.0001));
+      if (instant || calm) {
+        for (const n of flying) notes.setMatrixAt(n.i, HIDE);
+        notes.instanceMatrix.needsUpdate = true;
+        flying.length = 0;
+        notes.visible = false;
+        return bundles.forEach((b, i) => b.scale.setScalar(i < shown ? 1 : .0001));
+      }
       const gone = Math.max(0, before - shown);
       if (gone) { wobble.v += 0.9; this.shot("money", 1.15); }
       const count = Math.min(NOTE_MAX - flying.length, gone * 9);

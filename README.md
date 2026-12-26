@@ -14,6 +14,8 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia**. The sellers, their traps, the title, the doormat and the notice on the door all change with the language. The buttons and hints can too: press the letter next to the language menu.
 
+![The four sellers with their pitches and props](docs/cast.png)
+
 ## Take the guided demo
 
 Choose **Guided demo** on the first screen. In three taps, try a hesitant reply, practise a firm refusal and decide how to stop Mehul from filling in the form. The walkthrough uses recorded replies in all 11 languages and leaves your practice scores untouched.
@@ -148,7 +150,15 @@ Voice Agents uses a separate key. Configure `SARVAM_AGENTS_KEY`, `SARVAM_ORG_ID`
 
 `npm test` checks the rules, the microphone arithmetic, the server, and that no language is missing a line. It is offline and free.
 
-To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy`. The address above is a [one-line Pages project](front) that passes visitors to it. It runs on Cloudflare’s free plan. The most it may spend is set in [`wrangler.jsonc`](wrangler.jsonc): rupees per visitor, per day, and in any 30 days.
+To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy`. The current Pages proxy can still serve the Worker. The new [Pages build](front) serves static files directly and forwards only `/api/*` to the GAME binding. It runs on Cloudflare’s free plan. The most it may spend is set in [`wrangler.jsonc`](wrangler.jsonc): rupees per visitor, per day, and in any 30 days.
+
+## Check the redesign
+
+The door and controls work while Three.js loads. Each seller uses the same [Blender face](public/models/face.glb) with blink, brow, smile and jaw controls. The articulated body, hair, props and gestures are built in the browser. Slow connections and Data Saver skip the optional face and grain. To rebuild the original face from source, use Blender 4.3 and run `blender -b -t 2 --python-exit-code 1 -P scripts/sculpt-face.py` from the project root. Run `npm run vendor` after changing Three.js imports.
+
+- `npm run check:ui` builds the Pages site and checks 11 languages, five viewports, keyboard access, the recorded tour and retry. Set `CHROMIUM` to the local browser executable if it is outside `/usr/bin/chromium`.
+- `node scripts/check-ui.mjs --benchmark` runs five cold visits and a warm reload at 4 Mbps and 150 ms latency. The local server simulates an offline API and uses Brotli quality 5.
+- `npm run build:front` creates `front/dist`. Run Pages commands from `front/` so Wrangler finds the Functions and GAME service binding. Check a preview against a compatible Worker before switching production. The main workflow publishes the matching Pages output after deploying the Worker when the repository variable `PAGES_STATIC_ENABLED` is set to `true`. For rollback, restore the previous Pages deployment and its matching Worker.
 
 ## What is where
 
