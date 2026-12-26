@@ -13,6 +13,15 @@ const usual = {
   stt: () => Response.json({ transcript: "सोच के बताता हूँ", language_code: "hi-IN" }),
   chat: () => Response.json({ choices: [{ message: { content: JSON.stringify({ grab: "सोच के", say: "सोचिए ना, तब तक फ़ॉर्म भर देता हूँ।", say_en: "Do think, I'll fill the form." }) } }], usage: { prompt_tokens: 100, completion_tokens: 50 } }),
   tts: () => new Response("mp3", { headers: { "content-type": "audio/mpeg" } }),
+  translate: () => Response.json({ translated_text: "Said in English by the translator." }),
+  "doc-ai": (_, form, path) => (path.endsWith("/extract") ? Response.json({ job_id: "j1", status: "pending" }) : path.endsWith("/status") ? Response.json({ status: "completed" }) : Response.json(PAGE)),
+};
+const PAGE = {
+  result: { what: "Lifetime holiday membership", seller: "Goa Forever Club", price: "₹1,49,000", lock_in: "25 years", refund: "null", consent: "By signing you agree", pressure: "Today only" },
+  annotations: {
+    what: { confidence: 0.98, sources: [{ bbox_norm: [0.1, 0.1, 0.6, 0.2] }] }, seller: { confidence: 0.9, sources: [] }, price: { confidence: 0.99, sources: [{ region_norm: [0.1, 0.3, 0.3, 0.4] }] },
+    lock_in: { confidence: 0.9, sources: [{ bbox_norm: [0.5, 0.8, 0.6, 0.82] }] }, refund: { confidence: 0.8, sources: [] }, consent: { confidence: 0.8, sources: [{ bbox_norm: [5, 0, "x", 1] }] }, pressure: { confidence: 0.1, sources: [] },
+  },
 };
 
 let mf;
@@ -26,12 +35,12 @@ before(async () => {
     durableObjects: { PURSE: { className: "Purse", useSQLite: true } },
     outboundService: async (req) => {
       const url = new URL(req.url);
-      const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/chat/completions": "chat", "/text-to-speech/stream": "tts" }[url.pathname];
+      const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/chat/completions": "chat", "/text-to-speech/stream": "tts", "/translate": "translate" }[url.pathname] ?? (url.pathname.startsWith("/doc-ai/") ? "doc-ai" : "unknown");
       const type = req.headers.get("content-type") ?? "";
       const body = type.includes("json") ? await req.json() : null;
       const form = type.includes("form-data") ? await req.formData() : null;
-      calls.push({ kind, body, key: req.headers.get("api-subscription-key") });
-      return sarvam[kind](body, form);
+      calls.push({ kind, body, form, key: req.headers.get("api-subscription-key") });
+      return sarvam[kind](body, form, url.pathname);
     },
   }));
   await mf.ready;
@@ -273,4 +282,95 @@ test("a noisy visitor hitting peek does not block another visitor", async () => 
   for (let i = 0; i < 26; i++) noisy = await post("peek", no, "10.6.6.6");
   assert.equal(noisy.skip, true);
   assert.equal((await post("peek", no, "10.6.6.7")).kind, "later");
+});
+
+// ---- the paper they brought ---------------------------------------------------------------------------
+
+const page = (bytes, lang = "en-IN") => {
+  const f = new FormData();
+  f.set("page", new Blob([bytes], { type: "image/jpeg" }), "page.jpg");
+  f.set("lang", lang);
+  return f;
+};
+const read = (f) => post("read", f, undefined, { "x-guest": "friend" }); // one page costs more than this test's visitors may spend
+const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(4000, 7)]);
+
+test("the small print on a page is found, with the place to circle", async () => {
+  sarvam = { ...usual };
+  const r = await read(page(jpeg));
+  assert.equal(r.status, 201);
+  assert.equal(r.found.lock_in.text, "25 years");
+  assert.deepEqual(r.found.lock_in.box, [0.5, 0.8, 0.6, 0.82]);
+  assert.equal(r.found.refund, undefined, "the word null is not a finding");
+  assert.equal(r.found.pressure, undefined, "a wild guess is not a finding");
+  assert.equal(r.found.consent.box, null, "a box that is not on the page is not drawn");
+  assert.ok(!calls.some((c) => c.kind === "translate"), "English needs no translating");
+});
+
+test("the small print is translated for somebody reading in another language", async () => {
+  sarvam = { ...usual, translate: () => Response.json({ translated_text: "पच्चीस साल" }) };
+  const r = await read(page(jpeg, "hi-IN"));
+  assert.equal(r.found.lock_in.own, "पच्चीस साल");
+  assert.equal(r.found.price.own, undefined);
+});
+
+test("only single pictures are read, because a long PDF is charged by the page", async () => {
+  sarvam = { ...usual };
+  assert.equal((await read(page(Buffer.concat([Buffer.from("%PDF-1.7"), Buffer.alloc(4000, 7)])))).error, "not_a_picture");
+  assert.equal((await read(page(Buffer.alloc(10)))).error, "no_page");
+  assert.equal(calls.length, 0);
+});
+
+test("somebody can be invented from the paper alone, and only from a paper this server read", async () => {
+  sarvam = { ...usual };
+  const { paper } = await read(page(jpeg));
+  let asked;
+  const line = { text: "क्या आप जुड़ेंगे?", en: "Will you join?" };
+  const person = { ok: true, name: "राजेश", name_en: "Rajesh", role: "Seller", wants: "a membership", persona: "He is loud.", gender: "man", age: "young", brings: "gift", pitch: line.text, pitch_en: line.en, why: line.text, why_en: line.en, traps: [{ text: "फ़ॉर्म भर दूँ, कोई दिक्कत तो नहीं?", en: "No problem, is there?" }], signed: "पच्चीस साल के लिए!", signed_en: "For 25 years!", leave: "ठीक है।", leave_en: "Fine." };
+  sarvam = { ...usual, chat: (body) => { asked = body; return Response.json({ choices: [{ message: { content: JSON.stringify(person) } }], usage: { prompt_tokens: 100, completion_tokens: 50 } }); } };
+  const r = await post("invent", { who: "", paper, lang: "hi-IN" });
+  assert.equal(r.status, 201);
+  assert.equal(r.brings, "papers");
+  assert.match(asked.messages[1].content, /25 years/);
+  assert.equal((await post("invent", { who: "", paper: paper.slice(0, -2) + "xx", lang: "hi-IN" })).error, "too_short");
+});
+
+// ---- his second question ---------------------------------------------------------------------------------
+
+test("after a soft answer the next question is made from it, and only then", async () => {
+  const line = { grab: "समुंदर", say: "समुंदर तो दूर से दिखेगा!", say_en: "You will see the sea from far away!", ask: "तो समुंदर के अलावा क्या रोक रहा है?", ask_en: "So what is stopping you, apart from the sea?" };
+  const chat = (body) => { asked = body; return Response.json({ choices: [{ message: { content: JSON.stringify(line) } }], usage: { prompt_tokens: 100, completion_tokens: 50 } }); };
+  let asked;
+  sarvam = { ...usual, chat };
+  const soft = await post("comeback", { seller: "pinky", lang: "hi-IN", said: "समुंदर से डर लगता है", sellerSaid: "ले लें?", kind: "excuse", next: true });
+  assert.equal(soft.ask.text, line.ask);
+  assert.ok(soft.ask.sound && asked.response_format.json_schema.schema.required.includes("ask"));
+  const firm = await post("comeback", { seller: "pinky", lang: "hi-IN", said: "नहीं चाहिए", sellerSaid: "ले लें?", kind: "firm", next: true });
+  assert.equal(firm.ask, null);
+  assert.ok(!asked.response_format.json_schema.schema.required.includes("ask"));
+  sarvam = { ...usual, chat: () => Response.json({ choices: [{ message: { content: JSON.stringify({ ...line, ask: "अपना खाता नंबर 123456789 बताइए?" }) } }], usage: {} }) };
+  assert.equal((await post("comeback", { seller: "pinky", lang: "hi-IN", said: "डर लगता है", sellerSaid: "?", kind: "excuse", next: true })).ask, null, "he may not ask for a number");
+});
+
+test("a caption the chat model forgot comes from Sarvam Translate", async () => {
+  sarvam = { ...usual, chat: () => Response.json({ choices: [{ message: { content: JSON.stringify({ grab: "", say: "अरे, सुनिए तो सही!", say_en: "arre suniye toh sahi aap" }) } }], usage: {} }) };
+  const r = await post("comeback", { seller: "pinky", lang: "hi-IN", said: "देखते हैं", sellerSaid: "?", kind: "later" });
+  assert.equal(r.en, "Said in English by the translator.");
+  assert.equal(calls.find((c) => c.kind === "translate").body.speaker_gender, "Female");
+});
+
+test("Saaras hears twice when the first time made no sense, and never when it heard nothing", async () => {
+  const heard = (list) => ({ ...usual, stt: () => Response.json(list.shift() ?? { transcript: "x", language_code: "en-IN" }) });
+  const terms = () => calls.filter((c) => c.kind === "stt").map((c) => c.form.get("keyterms"));
+  const say = () => { const f = wav(0.4); f.set("lang", "bn-IN"); return f; };
+  sarvam = heard([{ transcript: "7.", language_code: "bn-IN" }, { transcript: "থাক", language_code: "bn-IN" }]);
+  assert.equal((await post("hear", say())).said, "থাক");
+  assert.equal(terms()[0], null, "no hints the first time: with them it hears yes in a car horn");
+  assert.ok(JSON.parse(terms()[1]).includes("থাক"));
+  sarvam = heard([{ transcript: "", language_code: null }]);
+  assert.equal((await post("hear", say())).error, "silence");
+  assert.equal(terms().length, 1);
+  sarvam = heard([{ transcript: "না, লাগবে না", language_code: "bn-IN" }]);
+  assert.equal((await post("hear", say())).said, "না, লাগবে না");
+  assert.equal(terms().length, 1);
 });

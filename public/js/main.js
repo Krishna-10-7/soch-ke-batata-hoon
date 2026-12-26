@@ -433,7 +433,7 @@ function caption(line, extra = "") {
   const { who } = state;
   $("say").hidden = false;
   $("say").classList.toggle("muffled", state.open < 0.02);
-  $("sayWho").replaceChildren(`${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? t("through") : who.role) }));
+  $("sayWho").replaceChildren(`${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? t("through") : state.own ? "" : who.role) }));
   $("sayWords").textContent = line.text;
   $("sayWords").lang = state.lang;
   // southern scripts run wide and tall, so long lines get smaller type and his face stays in view

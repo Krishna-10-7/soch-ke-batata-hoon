@@ -4,7 +4,6 @@ export const PLAIN = {
   aka: '“{phrase}.” The most expensive sentence in India.',
   lead: 'Someone is at your door, trying to sell you something. Your ₹50,000 is lying on the stool. All you have to do is say no.',
   fine: 'Speak, write or tap. Sarvam listens, judges and replies.',
-  idle: 'Prism weighs your words, even half a sentence. If you stay to the left of the mark, the door latch holds.',
   heard: '{model} heard: {kind}, {sure}% sure, in {ms} ms.',
   heard_recorded: '{model} heard: {kind}, {sure}% sure (recorded earlier).',
   type: 'Or write, in any language',

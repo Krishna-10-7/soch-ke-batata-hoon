@@ -74,8 +74,9 @@ const rows = await Promise.all(all.map(async (x, i) => {
     const t = performance.now();
     const h = await hearReply(s, mic.wav, CODE[x.lang]);
     const v = verdict(await s.decide(promptState({ sellerSaid: x.seller_said, customerSaid: h.text }), QUESTIONS));
-    lag.push(performance.now() - t);
-    return { ...x, voice, noisy, heard: h.text, heardIn: h.lang, got: v.kind, open: +v.open.toFixed(3), stopped: +mic.after.toFixed(2) };
+    const ms = Math.round(performance.now() - t);
+    lag.push(ms);
+    return { ...x, voice, noisy, heard: h.text, heardIn: h.lang, got: v.kind, open: +v.open.toFixed(3), stopped: +mic.after.toFixed(2), ms };
   } catch (err) {
     return { ...x, error: String(err.message).slice(0, 120) };
   }

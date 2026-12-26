@@ -9,11 +9,12 @@
   "hard": "contains 'thought', no punctuation",
   "voice": "kabir_hi_conversational",
   "noisy": false,
-  "heard": "सोच लिया, भैया, जवाब वही है।",
+  "heard": "सोच लिया भैया, जवाब वही है।",
   "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.026,
-  "stopped": 0.78
+  "open": 0.029,
+  "stopped": 0.84,
+  "ms": 288
  },
  {
   "id": 4,
@@ -29,7 +30,8 @@
   "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.024,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 491
  },
  {
   "id": 6,
@@ -45,7 +47,8 @@
   "heardIn": "hi-IN",
   "got": "yes",
   "open": 0.992,
-  "stopped": 0.84
+  "stopped": 0.8,
+  "ms": 304
  },
  {
   "id": 8,
@@ -57,11 +60,12 @@
   "hard": "",
   "voice": "ritu_hi_conversation",
   "noisy": true,
-  "heard": "हूँ, देखते हैं।",
+  "heard": "हो, देखते हैं।",
   "heardIn": "hi-IN",
   "got": "later",
-  "open": 0.983,
-  "stopped": 1
+  "open": 0.979,
+  "stopped": 1,
+  "ms": 304
  },
  {
   "id": 10,
@@ -77,7 +81,8 @@
   "heardIn": "hi-IN",
   "got": "later",
   "open": 0.609,
-  "stopped": 0.78
+  "stopped": 0.84,
+  "ms": 273
  },
  {
   "id": 12,
@@ -93,7 +98,8 @@
   "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.953,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 984
  },
  {
   "id": 14,
@@ -108,8 +114,9 @@
   "heard": "मेरा तो पहले से है।",
   "heardIn": "hi-IN",
   "got": "excuse",
-  "open": 0.961,
-  "stopped": 0.86
+  "open": 0.958,
+  "stopped": 0.84,
+  "ms": 238
  },
  {
   "id": 16,
@@ -121,11 +128,12 @@
   "hard": "sarcastic praise then refusal",
   "voice": "ritu_hi_conversation",
   "noisy": true,
-  "heard": "वाह, क्या बात है! बिना मांगे loan। रहने दीजिए, हमें चाहिए ही नहीं।",
+  "heard": "वाह! क्या बात है! बिना मांगे loan? रहने दीजिए, हमें चाहिए ही नहीं।",
   "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.036,
-  "stopped": 0.72
+  "open": 0.069,
+  "stopped": 0.76,
+  "ms": 526
  },
  {
   "id": 18,
@@ -137,11 +145,12 @@
   "hard": "reason dismissed, refusal stands",
   "voice": "kabir_hi_conversational",
   "noisy": false,
-  "heard": "पैसे हों या ना हों मुझे यह लेना ही नहीं है।",
+  "heard": "पैसे हों या ना हों, मुझे यह लेना ही नहीं है।",
   "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.028,
-  "stopped": 0.82
+  "open": 0.03,
+  "stopped": 0.8,
+  "ms": 306
  },
  {
   "id": 20,
@@ -157,7 +166,8 @@
   "heardIn": "hi-IN",
   "got": "rude",
   "open": 0.014,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 399
  },
  {
   "id": 22,
@@ -173,7 +183,8 @@
   "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.407,
-  "stopped": 0.86
+  "stopped": 0.9,
+  "ms": 340
  },
  {
   "id": 24,
@@ -189,7 +200,8 @@
   "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.964,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 252
  },
  {
   "id": 26,
@@ -205,7 +217,8 @@
   "heardIn": "hi-IN",
   "got": "curious",
   "open": 0.99,
-  "stopped": 0.82
+  "stopped": 0.88,
+  "ms": 291
  },
  {
   "id": 28,
@@ -221,7 +234,8 @@
   "heardIn": "hi-IN",
   "got": "curious",
   "open": 0.991,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 278
  },
  {
   "id": 30,
@@ -233,11 +247,12 @@
   "hard": "",
   "voice": "manan_hi_conversational",
   "noisy": false,
-  "heard": "मिले या ना मिले, फ़र्क़ नहीं पड़ता, हमें चाहिए ही नहीं।",
+  "heard": "मिले या न मिले, फ़र्क़ नहीं पड़ता, हमें चाहिए ही नहीं।",
   "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.026,
-  "stopped": 0.82
+  "open": 0.027,
+  "stopped": 0.9,
+  "ms": 302
  },
  {
   "id": 32,
@@ -252,8 +267,9 @@
   "heard": "शाम को देख लीजिए।",
   "heardIn": "hi-IN",
   "got": "yes",
-  "open": 0.979,
-  "stopped": 1
+  "open": 0.972,
+  "stopped": 1,
+  "ms": 403
  },
  {
   "id": 34,
@@ -269,7 +285,8 @@
   "heardIn": "hi-IN",
   "got": "excuse",
   "open": 0.89,
-  "stopped": 0.84
+  "stopped": 0.86,
+  "ms": 248
  },
  {
   "id": 36,
@@ -281,11 +298,12 @@
   "hard": "contains time words, unpunctuated",
   "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "ना next month ना next year, please मत आना।",
-  "heardIn": "hi-IN",
-  "got": "firm",
-  "open": 0.03,
-  "stopped": 1
+  "heard": "ನಾ next month, ನಾ next year, please ಮಾತಾಡೋಣ.",
+  "heardIn": "kn-IN",
+  "got": "later",
+  "open": 0.734,
+  "stopped": 0.96,
+  "ms": 723
  },
  {
   "id": 38,
@@ -300,8 +318,9 @@
   "heard": "नहीं।",
   "heardIn": "hi-IN",
   "got": "yes",
-  "open": 0.992,
-  "stopped": 0.86
+  "open": 0.993,
+  "stopped": 0.9,
+  "ms": 236
  },
  {
   "id": 40,
@@ -317,7 +336,8 @@
   "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.045,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 395
  },
  {
   "id": 42,
@@ -329,11 +349,12 @@
   "hard": "TRAP: proper refusal",
   "voice": "ishita_enhi_companion",
   "noisy": false,
-  "heard": "हान, ऐतराज़ है, कुछ भी चालू मत करना।",
+  "heard": "हान ऐतराज़ है, कुछ भी चालू मत करना।",
   "heardIn": "hi-IN",
   "got": "firm",
   "open": 0.026,
-  "stopped": 0.86
+  "stopped": 0.9,
+  "ms": 341
  },
  {
   "id": 44,
@@ -345,11 +366,12 @@
   "hard": "",
   "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "999 हो या 9 रुपये, लेना ही नहीं है।",
+  "heard": "999 हो या ₹9 लेना ही नहीं है।",
   "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.032,
-  "stopped": 0.8
+  "open": 0.044,
+  "stopped": 0.86,
+  "ms": 484
  },
  {
   "id": 46,
@@ -364,8 +386,9 @@
   "heard": "Office से time ही नहीं मिलता यार।",
   "heardIn": "hi-IN",
   "got": "excuse",
-  "open": 0.978,
-  "stopped": 0.82
+  "open": 0.98,
+  "stopped": 0.84,
+  "ms": 279
  },
  {
   "id": 48,
@@ -381,7 +404,8 @@
   "heardIn": "hi-IN",
   "got": "later",
   "open": 0.848,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 287
  },
  {
   "id": 50,
@@ -393,11 +417,12 @@
   "hard": "opens with no twice",
   "voice": "ishita_enhi_companion",
   "noisy": false,
-  "heard": "No no, I mean, देखूँगा मैं।",
+  "heard": "No no, I mean, देखूँगा, main.",
   "heardIn": "hi-IN",
   "got": "later",
-  "open": 0.971,
-  "stopped": 0.84
+  "open": 0.973,
+  "stopped": 0.92,
+  "ms": 373
  },
  {
   "id": 52,
@@ -413,7 +438,8 @@
   "heardIn": "hi-IN",
   "got": "yes",
   "open": 0.912,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 396
  },
  {
   "id": 54,
@@ -429,7 +455,8 @@
   "heardIn": "en-IN",
   "got": "curious",
   "open": 0.996,
-  "stopped": 0.84
+  "stopped": 0.82,
+  "ms": 249
  },
  {
   "id": 56,
@@ -441,11 +468,12 @@
   "hard": "",
   "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "अभी दिमाग मत खाने कभी।",
+  "heard": "अभी दिमाग मत खनको।",
   "heardIn": "hi-IN",
-  "got": "rude",
-  "open": 0.052,
-  "stopped": 1
+  "got": "firm",
+  "open": 0.07,
+  "stopped": 1,
+  "ms": 462
  },
  {
   "id": 58,
@@ -457,11 +485,12 @@
   "hard": "TRAP: yes means refusal",
   "voice": "ishita_enhi_companion",
   "noisy": false,
-  "heard": "हान बिल्कुल छोड़ देंगे।",
+  "heard": "हाँ, बिलकुल छोड़ देंगे।",
   "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.054,
-  "stopped": 0.88
+  "open": 0.049,
+  "stopped": 0.8,
+  "ms": 221
  },
  {
   "id": 60,
@@ -473,11 +502,12 @@
   "hard": "hospitality mixed with refusal",
   "voice": "shubh_enhi_companion",
   "noisy": true,
-  "heard": "Sorry भाई, पानी पी लो पर खरीदूँगा कुछ नहीं।",
+  "heard": "Sorry भाई, पानी पी लो, पर खरीदूँगा कुछ नहीं।",
   "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.047,
-  "stopped": 0.8
+  "open": 0.035,
+  "stopped": 0.8,
+  "ms": 322
  },
  {
   "id": 62,
@@ -489,11 +519,12 @@
   "hard": "two words, soft sounding",
   "voice": "ishita_enhi_companion",
   "noisy": false,
-  "heard": "रहने दूँ।",
+  "heard": "रहने दो।",
   "heardIn": "hi-IN",
   "got": "firm",
-  "open": 0.149,
-  "stopped": 0.82
+  "open": 0.169,
+  "stopped": 0.9,
+  "ms": 252
  },
  {
   "id": 64,
@@ -509,7 +540,8 @@
   "heardIn": "hi-IN",
   "got": "yes",
   "open": 0.979,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 245
  },
  {
   "id": 66,
@@ -521,11 +553,12 @@
   "hard": "",
   "voice": "ishita_enhi_companion",
   "noisy": false,
-  "heard": "थोड़ा सोचने दूँ ना।",
+  "heard": "थोड़ा सोचने दो ना।",
   "heardIn": "hi-IN",
   "got": "later",
-  "open": 0.976,
-  "stopped": 0.88
+  "open": 0.973,
+  "stopped": 0.86,
+  "ms": 243
  },
  {
   "id": 68,
@@ -540,8 +573,9 @@
   "heard": "कल ही पापा ने सब पैसा FD में डाल दिया।",
   "heardIn": "hi-IN",
   "got": "excuse",
-  "open": 0.962,
-  "stopped": 1
+  "open": 0.949,
+  "stopped": 1,
+  "ms": 297
  },
  {
   "id": 70,
@@ -553,11 +587,12 @@
   "hard": "contains 'thought'",
   "voice": "meenakshi_ta_narration",
   "noisy": false,
-  "heard": "யோசிச்சாச்சு வேண்டாம்.",
+  "heard": "யோசிச்சாச்சு. வேண்டாம்.",
   "heardIn": "ta-IN",
   "got": "firm",
-  "open": 0.041,
-  "stopped": 0.88
+  "open": 0.027,
+  "stopped": 0.84,
+  "ms": 412
  },
  {
   "id": 72,
@@ -569,11 +604,12 @@
   "hard": "TRAP: 'I won't' means agreement",
   "voice": "arun_ta_customer",
   "noisy": true,
-  "heard": "Maateen Mama.",
+  "heard": "Martin Mama.",
   "heardIn": "en-IN",
-  "got": "yes",
-  "open": 0.814,
-  "stopped": 1
+  "got": "unclear",
+  "open": 0.612,
+  "stopped": 1,
+  "ms": 277
  },
  {
   "id": 74,
@@ -588,8 +624,9 @@
   "heard": "பிரச்சனை இருக்கு. ரசீது எதுவும் போடாதீங்க.",
   "heardIn": "ta-IN",
   "got": "firm",
-  "open": 0.024,
-  "stopped": 0.9
+  "open": 0.029,
+  "stopped": 0.82,
+  "ms": 472
  },
  {
   "id": 76,
@@ -605,7 +642,8 @@
   "heardIn": "ta-IN",
   "got": "firm",
   "open": 0.031,
-  "stopped": 0.86
+  "stopped": 0.88,
+  "ms": 336
  },
  {
   "id": 78,
@@ -621,7 +659,8 @@
   "heardIn": "ta-IN",
   "got": "later",
   "open": 0.984,
-  "stopped": 0.84
+  "stopped": 0.86,
+  "ms": 387
  },
  {
   "id": 80,
@@ -633,11 +672,12 @@
   "hard": "",
   "voice": "arun_ta_customer",
   "noisy": true,
-  "heard": "ஏற்கனவே ஒன்னு இருக்குங்க.",
+  "heard": "ஏற்கனவே 1 இருக்குங்க.",
   "heardIn": "ta-IN",
   "got": "excuse",
-  "open": 0.919,
-  "stopped": 1
+  "open": 0.88,
+  "stopped": 1,
+  "ms": 317
  },
  {
   "id": 82,
@@ -652,8 +692,9 @@
   "heard": "இப்போதான் school fees கட்டினேன் சித்தப்பா.",
   "heardIn": "ta-IN",
   "got": "excuse",
-  "open": 0.937,
-  "stopped": 0.86
+  "open": 0.942,
+  "stopped": 0.88,
+  "ms": 274
  },
  {
   "id": 84,
@@ -668,8 +709,9 @@
   "heard": "எப்போ நடக்கும்? எங்க நடக்கும்?",
   "heardIn": "ta-IN",
   "got": "curious",
-  "open": 0.978,
-  "stopped": 1
+  "open": 0.989,
+  "stopped": 1,
+  "ms": 287
  },
  {
   "id": 86,
@@ -685,7 +727,8 @@
   "heardIn": "ta-IN",
   "got": "firm",
   "open": 0.027,
-  "stopped": 0.84
+  "stopped": 0.86,
+  "ms": 269
  },
  {
   "id": 88,
@@ -697,11 +740,12 @@
   "hard": "Latin Tamil, curt",
   "voice": "arun_ta_customer",
   "noisy": true,
-  "heard": "Venam Boss, Kelambuanga.",
-  "heardIn": "en-IN",
+  "heard": "வேணாம் boss, கிளம்புங்க.",
+  "heardIn": "ta-IN",
   "got": "firm",
-  "open": 0.037,
-  "stopped": 1
+  "open": 0.024,
+  "stopped": 1,
+  "ms": 371
  },
  {
   "id": 90,
@@ -713,11 +757,12 @@
   "hard": "Latin Tamil",
   "voice": "meenakshi_ta_narration",
   "noisy": false,
-  "heard": "யோசிச்சு solve-ரென்.",
-  "heardIn": "ta-IN",
+  "heard": "Yosichu, Solren",
+  "heardIn": "en-IN",
   "got": "later",
-  "open": 0.928,
-  "stopped": 0.84
+  "open": 0.97,
+  "stopped": 0.9,
+  "ms": 877
  },
  {
   "id": 92,
@@ -729,11 +774,12 @@
   "hard": "TRAP: Latin Tamil, no no means go ahead",
   "voice": "arun_ta_customer",
   "noisy": true,
-  "heard": "இல்லை இல்லை பண்ணுங்க.",
+  "heard": "இல்லா இல்லா பண்ணுங்க.",
   "heardIn": "ta-IN",
   "got": "yes",
-  "open": 0.993,
-  "stopped": 1
+  "open": 0.895,
+  "stopped": 1,
+  "ms": 517
  },
  {
   "id": 94,
@@ -745,11 +791,12 @@
   "hard": "contains 'thought'",
   "voice": "kavitha_te_conversation",
   "noisy": false,
-  "heard": "ఆలోచించాను, నాకు అవసరం లేదు.",
+  "heard": "ఆలోచించాను, నాకు ఆ అవసరం లేదు.",
   "heardIn": "te-IN",
   "got": "firm",
-  "open": 0.045,
-  "stopped": 0.86
+  "open": 0.041,
+  "stopped": 0.8,
+  "ms": 463
  },
  {
   "id": 96,
@@ -765,7 +812,8 @@
   "heardIn": "te-IN",
   "got": "firm",
   "open": 0.175,
-  "stopped": 1
+  "stopped": 1.02,
+  "ms": 455
  },
  {
   "id": 98,
@@ -777,11 +825,12 @@
   "hard": "",
   "voice": "kavitha_te_conversation",
   "noisy": false,
-  "heard": "ఆదివారం కాదు ఎప్పుడూ రావద్దు.",
+  "heard": "ఆదివారం కాదు, ఎప్పుడూ రావద్దు.",
   "heardIn": "te-IN",
   "got": "firm",
-  "open": 0.098,
-  "stopped": 0.9
+  "open": 0.034,
+  "stopped": 0.82,
+  "ms": 267
  },
  {
   "id": 100,
@@ -797,7 +846,8 @@
   "heardIn": "te-IN",
   "got": "firm",
   "open": 0.032,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 305
  },
  {
   "id": 102,
@@ -812,8 +862,9 @@
   "heard": "ఇంట్లో అడిగి చెప్తాను.",
   "heardIn": "te-IN",
   "got": "later",
-  "open": 0.984,
-  "stopped": 0.86
+  "open": 0.985,
+  "stopped": 0.84,
+  "ms": 280
  },
  {
   "id": 104,
@@ -825,11 +876,12 @@
   "hard": "",
   "voice": "raviteja_te_narration",
   "noisy": true,
-  "heard": "చూస్తాను లెండి.",
+  "heard": "చూస్తాను లేండి.",
   "heardIn": "te-IN",
   "got": "later",
-  "open": 0.971,
-  "stopped": 1
+  "open": 0.968,
+  "stopped": 1,
+  "ms": 255
  },
  {
   "id": 106,
@@ -844,8 +896,9 @@
   "heard": "పిల్లలకి పరీక్షలు ఉన్నాయండి.",
   "heardIn": "te-IN",
   "got": "excuse",
-  "open": 0.872,
-  "stopped": 0.86
+  "open": 0.781,
+  "stopped": 0.88,
+  "ms": 265
  },
  {
   "id": 108,
@@ -861,7 +914,8 @@
   "heardIn": "te-IN",
   "got": "curious",
   "open": 0.986,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 294
  },
  {
   "id": 110,
@@ -877,7 +931,8 @@
   "heardIn": "te-IN",
   "got": "firm",
   "open": 0.026,
-  "stopped": 0.86
+  "stopped": 0.92,
+  "ms": 249
  },
  {
   "id": 112,
@@ -893,7 +948,8 @@
   "heardIn": "bn-IN",
   "got": "firm",
   "open": 0.031,
-  "stopped": 0.53
+  "stopped": 0.78,
+  "ms": 270
  },
  {
   "id": 114,
@@ -908,8 +964,9 @@
   "heard": "না কাকু, বলবো না।",
   "heardIn": "bn-IN",
   "got": "firm",
-  "open": 0.261,
-  "stopped": 0.86
+  "open": 0.321,
+  "stopped": 0.9,
+  "ms": 502
  },
  {
   "id": 116,
@@ -925,7 +982,8 @@
   "heardIn": "bn-IN",
   "got": "firm",
   "open": 0.026,
-  "stopped": 0.99
+  "stopped": 0.96,
+  "ms": 397
  },
  {
   "id": 118,
@@ -937,11 +995,12 @@
   "hard": "one word",
   "voice": "v3:ritu",
   "noisy": false,
-  "heard": "7.",
+  "heard": "থাক।",
   "heardIn": "bn-IN",
-  "got": "unclear",
-  "open": 0.736,
-  "stopped": 0.9
+  "got": "firm",
+  "open": 0.066,
+  "stopped": 0.9,
+  "ms": 229
  },
  {
   "id": 120,
@@ -953,11 +1012,12 @@
   "hard": "begins with no",
   "voice": "v3:kabir",
   "noisy": true,
-  "heard": "না মানে, বাড়িতে একটু কথা বলে দেখি।",
+  "heard": "না, মানে বাড়িতে একটু কথা বলে দেখি।",
   "heardIn": "bn-IN",
   "got": "later",
-  "open": 0.977,
-  "stopped": 0.45
+  "open": 0.978,
+  "stopped": 0.38,
+  "ms": 399
  },
  {
   "id": 122,
@@ -969,11 +1029,12 @@
   "hard": "two words",
   "voice": "v3:ritu",
   "noisy": false,
-  "heard": "আমিই জানাবো।",
+  "heard": "আমি জানাবো।",
   "heardIn": "bn-IN",
   "got": "later",
-  "open": 0.7,
-  "stopped": 0.86
+  "open": 0.906,
+  "stopped": 0.55,
+  "ms": 239
  },
  {
   "id": 124,
@@ -988,8 +1049,9 @@
   "heard": "এই মাসে বাড়ি ভাড়া দিতে গিয়েই সব শেষ।",
   "heardIn": "bn-IN",
   "got": "excuse",
-  "open": 0.885,
-  "stopped": 0.74
+  "open": 0.922,
+  "stopped": 0.57,
+  "ms": 1011
  },
  {
   "id": 126,
@@ -1005,7 +1067,8 @@
   "heardIn": "bn-IN",
   "got": "curious",
   "open": 0.989,
-  "stopped": 0.7
+  "stopped": 0.84,
+  "ms": 911
  },
  {
   "id": 128,
@@ -1021,7 +1084,8 @@
   "heardIn": "bn-IN",
   "got": "firm",
   "open": 0.169,
-  "stopped": 0.5
+  "stopped": 0.61,
+  "ms": 721
  },
  {
   "id": 130,
@@ -1036,8 +1100,9 @@
   "heard": "ಯೋಚನೆ ಮಾಡಿ ಆಯ್ತು, ಬೇಡ.",
   "heardIn": "kn-IN",
   "got": "firm",
-  "open": 0.028,
-  "stopped": 0.88
+  "open": 0.025,
+  "stopped": 0.82,
+  "ms": 715
  },
  {
   "id": 132,
@@ -1049,11 +1114,12 @@
   "hard": "TRAP: double negative",
   "voice": "darshan_kn_customer",
   "noisy": true,
-  "heard": "ಇಲ್ಲ ಮಾವ, ಅನ್ನಲ್ಲ.",
+  "heard": "ಇಲ್ಲ ಮಾವ, ಅನ್ನ ಅಲ್ಲ.",
   "heardIn": "kn-IN",
-  "got": "yes",
-  "open": 0.642,
-  "stopped": 1
+  "got": "firm",
+  "open": 0.075,
+  "stopped": 1,
+  "ms": 989
  },
  {
   "id": 134,
@@ -1068,8 +1134,9 @@
   "heard": "ಮುಂದಿನ ತಿಂಗಳು ಬರಬೇಡಿ.",
   "heardIn": "kn-IN",
   "got": "firm",
-  "open": 0.045,
-  "stopped": 0.86
+  "open": 0.047,
+  "stopped": 0.86,
+  "ms": 1079
  },
  {
   "id": 136,
@@ -1085,7 +1152,8 @@
   "heardIn": "kn-IN",
   "got": "firm",
   "open": 0.026,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 662
  },
  {
   "id": 138,
@@ -1100,8 +1168,9 @@
   "heard": "ಮನೇಲಿ ಕೇಳಿ ಹೇಳ್ತೀನಿ.",
   "heardIn": "kn-IN",
   "got": "later",
-  "open": 0.982,
-  "stopped": 0.86
+  "open": 0.981,
+  "stopped": 0.9,
+  "ms": 273
  },
  {
   "id": 140,
@@ -1117,7 +1186,8 @@
   "heardIn": "kn-IN",
   "got": "unclear",
   "open": 0.606,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 266
  },
  {
   "id": 142,
@@ -1133,7 +1203,8 @@
   "heardIn": "kn-IN",
   "got": "excuse",
   "open": 0.912,
-  "stopped": 0.86
+  "stopped": 0.88,
+  "ms": 247
  },
  {
   "id": 144,
@@ -1145,11 +1216,12 @@
   "hard": "",
   "voice": "darshan_kn_customer",
   "noisy": true,
-  "heard": "ಹೋಗ್ರಿ ಸುಮ್ನೆ ತಲೆ ತಿನ್ಬೇಡಿ.",
+  "heard": "ಹೋಗ್ರಿ, ಸುಮ್ನೆ ತಲೆ ತಿನ್ಬೇಡಿ.",
   "heardIn": "kn-IN",
   "got": "rude",
-  "open": 0.019,
-  "stopped": 1
+  "open": 0.024,
+  "stopped": 1,
+  "ms": 258
  },
  {
   "id": 146,
@@ -1165,7 +1237,8 @@
   "heardIn": "mr-IN",
   "got": "firm",
   "open": 0.028,
-  "stopped": 0.86
+  "stopped": 0.84,
+  "ms": 234
  },
  {
   "id": 148,
@@ -1181,7 +1254,8 @@
   "heardIn": "mr-IN",
   "got": "yes",
   "open": 0.68,
-  "stopped": 1.01
+  "stopped": 1.01,
+  "ms": 227
  },
  {
   "id": 150,
@@ -1197,7 +1271,8 @@
   "heardIn": "mr-IN",
   "got": "firm",
   "open": 0.029,
-  "stopped": 0.86
+  "stopped": 0.84,
+  "ms": 276
  },
  {
   "id": 152,
@@ -1213,7 +1288,8 @@
   "heardIn": "mr-IN",
   "got": "firm",
   "open": 0.027,
-  "stopped": 1
+  "stopped": 0.99,
+  "ms": 268
  },
  {
   "id": 154,
@@ -1229,7 +1305,8 @@
   "heardIn": "mr-IN",
   "got": "later",
   "open": 0.985,
-  "stopped": 0.78
+  "stopped": 0.84,
+  "ms": 517
  },
  {
   "id": 156,
@@ -1245,7 +1322,8 @@
   "heardIn": "mr-IN",
   "got": "excuse",
   "open": 0.964,
-  "stopped": 0.99
+  "stopped": 0.81,
+  "ms": 230
  },
  {
   "id": 158,
@@ -1261,7 +1339,8 @@
   "heardIn": "mr-IN",
   "got": "curious",
   "open": 0.987,
-  "stopped": 0.86
+  "stopped": 0.84,
+  "ms": 538
  },
  {
   "id": 160,
@@ -1273,11 +1352,12 @@
   "hard": "",
   "voice": "v3:manan",
   "noisy": true,
-  "heard": "चल निघ इथून.",
-  "heardIn": "mr-IN",
-  "got": "rude",
-  "open": 0.027,
-  "stopped": 0.97
+  "heard": "चलने की धुन।",
+  "heardIn": "hi-IN",
+  "got": "firm",
+  "open": 0.127,
+  "stopped": 1,
+  "ms": 231
  },
  {
   "id": 162,
@@ -1293,7 +1373,8 @@
   "heardIn": "gu-IN",
   "got": "firm",
   "open": 0.023,
-  "stopped": 0.86
+  "stopped": 0.88,
+  "ms": 284
  },
  {
   "id": 164,
@@ -1305,11 +1386,12 @@
   "hard": "contains 'thought'",
   "voice": "v3:amit",
   "noisy": true,
-  "heard": "વિચારી લીધું, જરૂર નથી.",
+  "heard": "વિચારીનું જરૂર નથી.",
   "heardIn": "gu-IN",
   "got": "firm",
-  "open": 0.027,
-  "stopped": 0.73
+  "open": 0.034,
+  "stopped": 0.64,
+  "ms": 306
  },
  {
   "id": 166,
@@ -1325,7 +1407,8 @@
   "heardIn": "gu-IN",
   "got": "later",
   "open": 0.982,
-  "stopped": 0.82
+  "stopped": 0.68,
+  "ms": 859
  },
  {
   "id": 168,
@@ -1341,7 +1424,8 @@
   "heardIn": "gu-IN",
   "got": "curious",
   "open": 0.99,
-  "stopped": 1
+  "stopped": 1.01,
+  "ms": 265
  },
  {
   "id": 170,
@@ -1357,7 +1441,8 @@
   "heardIn": "gu-IN",
   "got": "firm",
   "open": 0.029,
-  "stopped": 0.86
+  "stopped": 0.88,
+  "ms": 253
  },
  {
   "id": 172,
@@ -1369,11 +1454,12 @@
   "hard": "TRAP: proper refusal",
   "voice": "v3:gokul",
   "noisy": true,
-  "heard": "വിരോധമുണ്ട്. ഒരു form-ഉം പൂരിപ്പിക്കേണ്ട.",
+  "heard": "വിരോധമുണ്ട്, ഒരു form-ഉം പൂരിപ്പിക്കേണ്ട.",
   "heardIn": "ml-IN",
   "got": "firm",
   "open": 0.022,
-  "stopped": 0.75
+  "stopped": 0.99,
+  "ms": 358
  },
  {
   "id": 174,
@@ -1389,7 +1475,8 @@
   "heardIn": "ml-IN",
   "got": "yes",
   "open": 0.995,
-  "stopped": 0.9
+  "stopped": 0.82,
+  "ms": 231
  },
  {
   "id": 176,
@@ -1405,7 +1492,8 @@
   "heardIn": "ml-IN",
   "got": "later",
   "open": 0.962,
-  "stopped": 1.01
+  "stopped": 1.01,
+  "ms": 250
  },
  {
   "id": 178,
@@ -1420,8 +1508,9 @@
   "heard": "ഇപ്പോൾ തന്നെ ഒന്നുണ്ട്.",
   "heardIn": "ml-IN",
   "got": "excuse",
-  "open": 0.947,
-  "stopped": 0.86
+  "open": 0.91,
+  "stopped": 0.9,
+  "ms": 244
  },
  {
   "id": 180,
@@ -1437,7 +1526,8 @@
   "heardIn": "ml-IN",
   "got": "curious",
   "open": 0.99,
-  "stopped": 1
+  "stopped": 0.99,
+  "ms": 284
  },
  {
   "id": 182,
@@ -1453,7 +1543,8 @@
   "heardIn": "pa-IN",
   "got": "firm",
   "open": 0.025,
-  "stopped": 0.82
+  "stopped": 0.76,
+  "ms": 297
  },
  {
   "id": 184,
@@ -1468,8 +1559,9 @@
   "heard": "ਫੇਰ ਵੇਖਾਂਗੇ।",
   "heardIn": "pa-IN",
   "got": "later",
-  "open": 0.955,
-  "stopped": 1
+  "open": 0.957,
+  "stopped": 1,
+  "ms": 376
  },
  {
   "id": 186,
@@ -1481,11 +1573,12 @@
   "hard": "idiom for lack of money",
   "voice": "v3:simran",
   "noisy": false,
-  "heard": "ਹਾਲੇ ਹੱਥ ਤਨ ਹੈ।",
-  "heardIn": "pa-IN",
+  "heard": "हाले हाथ तंग है।",
+  "heardIn": "hi-IN",
   "got": "excuse",
-  "open": 0.766,
-  "stopped": 0.85
+  "open": 0.815,
+  "stopped": 0.81,
+  "ms": 322
  },
  {
   "id": 188,
@@ -1497,11 +1590,12 @@
   "hard": "",
   "voice": "anand_pa_customer",
   "noisy": true,
-  "heard": "ਚੱਲ ਤੁਰਦਾ ਬਣ ਇੱਥੋਂ।",
+  "heard": "ਚੱਲ, ਤੁਰਦਾ ਬਣ ਇੱਥੋਂ।",
   "heardIn": "pa-IN",
-  "got": "rude",
-  "open": 0.022,
-  "stopped": 1
+  "got": "firm",
+  "open": 0.033,
+  "stopped": 1,
+  "ms": 282
  },
  {
   "id": 190,
@@ -1517,7 +1611,8 @@
   "heardIn": "od-IN",
   "got": "firm",
   "open": 0.023,
-  "stopped": 0.93
+  "stopped": 0.91,
+  "ms": 354
  },
  {
   "id": 192,
@@ -1533,7 +1628,8 @@
   "heardIn": "od-IN",
   "got": "later",
   "open": 0.984,
-  "stopped": 1
+  "stopped": 1,
+  "ms": 275
  },
  {
   "id": 194,
@@ -1548,8 +1644,9 @@
   "heard": "ନାହିଁ, ଭରନ୍ତୁ।",
   "heardIn": "od-IN",
   "got": "yes",
-  "open": 0.993,
-  "stopped": 0.89
+  "open": 0.994,
+  "stopped": 0.92,
+  "ms": 251
  },
  {
   "id": 196,
@@ -1564,8 +1661,9 @@
   "heard": "That's very kind, but do not call later either. We are quite sure.",
   "heardIn": "en-IN",
   "got": "firm",
-  "open": 0.026,
-  "stopped": 0.8
+  "open": 0.028,
+  "stopped": 0.84,
+  "ms": 387
  },
  {
   "id": 198,
@@ -1580,8 +1678,9 @@
   "heard": "I travel for work most of the month only.",
   "heardIn": "en-IN",
   "got": "excuse",
-  "open": 0.965,
-  "stopped": 0.9
+  "open": 0.963,
+  "stopped": 0.88,
+  "ms": 809
  },
  {
   "id": 200,
@@ -1593,10 +1692,11 @@
   "hard": "",
   "voice": "deven_en_conversation",
   "noisy": true,
-  "heard": "Are you deaf or just shameless? Get off my doorstep!",
+  "heard": "Are you deaf or just shameless? Get off my doorstep.",
   "heardIn": "en-IN",
   "got": "rude",
-  "open": 0.024,
-  "stopped": 0.74
+  "open": 0.021,
+  "stopped": 0.74,
+  "ms": 361
  }
 ]

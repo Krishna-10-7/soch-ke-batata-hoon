@@ -16,7 +16,7 @@ export const EN = {
   door: "Door",
   shut: "shut",
   open: "{n}% open",
-  idle: "Prism judges your words, even half a sentence. Left of the mark, the latch holds.",
+  idle: "Prism judges every word. Stay left of the mark and the latch holds.",
   heard: "{model} heard: {kind}, {sure}% sure in {ms} ms.",
   heard_recorded: "{model} heard: {kind}, {sure}% sure (recorded).",
   why: "Why?",

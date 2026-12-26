@@ -37,9 +37,10 @@ body[data-film=off] .title > :nth-child(4) { animation-delay: .42s; } body[data-
 .top { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: max(12px, env(safe-area-inset-top)) var(--pad) 0; pointer-events: none; }
 .top > * { pointer-events: auto; }
 .wordmark { background: none; border: 0; font: 400 21px/1 var(--loud); color: var(--blue-deep); padding: 8px 0; transition: opacity .3s; }
-body[data-screen=title] .wordmark { opacity: 0; visibility: hidden; pointer-events: none; }
+body[data-screen=title] .wordmark { display: none; }
 body[data-screen=card] .wordmark { color: #fff; }
-.top-right { display: flex; gap: 8px; margin-left: auto; }
+.top-right { display: flex; gap: 8px; margin-left: auto; flex: none; }
+.wordmark { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lang select, .round { height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); }
 .lang select { padding: 0 10px; font-weight: 600; max-width: 42vw; }
 .round { width: 42px; display: grid; place-items: center; padding: 0; }
@@ -102,9 +103,9 @@ body[data-screen=card] .wordmark { color: #fff; }
 .track { position: relative; flex: 1; height: 13px; border-radius: 7px; background: var(--mint); overflow: hidden; }
 .track i { position: absolute; inset: 0; border-radius: 7px; background: var(--good); transform-origin: left; transform: scaleX(0); transition: transform .35s cubic-bezier(.3,1.3,.5,1), background .3s; }
 .track em { position: absolute; left: 35%; top: 0; bottom: 0; width: 2px; background: rgba(20,36,43,.4); }
-.meter[data-at=ajar] i { background: var(--brass); }
-.meter[data-at=inside] i { background: var(--red); }
-.meter[data-soft] i { opacity: .55; }
+.meter[data-at=ajar] .track i { background: var(--brass); }
+.meter[data-at=inside] .track i { background: var(--red); }
+.meter[data-soft] .track i { opacity: .55; }
 .meter b { min-width: 74px; text-align: right; font-variant-numeric: tabular-nums; }
 .link { background: none; border: 0; padding: 6px 2px; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .link:disabled { color: #93a4a8; text-decoration: none; cursor: default; }
@@ -329,8 +330,7 @@ dt { font-weight: 800; max-width: 128px; } dd { margin: 0; color: #2b3d44; overf
   dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 6px; } dt { max-width: none; }
   body[data-type=anek] .title h1 { font-size: clamp(38px, 12vw, 62px); }
   body[data-type=anek] .wordmark { font-size: 13.5px; letter-spacing: -.02em; }
-  .top { gap: 6px; } .top-right { gap: 6px; } .round { width: 40px; } .lang select { padding: 0 6px; }
-  .lang select { max-width: 32vw; }
+  .top { gap: 6px; } .top-right { gap: 6px; } .round { width: 40px; } .lang select { padding: 0 4px; max-width: 27vw; }
 }
 @media (max-height: 720px) and (max-width: 860px) { body[data-type=anek] .title h1 { font-size: 38px; } }
 @media (max-height: 500px) and (orientation: landscape) { body[data-type=anek] .title h1 { font-size: 34px; } }

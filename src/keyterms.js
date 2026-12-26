@@ -1,5 +1,5 @@
-// Short words Saaras should listen for, in the seller's language. Half of them let him in and half
-// keep him out, so the list makes hearing sharper without leaning towards either answer.
+// Short words for a second listen (see hear.js), in the seller's language. Half of them let him in
+// and half keep him out, so the list makes hearing sharper without leaning towards either answer.
 export const KEYTERMS = {
   "hi-IN": ["नहीं", "ना", "हाँ", "जी", "रहने दो", "नहीं चाहिए", "नहीं दूँगा", "सोच के बताता हूँ", "देखते हैं", "बाद में", "ठीक है", "ले लो"],
   "en-IN": ["no", "no thanks", "yes", "okay", "not interested", "I won't", "let me think", "later", "we'll see", "go ahead"],

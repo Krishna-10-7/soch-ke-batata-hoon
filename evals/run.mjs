@@ -27,8 +27,9 @@ const rows = await Promise.all(
     await pause(i * 520); // stay under Prism's 120 requests a minute
     const t = performance.now();
     const v = verdict(await s.decide(promptState({ sellerSaid: x.seller_said, customerSaid: x.customer_said }), QUESTIONS));
-    times.push(performance.now() - t);
-    return { ...x, got: v.kind, open: +v.open.toFixed(3), polite: +v.polite.toFixed(2), p: Object.fromEntries(Object.entries(v.p).map(([k, n]) => [k, +n.toFixed(3)])) };
+    const ms = Math.round(performance.now() - t);
+    times.push(ms);
+    return { ...x, ms, got: v.kind, open: +v.open.toFixed(3), polite: +v.polite.toFixed(2), p: Object.fromEntries(Object.entries(v.p).map(([k, n]) => [k, +n.toFixed(3)])) };
   }),
 );
 

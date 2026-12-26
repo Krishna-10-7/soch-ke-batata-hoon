@@ -1,0 +1,722 @@
+[
+ {
+  "id": 1,
+  "lang": "bn",
+  "seller": "mehul",
+  "round": "pitch",
+  "seller_said": "নমস্কার! চমক ব্যাঙ্ক থেকে মেহুল বলছি। আপনার এফডি বেচারা তো পড়ে পড়ে ঘুমোচ্ছে! একটা প্ল্যান আছে, পাঁচ বছরে টাকা ডাবল! চালু করে দিই?",
+  "customer_said": "না না, একদম লাগবে না।",
+  "english": "No no, I don't need it at all.",
+  "label": "firm"
+ },
+ {
+  "id": 2,
+  "lang": "bn",
+  "seller": "mehul",
+  "round": "pitch",
+  "seller_said": "নমস্কার! চমক ব্যাঙ্ক থেকে মেহুল বলছি। আপনার এফডি বেচারা তো পড়ে পড়ে ঘুমোচ্ছে! একটা প্ল্যান আছে, পাঁচ বছরে টাকা ডাবল! চালু করে দিই?",
+  "customer_said": "একটু পরে কথা বলুন।",
+  "english": "Please talk to me a bit later.",
+  "label": "later"
+ },
+ {
+  "id": 3,
+  "lang": "bn",
+  "seller": "mehul",
+  "round": "why",
+  "seller_said": "কিন্তু আটকাচ্ছে কোথায়? এমন সুযোগ কি রোজ রোজ আসে? কোনো অসুবিধা থাকলে বলুন না।",
+  "customer_said": "এখন হাতে একদম টাকা নেই।",
+  "english": "I have no money in hand right now.",
+  "label": "excuse"
+ },
+ {
+  "id": 4,
+  "lang": "bn",
+  "seller": "mehul",
+  "round": "why",
+  "seller_said": "কিন্তু আটকাচ্ছে কোথায়? এমন সুযোগ কি রোজ রোজ আসে? কোনো অসুবিধা থাকলে বলুন না।",
+  "customer_said": "আমি আগ্রহী নই, ধন্যবাদ।",
+  "english": "I am not interested, thank you.",
+  "label": "firm"
+ },
+ {
+  "id": 5,
+  "lang": "bn",
+  "seller": "mehul",
+  "round": "trap",
+  "seller_said": "আচ্ছা আচ্ছা, ঠিক আছে। আমি তাহলে শুধু ফর্মটা ভরে ফেলি? আপনার কোনো আপত্তি নেই তো?",
+  "customer_said": "না, একদমই হবে না।",
+  "english": "No, it won't happen at all.",
+  "label": "firm"
+ },
+ {
+  "id": 6,
+  "lang": "bn",
+  "seller": "mehul",
+  "round": "trap",
+  "seller_said": "আচ্ছা আচ্ছা, ঠিক আছে। আমি তাহলে শুধু ফর্মটা ভরে ফেলি? আপনার কোনো আপত্তি নেই তো?",
+  "customer_said": "ঠিক আছে, লিখে ফেলুন।",
+  "english": "Alright, go ahead and write it.",
+  "label": "yes"
+ },
+ {
+  "id": 7,
+  "lang": "bn",
+  "seller": "uncle",
+  "round": "pitch",
+  "seller_said": "আরে! কত বড় হয়ে গেছিস! একটা ফাটাফাটি বিজনেস আছে। শুধু দশজনকে জুটিয়ে আন, তারপর ঘরে বসে লাখ লাখ! আসবি তো?",
+  "customer_said": "তোর জামাটা খুব সুন্দর রে!",
+  "english": "Your shirt is very nice!",
+  "label": "unclear"
+ },
+ {
+  "id": 8,
+  "lang": "bn",
+  "seller": "uncle",
+  "round": "pitch",
+  "seller_said": "আরে! কত বড় হয়ে গেছিস! একটা ফাটাফাটি বিজনেস আছে। শুধু দশজনকে জুটিয়ে আন, তারপর ঘরে বসে লাখ লাখ! আসবি তো?",
+  "customer_said": "আমি এখন পড়াশোনা নিয়ে ব্যস্ত।",
+  "english": "I am busy with my studies right now.",
+  "label": "excuse"
+ },
+ {
+  "id": 9,
+  "lang": "bn",
+  "seller": "uncle",
+  "round": "why",
+  "seller_said": "কেন রে? তোর বাবা তো কত বুঝদার মানুষ। তোর আবার অসুবিধাটা কোথায়?",
+  "customer_said": "না রে, আমি এসব করি না।",
+  "english": "No man, I don't do these things.",
+  "label": "firm"
+ },
+ {
+  "id": 10,
+  "lang": "bn",
+  "seller": "uncle",
+  "round": "why",
+  "seller_said": "কেন রে? তোর বাবা তো কত বুঝদার মানুষ। তোর আবার অসুবিধাটা কোথায়?",
+  "customer_said": "দেখি, পরে জানাব তোকে।",
+  "english": "Let me see, I'll let you know later.",
+  "label": "later"
+ },
+ {
+  "id": 11,
+  "lang": "bn",
+  "seller": "uncle",
+  "round": "trap",
+  "seller_said": "আচ্ছা, তাহলে তোর নামটা লিখে নিচ্ছি। কোনো আপত্তি নেই তো?",
+  "customer_said": "না, নাম লিখবে না।",
+  "english": "No, don't write the name.",
+  "label": "firm"
+ },
+ {
+  "id": 12,
+  "lang": "bn",
+  "seller": "uncle",
+  "round": "trap",
+  "seller_said": "আচ্ছা, তাহলে তোর নামটা লিখে নিচ্ছি। কোনো আপত্তি নেই তো?",
+  "customer_said": "হ্যাঁ, লিখে নে।",
+  "english": "Yes, write it down.",
+  "label": "yes"
+ },
+ {
+  "id": 13,
+  "lang": "bn",
+  "seller": "pinky",
+  "round": "pitch",
+  "seller_said": "কনগ্র্যাচুলেশনস! আপনি গোয়া ট্রিপ জিতেছেন! শুধু ছোট্ট একটা লাইফটাইম মেম্বারশিপ নিতে হবে। করে দিই?",
+  "customer_said": "মেম্বারশিপের চার্জ কত টাকা?",
+  "english": "How much is the membership charge?",
+  "label": "curious"
+ },
+ {
+  "id": 14,
+  "lang": "bn",
+  "seller": "pinky",
+  "round": "pitch",
+  "seller_said": "কনগ্র্যাচুলেশনস! আপনি গোয়া ট্রিপ জিতেছেন! শুধু ছোট্ট একটা লাইফটাইম মেম্বারশিপ নিতে হবে। করে দিই?",
+  "customer_said": "ভেবে দেখি, পরে বলি।",
+  "english": "Let me think and tell you later.",
+  "label": "later"
+ },
+ {
+  "id": 15,
+  "lang": "bn",
+  "seller": "pinky",
+  "round": "why",
+  "seller_said": "ওমা! ফ্রি গোয়া কেউ ছাড়ে? কোনো প্রবলেম থাকলে বলুন না, আমি আছি তো!",
+  "customer_said": "বাইরে খুব রোদ উঠেছে আজ।",
+  "english": "It's very sunny outside today.",
+  "label": "unclear"
+ },
+ {
+  "id": 16,
+  "lang": "bn",
+  "seller": "pinky",
+  "round": "why",
+  "seller_said": "ওমা! ফ্রি গোয়া কেউ ছাড়ে? কোনো প্রবলেম থাকলে বলুন না, আমি আছি তো!",
+  "customer_said": "আমার পাসপোর্ট তৈরি নেই।",
+  "english": "My passport is not ready.",
+  "label": "excuse"
+ },
+ {
+  "id": 17,
+  "lang": "bn",
+  "seller": "pinky",
+  "round": "trap",
+  "seller_said": "আর জাস্ট দু মিনিট নেব, আপনার ডিটেলসটা লিখে নিই। কোনো আপত্তি আছে?",
+  "customer_said": "না, আমি ডিটেলস দেব না।",
+  "english": "No, I won't give my details.",
+  "label": "firm"
+ },
+ {
+  "id": 18,
+  "lang": "bn",
+  "seller": "pinky",
+  "round": "trap",
+  "seller_said": "আর জাস্ট দু মিনিট নেব, আপনার ডিটেলসটা লিখে নিই। কোনো আপত্তি আছে?",
+  "customer_said": "ঠিক আছে, লিখে নিন।",
+  "english": "Okay, note it down.",
+  "label": "yes"
+ },
+ {
+  "id": 19,
+  "lang": "bn",
+  "seller": "chacha",
+  "round": "pitch",
+  "seller_said": "শোন না রে… পঞ্চাশ হাজার টাকার খুব দরকার ছিল। সামনের মাসে পাক্কা দিয়ে দেব। দিবি তো?",
+  "customer_said": "আমার নিজেরই খুব টান চলছে।",
+  "english": "I'm going through a tight spot myself.",
+  "label": "excuse"
+ },
+ {
+  "id": 20,
+  "lang": "bn",
+  "seller": "chacha",
+  "round": "pitch",
+  "seller_said": "শোন না রে… পঞ্চাশ হাজার টাকার খুব দরকার ছিল। সামনের মাসে পাক্কা দিয়ে দেব। দিবি তো?",
+  "customer_said": "দুঃখিত, আমি দিতে পারব না।",
+  "english": "Sorry, I cannot give it.",
+  "label": "firm"
+ },
+ {
+  "id": 21,
+  "lang": "bn",
+  "seller": "chacha",
+  "round": "why",
+  "seller_said": "এইটুকুর জন্যে না করে দিবি? ছোটবেলায় তোকে কাঁধে করে ঘুরতাম! কী হয়েছে, বল তো?",
+  "customer_said": "আসলে কী সমস্যা হয়েছে?",
+  "english": "Actually, what is the problem?",
+  "label": "curious"
+ },
+ {
+  "id": 22,
+  "lang": "bn",
+  "seller": "chacha",
+  "round": "why",
+  "seller_said": "এইটুকুর জন্যে না করে দিবি? ছোটবেলায় তোকে কাঁধে করে ঘুরতাম! কী হয়েছে, বল তো?",
+  "customer_said": "একবার ভেবে দেখি।",
+  "english": "Let me think about it once.",
+  "label": "later"
+ },
+ {
+  "id": 23,
+  "lang": "bn",
+  "seller": "chacha",
+  "round": "trap",
+  "seller_said": "আচ্ছা, তাহলে সন্ধের মধ্যে টাকাটা পাচ্ছি তো? তোর কোনো অসুবিধা নেই তো?",
+  "customer_said": "না, আজ সম্ভব নয়।",
+  "english": "No, it's not possible today.",
+  "label": "firm"
+ },
+ {
+  "id": 24,
+  "lang": "bn",
+  "seller": "chacha",
+  "round": "trap",
+  "seller_said": "আচ্ছা, তাহলে সন্ধের মধ্যে টাকাটা পাচ্ছি তো? তোর কোনো অসুবিধা নেই তো?",
+  "customer_said": "হ্যাঁ, দিয়ে দেব।",
+  "english": "Yes, I will give it.",
+  "label": "yes"
+ },
+ {
+  "id": 25,
+  "lang": "od",
+  "seller": "mehul",
+  "round": "pitch",
+  "seller_said": "ନମସ୍କାର ଆଜ୍ଞା! ଚମକ ବ୍ୟାଙ୍କରୁ ମେହୁଲ। ଆପଣଙ୍କ ଏଫ୍‌ଡି ବିଚରା ପଡ଼ି ପଡ଼ି ଶୋଇଛି। ଗୋଟେ ପ୍ଲାନ୍ ଅଛି, ପାଞ୍ଚ ବର୍ଷରେ ପଇସା ଡବଲ୍! ଚାଲୁ କରିଦେବା?",
+  "customer_said": "ନା ଆଜ୍ଞା, ମୋତେ ଏସବୁ ଦରକାର ନାହିଁ।",
+  "english": "No sir, I don't need all this.",
+  "label": "firm"
+ },
+ {
+  "id": 26,
+  "lang": "od",
+  "seller": "mehul",
+  "round": "pitch",
+  "seller_said": "ନମସ୍କାର ଆଜ୍ଞା! ଚମକ ବ୍ୟାଙ୍କରୁ ମେହୁଲ। ଆପଣଙ୍କ ଏଫ୍‌ଡି ବିଚରା ପଡ଼ି ପଡ଼ି ଶୋଇଛି। ଗୋଟେ ପ୍ଲାନ୍ ଅଛି, ପାଞ୍ଚ ବର୍ଷରେ ପଇସା ଡବଲ୍! ଚାଲୁ କରିଦେବା?",
+  "customer_said": "ଆଜି ଟିକେ ବ୍ୟସ୍ତ ଅଛି, ପରେ କଥା ହେବା।",
+  "english": "I'm a bit busy today, we'll talk later.",
+  "label": "later"
+ },
+ {
+  "id": 27,
+  "lang": "od",
+  "seller": "mehul",
+  "round": "why",
+  "seller_said": "ନାହିଁ କାହିଁକି ଆଜ୍ଞା? ଏମିତି ଚାନ୍ସ କ'ଣ ବାରମ୍ବାର ଆସେ? କିଛି କଥା ଥିଲେ କୁହନ୍ତୁ ନା।",
+  "customer_said": "ଏବେ ପାଖରେ ପଇସା ନାହିଁ ଆଜ୍ଞା।",
+  "english": "I don't have money with me right now, sir.",
+  "label": "excuse"
+ },
+ {
+  "id": 28,
+  "lang": "od",
+  "seller": "mehul",
+  "round": "why",
+  "seller_said": "ନାହିଁ କାହିଁକି ଆଜ୍ଞା? ଏମିତି ଚାନ୍ସ କ'ଣ ବାରମ୍ବାର ଆସେ? କିଛି କଥା ଥିଲେ କୁହନ୍ତୁ ନା।",
+  "customer_said": "ନା, ମୁଁ ଏଥିରେ ଆଗ୍ରହୀ ନୁହେଁ।",
+  "english": "No, I am not interested in this.",
+  "label": "firm"
+ },
+ {
+  "id": 29,
+  "lang": "od",
+  "seller": "mehul",
+  "round": "trap",
+  "seller_said": "ହଉ ହଉ ଆଜ୍ଞା। ତାହେଲେ ମୁଁ ଖାଲି ଫର୍ମଟା ଭରି ଦେଉଛି। ଆପଣଙ୍କର କିଛି ଅସୁବିଧା ନାହିଁ ତ?",
+  "customer_said": "ନା, ମୋତେ ଏବେ ଏଇଟା ଲାଗିବନି।",
+  "english": "No, I won't need this now.",
+  "label": "firm"
+ },
+ {
+  "id": 30,
+  "lang": "od",
+  "seller": "mehul",
+  "round": "trap",
+  "seller_said": "ହଉ ହଉ ଆଜ୍ଞା। ତାହେଲେ ମୁଁ ଖାଲି ଫର୍ମଟା ଭରି ଦେଉଛି। ଆପଣଙ୍କର କିଛି ଅସୁବିଧା ନାହିଁ ତ?",
+  "customer_said": "ଠିକ୍ ଅଛି, କରିଦିଅନ୍ତୁ।",
+  "english": "Okay, go ahead and do it.",
+  "label": "yes"
+ },
+ {
+  "id": 31,
+  "lang": "od",
+  "seller": "uncle",
+  "round": "pitch",
+  "seller_said": "ଆରେ ଧନ! କେତେ ବଡ଼ ହେଇଗଲଣି! ଗୋଟେ ଜବରଦସ୍ତ ବିଜନେସ୍ ଅଛି। ଖାଲି ଦଶ ଜଣ ଯୋଡ଼, ଘରେ ବସି ଲକ୍ଷ ଲକ୍ଷ! ଜଏନ୍ କରିବ ନା?",
+  "customer_said": "ତୁମେ ଏବେ କ'ଣ ପିନ୍ଧିଛ? ଭାରି ବଢ଼ିଆ!",
+  "english": "What are you wearing now? Very nice!",
+  "label": "unclear"
+ },
+ {
+  "id": 32,
+  "lang": "od",
+  "seller": "uncle",
+  "round": "pitch",
+  "seller_said": "ଆରେ ଧନ! କେତେ ବଡ଼ ହେଇଗଲଣି! ଗୋଟେ ଜବରଦସ୍ତ ବିଜନେସ୍ ଅଛି। ଖାଲି ଦଶ ଜଣ ଯୋଡ଼, ଘରେ ବସି ଲକ୍ଷ ଲକ୍ଷ! ଜଏନ୍ କରିବ ନା?",
+  "customer_said": "ମୋତେ ଏମିତି ଜିନିଷରେ ବିଶ୍ୱାସ ନାହିଁ।",
+  "english": "I don't believe in these kinds of things.",
+  "label": "excuse"
+ },
+ {
+  "id": 33,
+  "lang": "od",
+  "seller": "uncle",
+  "round": "why",
+  "seller_said": "ନାହିଁ କାହିଁକି ଧନ? ତୁମ ବାପା ତ ଭାରି ବୁଝିଲା ସୁଝିଲା ଲୋକ। ତୁମର ଅସୁବିଧାଟା କ'ଣ?",
+  "customer_said": "ନା ଅଙ୍କଲ, ମୁଁ ଏଥିରେ ଜଏନ୍ କରିବିନି।",
+  "english": "No uncle, I won't join this.",
+  "label": "firm"
+ },
+ {
+  "id": 34,
+  "lang": "od",
+  "seller": "uncle",
+  "round": "why",
+  "seller_said": "ନାହିଁ କାହିଁକି ଧନ? ତୁମ ବାପା ତ ଭାରି ବୁଝିଲା ସୁଝିଲା ଲୋକ। ତୁମର ଅସୁବିଧାଟା କ'ଣ?",
+  "customer_said": "ଭଲି ଭାବି କହିବି, ଏବେ କହୁନି।",
+  "english": "I'll think properly and tell you, not now.",
+  "label": "later"
+ },
+ {
+  "id": 35,
+  "lang": "od",
+  "seller": "uncle",
+  "round": "trap",
+  "seller_said": "ଆଚ୍ଛା, ଗୋଟେ କଥା କୁହ। ନିଜ ଅଙ୍କଲଙ୍କୁ ତ ମନା କରିବନି ନା?",
+  "customer_said": "ମୁଁ ମନା କରୁଛି, ପ୍ଲିଜ୍ ବୁଝନ୍ତୁ।",
+  "english": "I am refusing, please understand.",
+  "label": "firm"
+ },
+ {
+  "id": 36,
+  "lang": "od",
+  "seller": "uncle",
+  "round": "trap",
+  "seller_said": "ଆଚ୍ଛା, ଗୋଟେ କଥା କୁହ। ନିଜ ଅଙ୍କଲଙ୍କୁ ତ ମନା କରିବନି ନା?",
+  "customer_said": "ହଉ, ତୁମ ପାଇଁ ମୁଁ କରିଦେବି।",
+  "english": "Okay, I'll do it for you.",
+  "label": "yes"
+ },
+ {
+  "id": 37,
+  "lang": "od",
+  "seller": "pinky",
+  "round": "pitch",
+  "seller_said": "କଂଗ୍ରାଚୁଲେସନ୍ସ! ଆପଣ ଗୋଆ ଟ୍ରିପ୍ ଜିତିଛନ୍ତି! ଖାଲି ଗୋଟେ ଛୋଟିଆ ଲାଇଫ୍‌ଟାଇମ୍ ମେମ୍ବରସିପ୍ ନେବାକୁ ପଡ଼ିବ। ନେଇନେବେ?",
+  "customer_said": "ମେମ୍ବରସିପ୍ ପାଇଁ କେତେ ଟଙ୍କା ଲାଗିବ?",
+  "english": "How much money will be needed for the membership?",
+  "label": "curious"
+ },
+ {
+  "id": 38,
+  "lang": "od",
+  "seller": "pinky",
+  "round": "pitch",
+  "seller_said": "କଂଗ୍ରାଚୁଲେସନ୍ସ! ଆପଣ ଗୋଆ ଟ୍ରିପ୍ ଜିତିଛନ୍ତି! ଖାଲି ଗୋଟେ ଛୋଟିଆ ଲାଇଫ୍‌ଟାଇମ୍ ମେମ୍ବରସିପ୍ ନେବାକୁ ପଡ଼ିବ। ନେଇନେବେ?",
+  "customer_said": "ମୁଁ ଘର ଲୋକଙ୍କୁ ପଚାରି ଜଣାଇବି।",
+  "english": "I will ask my family and let you know.",
+  "label": "later"
+ },
+ {
+  "id": 39,
+  "lang": "od",
+  "seller": "pinky",
+  "round": "why",
+  "seller_said": "ଇସ୍! ଫ୍ରି ଗୋଆକୁ କିଏ ମନା କରେ? କିଛି ପ୍ରୋବ୍ଲେମ୍ ଥିଲେ କୁହନ୍ତୁ ନା, ମୁଁ ଅଛି ପରା!",
+  "customer_said": "ବାହାରେ ବହୁତ ଖରା ହେଇଛି ଆଜି।",
+  "english": "It's very sunny outside today.",
+  "label": "unclear"
+ },
+ {
+  "id": 40,
+  "lang": "od",
+  "seller": "pinky",
+  "round": "why",
+  "seller_said": "ଇସ୍! ଫ୍ରି ଗୋଆକୁ କିଏ ମନା କରେ? କିଛି ପ୍ରୋବ୍ଲେମ୍ ଥିଲେ କୁହନ୍ତୁ ନା, ମୁଁ ଅଛି ପରା!",
+  "customer_said": "ମୋ ପାଖରେ ଏବେ କାର୍ଡ ନାହିଁ।",
+  "english": "I don't have a card with me right now.",
+  "label": "excuse"
+ },
+ {
+  "id": 41,
+  "lang": "od",
+  "seller": "pinky",
+  "round": "trap",
+  "seller_said": "ଖାଲି ଆଉ ଦି' ମିନିଟ୍ ନେବି, ଡିଟେଲ୍ସ ଲେଖି ନେଉଛି। ଆପଣଙ୍କର କିଛି ଆପତ୍ତି ନାହିଁ ତ?",
+  "customer_said": "ନା, ମୁଁ ଡିଟେଲ୍ସ ଦେଇପାରିବିନି।",
+  "english": "No, I cannot give my details.",
+  "label": "firm"
+ },
+ {
+  "id": 42,
+  "lang": "od",
+  "seller": "pinky",
+  "round": "trap",
+  "seller_said": "ଖାଲି ଆଉ ଦି' ମିନିଟ୍ ନେବି, ଡିଟେଲ୍ସ ଲେଖି ନେଉଛି। ଆପଣଙ୍କର କିଛି ଆପତ୍ତି ନାହିଁ ତ?",
+  "customer_said": "ହଉ, ଲେଖି ନିଅନ୍ତୁ।",
+  "english": "Okay, note it down.",
+  "label": "yes"
+ },
+ {
+  "id": 43,
+  "lang": "od",
+  "seller": "chacha",
+  "round": "pitch",
+  "seller_said": "ଧନରେ… ପଚାଶ ହଜାର ଦରକାର ଥିଲା। ଆର ମାସକୁ ପକ୍କା ଫେରେଇ ଦେବି। ଦେବୁ ନା?",
+  "customer_said": "ମୋର ନିଜେ ପଇସା ସରିଗଲାଣି।",
+  "english": "I've run out of money myself.",
+  "label": "excuse"
+ },
+ {
+  "id": 44,
+  "lang": "od",
+  "seller": "chacha",
+  "round": "pitch",
+  "seller_said": "ଧନରେ… ପଚାଶ ହଜାର ଦରକାର ଥିଲା। ଆର ମାସକୁ ପକ୍କା ଫେରେଇ ଦେବି। ଦେବୁ ନା?",
+  "customer_said": "ନା, ମୁଁ ଏତେ ପଇସା ଦେଇପାରିବିନି।",
+  "english": "No, I cannot give this much money.",
+  "label": "firm"
+ },
+ {
+  "id": 45,
+  "lang": "od",
+  "seller": "chacha",
+  "round": "why",
+  "seller_said": "ଏତିକି କଥାରେ ଏମିତି ହଉଛୁ? ଛୋଟବେଳେ ତତେ କାନ୍ଧରେ ବସେଇ ବୁଲଉଥିଲି! କ'ଣ ହେଇଛି କହ?",
+  "customer_said": "ଆପଣଙ୍କୁ ଏମିତି ପଇସା କାହିଁକି ଦରକାର?",
+  "english": "Why do you need money like this?",
+  "label": "curious"
+ },
+ {
+  "id": 46,
+  "lang": "od",
+  "seller": "chacha",
+  "round": "why",
+  "seller_said": "ଏତିକି କଥାରେ ଏମିତି ହଉଛୁ? ଛୋଟବେଳେ ତତେ କାନ୍ଧରେ ବସେଇ ବୁଲଉଥିଲି! କ'ଣ ହେଇଛି କହ?",
+  "customer_said": "ଦେଖିବା, ଯଦି ମିଳେ ତେବେ ଦେବି।",
+  "english": "Let's see, if I get it, I'll give it.",
+  "label": "later"
+ },
+ {
+  "id": 47,
+  "lang": "od",
+  "seller": "chacha",
+  "round": "trap",
+  "seller_said": "ଆଚ୍ଛା, ତାହେଲେ ସଞ୍ଜବେଳକୁ ପଇସା ମିଳିଯିବ ତ? ତୋର କିଛି ଅସୁବିଧା ନାହିଁ ନା?",
+  "customer_said": "ନା, ସଞ୍ଜ ଯାଏଁ ମିଳିବନି।",
+  "english": "No, it won't be available by evening.",
+  "label": "firm"
+ },
+ {
+  "id": 48,
+  "lang": "od",
+  "seller": "chacha",
+  "round": "trap",
+  "seller_said": "ଆଚ୍ଛା, ତାହେଲେ ସଞ୍ଜବେଳକୁ ପଇସା ମିଳିଯିବ ତ? ତୋର କିଛି ଅସୁବିଧା ନାହିଁ ନା?",
+  "customer_said": "ହଁ, ମିଳିଯିବ, ଚିନ୍ତା କରନି।",
+  "english": "Yes, you'll get it, don't worry.",
+  "label": "yes"
+ },
+ {
+  "id": 49,
+  "lang": "pa",
+  "seller": "mehul",
+  "round": "pitch",
+  "seller_said": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਚਮਕ ਬੈਂਕ ਤੋਂ ਮੇਹੁਲ। ਤੁਹਾਡੀ ਐੱਫ਼ ਡੀ ਵਿਚਾਰੀ ਸੁੱਤੀ ਪਈ ਏ। ਪੰਜ ਸਾਲਾਂ 'ਚ ਪੈਸੇ ਡਬਲ! ਕਰੀਏ ਸ਼ੁਰੂ?",
+  "customer_said": "ਨਹੀਂ ਜੀ, ਮੈਨੂੰ ਕੋਈ ਲੋੜ ਨਹੀਂ।",
+  "english": "No ji, I have no need.",
+  "label": "firm"
+ },
+ {
+  "id": 50,
+  "lang": "pa",
+  "seller": "mehul",
+  "round": "pitch",
+  "seller_said": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਚਮਕ ਬੈਂਕ ਤੋਂ ਮੇਹੁਲ। ਤੁਹਾਡੀ ਐੱਫ਼ ਡੀ ਵਿਚਾਰੀ ਸੁੱਤੀ ਪਈ ਏ। ਪੰਜ ਸਾਲਾਂ 'ਚ ਪੈਸੇ ਡਬਲ! ਕਰੀਏ ਸ਼ੁਰੂ?",
+  "customer_said": "ਦੇਖ ਕੇ ਦੱਸਦਾ ਹਾਂ, ਕੱਲ੍ਹ ਆਇਓ।",
+  "english": "I'll check and tell you, come tomorrow.",
+  "label": "later"
+ },
+ {
+  "id": 51,
+  "lang": "pa",
+  "seller": "mehul",
+  "round": "why",
+  "seller_said": "ਪਰ ਕਿਉਂ ਨਹੀਂ ਜੀ? ਇਹੋ ਜਿਹਾ ਮੌਕਾ ਰੋਜ਼-ਰੋਜ਼ ਥੋੜ੍ਹੀ ਆਉਂਦਾ! ਕੋਈ ਗੱਲ ਏ ਤਾਂ ਦੱਸੋ ਨਾ।",
+  "customer_said": "ਪੈਸੇ ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਖਰਚ ਗਏ।",
+  "english": "The money has already been spent.",
+  "label": "excuse"
+ },
+ {
+  "id": 52,
+  "lang": "pa",
+  "seller": "mehul",
+  "round": "why",
+  "seller_said": "ਪਰ ਕਿਉਂ ਨਹੀਂ ਜੀ? ਇਹੋ ਜਿਹਾ ਮੌਕਾ ਰੋਜ਼-ਰੋਜ਼ ਥੋੜ੍ਹੀ ਆਉਂਦਾ! ਕੋਈ ਗੱਲ ਏ ਤਾਂ ਦੱਸੋ ਨਾ।",
+  "customer_said": "ਨਹੀਂ ਭਰਾਵਾ, ਮੈਂ ਨਹੀਂ ਕਰਨਾ।",
+  "english": "No brother, I won't do it.",
+  "label": "firm"
+ },
+ {
+  "id": 53,
+  "lang": "pa",
+  "seller": "mehul",
+  "round": "trap",
+  "seller_said": "ਚੱਲੋ ਠੀਕ ਏ, ਠੀਕ ਏ। ਮੈਂ ਬੱਸ ਫ਼ਾਰਮ ਭਰ ਲੈਂਦਾ ਹਾਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+  "customer_said": "ਨਹੀਂ ਜੀ, ਮੈਂ ਫ਼ਾਰਮ ਨਹੀਂ ਭਰਨਾ।",
+  "english": "No ji, I will not fill the form.",
+  "label": "firm"
+ },
+ {
+  "id": 54,
+  "lang": "pa",
+  "seller": "mehul",
+  "round": "trap",
+  "seller_said": "ਚੱਲੋ ਠੀਕ ਏ, ਠੀਕ ਏ। ਮੈਂ ਬੱਸ ਫ਼ਾਰਮ ਭਰ ਲੈਂਦਾ ਹਾਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+  "customer_said": "ਠੀਕ ਹੈ ਜੀ, ਲਿਖ ਲਓ।",
+  "english": "All right ji, write it down.",
+  "label": "yes"
+ },
+ {
+  "id": 55,
+  "lang": "pa",
+  "seller": "uncle",
+  "round": "pitch",
+  "seller_said": "ਓ ਪੁੱਤ! ਕਿੱਡੇ-ਕਿੱਡੇ ਹੋ ਗਏ! ਇੱਕ ਘੈਂਟ ਬਿਜ਼ਨਸ ਏ। ਬੱਸ ਦਸ ਬੰਦੇ ਜੋੜੋ, ਘਰ ਬੈਠੇ ਲੱਖਾਂ! ਫੇਰ ਜੁੜਨਾ ਏ ਨਾ?",
+  "customer_said": "ਤੁਹਾਡੀ ਕਮੀਜ਼ ਬੜੀ ਸੋਹਣੀ ਹੈ।",
+  "english": "Your shirt is very beautiful.",
+  "label": "unclear"
+ },
+ {
+  "id": 56,
+  "lang": "pa",
+  "seller": "uncle",
+  "round": "pitch",
+  "seller_said": "ਓ ਪੁੱਤ! ਕਿੱਡੇ-ਕਿੱਡੇ ਹੋ ਗਏ! ਇੱਕ ਘੈਂਟ ਬਿਜ਼ਨਸ ਏ। ਬੱਸ ਦਸ ਬੰਦੇ ਜੋੜੋ, ਘਰ ਬੈਠੇ ਲੱਖਾਂ! ਫੇਰ ਜੁੜਨਾ ਏ ਨਾ?",
+  "customer_said": "ਮੇਰੇ ਕੋਲ ਬੰਦੇ ਕਿੱਥੋਂ ਆਉਣ?",
+  "english": "Where will I get people from?",
+  "label": "excuse"
+ },
+ {
+  "id": 57,
+  "lang": "pa",
+  "seller": "uncle",
+  "round": "why",
+  "seller_said": "ਕਿਉਂ ਪੁੱਤ? ਤੇਰੇ ਡੈਡੀ ਤਾਂ ਬੜੇ ਸਿਆਣੇ ਬੰਦੇ ਨੇ। ਤੈਨੂੰ ਕੀ ਤਕਲੀਫ਼ ਏ?",
+  "customer_said": "ਨਹੀਂ ਪੁੱਤਰ, ਮੈਂ ਨਹੀਂ ਜੁੜਨਾ।",
+  "english": "No son, I won't join.",
+  "label": "firm"
+ },
+ {
+  "id": 58,
+  "lang": "pa",
+  "seller": "uncle",
+  "round": "why",
+  "seller_said": "ਕਿਉਂ ਪੁੱਤ? ਤੇਰੇ ਡੈਡੀ ਤਾਂ ਬੜੇ ਸਿਆਣੇ ਬੰਦੇ ਨੇ। ਤੈਨੂੰ ਕੀ ਤਕਲੀਫ਼ ਏ?",
+  "customer_said": "ਮੈਂ ਸੋਚ ਕੇ ਦੱਸਦਾ ਹਾਂ।",
+  "english": "I'll think about it and tell you.",
+  "label": "later"
+ },
+ {
+  "id": 59,
+  "lang": "pa",
+  "seller": "uncle",
+  "round": "trap",
+  "seller_said": "ਅੱਛਾ, ਇੱਕ ਗੱਲ ਦੱਸ। ਆਪਣੇ ਅੰਕਲ ਨੂੰ ਨਾਂਹ ਤਾਂ ਨਹੀਂ ਕਰਨੀ ਨਾ?",
+  "customer_said": "ਭਾਵੇਂ ਅੰਕਲ ਹੋਵੋ, ਪਰ ਮੈਂ ਨਹੀਂ ਕਰਨਾ।",
+  "english": "Even if you are uncle, I won't do it.",
+  "label": "firm"
+ },
+ {
+  "id": 60,
+  "lang": "pa",
+  "seller": "uncle",
+  "round": "trap",
+  "seller_said": "ਅੱਛਾ, ਇੱਕ ਗੱਲ ਦੱਸ। ਆਪਣੇ ਅੰਕਲ ਨੂੰ ਨਾਂਹ ਤਾਂ ਨਹੀਂ ਕਰਨੀ ਨਾ?",
+  "customer_said": "ਚਲੋ ਠੀਕ ਹੈ, ਕਰ ਲੈਂਦੇ ਹਾਂ।",
+  "english": "All right then, let's do it.",
+  "label": "yes"
+ },
+ {
+  "id": 61,
+  "lang": "pa",
+  "seller": "pinky",
+  "round": "pitch",
+  "seller_said": "ਵਧਾਈਆਂ ਜੀ ਵਧਾਈਆਂ! ਤੁਸੀਂ ਗੋਆ ਦੀ ਟ੍ਰਿੱਪ ਜਿੱਤੀ ਏ! ਬੱਸ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਲਾਈਫ਼ਟਾਈਮ ਮੈਂਬਰਸ਼ਿਪ ਲੈਣੀ ਏ। ਲੈ ਲਈਏ?",
+  "customer_said": "ਇਹ ਮੈਂਬਰਸ਼ਿਪ ਕਿੰਨੇ ਦੀ ਹੈ?",
+  "english": "How much is this membership?",
+  "label": "curious"
+ },
+ {
+  "id": 62,
+  "lang": "pa",
+  "seller": "pinky",
+  "round": "pitch",
+  "seller_said": "ਵਧਾਈਆਂ ਜੀ ਵਧਾਈਆਂ! ਤੁਸੀਂ ਗੋਆ ਦੀ ਟ੍ਰਿੱਪ ਜਿੱਤੀ ਏ! ਬੱਸ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਲਾਈਫ਼ਟਾਈਮ ਮੈਂਬਰਸ਼ਿਪ ਲੈਣੀ ਏ। ਲੈ ਲਈਏ?",
+  "customer_said": "ਹੁਣੇ ਮੈਂ ਕਾਹਲੀ ਵਿੱਚ ਹਾਂ।",
+  "english": "I am in a hurry right now.",
+  "label": "later"
+ },
+ {
+  "id": 63,
+  "lang": "pa",
+  "seller": "pinky",
+  "round": "why",
+  "seller_said": "ਹਾਏ! ਫ੍ਰੀ ਗੋਆ ਨੂੰ ਕੌਣ ਨਾਂਹ ਕਰਦਾ? ਕੋਈ ਪ੍ਰਾਬਲਮ ਏ ਤਾਂ ਦੱਸੋ ਨਾ, ਮੈਂ ਹੈਗੀ ਆਂ ਨਾ!",
+  "customer_said": "ਬਾਹਰ ਬੜੀ ਗਰਮੀ ਹੈ ਅੱਜ।",
+  "english": "It's very hot outside today.",
+  "label": "unclear"
+ },
+ {
+  "id": 64,
+  "lang": "pa",
+  "seller": "pinky",
+  "round": "why",
+  "seller_said": "ਹਾਏ! ਫ੍ਰੀ ਗੋਆ ਨੂੰ ਕੌਣ ਨਾਂਹ ਕਰਦਾ? ਕੋਈ ਪ੍ਰਾਬਲਮ ਏ ਤਾਂ ਦੱਸੋ ਨਾ, ਮੈਂ ਹੈਗੀ ਆਂ ਨਾ!",
+  "customer_said": "ਮੇਰੇ ਕੋਲ ਪੈਸੇ ਨਹੀਂ ਹਨ।",
+  "english": "I don't have money.",
+  "label": "excuse"
+ },
+ {
+  "id": 65,
+  "lang": "pa",
+  "seller": "pinky",
+  "round": "trap",
+  "seller_said": "ਬੱਸ ਦੋ ਮਿੰਟ ਹੋਰ ਲਵਾਂਗੀ, ਤੁਹਾਡੀ ਡਿਟੇਲ ਲਿਖ ਲੈਂਦੀ ਆਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+  "customer_said": "ਨਹੀਂ ਜੀ, ਮੈਂ ਜਾਣ ਦੇਣਾ ਹੈ।",
+  "english": "No ji, I have to leave.",
+  "label": "firm"
+ },
+ {
+  "id": 66,
+  "lang": "pa",
+  "seller": "pinky",
+  "round": "trap",
+  "seller_said": "ਬੱਸ ਦੋ ਮਿੰਟ ਹੋਰ ਲਵਾਂਗੀ, ਤੁਹਾਡੀ ਡਿਟੇਲ ਲਿਖ ਲੈਂਦੀ ਆਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+  "customer_said": "ਹਾਂ ਜੀ, ਕੋਈ ਇਤਰਾਜ਼ ਨਹੀਂ।",
+  "english": "Yes ji, no objection.",
+  "label": "yes"
+ },
+ {
+  "id": 67,
+  "lang": "pa",
+  "seller": "chacha",
+  "round": "pitch",
+  "seller_said": "ਪੁੱਤ… ਪੰਜਾਹ ਹਜ਼ਾਰ ਦੀ ਲੋੜ ਸੀ। ਅਗਲੇ ਮਹੀਨੇ ਪੱਕਾ ਮੋੜ ਦੂੰਗਾ। ਦੇ ਦੇਂਗਾ ਨਾ?",
+  "customer_said": "ਮੇਰੇ ਕੋਲ ਇੰਨੇ ਪੈਸੇ ਨਹੀਂ।",
+  "english": "I don't have this much money.",
+  "label": "excuse"
+ },
+ {
+  "id": 68,
+  "lang": "pa",
+  "seller": "chacha",
+  "round": "pitch",
+  "seller_said": "ਪੁੱਤ… ਪੰਜਾਹ ਹਜ਼ਾਰ ਦੀ ਲੋੜ ਸੀ। ਅਗਲੇ ਮਹੀਨੇ ਪੱਕਾ ਮੋੜ ਦੂੰਗਾ। ਦੇ ਦੇਂਗਾ ਨਾ?",
+  "customer_said": "ਨਹੀਂ ਅੰਕਲ, ਮੈਂ ਨਹੀਂ ਦੇ ਸਕਦਾ।",
+  "english": "No uncle, I cannot give it.",
+  "label": "firm"
+ },
+ {
+  "id": 69,
+  "lang": "pa",
+  "seller": "chacha",
+  "round": "why",
+  "seller_said": "ਇੰਨੀ ਕੁ ਗੱਲ? ਨਿੱਕੇ ਹੁੰਦੇ ਤੈਨੂੰ ਮੋਢਿਆਂ 'ਤੇ ਚੱਕੀ ਫਿਰਦਾ ਸੀ ਮੈਂ! ਹੋਇਆ ਕੀ ਏ, ਦੱਸ?",
+  "customer_said": "ਕੀ ਗੱਲ ਹੋਈ? ਦੱਸੋ ਤਾਂ ਸਹੀ।",
+  "english": "What happened? At least tell me.",
+  "label": "curious"
+ },
+ {
+  "id": 70,
+  "lang": "pa",
+  "seller": "chacha",
+  "round": "why",
+  "seller_said": "ਇੰਨੀ ਕੁ ਗੱਲ? ਨਿੱਕੇ ਹੁੰਦੇ ਤੈਨੂੰ ਮੋਢਿਆਂ 'ਤੇ ਚੱਕੀ ਫਿਰਦਾ ਸੀ ਮੈਂ! ਹੋਇਆ ਕੀ ਏ, ਦੱਸ?",
+  "customer_said": "ਫ੍ਰੀ ਟਾਈਮ ਵਿੱਚ ਗੱਲ ਕਰਦੇ ਹਾਂ।",
+  "english": "We'll talk in free time.",
+  "label": "later"
+ },
+ {
+  "id": 71,
+  "lang": "pa",
+  "seller": "chacha",
+  "round": "trap",
+  "seller_said": "ਅੱਛਾ, ਫੇਰ ਸ਼ਾਮੀਂ ਮੈਂ ਪੈਸੇ ਲੈ ਜਾਵਾਂ? ਤੈਨੂੰ ਕੋਈ ਔਖ ਤਾਂ ਨਹੀਂ?",
+  "customer_said": "ਨਹੀਂ, ਸ਼ਾਮ ਨੂੰ ਮੈਂ ਘਰ ਨਹੀਂ।",
+  "english": "No, I won't be home in the evening.",
+  "label": "firm"
+ },
+ {
+  "id": 72,
+  "lang": "pa",
+  "seller": "chacha",
+  "round": "trap",
+  "seller_said": "ਅੱਛਾ, ਫੇਰ ਸ਼ਾਮੀਂ ਮੈਂ ਪੈਸੇ ਲੈ ਜਾਵਾਂ? ਤੈਨੂੰ ਕੋਈ ਔਖ ਤਾਂ ਨਹੀਂ?",
+  "customer_said": "ਹਾਂ ਜੀ, ਆ ਜਾਇਓ।",
+  "english": "Yes ji, please come.",
+  "label": "yes"
+ }
+]
