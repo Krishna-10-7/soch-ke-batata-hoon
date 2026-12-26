@@ -5,6 +5,8 @@ export const EN = {
   // title
   quick: "Quick replies",
   type_short: "Type",
+  protect: "Protect ₹50,000",
+  tagline: "India’s most expensive sentence",
   aka: "“I’ll think about it and tell you.” India’s most expensive sentence.",
   challenge: "A seller is at your door.{break}Can you say no and keep {money}?",
   more: "More ways to play",

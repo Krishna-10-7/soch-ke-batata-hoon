@@ -80,6 +80,7 @@ function upgradeRoom() {
   const fallback = room;
   try {
     const next = create(canvas, {
+      onKnock: () => { if (awake() && !document.querySelector("dialog[open]")) fx.knock(); },
       onSlam: (hit) => { fx.slam(hit); if (hit > .3) fx.bolt(); room.punch(-hit * .5); },
       onCreak: (v, open) => creak(v, open),
     });
@@ -230,7 +231,7 @@ async function chrome() {
   const [first, second = ""] = parts("challenge", "break");
   const [before, after = ""] = second.split("{money}");
   $("lead").replaceChildren(first, el("br"), before, el("strong", { textContent: rupees(START_MONEY) }), after);
-  $("answer").textContent = t("answer");
+  $("answer").textContent = t("protect");
   $("text").placeholder = t("type");
   const ownName = LANGS[state.lang].name;
   $("tongue").setAttribute("aria-pressed", String(state.own));
@@ -331,7 +332,7 @@ $("tour").disabled = false;
 $("tour").onclick = () => { unlock(); ring(0, { guided: true }); };
 $("exitTour").onclick = goHome;
 $("answer").onclick = () => { unlock(); ring(state.next); };
-$("answer").textContent = t("answer");
+$("answer").textContent = t("protect");
 $("answer").disabled = false;
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;

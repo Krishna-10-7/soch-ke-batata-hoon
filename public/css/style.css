@@ -676,3 +676,17 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
   #outcome:not([hidden]) { animation: bill-in .34s cubic-bezier(.25,1.7,.5,1) both; }
   @keyframes bill-in { from { opacity: 0; scale: 1.45; } }
 }
+
+#tagline { width: fit-content; color: #ffce67; margin-top: 1.5vh; font: italic 700 clamp(18px,1.7vw,27px)/1.2 var(--body); rotate: -1.8deg; }
+@media (prefers-reduced-motion:no-preference) {
+  body[data-screen=title] #tagline { animation: ink .85s .12s both ease-in-out; }
+  @keyframes ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}
+@media (max-width:860px), (max-aspect-ratio:85/100) {
+  #tagline { margin: 6px auto; font-size: 17px; }
+  .title .go { padding-inline: 12px; }
+}
+@media (max-height:680px), (max-width:350px) {
+  #tagline { display: none; }
+  .title .go, #tour { font-size: 16px; }
+}

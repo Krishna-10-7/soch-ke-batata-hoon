@@ -79,7 +79,7 @@ function leafGeometry() {
   return shape;
 }
 
-export function createScene(canvas, { onSlam, onCreak } = {}) {
+export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   const compact = matchMedia("(max-width: 860px)").matches || navigator.connection?.saveData;
   renderer.shadowMap.enabled = true;
@@ -126,6 +126,38 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   scene.add(sun, sun.target);
 
   // ---- the room ---------------------------------------------------------------------------------
+  // Gathered cotton drape. The pleats are geometry, with the top edge pinned.
+  const textile = canvasTexture(256, 512, (x, w, h) => {
+    x.fillStyle = "#ac472c"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#f5b766";
+    for (const edge of [6, 13, w-16, w-9]) x.fillRect(edge, 0, 3, h);
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) {
+      x.save(); x.translate(34 + j * 55 + (i%2)*15, i * 60 + 17);
+      x.rotate(Math.PI / 4); x.fillRect(-4, -4, 8, 8); x.restore();
+    }
+    x.fillRect(0, h-22, w, 9);
+  });
+  const cotton = new THREE.PlaneGeometry(.68, 2.56, 48, 10);
+  const cloth = cotton.attributes.position;
+  for (let i = 0; i < cloth.count; i++) {
+    const y = cloth.getY(i), u = cloth.getX(i);
+    const cinch = Math.exp(-((y + .18) ** 2) * 6);
+    cloth.setXYZ(i, u * (1 - .61 * cinch) + .12 * cinch, y,
+      (.054 - .028 * cinch) * Math.cos(47 * u) + .018 * Math.sin(14*u));
+  }
+  cotton.translate(0, -1.28, 0);
+  cotton.computeVertexNormals();
+  const curtain = new THREE.Mesh(cotton, std("#fff6ed", .97, { map: textile, side: THREE.DoubleSide }));
+  curtain.position.set(1.33, 2.65, .18);
+  scene.add(curtain);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+    map: canvasTexture(128, 128, x => {
+      const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, "#ffc66f"); g.addColorStop(1, "#ffab2800");
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  pool.scale.set(.82, .74, 1);
   const wallTex = canvasTexture(1024, 1024, (x, w, h) => {
     const r = rnd(7);
     // Bake the window light into plaster so it costs no extra draw calls.
@@ -432,6 +464,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
 
   // ---- your savings --------------------------------------------------------------------------------------------
   const stool = new THREE.Group();
+  pool.position.set(0, .62, -.16);
+  stool.add(pool);
   scene.add(stool);
   const teak = std("#aa6039", 0.5, { map: tile });
   contact(stool, 0.78, 0.78, 0, 0);
@@ -564,7 +598,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       motePos[i * 3 + 2] = 0.2 + ((s * 5.3) % 1) * 1.7 + Math.cos(t * 0.19 + s * 30) * 0.14;
     }
     moteGeo.attributes.position.needsUpdate = true;
-    motes.material.opacity = 0.12 + Math.min(0.5, door.angle * 0.5);
+    motes.material.opacity = (idle ? .32 : .12) + Math.min(0.5, door.angle * 0.5);
     if (puffs.mesh.visible) {
       let alive = 0;
       puffs.bits.forEach((b, i) => {
@@ -799,12 +833,12 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     if (idle && !calm && !walk.gone && !person.acting && pace < 0.1) {
       idleWait -= dt;
       if (idleWait < 0) {
-        const bits = [["peer", "smile"], [person.idleMoves[0], "smile"], ["watch", "flat"], ["peer", "sly"], ["think", "sly"], ["knock", "smile"], [person.idleMoves[1], "greedy"]];
+        const bits = [["knock", "smile"], ["peer", "sly"], ["watch", "flat"], [person.idleMoves[0], "smile"], ["think", "sly"], [person.idleMoves[1], "greedy"]];
         const [name, mood] = bits[idleTurn++ % bits.length];
         person.act(name);
         person.mood(mood);
         const visitor = person;
-        if (name === "knock") setTimeout(() => { if (idle && visitor === person) { toranKick = 0.25; lensJiggle.v += 1; } }, 320);
+        if (name === "knock") setTimeout(() => { if (idle && visitor === person) { toranKick = .34; lensJiggle.v += 1; onKnock?.(); } }, 320);
         idleWait = 0.7 + Math.random() * 1.1;
       }
     }
@@ -877,6 +911,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     const jiggle = calm ? 1 : 1 + Math.sin(t * 2) * .006 + lensJiggle.to(0, dt) * .4;
     lens.scale.setScalar(Math.max(.001, lensAt * jiggle));
     lens.visible = lensAt > 0.02;
+    curtain.rotation.z = calm ? 0 : -.013 + .014 * Math.sin(t * 1.8) + .01 * Math.sin(t * 2.6);
+    curtain.rotation.x = calm ? 0 : -.025 * (1 + Math.sin(t * 1.7));
+    pool.visible = idle && cash > 0;
+    pool.material.opacity = calm ? .28 : .31 + .055 * Math.sin(t * 1.8);
     marks.visible = idle;
     marks.scale.setScalar(calm ? 1 : 1 + 0.04 * Math.sin(t * 5));
 
@@ -987,6 +1025,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     const aspect = w / h;
     const portrait = aspect <= 0.85 || (w <= 860 && h > 500);
     const titleSide = aside && !portrait;
+    curtain.visible = !portrait;
+    curtain.position.x = titleSide ? 1.29 : 1.86;
     things.clutter.visible = cal.visible = !aside;
     canopy.visible = pot.visible = !portrait;
     const dpr = window.devicePixelRatio || 1;
