@@ -31,7 +31,7 @@ export function mergeLine(list, words) {
 }
 
 /** Connect a browser Web Call to our server-proxied Sarvam Voice Agent. */
-export async function startCall({ lang, context, onState, onLine, onLevel, onEnd }) {
+export async function startCall({ lang, context, signal, onState, onLine, onLevel, onEnd }) {
   const { ConversationAgent, BrowserAudioInterface, InteractionType } = await import("../vendor/sarvam-voice-agents.js");
   let over = false, timer = 0, watch = 0, lastVoice = 0, shown = "";
   const finish = (why) => {
@@ -74,17 +74,26 @@ export async function startCall({ lang, context, onState, onLine, onLevel, onEnd
     endCallback: () => finish("done"),
   });
 
+  // Closing the dialog can happen before startCall has returned its hangUp handle.
+  const cancel = () => finish("you");
+  signal?.addEventListener("abort", cancel, { once: true });
   try {
+    signal?.throwIfAborted();
     // Request mic permission before calling /api/call so denied access costs ₹0.
     (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((tr) => tr.stop());
+    signal?.throwIfAborted();
     await agent.start();
+    signal?.throwIfAborted();
     if (!(await agent.waitForConnect(12))) throw new Error("The call could not be connected. Please try again.");
+    signal?.throwIfAborted();
   } catch (err) {
     over = true;
     clearInterval(watch);
     agent.stop().catch(() => {});
     const msg = /\{\s*"(?:error|message)"\s*:\s*"([^"]+)"/.exec(String(err?.message ?? err));
     throw msg ? new Error(msg[1]) : err;
+  } finally {
+    signal?.removeEventListener("abort", cancel);
   }
 
   agent.waitForDisconnect().then(() => finish("done"));

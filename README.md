@@ -14,6 +14,14 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia**. The sellers, their traps, the title, the doormat and the notice on the door all change with the language. The buttons and hints can too: press the letter next to the language menu.
 
+## Take the guided demo
+
+Choose **Guided demo** on the first screen. In three taps, try a hesitant reply, practise a firm refusal and decide how to stop Mehul from filling in the form. The walkthrough uses recorded replies in all 11 languages and leaves your practice scores untouched.
+
+Your report shows which reply cost you the most simulated money, why it worked for the seller and what to say instead. Choose **Answer the door** to practise freely. Repeat the same seller in the same language to compare how much you kept with your last attempt and your personal best.
+
+To try a live integration from the report, choose **Document AI** under the sample holiday flyer. Check the recurring fees before inviting a seller to pitch you that offer.
+
 ## Try it in ten seconds
 
 1. Press **Answer the door**.
@@ -46,6 +54,13 @@ Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do yo
 
 ## What Sarvam does here
 
+Open **Explore 8 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
+
+- **Answer the door** and choose **Watch it listen** to send a voice sample through Saaras and the judge without enabling your microphone. Open **Why?** after a reply to see which models ran and how long each took. Quick replies marked **Recorded** use saved results.
+- **Scan an offer** and choose **Use a sample flyer** to try Document AI without uploading personal information. Select Hindi and switch the interface to Hindi to see translated terms when Mayura returns them.
+- **Practise on somebody real** and pick a sample situation. The game shows which model created the seller, including when Sarvam 105B steps in for Gemma 4.
+- **Take Mehul’s call** starts a Voice Agents exercise with microphone access. The guide marks it unavailable on servers without callback configuration.
+
 | | Used for | Why it has to be this |
 |---|---|---|
 | **Sarvam Prism** | The door. Each reply gets one main question with seven possible answers, and two short checks, in a single request. | About 100 ms, so it can judge half a sentence while you are still speaking. It reads the seller’s question too: the same “नहीं” is a refusal after “Shall we start?” and a signature after “No problem, is there?” |
@@ -55,7 +70,7 @@ Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do yo
 | **Document AI** | Finds the price, the lock-in, the yearly charges and the refund terms on a flyer, and where each one is on the page. | About five seconds, and the boxes are what make the red rings possible. |
 | **Gemma 4** on Token Factory | Invents a seller from your description, or from the paper. | Prism then tests each trap he proposes, and only one that really catches a reflex “no” is used. |
 | **Sarvam Translate** | Puts the small print into your language, and writes an English caption when the chat model forgets to. | Small print is only worth finding if you can read it. |
-| **Voice Agents** | Live follow-up phone call (*“Take Mehul’s callback”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Half of Indian mis-selling happens on phone calls, not just at the door. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
+| **Voice Agents** | Live follow-up phone call (*“Take Mehul’s call”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Half of Indian mis-selling happens on phone calls, not just at the door. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
 
 ### Prism decides, the chat model only talks
 
@@ -121,13 +136,15 @@ npm run eval:spoken          # about ₹8
 
 ## Run it
 
-You need Node 22 or later and a [Sarvam API key](https://indus.sarvam.ai/key-management).
+Use Node 22 or later. A [Sarvam API key](https://indus.sarvam.ai/key-management) enables live replies and document scanning.
 
 1. `npm install`
-2. Make a file called `.dev.vars` with one line in it: `SARVAM_API_KEY=your-key`
+2. For live features, set `SARVAM_API_KEY` in a local `.dev.vars` file.
 3. `npm run dev`, then open http://localhost:8790
 
 Without a key the recorded sellers and quick replies still play in all 11 languages. Speaking, typing, inventing people and reading papers need one.
+
+Voice Agents uses a separate key. Configure `SARVAM_AGENTS_KEY`, `SARVAM_ORG_ID`, `SARVAM_WORKSPACE_ID` and `SARVAM_AGENT_ID` in `.dev.vars` locally or as Worker secrets in production. See [the example](.dev.vars.example). The `ready` and `calls` flags at `/api/health` indicate configuration only. To verify the agent, start a callback, exchange a spoken turn and hang up.
 
 `npm test` checks the rules, the microphone arithmetic, the server, and that no language is missing a line. It is offline and free.
 
