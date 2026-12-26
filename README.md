@@ -38,6 +38,8 @@ Give him a soft answer in your own words and his next question is made out of it
 
 Open **More ways to play** and choose **Practise on somebody real**. Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
 
+![Practise on somebody real with Dictate pitch voice input and Document AI flyer scanning](docs/dictate.jpg)
+
 Or choose **Scan an offer** and show the game the paper they left behind. Document AI reads the flyer, policy or form, puts a red ring round the small print, and the seller arrives holding that very page.
 
 ![A holiday club flyer with its small print circled: 25 years, ₹18,500 a year, no refund after 10 days](docs/paper.jpg)
@@ -76,6 +78,8 @@ Open **11 Sarvam products** on the first screen, on a phone or desktop. Pick a r
 | **Voice Agents** | Live follow-up phone call (*“Take Mehul’s call”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Half of Indian mis-selling happens on phone calls, not just at the door. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
 | **Cowork (Indus Cowork)** | Research workflow that compiled the cited [Indian Consumer Protection Playbook](docs/rights-playbook.md) (RBI, IRDAI, NCDRC, NCH 1915, 1930, DPDP Act 2023), mapped into each seller’s end-card rights box. | Turns practice into real protection: after every pitch, players get the exact rule, sentence to say aloud, and official complaint portal. |
 | **Content Studio** | Produced the 15-second multilingual refusal voiceover tips in [Hindi](public/voice/tips/hi-IN.mp3), [Tamil](public/voice/tips/ta-IN.mp3) and [Bengali](public/voice/tips/bn-IN.mp3), playable directly on the end-card coaching receipt and product guide. | Lets players hear the crisp refusal tip in their own language without a live API wait. |
+
+![End-card coaching receipt with Indus Cowork cited consumer rights, Copy RBI consent-refusal email draft, and Content Studio multilingual audio tip player](docs/rights.jpg)
 
 ### Prism decides, the chat model only talks
 
