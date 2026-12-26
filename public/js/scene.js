@@ -422,15 +422,121 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
   signs();
   const sole = std("#2f4c5e", 0.7);
   const strap = std("#1c2a33", 0.6);
+  const slippers = new THREE.Group();
+  scene.add(slippers);
   for (const [sx, sz, ry] of [[-0.86, 0.36, 0.22], [-0.7, 0.43, -0.1]]) {
     const g = new THREE.Group();
     const s = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.14, 6, 14), sole);
     s.rotation.x = Math.PI / 2; s.scale.set(1, 1, 0.24); s.position.y = 0.014; s.castShadow = true; g.add(s);
     for (const k of [-1, 1]) { const v = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.075, 4, 8), strap); v.position.set(0.021 * k, 0.034, -0.02); v.rotation.set(Math.PI / 2 - 0.25, 0, 0.42 * k); g.add(v); }
-    g.position.set(sx, 0, sz); g.rotation.y = ry; scene.add(g);
+    g.position.set(sx, 0, sz); g.rotation.y = ry; slippers.add(g);
   }
 
   const things = belongings(scene, env);
+
+  // Keep the same opening angle, cash and camera for all exercises. Build just
+  // one set per visited place and reuse it across languages, retries and resizes.
+  let place = "door";
+  const sets = new Map();
+  const palettes = {
+    door: ["#1684c2", "#1775af", "#ffffff", "#000000", "#ffe3ae"],
+    bank: ["#164c7f", "#124274", "#98caff", "#173452", "#e1f5ff"],
+    family: ["#91401e", "#b95b28", "#ffbc63", "#6a3124", "#ffd394"],
+    shop: ["#553698", "#6440ab", "#c697ff", "#321f57", "#eee1ff"],
+  };
+  function buildSet(name) {
+    const group = new THREE.Group();
+    scene.add(group);
+    const timber = std("#703b28", .62, { map: tile });
+    const gold = std("#ffbb46", .48);
+    const navy = std("#102d48");
+    const paper = std("#ffefc9");
+    const panelArt = (w, h, x, y, z, paint) => {
+      const map = canvasTexture(512, Math.round(512*h/w), paint);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map }));
+      face.position.set(x, y, z);
+      group.add(face);
+    };
+    if (name === "family") {
+      const red = std("#ab283e", .88), coral = std("#ed6044");
+      box(1.31,.17,.62,timber,-1.36,.17,.35,group);
+      round(1.36,.75,.22,.085,red,-1.36,.53,.16,group);
+      for (const x of [-1.64,-1.09]) round(.54,.17,.55,.065,coral,x,.34,.43,group);
+      for (const x of [-1.99,-.73]) round(.15,.43,.7,.06,red,x,.39,.39,group);
+      round(.35,.34,.16,.055,gold,-1,.58,.37,group).rotation.set(-.28,.1,-.2);
+      // Framed sunset over the Western Ghats.
+      box(.79,.56,.05,timber,-1.11,1.55,.031,group);
+      panelArt(.73,.50,-1.11,1.55,.058,(c,w,h) => {
+        c.fillStyle="#ffcc78"; c.fillRect(0,0,w,h);
+        c.fillStyle="#ff6126"; c.beginPath(); c.arc(337,112,57,0,Math.PI*2); c.fill();
+        for (const [i,colour] of ["#c7603d","#4d8872","#144d50"].entries()) {
+          c.fillStyle=colour; c.beginPath(); c.moveTo(0,h);
+          for(let x=0;x<=w;x+=4) c.lineTo(x,159+i*65+46*Math.sin(x/83+i*2));
+          c.lineTo(w,h); c.fill();
+        }
+      });
+      box(.025,1.27,.025,metal,1.28,.64,.36,group);
+      box(.31,.035,.29,timber,1.28,.025,.36,group);
+      const shade = new THREE.Mesh(new THREE.CylinderGeometry(.14,.24,.34,20), std("#ffd06a", .8, { emissive:"#9c531b" }));
+      shade.position.set(1.28,1.29,.36);
+      group.add(shade);
+      return group;
+    }
+
+    const bank = name === "bank";
+    const brand = bank ? navy : std("#582693");
+    const edge = bank ? gold : std("#54fee8", .4, { emissive: "#075e59" });
+    box(1.34,.81,.48,brand,-1.36,.415,.255,group);
+    round(1.39,.065,.56,.025,bank ? timber : paper,-1.36,.855,.29,group);
+    for (const y of [.14,.76]) box(1.34,.024,.012,edge,-1.36,y,.5,group);
+    box(1.42,.18,.072,edge,0,2.295,.065,group);
+    panelArt(1.39,.16,0,2.295,.104,(c,w,h) => {
+      c.fillStyle = bank ? "#11315b" : "#431976"; c.fillRect(0,0,w,h);
+      c.textAlign="center"; c.textBaseline="middle"; c.fillStyle=bank ? "#ffda8a" : "#87ffed";
+      c.font="bold 49px sans-serif"; c.fillText(bank ? "CHAMAK BANK" : "MOBILE • EMI",w/2,h/2+2);
+    });
+    if (bank) {
+      // Counter number and the queue of application files.
+      box(.4,.5,.045,gold,-1.04,1.61,.035,group);
+      panelArt(.37,.47,-1.04,1.61,.06,(c,w,h) => {
+        c.fillStyle="#132c4a"; c.fillRect(0,0,w,h);
+        c.textAlign="center"; c.fillStyle="#ffe19f"; c.font="bold 104px sans-serif";
+        c.fillText("TOKEN",w/2,159); c.font="bold 290px sans-serif"; c.fillText("07",w/2,495);
+      });
+      for (let i=0;i<4;i++) {
+        const x = -1.36 + i*.09;
+        box(.08,.36,.23,i%2 ? navy : std("#259289"),x,1.066,.19,group);
+        box(.055,.11,.012,paper,x,1.12,.31,group);
+      }
+      box(.28,.036,.21,paper,-.932,.907,.407,group).rotation.y = .2;
+      box(.154,.014,.015,navy,-.93,.935,.4,group).rotation.y = -.4;
+    } else {
+      for (const y of [.89,1.37,1.81]) {
+        if (y>1) box(1.2,.035,.23,edge,-1.32,y-.02,.122,group);
+        for (let i=0;i<4;i++) {
+          const x=-.86-i*.26, z=y>1 ? .13 : .38;
+          const screen=std(["#ff5b58","#28c6c4","#ffbe3f","#9386ff"][(i+Math.floor(4*y))%4]);
+          round(.156,.29,.033,.013,navy,x,y+.145,z,group);
+          round(.14,.264,.01,.004,screen,x,y+.145,z+.02,group);
+          box(.052,.012,.01,navy,x,y+.266,z+.026,group);
+        }
+      }
+    }
+    return group;
+  }
+  function setting(next) {
+    if (next === place) return;
+    if (next !== "door" && !sets.has(next)) sets.set(next, buildSet(next));
+    for (const [name, group] of sets) group.visible = name === next;
+    place = next;
+    const [base, inset, tint, glow, light] = palettes[place];
+    blue.color.set(base);
+    field.color.set(inset);
+    wall.material[0].color.set(tint);
+    wall.material[0].emissive.set(glow);
+    lamp.color.set(light);
+    toran.visible = place === "door" || place === "family";
+  }
   // A pot at the bright edge of the room. One instanced canopy, one pot.
   const clay = std("#d96733", 0.84, { map: tile });
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.135, 0.33, 32), clay);
@@ -447,7 +553,7 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
   }
   pot.position.set(1.26, 0.16, 0.22);
   scene.add(pot);
-  contact(scene, 0.6, 0.55, 1.32, 0.22);
+  const potShadow = contact(scene, 0.6, 0.55, 1.32, 0.22);
   const canopy = new THREE.InstancedMesh(leafGeo, foliage[0], 22);
   const blade = new THREE.Object3D();
   for (let i = 0; i < canopy.count; i++) {
@@ -1025,10 +1131,11 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
     const aspect = w / h;
     const portrait = aspect <= 0.85 || (w <= 860 && h > 500);
     const titleSide = aside && !portrait;
-    curtain.visible = !portrait;
+    curtain.visible = !portrait && (place === "door" || place === "family");
     curtain.position.x = titleSide ? 1.29 : 1.86;
-    things.clutter.visible = cal.visible = !aside;
-    canopy.visible = pot.visible = !portrait;
+    things.clutter.visible = cal.visible = !aside && place === "door";
+    slippers.visible = place === "door";
+    potShadow.visible = canopy.visible = pot.visible = !portrait && place !== "family";
     const dpr = window.devicePixelRatio || 1;
     ratio = Math.min(dpr, portrait ? 1.75 : 1.5);
     renderer.setPixelRatio(ratio * quality);
@@ -1106,6 +1213,7 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
     start: () => { if (!raf && !lost) { last = performance.now(); frame(); } },
     stop: () => { cancelAnimationFrame(raf); raf = 0; },
     resize,
+    setting,
     signs,
     set onFrame(f) { onFrame = f; },
     setDoor,
