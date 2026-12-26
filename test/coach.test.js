@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { guidedChoices, lesson, progressFor, rewindFrame } from "../public/shared/coach.js";
+import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../public/shared/coach.js";
 import { newGame, play, ROUNDS, START_MONEY } from "../public/shared/door.js";
 import { LANGS } from "../public/shared/sellers.js";
 
@@ -75,4 +75,13 @@ test("rewind uses the prefix balance and actual previous opening without changin
   assert.equal(rewindFrame(game, game.turns[1]), null);
   assert.equal(rewindFrame(game, {}), null);
   assert.deepEqual(game, saved);
+});
+
+test("practice statistics measure only the visit and omit conversation data", () => {
+  const seller = book("en-IN").mehul;
+  const first = visit(seller, [seller.chips.pitch[0], seller.chips.why[2], seller.chips.trap[2]]);
+  assert.deepEqual(practiceStats(first), { direct: 2, total: 3, protectedPct: 80, blocked: true });
+  assert.equal(practiceStats(newGame()).blocked, null);
+  const trapped = visit(seller, [seller.chips.pitch[0], seller.chips.why[2], seller.chips.trap[0]]);
+  assert.equal(practiceStats(trapped).blocked, false);
 });

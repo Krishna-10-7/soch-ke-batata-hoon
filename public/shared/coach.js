@@ -40,3 +40,11 @@ export function rewindFrame(game, turn) {
   return { index, before, after: before - turn.lost, stake: ROUNDS[index].stake,
     opening: previous && previous.door !== "shut" ? previous.open : 0 };
 }
+
+/** Only quantities directly measured by this three-turn exercise. */
+export function practiceStats(game) {
+  const trap = game.turns.find(turn => turn.round === "trap");
+  const direct = game.turns.filter(turn => turn.kind === "firm" && turn.door === "shut").length;
+  return { direct, total: game.turns.length, protectedPct: Math.round(100 * game.money / START_MONEY),
+    blocked: trap ? trap.door === "shut" : null };
+}

@@ -1,5 +1,5 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
-import { guidedChoices, lesson, progressFor, rewindFrame } from "../shared/coach.js";
+import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
 import { PLAYBOOK_URL, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
@@ -1596,10 +1596,16 @@ function tourOffer() {
       state.ready === false ? null : scan));
 }
 
+function reportMetrics(game) {
+  const stats = practiceStats(game);
+  return [[t("direct"), stats.direct + "/" + stats.total], [t("pressure"), stats.protectedPct + "%"],
+    [t("trapCheck"), stats.blocked ? "1/1" : "0/1"]];
+}
 function showCard(sum) {
   const { who, game } = state;
   const progress = recordAttempt(who, game, sum);
   const report = lesson(game, who, sum.worst);
+  const metrics = reportMetrics(game);
   const big = scenery().ends[ENDS.indexOf(sum.title)];
   const small = t("e_" + sum.title);
   const card = $("card");
@@ -1617,11 +1623,11 @@ function showCard(sum) {
 
   const next = () => ring(state.next);
   const actions = state.guided
-    ? [btn(t("answer"), again, true), btn(t("close"), goHome)]
+    ? [btn(t("answer"), again, true), btn(t("close"), goHome), btn(t("share"), () => share(sum, metrics))]
     : [
         perfect ? btn(t("next", { who: nextName }), next, true) : btn(t("try_again"), again, true),
         perfect ? btn(t("play_again"), again) : btn(t("next", { who: nextName }), next),
-        btn(t("share"), () => share(sum)),
+        btn(t("share"), () => share(sum, metrics)),
       ];
 
   const turns = el("ol", { className: "turns" }, ...game.turns.map((x) => {
@@ -1644,6 +1650,8 @@ function showCard(sum) {
       el("dl", { className: "debits" }, ...game.turns.map((turn, i) =>
         el("div", {}, el("dt", { textContent: t("round", { n: i + 1 }) }),
           el("dd", { textContent: (turn.lost ? "−" : "") + rupees(turn.lost) })))),
+      el("dl", { className: "metrics" }, ...metrics.map(([label, score]) =>
+        el("div", {}, el("dt", { textContent: label }), el("dd", { textContent: score })))),
       el("div", { className: "acts" },
         retry, ...actions,
         state.ready === false ? null : btn("Dictate · " + t("real"), () => invite()),
@@ -2025,32 +2033,30 @@ async function openCall(sum = null) {
 
 // ---- share -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-async function share(sum) {
-  const vow = newYear() ? ` I am practising saying no to ${state.who.name.en} before 2027.` : "";
-  const text = sum.kept === START_MONEY
-    ? `${state.who.name.en} rang my bell and left with nothing. I kept all ${rupees(START_MONEY)}. Can you say no?`
-    : `“${sum.worst.customerSaid}” cost me ${rupees(sum.worst.lost)}. I kept ${rupees(sum.kept)} of ${rupees(START_MONEY)}. Can you say no?`;
+async function share(sum, metrics) {
+  const text = "I kept " + rupees(sum.kept) + " of " + rupees(START_MONEY) + " in a simulated sales pitch. Can you say no?";
   const url = `${location.origin}/${state.who.id === "yours" ? "" : `?who=${state.who.id}&lang=${state.lang}`}`;
   try {
-    const file = new File([await picture(sum)], "soch-ke-batata-hoon.jpg", { type: "image/jpeg" });
-    if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: `${text}${vow} ${url}` });
-    if (navigator.share) return await navigator.share({ text: text + vow, url });
+    const file = new File([await picture(sum, metrics)], "soch-ke-batata-hoon.jpg", { type: "image/jpeg" });
+    const d = $("story");
     const href = URL.createObjectURL(file);
-    const a = el("a", { href, download: file.name });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(href), 5000);
-    await navigator.clipboard?.writeText(`${text}${vow} ${url}`);
-    toast(t("copied"));
+    const save = el("a", { href, download: file.name, className: "ghost", textContent: "↓  JPEG · 1080 × 1920" });
+    const native = el("button", { type: "button", className: "ghost", textContent: t("share") });
+    native.onclick = async () => {
+      try {
+        if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: text + " " + url });
+        else await navigator.share({ text, url });
+      } catch (err) {
+        if (err.name !== "AbortError") native.hidden = true;
+      }
+    };
+    d.onclose = () => { URL.revokeObjectURL(href); d.replaceChildren(); };
+    d.replaceChildren(closer(d), el("img", { src: href, alt: text }), el("div", {}, save, navigator.share ? native : null));
+    present(d);
   } catch (err) {
     if (err?.name !== "AbortError") toast(t("no_share"));
   }
 }
-
-/** The week when everybody is promising themselves something. */
-const newYear = () => {
-  const d = new Date();
-  return d.getFullYear() === 2026 || (d.getFullYear() === 2027 && d.getMonth() === 0);
-};
 
 function toast(text) {
   const t = el("p", { className: "you", textContent: text });
@@ -2060,44 +2066,63 @@ function toast(text) {
   setTimeout(() => t.remove(), 3200);
 }
 
-async function picture(sum) {
-  const big = scenery().ends[ENDS.indexOf(sum.title)];
-  const loud = document.body.dataset.type === "anek" ? "800 {}px Anek, Mukta, sans-serif" : "400 {}px 'Rozha One', serif";
-  const font = (size) => loud.replace("{}", size);
-  await Promise.all([document.fonts.load(font(90), big), document.fonts.load("800 60px Mukta", "₹"), document.fonts.load("600 40px Anek", sum.worst?.customerSaid ?? big)]);
-  const c = el("canvas", { width: 1080, height: 1350 });
+// Draw only aggregate outcomes. A scene screenshot could include a user's document.
+async function picture(sum, metrics) {
+  const c = el("canvas", { width: 1080, height: 1920 });
   const x = c.getContext("2d");
-  room.renderOnce(0);
-  const src = $("room");
-  const s = Math.max(1080 / src.width, 1350 / src.height);
-  x.drawImage(src, (1080 - src.width * s) / 2 - (innerWidth > innerHeight ? 0.02 * src.width * s : 0), (1350 - src.height * s) / 2, src.width * s, src.height * s);
-  x.fillStyle = "rgba(14,44,38,.92)";
-  x.fillRect(0, 830, 1080, 520);
-  x.fillStyle = "#fff";
-  let size = 104;
-  do x.font = font(size); while (x.measureText(big).width > 950 && (size -= 4) > 40);
-  x.fillText(big, 64, 955);
-  x.font = "600 40px Mukta, Anek, sans-serif";
-  x.fillStyle = "#d6e8e1";
-  x.fillText(t("e_" + sum.title), 66, 1018);
-  if (sum.worst) {
-    x.fillStyle = "#ffd873";
-    let q = `“${sum.worst.customerSaid}”`;
-    while (x.measureText(q).width > 940) q = q.slice(0, -3) + "…”";
-    x.fillText(`${q}`, 66, 1090);
+  const cream = "#fff1d1", gold = "#ffc13b", ink = "#062f2c";
+  const title = scenery().title.join(" ");
+  const badge = scenery().ends[ENDS.indexOf(sum.title)];
+  await Promise.all([document.fonts.load("800 72px Mukta", "₹"), document.fonts.load("800 72px Anek", title + badge)]);
+  const rect = (a, b, w, h, r, color) => {
+    x.fillStyle = color; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill();
+  };
+  const circle = (a, b, r, color) => {
+    x.fillStyle = color; x.beginPath(); x.arc(a, b, r, 0, 2 * Math.PI); x.fill();
+  };
+  function line(text, y, size, color, max = 886, at = 540, align = "center") {
+    x.fillStyle = color;
+    x.textAlign = align;
+    x.font = "800 " + size + "px Mukta, Anek, sans-serif";
+    x.fillText(text, at, y, max);
   }
-  x.fillStyle = "#fff";
-  x.font = "800 92px Mukta, sans-serif";
-  x.fillText(rupees(sum.kept), 64, 1186);
-  const w = x.measureText(rupees(sum.kept)).width;
-  x.font = "600 36px Mukta, sans-serif";
-  x.fillStyle = "#d6e8e1";
-  x.fillText(`kept of ${rupees(START_MONEY)}`, 84 + w, 1182);
-  if (newYear()) { x.fillStyle = "#ffd873"; x.fillText(`I’m practising saying no to ${state.who.name.en} before 2027.`, 66, 1252); x.fillStyle = "#d6e8e1"; }
-  x.font = "600 32px Mukta, Anek, sans-serif";
-  x.fillText(`${scenery().title.join(" ")} · built with Sarvam AI`, 66, 1306);
-  return new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
+  const bg = x.createRadialGradient(770, 600, 110, 490, 730, 1200);
+  bg.addColorStop(0, "#207268"); bg.addColorStop(1, "#042221");
+  rect(0, 0, 1080, 1920, 0, bg);
+  x.lineWidth = 3; x.strokeStyle = "#cdab67"; x.strokeRect(40, 40, 1000, 1840);
+  line(title, 178, 76, cream);
+  line(t("tagline"), 246, 38, gold);
+  // A brass peephole and a tiny door. No user content is drawn here.
+  rect(311, 346, 458, 530, 12, "#593524");
+  rect(336, 365, 408, 511, 6, "#155583");
+  for (const col of [357, 551]) for (const row of [393, 624]) {
+    rect(col, row, 172, 209, 8, "#073960"); rect(col + 9, row + 10, 155, 192, 5, "#206c99");
+  }
+  for (let i = 0; i <= 24; i++) {
+    const at = 292 + i * 20.7, y = 323 + 48 * Math.abs(Math.sin(i * Math.PI / 12));
+    if (i % 3 === 0) rect(at-8, y, 16, 77, 8, "#87bc5b");
+    circle(at, y, 20, i % 2 ? gold : "#f3882a");
+  }
+  circle(540, 548, 98, "#543425"); circle(540, 543, 94, gold); circle(540, 543, 78, ink);
+  line("₹", 585, 122, gold);
+  rect(613, 670, 144, 24, 6, gold); rect(666, 657, 25, 48, 9, "#dc8f2a");
+  rect(210, 864, 660, 12, 6, gold);
+  line(badge, 1010, 97, gold);
+  line(rupees(sum.kept), 1195, 162, cream);
+  line(t("simulated") + " · " + t("kept_of", { money: rupees(START_MONEY) }), 1260, 40, cream);
+  rect(94, 1320, 892, 334, 35, cream);
+  for (const [i, [label, score]] of metrics.entries()) {
+    const y = 1406 + 100 * i;
+    line(label, y, 42, ink, 588, 140, "left");
+    line(score, y, 50, ink, 180, 940, "right");
+    if (i < 2) rect(140, y + 30, 800, 2, 0, "#d8c7a0");
+  }
+  line("soch-ke-batata-hoon.pages.dev", 1750, 46, cream);
+  line("Built with Sarvam AI", 1813, 34, gold);
+  return new Promise((resolve, reject) => c.toBlob(blob => blob ? resolve(blob) : reject(new Error("Export failed")), "image/jpeg", .95));
 }
+
+
 
 addEventListener("pagehide", release);
 

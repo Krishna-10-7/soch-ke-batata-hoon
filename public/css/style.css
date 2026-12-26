@@ -690,3 +690,14 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
   #tagline { display: none; }
   .title .go, #tour { font-size: 16px; }
 }
+
+.metrics { display: grid; gap: 8px; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 18px; }
+.metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 2px solid #79c6aa75; padding: 9px 2px; gap: 3px; }
+.metrics dt { font-size: 14px; line-height: 1.2; color: #cce4d9; text-wrap: balance; }
+.metrics dd { font-size: 26px; font-weight: 800; line-height: 1.15; color: #ffda7a; }
+@media (max-height: 750px) and (min-width: 861px) { .card .verdict { justify-content: flex-start; } }
+
+#story { width: fit-content; padding: 8px; }
+#story img { display: block; margin: auto; width: min(80vw, 41dvh); border-radius: 12px; }
+#story div { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+#story a { font-size: 14px; display: inline-flex; align-items: center; text-decoration: none; }
