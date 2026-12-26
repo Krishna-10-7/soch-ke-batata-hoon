@@ -381,7 +381,7 @@ function productGuide() {
       ["Sarvam 105B", "ai_chat"], ["Bulbul v4 Flash", "ai_voice"],
     ]),
     group("scan", "scan", [["Document AI", "ai_read"], ["Mayura / Sarvam Translate", "ai_translate"]], live),
-    group("real", "real", [["Token Factory · Gemma 4", "ai_seller"]], live),
+    group("real", "real", [["Dictate", "ai_seller"], ["Token Factory · Gemma 4", "ai_seller"]], live),
     group("callBtn", "callback", [["Voice Agents", "ai_call"]], state.calls),
   );
   if (!d.open) present(d);
@@ -1392,9 +1392,54 @@ function invite({ scan = false, useSample = false } = {}) {
   let waiting = 0;
   let pending = null;
   let paper = null; // { found, paper, picture } once a page has been read
-  const start = () => { pending?.abort(); note.textContent = ""; note.classList.remove("bad"); return [++waiting, (pending = new AbortController())]; };
+  let dictating = null;
+  const start = () => { dictating?.cancel(); dictating = null; pending?.abort(); note.textContent = ""; note.classList.remove("bad"); return [++waiting, (pending = new AbortController())]; };
   const fail = (err) => { note.textContent = err.message; note.classList.add("bad"); };
-  d.onclose = () => { waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper", "scan-first"); }; // closing the window calls the whole thing off
+  d.onclose = () => { dictating?.cancel(); dictating = null; release(); waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper", "scan-first"); }; // closing the window calls the whole thing off
+
+  const dictateBtn = el("button", { type: "button", className: "ghost", textContent: "Dictate pitch" });
+  dictateBtn.setAttribute("aria-pressed", "false");
+  dictateBtn.onclick = async () => {
+    if (dictating) { dictating.stop(); return; }
+    if (!canRecord()) { fail(new Error("Microphone recording is unavailable in this browser.")); return; }
+    const [me, ctl] = start();
+    go.disabled = true;
+    dictateBtn.setAttribute("aria-pressed", "true");
+    dictateBtn.textContent = "Stop dictating";
+    note.textContent = "Listening... describe who is pitching you and what they want.";
+    try {
+      const rec = await listen({ maxSeconds: 18, quietAfter: 2.2, giveUpAfter: 8 });
+      if (me !== waiting || ctl.signal.aborted) { rec.cancel(); return; }
+      dictating = rec;
+      const got = await rec.result;
+      dictating = null;
+      release();
+      if (me !== waiting || ctl.signal.aborted || got.cancelled) return;
+      if (got.silent) { note.textContent = "Did not catch that. Try again or type below."; return; }
+      dictateBtn.disabled = true;
+      note.textContent = "Dictate is cleaning your pitch...";
+      const form = new FormData();
+      form.set("audio", got.wav, "pitch.wav");
+      form.set("lang", state.lang);
+      const out = await post("dictate", form, ctl.signal);
+      if (me !== waiting || ctl.signal.aborted) return;
+      if (!out.text) { note.textContent = "Did not catch that. Try again or type below."; return; }
+      box.value = out.text.slice(0, 380);
+      note.textContent = `Dictate · ${out.ms} ms. Cleaned and ready to ring.`;
+      box.focus();
+    } catch (err) {
+      if (!ctl.signal.aborted && me === waiting) fail(err);
+    } finally {
+      dictating = null;
+      release();
+      if (me === waiting) {
+        dictateBtn.disabled = state.ready === false || !canRecord();
+        dictateBtn.setAttribute("aria-pressed", "false");
+        dictateBtn.textContent = "Dictate pitch";
+        go.disabled = state.ready === false;
+      }
+    }
+  };
 
   go.onclick = async () => {
     const run = state.run;
@@ -1483,10 +1528,12 @@ function invite({ scan = false, useSample = false } = {}) {
   plain();
   const prompt = el("p", {}, el("b", { textContent: "Token Factory · Gemma 4" }), " · ", t("i_text"));
   if (state.ready === false) {
-    go.disabled = box.disabled = sample.disabled = add.disabled = true;
+    go.disabled = box.disabled = sample.disabled = add.disabled = dictateBtn.disabled = true;
     note.textContent = t("unavailable") + " · " + t("offline");
+  } else if (!canRecord()) {
+    dictateBtn.disabled = true;
   }
-  const chips = el("div", { className: "samples" }, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: t(name) }); b.onclick = () => { box.value = text; box.focus(); }; return b; }));
+  const chips = el("div", { className: "samples" }, dictateBtn, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: t(name) }); b.onclick = () => { box.value = text; box.focus(); }; return b; }));
   d.classList.toggle("scan-first", scan);
   const body = scan
     ? [desk, prompt, box, chips]

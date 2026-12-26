@@ -56,11 +56,11 @@ Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do yo
 
 ## What Sarvam does here
 
-Open **8 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
+Open **9 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
 
 - **Answer the door** and choose **Watch it listen** to send a voice sample through Saaras and the judge without enabling your microphone. Open **Why?** after a reply to see which models ran and how long each took. Quick replies marked **Recorded** use saved results.
 - **Scan an offer** and choose **Use a sample flyer** to try Document AI without uploading personal information. Select Hindi and switch the interface to Hindi to see translated terms when Mayura returns them.
-- **Practise on somebody real** and pick a sample situation. The game shows which model created the seller, including when Sarvam 105B steps in for Gemma 4.
+- **Practise on somebody real**: tap **Dictate pitch** to describe the pitch aloud in your language (cleaned by Dictate), or pick a sample situation. The game shows which model created the seller, including when Sarvam 105B steps in for Gemma 4.
 - **Take Mehul’s call** starts a Voice Agents exercise with microphone access. The guide marks it unavailable on servers without callback configuration.
 
 | | Used for | Why it has to be this |
@@ -72,6 +72,7 @@ Open **8 Sarvam products** on the first screen, on a phone or desktop. Pick a ro
 | **Document AI** | Finds the price, the lock-in, the yearly charges and the refund terms on a flyer, and where each one is on the page. | About five seconds, and the boxes are what make the red rings possible. |
 | **Gemma 4** on Token Factory | Invents a seller from your description, or from the paper. | Prism then tests each trap he proposes, and only one that really catches a reflex “no” is used. |
 | **Sarvam Translate** | Puts the small print into your language, and writes an English caption when the chat model forgets to. | Small print is only worth finding if you can read it. |
+| **Dictate** | Cleans and punctuates your spoken custom-seller pitch (*“Dictate pitch”*) inside **Practise on somebody real**, stripping filler words via `/v2/dictate` (`dictate-v1`). | People describe a pushy relative or bank caller naturally in Hinglish or their own language instead of typing a paragraph. |
 | **Voice Agents** | Live follow-up phone call (*“Take Mehul’s call”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Half of Indian mis-selling happens on phone calls, not just at the door. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
 
 ### Prism decides, the chat model only talks

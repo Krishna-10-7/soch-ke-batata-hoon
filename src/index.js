@@ -67,6 +67,7 @@ async function route(request, env, ctx, path) {
   if (request.method === "GET" && path.startsWith("say/")) return sayAloud(request, env, ctx, path.slice(4));
   if (request.method === "POST") {
     if (path === "hear") return hear(request, env, ctx);
+    if (path === "dictate") return dictate(request, env, ctx);
     if (path === "peek") return peek(request, env, ctx);
     if (path === "comeback") return comeback(request, env, ctx);
     if (path === "invent") return invent(request, env, ctx);
@@ -193,6 +194,25 @@ async function hear(request, env, ctx) {
     if (!said) throw new Refusal("silence", "I could not hear you. Hold the button while you speak.");
     const hearMs = Date.now() - t;
     return json({ said, heardIn, hearMs, ...(await judge(sarvam, sellerSaid, said)) });
+  } finally {
+    settle();
+  }
+}
+
+/** Spoken description for a custom seller, cleaned and punctuated by Sarvam Dictate. */
+async function dictate(request, env, ctx) {
+  const raw = await readCapped(request, MAX_AUDIO + 4096, "Keep it under 20 seconds.");
+  const form = await new Response(raw, { headers: { "content-type": request.headers.get("content-type") ?? "" } }).formData();
+  const file = form.get("audio");
+  const lang = languageOf(form.get("lang"), "auto");
+  if (!file || typeof file === "string" || file.size < 3000) throw new Refusal("silence", "I could not hear you. Tap Dictate and describe the pitch.");
+  if (file.size > MAX_AUDIO) throw new Refusal("too_long", "Keep it under 20 seconds.", 413);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (loudness(bytes) < 0.006) throw new Refusal("silence", "I could not hear you. Tap Dictate and describe the pitch.");
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "dictate");
+  try {
+    const out = await sarvam.dictate(bytes, { mime: file.type || "audio/wav", lang });
+    return json({ text: clean(out.text, 380), transcript: clean(out.transcript, 380), lang: out.lang, ms: out.ms });
   } finally {
     settle();
   }

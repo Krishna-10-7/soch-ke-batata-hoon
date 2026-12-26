@@ -14,6 +14,7 @@ export const PRICE = {
   ttsChar: 2 / 1000,
   ttsV3Char: 3 / 1000,
   sttSecond: 0.49 / 60,
+  dictateSecond: 0.49 / 60,
   translateChar: 20 / 10_000, // per character
   page: 1, // Document AI Extract, basic mode
   call: 2, // conservative per-call estimate for Voice Agents budget guard
@@ -180,6 +181,19 @@ export class Sarvam {
     const data = await res.json();
     this.onSpend({ api: "saaras:v4", rupees: seconds * PRICE.sttSecond, ms });
     return { text: data.transcript ?? "", lang: data.language_code ?? null, sure: data.language_probability ?? null, words: data.words ?? [] };
+  }
+
+  /** Dictate v1 on a clip of up to 30 seconds: returns clean, punctuated text without fillers. */
+  async dictate(bytes, { mime = "audio/wav", lang = "auto", seconds = 10 } = {}) {
+    const form = new FormData();
+    form.set("model", "dictate-v1");
+    form.set("language_code", lang);
+    form.set("file", new Blob([bytes], { type: mime }), "note." + extension(mime));
+    const { res, ms } = await this.request("dictate", "/v2/dictate", { method: "POST", body: form }, { timeoutMs: 25000 });
+    const data = await res.json();
+    const usedSeconds = Number.isFinite(data.usage?.audio_duration_s) ? data.usage.audio_duration_s : seconds;
+    this.onSpend({ api: "dictate-v1", rupees: usedSeconds * PRICE.dictateSecond, ms });
+    return { text: (data.text ?? data.transcript ?? "").trim(), transcript: data.transcript ?? "", lang: data.language_code ?? lang, ms };
   }
 
   /** Mayura, for one short line. `gender` is the speaker's, which Hindi and Marathi verbs need. */

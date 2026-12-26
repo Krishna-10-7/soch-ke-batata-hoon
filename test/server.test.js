@@ -12,6 +12,7 @@ let sarvam; // each test decides how Sarvam behaves
 const usual = {
   prism: () => Response.json({ answers: { kind: { probabilities: { firm: 0.02, rude: 0.01, later: 0.95, excuse: 0.01, curious: 0.01, yes: 0 } }, polite: { score: 2 } }, usage: { input_tokens: 300 } }),
   stt: () => Response.json({ transcript: "सोच के बताता हूँ", language_code: "hi-IN" }),
+  dictate: () => Response.json({ text: "My cousin Rohit wants two lakh for his cafe.", transcript: "uh my cousin Rohit wants two lakh for his cafe", language_code: "en-IN", usage: { audio_duration_s: 3.1 } }),
   chat: () => Response.json({ choices: [{ message: { content: JSON.stringify({ grab: "सोच के", say: "सोचिए ना, तब तक फ़ॉर्म भर देता हूँ।", say_en: "Do think, I'll fill the form." }) } }], usage: { prompt_tokens: 100, completion_tokens: 50 } }),
   tts: () => new Response("mp3", { headers: { "content-type": "audio/mpeg" } }),
   translate: () => Response.json({ translated_text: "Said in English by the translator." }),
@@ -36,7 +37,7 @@ before(async () => {
     durableObjects: { PURSE: { className: "Purse", useSQLite: true } },
     outboundService: async (req) => {
       const url = new URL(req.url);
-      const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/chat/completions": "chat", "/text-to-speech/stream": "tts", "/translate": "translate" }[url.pathname] ?? (url.pathname.startsWith("/doc-ai/") ? "doc-ai" : "unknown");
+      const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/dictate": "dictate", "/v2/chat/completions": "chat", "/text-to-speech/stream": "tts", "/translate": "translate" }[url.pathname] ?? (url.pathname.startsWith("/doc-ai/") ? "doc-ai" : "unknown");
       const type = req.headers.get("content-type") ?? "";
       const body = type.includes("json") ? await req.json() : null;
       const form = type.includes("form-data") ? await req.formData() : null;
@@ -506,4 +507,21 @@ test("Voice Agents /api/call returns 503 when unconfigured, keeps key server-sid
   assert.equal(seenHeader, "secret-agent-key");
   assert.match(seenUrl, /\/orgs\/org-1234\/workspaces\/ws-5678\/apps\/agent-9012\/url\?interaction_type=call$/);
   await assert.rejects(callAddress(fakeEnv, { fetchImpl: async () => Response.json({ url: "https://not-ws" }) }), (e) => e.status === 502);
+});
+
+test("Dictate /api/dictate blocks silence and cleans spoken custom-seller pitches via dictate-v1", async () => {
+  sarvam = { ...usual };
+  const silent = await post("dictate", wav(0));
+  assert.equal(silent.status, 400);
+  assert.equal(silent.error, "silence");
+  assert.equal(calls.length, 0);
+
+  const form = wav(0.3);
+  form.set("lang", "en-IN");
+  const ok = await post("dictate", form);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.text, "My cousin Rohit wants two lakh for his cafe.");
+  assert.deepEqual(calls.map((c) => c.kind), ["dictate"]);
+  assert.equal(calls[0].form.get("model"), "dictate-v1");
+  assert.equal(calls[0].form.get("language_code"), "en-IN");
 });

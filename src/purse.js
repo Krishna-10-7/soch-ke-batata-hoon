@@ -18,6 +18,7 @@ export const FARES = {
   comeback: { hold: 0.75, often: 90 }, // covers double mayura:v1 caption fallback (₹0.735)
   say: { hold: 0.6, often: 160 }, // covers max 259-char invented line (259 * ₹0.002 = ₹0.518) with margin
   invent: { hold: 0.6, often: 12 },
+  dictate: { hold: 0.35, often: 15, perMinute: 30 }, // spoken description cleaned by Sarvam Dictate
   read: { hold: 3, often: 5, atOnce: 1 }, // one page through Document AI, and its small print into one language
   live: { hold: 0.15, often: 45, atOnce: 2 },
   call: { hold: 2, often: 3, perMinute: 12 }, // live Sarvam Voice Agents callback drill
