@@ -30,6 +30,7 @@
 <link rel="modulepreload" href="/js/paper.js">
 <link rel="modulepreload" href="/shared/sellers.js">
 <link rel="modulepreload" href="/shared/door.js">
+<link rel="modulepreload" href="/shared/coach.js">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -39,6 +40,11 @@
 <div class="vignette" aria-hidden="true"></div>
 
 <header class="top">
+  <button type="button" id="tour" disabled>
+    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7Z" fill="currentColor"/></svg>
+    <span data-t="tour">Guided demo</span>
+    <small>~1 min</small>
+  </button>
   <button class="wordmark" id="home" type="button" aria-label="Back to the start"><span id="small" lang="hi">सोच के बताता हूँ</span></button>
   <div class="top-right">
     <label class="lang"><span class="sr">Language the sellers speak</span><select id="lang"></select></label>
@@ -96,6 +102,10 @@
     </div>
     <div id="activity" class="activity" role="status" hidden></div>
     <p class="read"><span id="read">Prism judges every word. Stay left of the mark and the latch holds.</span> <button type="button" class="link" id="why" data-t="why" hidden>Why?</button></p>
+    <div id="lesson" hidden>
+      <div><strong id="step"></strong><button type="button" class="link" id="exitTour" data-t="close">Close</button></div>
+      <p id="instruction" role="status"></p>
+    </div>
     <div class="chips" id="chips"></div>
     <form class="row" id="form">
       <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="send" placeholder="Or type, in any language" aria-label="Type your reply">

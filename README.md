@@ -14,6 +14,14 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia**. The sellers, their traps, the title, the doormat and the notice on the door all change with the language. The buttons and hints can too: press the letter next to the language menu.
 
+## Take the guided demo
+
+Choose **Guided demo** on the first screen. In three taps, try a hesitant reply, practise a firm refusal and decide how to stop Mehul from filling in the form. The walkthrough uses recorded replies in all 11 languages and leaves your practice scores untouched.
+
+Your report shows which reply cost you the most simulated money, why it worked for the seller and what to say instead. Choose **Answer the door** to practise freely. Repeat the same seller in the same language to compare how much you kept with your last attempt and your personal best.
+
+To try a live integration from the report, choose **Document AI** under the sample holiday flyer. Check the recurring fees before inviting a seller to pitch you that offer.
+
 ## Try it in ten seconds
 
 1. Press **Answer the door**.

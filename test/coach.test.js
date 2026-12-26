@@ -1,0 +1,67 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { guidedChoices, lesson, progressFor } from "../public/shared/coach.js";
+import { newGame, play, ROUNDS, START_MONEY } from "../public/shared/door.js";
+import { LANGS } from "../public/shared/sellers.js";
+
+function book(lang) {
+  return JSON.parse(readFileSync(new URL(`../public/voice/${lang}.json`, import.meta.url))).sellers;
+}
+
+function visit(seller, choices) {
+  return choices.reduce((game, c, i) => play(game, {
+    sellerSaid: seller.lines[ROUNDS[i].id].text, customerSaid: c.text, verdict: c.verdict,
+  }), newGame());
+}
+
+test("all languages support the recorded demo and both outcomes of the final question", () => {
+  for (const lang of Object.keys(LANGS)) {
+    const seller = book(lang).mehul;
+    const [pitch, why, trap] = ROUNDS.map(({ id }) => guidedChoices(id, seller.chips[id]));
+    assert.deepEqual(pitch.map((c) => c.verdict.kind), ["later"], lang);
+    assert.deepEqual(why.map((c) => c.verdict.kind), ["firm"], lang);
+    assert.ok(trap.length > 1);
+    for (const c of [...pitch, ...why, ...trap]) assert.ok(c.back.audio);
+    for (const kind of ["firm", "yes"]) {
+      const game = visit(seller, [pitch[0], why[0], trap.find((c) => c.verdict.kind === kind)]);
+      assert.ok(game.over);
+      const report = lesson(game, seller);
+      assert.equal(report.held, kind === "firm" ? 2 : 1);
+      assert.equal(report.advice, kind === "firm" ? "later" : "trap");
+      assert.equal(report.alternative.verdict.kind, "firm");
+    }
+  }
+});
+
+test("coaching uses the costliest turn and never suggests an answer recorded for another question", () => {
+  const seller = book("en-IN").mehul;
+  const game = visit(seller, [seller.chips.pitch[0], seller.chips.why[0], seller.chips.trap[2]]);
+  const result = lesson(game, seller);
+  assert.equal(result.advice, "excuse");
+  assert.equal(result.focus.round, "why");
+  assert.equal(result.alternative.text, seller.chips.why[2].text);
+  game.turns[1].sellerSaid = "A different follow-up";
+  assert.equal(lesson(game, seller).alternative, null);
+  assert.equal(lesson(game, { lines: seller.lines }).alternative, null);
+});
+
+test("coaching distinguishes a polite win from a harsh refusal", () => {
+  const seller = book("en-IN").mehul;
+  const game = visit(seller, ROUNDS.map(({ id }) => seller.chips[id][2]));
+  assert.equal(lesson(game, seller).advice, "steady");
+  game.turns[0].kind = "rude";
+  assert.equal(lesson(game, seller).advice, "gentle");
+});
+
+test("score history compares complete attempts with the last score, preserving a higher personal best", () => {
+  const seller = book("en-IN").mehul;
+  const game = visit(seller, ROUNDS.map(({ id }) => seller.chips[id][0]));
+  assert.equal(progressFor(newGame()), null);
+  assert.equal(progressFor(game).delta, null);
+  assert.equal(progressFor(game, { kept: -1, best: 999999 }).best, game.money);
+  assert.deepEqual(progressFor(game, { kept: 0, best: START_MONEY }), {
+    kept: game.money, best: START_MONEY, delta: game.money,
+  });
+  assert.equal(progressFor(game, { kept: START_MONEY }).delta, game.money - START_MONEY);
+});

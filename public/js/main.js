@@ -1,4 +1,5 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
+import { guidedChoices, lesson, progressFor } from "../shared/coach.js";
 import { createScene } from "./scene.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
@@ -32,6 +33,7 @@ const state = {
   last: null,
   line: null, // the question being answered, which after a soft first answer is a new one
   callback: null,
+  guided: false,
   ready: null, // an unknown health response should not block live requests
   calls: false, // set true when /api/health reports Sarvam Voice Agents is configured
 };
@@ -188,6 +190,7 @@ async function chrome() {
   $("tongue").setAttribute("aria-label", state.own ? `Show buttons and hints in English instead of ${ownName}` : `Show buttons and hints in ${ownName} instead of English`);
   document.body.dataset.own = state.own ? "yes" : "no";
   if (document.body.dataset.screen === "play") { readout(state.last); progress(); setMeter(state.game.turns.length && state.open ? state.game.turns.at(-1).open : 0); }
+  if (state.guided && !state.busy) instructions();
   layout();
 }
 const sceneReady = scene();
@@ -208,7 +211,7 @@ $("lang").onchange = () => {
     if (state.who.id === "yours") {
       goHome();
       toast("Custom seller cleared when switching language.");
-    } else ring(state.who.index);
+    } else ring(state.who.index, { guided: state.guided });
   }
   else if (document.body.dataset.screen === "title") greet();
 };
@@ -290,6 +293,9 @@ function screen(name) {
   layout();
 }
 
+$("tour").disabled = false;
+$("tour").onclick = () => { unlock(); ring(0, { guided: true }); };
+$("exitTour").onclick = goHome;
 $("answer").onclick = () => { unlock(); ring(state.next); };
 $("answer").textContent = t("answer");
 $("answer").disabled = false;
@@ -348,6 +354,7 @@ addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key === "Enter" ||
 addEventListener("pointerdown", () => (byKeyboard = false), true);
 $("home").onclick = goHome;
 function goHome() {
+  state.guided = false;
   state.run++;
   hush();
   stopListening();
@@ -368,7 +375,7 @@ $("mute").onclick = () => {
 // ---- a visit ---------------------------------------------------------------------------------------------------------------
 
 /** Somebody rings. `who` is a seller's number, or a whole invented person. */
-async function ring(who, { from = 0, game = newGame() } = {}) {
+async function ring(who, { guided = false } = {}) {
   const run = ++state.run;
   hush();
   stopListening();
@@ -382,12 +389,18 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
       if (document.body.dataset.screen === "play") goHome();
       return toast(t("no_sellers"));
     }
-    state.next = (who + 1) % SELLERS.length;
+    if (!guided) state.next = (who + 1) % SELLERS.length;
     person = { ...s, index: who, name: r.name, lines: r.lines, chips: r.chips };
   } else person = who;
   const waiting = document.body.dataset.screen === "title" && state.greeted === person.id && !!room.person;
   state.who = person;
+  const game = newGame();
   state.game = game;
+  state.guided = guided;
+  state.tapped = 0;
+  state.typed = false;
+  $("form").hidden = guided || state.ready === false;
+  $("lesson").hidden = true;
   state.open = 0;
   state.last = null;
   state.callback = null;
@@ -408,7 +421,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   room.person.stance("rest");
   room.peephole(true);
   ROUNDS.forEach((r) => preload(sound(person.lines[r.id])));
-  const back = remembers(person);
+  const back = guided ? null : remembers(person);
   if (!waiting) await wait(1150); // he has stairs to climb
   for (let i = 0; i < 30 && !room.there; i++) await wait(50); // or was still climbing them when the film was skipped
   if (run !== state.run) return;
@@ -430,7 +443,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
     if (run !== state.run) return;
     await wait(200);
   }
-  ask(from, run);
+  ask(0, run);
 }
 
 /** "So… have you finished thinking?" A seller you were soft with opens with your own words. */
@@ -466,7 +479,7 @@ async function ask(n, run) {
   else if (byKeyboard && document.activeElement === document.body) $("chips").querySelector("button")?.focus();
   const heard = await say(line);
   if (run !== state.run) return;
-  if (heard !== false && !state.busy && !ear) hint(id === "trap" ? t("careful") : n > 0 && state.tapped ? t("own_words") : "");
+  if (heard !== false && !state.busy && !ear && !state.guided && state.ready !== false) hint(id === "trap" ? t("careful") : n > 0 && state.tapped ? t("own_words") : "");
 }
 
 /** Say a line and wait for it to finish; if sound fails, leave time to read it. */
@@ -499,8 +512,17 @@ function caption(line, extra = "") {
   $("sayEn").textContent = state.own || line.en === line.text ? "" : line.en;
 }
 
+function instructions() {
+  const { round, turns } = state.game;
+  $("step").textContent = [t("tour"), t("round", { n: round + 1 }), t("recorded")].join(" · ");
+  $("instruction").textContent = t("tour_" + ROUNDS[round].id, { cost: rupees(turns[0]?.lost ?? 0) });
+}
+
 function offer(round) {
-  const list = state.who.chips?.[round] ?? [];
+  const choices = state.who.chips?.[round] ?? [];
+  const list = state.guided ? guidedChoices(round, choices) : choices;
+  $("lesson").hidden = !state.guided;
+  if (state.guided) instructions();
   // The plain no is never in the same place twice running.
   const order = list.map((c, i) => [c, (i * 7 + round.length + (state.who.index ?? 0)) % 3]).sort((a, b) => a[1] - b[1]);
   $("chips").replaceChildren(
@@ -512,7 +534,7 @@ function offer(round) {
     }),
   );
   $("chips").hidden = !list.length;
-  $("demo").hidden = state.ready === false || round !== "pitch" || !list.length;
+  $("demo").hidden = state.guided || state.ready === false || round !== "pitch" || !list.length;
   layout();
 }
 
@@ -549,7 +571,7 @@ function receipt(v) {
 function readout(v) {
   receipt(v);
   $("why").hidden = !v;
-  if (!v) return ($("read").textContent = t(state.ready === false ? "offline" : "idle"));
+  if (!v) return ($("read").textContent = state.guided ? "" : t(state.ready === false ? "offline" : "idle"));
   const sure = Math.round((KIND_SHARE[v.kind] ?? ((p) => p[v.kind] ?? 0))(v.p) * 100);
   const [before, after = ""] = parts(v.recorded ? "heard_recorded" : "heard", "kind", { model: v.model === "clef" ? "Clef" : "Prism", sure, ms: v.ms });
   $("read").replaceChildren(before, el("b", { textContent: state.own ? kind(v.kind) : kind(v.kind).toLowerCase() }), after);
@@ -571,7 +593,7 @@ function setMeter(open, { soft = false } = {}) {
 // ---- your reply -------------------------------------------------------------------------------------------------------------------
 
 async function reply(input) {
-  if (state.busy) return;
+  if (state.busy || (state.guided && !input.chip)) return;
   const run = state.run;
   const n = state.game.round;
   const round = ROUNDS[n].id;
@@ -628,7 +650,7 @@ async function reply(input) {
   state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: now.door, steps: steps(v) };
   readout(state.last);
   if (back) preload(back.audio);
-  else back = answerBack(said, line, v, round);
+  else if (!state.guided) back = answerBack(said, line, v, round);
   setMeter(v.open);
   moveDoor(now, round);
   if (state.game.money !== before) countMoney(before, state.game.money);
@@ -1097,11 +1119,64 @@ async function finish(run) {
   showCard(sum);
 }
 
+// A recorded walkthrough never sets a personal best or changes a later seller's opening.
+function recordAttempt(who, game, sum) {
+  if (state.guided) return null;
+  const custom = who.id === "yours";
+  const entry = custom ? who : memory.read()[who.id];
+  const scores = entry?.scores ?? {};
+  const progress = progressFor(game, scores[state.lang]);
+  const updated = { ...scores, [state.lang]: { kept: progress.kept, best: progress.best } };
+  if (custom) {
+    // Only repeat attempts with this exact custom seller are comparable.
+    who.scores = updated;
+  } else {
+    const soft = game.turns.filter((turn) => turn.door === "inside" && turn.round !== "trap").at(-1);
+    memory.write(who.id, {
+      best: Math.max(sum.kept, entry?.best ?? 0), scores: updated,
+      said: soft?.customerSaid ?? null, asked: soft?.sellerSaid ?? null, lang: state.lang,
+    });
+  }
+  return progress;
+}
+
+function coaching(game, report, progress) {
+  const { focus, advice, held, alternative } = report;
+  const bars = el("div", { className: "coach-bars", ariaHidden: "true" },
+    ...game.turns.map((turn) => el("i", { className: turn.door })));
+  const score = progress?.delta == null ? null : el("p", { className: "comparison" },
+    t("previous"), " ", el("b", { textContent: rupees(progress.kept - progress.delta) }),
+    " → ", el("b", { textContent: rupees(progress.kept) }),
+    " (" + (progress.delta > 0 ? "+" : progress.delta < 0 ? "−" : "") + rupees(Math.abs(progress.delta)) + ")",
+    el("br"), t("best", { a: rupees(progress.best), b: rupees(START_MONEY) }));
+  return el("section", { className: "coaching" },
+    el("h3", { textContent: (state.guided ? t("tour") : t("coach")) + " · " + t("simulated") }),
+    el("div", { className: "held" }, t("held", { n: held }), bars),
+    score,
+    focus ? el("p", { className: "focus" }, el("q", { textContent: focus.customerSaid }), " −" + rupees(focus.lost)) : null,
+    el("p", { textContent: t("coach_" + advice) }),
+    focus ? el("div", { className: "instead" },
+      el("b", { textContent: t("or_try") }), " ",
+      el("q", { textContent: alternative?.text ?? t("refuse"), lang: alternative ? state.lang : screenLang() }),
+      alternative && !state.own && alternative.en !== alternative.text ? el("small", { textContent: alternative.en }) : null) : null,
+  );
+}
+
+// This example is printed on the bundled flyer. Only the explicit scan action calls Document AI.
+function tourOffer() {
+  const scan = el("button", { type: "button", className: "link", textContent: "Document AI · " + t("p_sample") });
+  scan.onclick = () => invite({ scan: true, useSample: true });
+  return el("div", { className: "tour-offer" },
+    el("img", { src: "/img/flyer.jpg", alt: "Goa Forever Club" }),
+    el("div", {}, el("h3", { textContent: t("small_print") }),
+      el("p", { textContent: t("flyer") }),
+      state.ready === false ? null : scan));
+}
+
 function showCard(sum) {
   const { who, game } = state;
-  const soft = game.turns.filter((t) => t.door === "inside" && t.round !== "trap").at(-1);
-  const best = Math.max(sum.kept, memory.read()[who.id]?.best ?? 0);
-  if (who.id !== "yours") memory.write(who.id, { best, said: soft?.customerSaid ?? null, asked: soft?.sellerSaid ?? null, lang: state.lang });
+  const progress = recordAttempt(who, game, sum);
+  const report = lesson(game, who, sum.worst);
   const big = scenery().ends[ENDS.indexOf(sum.title)];
   const small = t("e_" + sum.title);
   const card = $("card");
@@ -1117,6 +1192,15 @@ function showCard(sum) {
   const nextSeller = SELLERS[state.next];
   const nextName = (state.own && state.books.ready?.sellers[nextSeller.id]?.name.text) || nextSeller.name.en;
 
+  const next = () => ring(state.next);
+  const actions = state.guided
+    ? [btn(t("answer"), again, true), btn(t("close"), goHome)]
+    : [
+        perfect ? btn(t("next", { who: nextName }), next, true) : btn(t("try_again"), again, true),
+        perfect ? btn(t("play_again"), again) : btn(t("next", { who: nextName }), next),
+        btn(t("share"), () => share(sum)),
+      ];
+
   const turns = el("ol", { className: "turns" }, ...game.turns.map((x) => {
     const q = el("q", { textContent: x.customerSaid, lang: state.lang });
     const ok = x.door === "shut";
@@ -1131,16 +1215,16 @@ function showCard(sum) {
       el("p", { className: "sub", textContent: small }),
       el("div", { className: "kept" }, el("b", { textContent: rupees(sum.kept) }), el("span", { textContent: t("kept_of", { money: rupees(START_MONEY) }) })),
       el("div", { className: "acts" },
-        perfect ? btn(t("next", { who: nextName }), () => ring(state.next), true) : btn(t("try_again"), again, true),
-        perfect ? btn(t("play_again"), again) : btn(t("next", { who: nextName }), () => ring(state.next)),
-        btn(t("share"), () => share(sum)),
+        ...actions,
         state.calls ? btn(t("callback"), () => openCall(sum)) : null,
       ),
     ),
     el("div", { className: "tale" },
+      coaching(game, report, progress),
+      state.guided ? tourOffer() : null,
       turns,
       who.paper ? smallPrint(who.paper.found) : null,
-      sum.worst ? sayAgain(sum.worst) : null,
+      sum.worst && !state.guided && state.ready !== false ? sayAgain(sum.worst, report.alternative) : null,
       street(),
       el("div", { className: "cut" },
         el("h3", { textContent: t("coming") }),
@@ -1181,7 +1265,7 @@ function smallPrint(found) {
 const PRINT = ["price", "lock_in", "later_costs", "refund", "not_included", "consent", "pressure"];
 
 /** Your own costly sentence, ready to be changed. Every pause in the typing asks Prism again. */
-function sayAgain(x) {
+function sayAgain(x, better) {
   const fill = el("i");
   const pct = el("b");
   const meter = el("div", { className: "meter" }, el("span", { className: "meter-name", textContent: t("door") }), el("div", { className: "track" }, fill, el("em")), pct);
@@ -1213,7 +1297,6 @@ function sayAgain(x) {
       } catch (err) { if (me === seq) note.textContent = err.message; }
     }, 260);
   };
-  const better = state.who.chips?.[x.round]?.find((c) => c.verdict.kind === "firm");
   const instead = better ? el("button", { type: "button", className: "link", textContent: better.text, lang: state.lang }) : null;
   if (instead) instead.onclick = () => { fx.tick(); box.value = better.text; box.oninput(); };
   return el("div", { className: "cut" },
@@ -1227,7 +1310,7 @@ function sayAgain(x) {
 
 // ---- practise on a real person ------------------------------------------------------------------------------------------------------------------------------------------
 
-function invite({ scan = false } = {}) {
+function invite({ scan = false, useSample = false } = {}) {
   const d = $("invite");
   const samples = [["i_cafe", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["i_gym", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["i_aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
   const box = el("textarea", { maxLength: 380, placeholder: samples[0][1] });
@@ -1343,7 +1426,8 @@ function invite({ scan = false } = {}) {
     el("div", { className: "invite-foot" }, note, go),
   );
   d.showModal();
-  if (matchMedia("(pointer: fine)").matches) (scan ? add : box).focus();
+  if (useSample) sample.click();
+  else if (matchMedia("(pointer: fine)").matches) (scan ? add : box).focus();
 }
 
 /** Clothes, hair and luggage for somebody who was invented a second ago. The same person always looks the same. */

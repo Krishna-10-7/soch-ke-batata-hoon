@@ -435,3 +435,49 @@ dt { font-weight: 800; max-width: 128px; } dd { margin: 0; color: #2b3d44; overf
   .title .lead, .title .aka { font-size: 14px; }
   .title .go, .title .alt-start button { padding-block: 4px; }
 }
+
+/* The guide uses the same room and reply controls as a regular visit. */
+@media (min-width: 861px) and (min-aspect-ratio: 86/100) and (min-height: 501px) {
+  .title { top: calc(50% + 24px); max-height: calc(100dvh - 90px); }
+}
+#tour { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 5px 14px; background: #103831ee; color: #fffaf0; border: 1px solid #ffdc91a6; border-radius: 12px; font-size: 16px; font-weight: 700; line-height: 1.15; }
+#tour svg { flex: none; width: 15px; color: #ffda88; }
+#tour small { color: #ffda88; white-space: nowrap; }
+#tour:hover { background: #125448; }
+body:not([data-screen=title]) #tour { display: none; }
+#lesson { background: #fff2d2; border-left: 4px solid var(--brass); padding: 7px 12px; border-radius: 8px; margin: 6px 0; font-size: 16px; line-height: 1.35; }
+#lesson > div, .held { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#lesson strong { font-size: 14px; color: #754509; }
+#lesson .link { padding: 2px; font-size: 14px; }
+.dock.busy #lesson, .dock:has(#lesson:not([hidden])) .foot { display: none; }
+.dock:has(#lesson:not([hidden])) { max-height: 63dvh; overflow: auto; }
+.dock:has(#lesson:not([hidden])) .chip:only-child { background: #144f45; color: white; border-color: transparent; }
+.dock:has(#lesson:not([hidden])) .chip:only-child span { color: #ceefe3; }
+
+.coaching, .tour-offer { padding: 16px; margin-bottom: 18px; border-radius: 14px; line-height: 1.38; overflow-wrap: anywhere; }
+.coaching { background: #e7f4ec; color: #113e35; }
+.coaching h3, .tour-offer h3 { font-size: 16px; font-weight: 800; }
+.held { margin: 8px 0; font-size: 15px; }
+.coach-bars { display: flex; gap: 4px; }
+.coach-bars i { width: 24px; height: 7px; background: var(--brass); border-radius: 4px; }
+.coach-bars .shut { background: var(--good); }
+.coach-bars .inside { background: var(--red); }
+.coaching .comparison { border-top: 1px solid #bad7cb; padding-top: 8px; margin-bottom: 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.coaching .focus { font-weight: 700; color: #993422; margin-bottom: 4px; }
+.instead { background: var(--paper); padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
+.instead small { display: block; color: var(--soft); }
+.tour-offer { display: flex; align-items: center; gap: 14px; font-size: 15px; background: #fff4dc; }
+.tour-offer img { width: 24%; border-radius: 5px; box-shadow: 0 2px 7px #19312b30; }
+.tour-offer .link { text-align: left; }
+.tale, .verdict, .turns li { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 610px) {
+  #tour { font-size: 14px; padding: 5px 8px; gap: 4px; min-width: 0; }
+  #tour small { display: none; }
+  body[data-screen=title] .lang select { max-width: 26vw; }
+  #lesson { font-size: 14px; padding: 5px 8px; }
+  .coaching, .tour-offer { padding: 12px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #tour { position: fixed; bottom: 12px; right: 12px; }
+  .dock:has(#lesson:not([hidden])) { max-height: none; }
+}
