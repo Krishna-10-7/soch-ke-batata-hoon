@@ -179,7 +179,10 @@ async function chrome() {
   $("answer").textContent = t("answer");
   $("real").textContent = t("real");
   $("text").placeholder = t("type");
+  const ownName = LANGS[state.lang].name;
   $("tongue").setAttribute("aria-pressed", String(state.own));
+  $("tongue").title = state.own ? `Switch buttons to English (${ownName} active)` : `Switch buttons to ${ownName} (English active)`;
+  $("tongue").setAttribute("aria-label", state.own ? `Show buttons and hints in English instead of ${ownName}` : `Show buttons and hints in ${ownName} instead of English`);
   document.body.dataset.own = state.own ? "yes" : "no";
   if (document.body.dataset.screen === "play") { readout(state.last); progress(); setMeter(state.game.turns.length && state.open ? state.game.turns.at(-1).open : 0); }
   layout();
@@ -198,7 +201,12 @@ $("lang").onchange = () => {
   chrome();
   // In the middle of a visit the seller starts again in the new language. An invented person
   // only knows the one they came with, so they leave. A finished result stays on screen.
-  if (document.body.dataset.screen === "play") state.who.id === "yours" ? goHome() : ring(state.who.index);
+  if (document.body.dataset.screen === "play") {
+    if (state.who.id === "yours") {
+      goHome();
+      toast("Custom seller cleared when switching language.");
+    } else ring(state.who.index);
+  }
   else if (document.body.dataset.screen === "title") greet();
 };
 $("tongue").onclick = () => {
@@ -1150,12 +1158,14 @@ function invite() {
   let paper = null; // { found, paper, picture } once a page has been read
   const start = () => { pending?.abort(); note.textContent = ""; note.classList.remove("bad"); return [++waiting, (pending = new AbortController())]; };
   const fail = (err) => { note.textContent = err.message; note.classList.add("bad"); };
-  d.onclose = () => { waiting++; pending?.abort(); pending = null; }; // closing the window calls the whole thing off
+  d.onclose = () => { waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper"); }; // closing the window calls the whole thing off
 
   go.onclick = async () => {
     const run = state.run;
     const [me, ctl] = start();
     go.disabled = true;
+    go.classList.add("loading");
+    go.setAttribute("aria-busy", "true");
     go.textContent = t("i_way");
     try {
       const p = await post("invent", { who: box.value, paper: paper?.paper, lang: state.lang }, ctl.signal);
@@ -1166,7 +1176,12 @@ function invite() {
     } catch (err) {
       if (!ctl.signal.aborted && me === waiting) fail(err);
     } finally {
-      if (me === waiting) { go.disabled = false; go.textContent = t("i_ring"); }
+      if (me === waiting) {
+        go.disabled = false;
+        go.classList.remove("loading");
+        go.removeAttribute("aria-busy");
+        go.textContent = t("i_ring");
+      }
     }
   };
 
@@ -1175,7 +1190,10 @@ function invite() {
   const add = el("button", { type: "button", className: "ghost", textContent: t("p_add") });
   const sample = el("button", { type: "button", className: "link", textContent: t("p_sample") });
   const desk = el("div", { className: "paper" });
-  const plain = () => desk.replaceChildren(el("h3", { textContent: t("p_or") }), el("div", { className: "samples" }, add, sample), el("p", { className: "tiny", textContent: t("p_note") }), file);
+  const plain = () => {
+    d.classList.remove("has-paper");
+    desk.replaceChildren(el("h3", { textContent: t("p_or") }), el("div", { className: "samples" }, add, sample), el("p", { className: "tiny", textContent: t("p_note") }), file);
+  };
   add.onclick = () => file.click();
   file.onchange = () => file.files[0] && read(file.files[0]);
   sample.onclick = async () => {
@@ -1191,11 +1209,12 @@ function invite() {
     try {
       page = await readPage(blob);
       if (me !== waiting) return;
+      d.classList.add("has-paper");
       const sheet = el("div", { className: "sheet reading" }, page.canvas);
       desk.replaceChildren(sheet, el("div", { className: "found" }, el("h3", { textContent: t("p_reading") })));
       const form = new FormData();
       form.set("page", page.blob, "page.jpg");
-      form.set("lang", screenLang());
+      form.set("lang", state.lang);
       const got = await post("read", form, ctl.signal);
       if (me !== waiting) return;
       paper = { ...got, picture: page.canvas };
@@ -1227,7 +1246,8 @@ function invite() {
     el("p", { textContent: t("i_text") }),
     box,
     el("div", { className: "samples" }, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: t(name) }); b.onclick = () => { box.value = text; box.focus(); }; return b; })),
-    desk, note, go,
+    desk,
+    el("div", { className: "invite-foot" }, note, go),
   );
   d.showModal();
   if (matchMedia("(pointer: fine)").matches) box.focus();
@@ -1244,7 +1264,7 @@ function lookFor(p) {
     shirt: pick(woman ? ["#2f7f86", "#8c4a7c", "#c4793a", "#4c6fa5", "#a3423c"] : ["#7fa3b5", "#93a97c", "#b7a07a", "#a3626a", "#6d8f8a", "#d8d2c0"], 2),
     trousers: pick(["#2b3440", "#4b4237", "#39424a"], 7), skin: pick(["#a8744b", "#b98458", "#8f5f3d", "#c9976a"], 9),
     hair: woman && older ? "#8d8a86" : base.hair, glasses: older && n % 3 !== 0, moustache: !woman && (older ? n % 2 === 0 : n % 5 === 0),
-    prop: { papers: "paper", gift: "gift", phone: "phone", bag: "tiffin" }[p.brings] ?? "paper",
+    prop: { papers: "paper", gift: "gift", phone: "phone" }[p.brings] ?? null,
   };
 }
 
@@ -1272,7 +1292,10 @@ async function share(sum) {
 }
 
 /** The week when everybody is promising themselves something. */
-const newYear = () => new Date() < new Date(2027, 0, 1);
+const newYear = () => {
+  const d = new Date();
+  return d.getFullYear() === 2026 || (d.getFullYear() === 2027 && d.getMonth() === 0);
+};
 
 function toast(text) {
   const t = el("p", { className: "you", textContent: text });

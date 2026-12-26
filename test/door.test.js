@@ -119,6 +119,7 @@ test("a little doubt about the words does not count against a real refusal", () 
 
 test("every seller has a full script, and every grabbed word was really said", () => {
   for (const s of SELLERS) {
+    assert.ok(s.gender === "man" || s.gender === "woman", s.id);
     for (const k of ["pitch", "why", "trap", "signed", "leave"]) assert.ok(s.lines[k].text && s.lines[k].en, `${s.id} ${k}`);
     for (const { id } of ROUNDS) {
       assert.equal(s.chips[id].length, 3);

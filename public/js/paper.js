@@ -2,6 +2,7 @@
 // picture, and marked with red rings where the small print was found.
 
 const LONGEST = 1600; // enough to read eight-point type on an A4 page
+const MAX_PDF = 15 * 1024 * 1024;
 
 /** A photo, a screenshot or a PDF in; one JPEG and a canvas of it out. */
 export async function readPage(file) {
@@ -35,6 +36,7 @@ async function fromPicture(file) {
 
 /** The first two pages side by side in one picture. The reader is only fetched when it is needed. */
 async function fromPdf(file) {
+  if (file.size > MAX_PDF) throw new Error("That PDF is over 15 MB. Try a smaller file or a photo of the page.");
   const lib = await import("/vendor/pdf.js");
   lib.GlobalWorkerOptions.workerSrc = "/vendor/pdf.worker.js";
   const doc = await lib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise.catch(() => null);
