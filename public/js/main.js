@@ -35,6 +35,7 @@ const state = {
   line: null, // the question being answered, which after a soft first answer is a new one
   callback: null,
   guided: false,
+  place: "door",
   ready: null, // an unknown health response should not block live requests
   calls: false, // set true when /api/health reports Sarvam Voice Agents is configured
 };
@@ -85,6 +86,7 @@ function upgradeRoom() {
       onCreak: (v, open) => creak(v, open),
     });
     room = next;
+    room.setting?.(state.place);
     room.calm(still);
     room.onFrame = onFrame;
     layout();
@@ -260,7 +262,7 @@ $("lang").onchange = () => {
     if (state.who.id === "yours") {
       goHome();
       toast("Custom seller cleared when switching language.");
-    } else ring(state.who.index, { guided: state.guided });
+    } else ring(state.who.index, { guided: state.guided, place: state.place });
   }
   else if (document.body.dataset.screen === "title") greet();
 };
@@ -335,8 +337,8 @@ $("answer").onclick = () => { unlock(); ring(state.next); };
 $("answer").textContent = t("protect");
 $("answer").disabled = false;
 $("frontDoor").onclick = () => { unlock(); ring(1); };
-$("bankVisit").onclick = () => { unlock(); ring(0); };
-$("familyVisit").onclick = () => { unlock(); ring(3); };
+$("bankVisit").onclick = () => { unlock(); ring(0, { place: "bank" }); };
+$("familyVisit").onclick = () => { unlock(); ring(3, { place: "family" }); };
 $("emiVisit").onclick = () => { unlock(); invite({ shop: true }); };
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
@@ -408,7 +410,16 @@ let byKeyboard = false;
 addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key === "Enter" || e.key === " ") byKeyboard = true; }, true);
 addEventListener("pointerdown", () => (byKeyboard = false), true);
 $("home").onclick = goHome;
+function setPlace(place) {
+  state.place = document.body.dataset.place = place;
+  room.setting?.(place);
+  $("placeName").hidden = place === "door";
+  $("placeName").dataset.t = place + "Scene";
+  $("placeName").textContent = t(place + "Scene");
+}
+
 function goHome() {
+  setPlace("door");
   stopRehearsal();
   state.guided = false;
   state.run++;
@@ -432,7 +443,7 @@ $("mute").onclick = () => {
 // ---- a visit ---------------------------------------------------------------------------------------------------------------
 
 /** Somebody rings. `who` is a seller's number, or a whole invented person. */
-async function ring(who, { guided = false } = {}) {
+async function ring(who, { guided = false, place = "door" } = {}) {
   stopRehearsal();
   const run = ++state.run;
   hush();
@@ -451,6 +462,7 @@ async function ring(who, { guided = false } = {}) {
     person = { ...s, index: who, name: r.name, lines: r.lines, chips: r.chips };
   } else person = who;
   const waiting = document.body.dataset.screen === "title" && state.greeted === person.id && !!room.person;
+  setPlace(place);
   state.who = person;
   const game = newGame();
   state.game = game;
@@ -573,7 +585,7 @@ function caption(line, extra = "") {
   const { who } = state;
   $("say").hidden = false;
   $("say").classList.toggle("muffled", state.open < 0.02);
-  $("sayWho").replaceChildren(`${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? t("through") : state.own ? "" : who.role) }));
+  $("sayWho").replaceChildren($("placeName"), `${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? t("through") : state.own ? "" : who.role) }));
   $("sayWords").textContent = line.text;
   $("sayWords").lang = state.lang;
   // southern scripts run wide and tall, so long lines get smaller type and his face stays in view
@@ -1620,7 +1632,11 @@ function showCard(sum) {
   };
   const perfect = sum.kept === START_MONEY;
   const spoke = state.lang;
-  const again = () => (who.id !== "yours" ? ring(who.index) : spoke === state.lang ? ring(who) : invite());
+  const place = state.place;
+  const again = () => {
+    if (who.id === "yours" && spoke !== state.lang) return invite({ shop: place === "shop" });
+    return ring(who.id === "yours" ? who : who.index, { place });
+  };
   const nextSeller = SELLERS[state.next];
   const nextName = (state.own && state.books.ready?.sellers[nextSeller.id]?.name.text) || nextSeller.name.en;
 
@@ -1805,7 +1821,7 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
       if (me !== waiting || run !== state.run) return;
       pending = null;
       d.close();
-      ring({ ...p, paper, look: lookFor(p) });
+      ring({ ...p, paper, look: lookFor(p) }, { place: shop ? "shop" : "door" });
     } catch (err) {
       if (!ctl.signal.aborted && me === waiting) fail(err);
     } finally {

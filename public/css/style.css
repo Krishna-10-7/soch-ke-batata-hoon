@@ -170,6 +170,8 @@ body:not([data-screen=title]) .products { display: none; }
 .say.muffled::after { border-right-color: #e9f0ec; }
 .say.muffled { background: #e9f0ec; }
 .who { font-weight: 800; font-size: 14px; color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#placeName { color: #863b16; }
+#placeName::after { content: " · "; }
 .who i { font-style: normal; font-weight: 400; color: var(--soft); }
 .words { font-size: clamp(20px, 1.7vw, 24px); font-weight: 600; line-height: 1.42; margin-top: 2px; text-wrap: pretty; }
 .en { color: var(--soft); font-size: 16px; line-height: 1.4; margin-top: 6px; }
