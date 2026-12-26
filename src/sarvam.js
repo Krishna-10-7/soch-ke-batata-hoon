@@ -187,13 +187,15 @@ export class Sarvam {
   async dictate(bytes, { mime = "audio/wav", lang = "auto", seconds = 10 } = {}) {
     const form = new FormData();
     form.set("model", "dictate-v1");
-    form.set("language_code", lang);
+    // The game and Saaras use od-IN. Dictate accepts the BCP 47 code or-IN.
+    form.set("language_code", lang === "od-IN" ? "or-IN" : lang);
     form.set("file", new Blob([bytes], { type: mime }), "note." + extension(mime));
-    const { res, ms } = await this.request("dictate", "/v2/dictate", { method: "POST", body: form }, { timeoutMs: 25000 });
+    const { res, ms } = await this.request("dictate", "/v2/dictate", { method: "POST", body: form, redirect: "manual" }, { timeoutMs: 25000 });
     const data = await res.json();
     const usedSeconds = Number.isFinite(data.usage?.audio_duration_s) ? data.usage.audio_duration_s : seconds;
     this.onSpend({ api: "dictate-v1", rupees: usedSeconds * PRICE.dictateSecond, ms });
-    return { text: (data.text ?? data.transcript ?? "").trim(), transcript: data.transcript ?? "", lang: data.language_code ?? lang, ms };
+    const text = data.text?.trim() || "";
+    return { text: text || data.transcript?.trim() || "", transcript: data.transcript ?? "", lang: data.language_code ?? lang, ms, degraded: !!data.degraded || !text };
   }
 
   /** Mayura, for one short line. `gender` is the speaker's, which Hindi and Marathi verbs need. */

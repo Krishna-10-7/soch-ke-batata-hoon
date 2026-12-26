@@ -525,3 +525,15 @@ test("Dictate /api/dictate blocks silence and cleans spoken custom-seller pitche
   assert.equal(calls[0].form.get("model"), "dictate-v1");
   assert.equal(calls[0].form.get("language_code"), "en-IN");
 });
+
+test("Dictate maps Odia to or-IN and preserves speech if finishing degrades", async () => {
+  sarvam = { ...usual, dictate: () => Response.json({ degraded: "timeout", text: "", transcript: "ମୋତେ ଟଙ୍କା ଦରକାର", language_code: "or-IN" }) };
+  const form = wav(0.3);
+  form.set("lang", "od-IN");
+  const got = await post("dictate", form);
+  assert.equal(got.status, 200);
+  assert.equal(calls[0].form.get("language_code"), "or-IN");
+  assert.equal(got.degraded, true);
+  assert.equal(got.text, "ମୋତେ ଟଙ୍କା ଦରକାର");
+  assert.equal(got.transcript, got.text);
+});
