@@ -170,7 +170,7 @@ async function hear(request, env, ctx) {
     if (!said) throw new Refusal("silence", "You said nothing. They take that as a maybe.");
     const { sarvam, settle } = await sarvamFor(request, env, ctx, "turn");
     try {
-      return json({ said, ...(await judge(sarvam, sellerSaid, said)) });
+      return json({ said, ...(await judge(sarvam, sellerSaid, said, body.scene)) });
     } finally {
       settle();
     }
@@ -193,7 +193,7 @@ async function hear(request, env, ctx) {
     heardIn = h.lang;
     if (!said) throw new Refusal("silence", "I could not hear you. Hold the button while you speak.");
     const hearMs = Date.now() - t;
-    return json({ said, heardIn, hearMs, ...(await judge(sarvam, sellerSaid, said)) });
+    return json({ said, heardIn, hearMs, ...(await judge(sarvam, sellerSaid, said, form.get("scene"))) });
   } finally {
     settle();
   }
@@ -233,7 +233,7 @@ async function peek(request, env, ctx) {
   }
   const { sarvam, settle } = paid;
   try {
-    return json({ said, ...(await judge(sarvam, sellerSaid, said)) });
+    return json({ said, ...(await judge(sarvam, sellerSaid, said, body.scene)) });
   } catch (err) {
     if (err instanceof SarvamError) return json({ skip: true });
     throw err;
@@ -289,7 +289,7 @@ async function live(request, env, ctx) {
     judging = true;
     judged = latest;
     try {
-      const v = await judge(sarvam, sellerSaid, judged);
+      const v = await judge(sarvam, sellerSaid, judged, url.searchParams.get("scene"));
       send({ said: judged, open: v.open, kind: v.kind, model: v.model, ms: v.ms });
     } catch {} // a missed glance does not matter
     judging = false;

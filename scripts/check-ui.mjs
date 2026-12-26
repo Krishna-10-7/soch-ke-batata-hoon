@@ -245,6 +245,10 @@ try {
     await page.keyboard.press("Escape");
     await page.click("#more");
     await page.click("#bankVisit");
+    await page.click("#ticket");
+    await page.click(".request-detail summary");
+    assert.match(await page.innerText("#requestSlip"),/deposit/);
+    await page.keyboard.press("Escape");
     await page.click("#keyboard");
     await page.fill("#text", "Leave the deposit alone.");
     await page.click("#home");
@@ -252,6 +256,25 @@ try {
     await page.click("#familyVisit");
     await page.click("#keyboard");
     assert.equal(await page.inputValue("#text"), "");
+    await page.click("#home");
+    await page.route("**/api/peek", route => {
+      const {sellerSaid, scene} = route.request().postDataJSON();
+      assert.equal(scene, "bank");
+      return route.fulfill({json:{kind:"firm",open:.01,ms:90}});
+    });
+    await page.click("#tour");
+    for(let i=0;i<3;i++) await page.locator(".chip:enabled").first().click();
+    const balance = await page.innerText(".kept b");
+    await page.click(".acts .main");
+    await page.locator(".try-line").first().click();
+    await page.click(".solo-start");
+    assert.match(await page.innerText(".drill > q"), /verification/);
+    assert.equal(await page.locator(".try-line").count(),0);
+    await page.fill(".drill textarea","Do not submit it.");
+    await page.click(".solo-check");
+    await page.waitForSelector('.solo-summary[data-held="true"]');
+    await page.keyboard.press("Escape");
+    assert.equal(await page.innerText(".kept b"),balance);
     await page.addInitScript(() => Object.defineProperty(window, "AudioWorkletNode", { value: undefined }));
     await page.reload();
     await page.click("#answer");

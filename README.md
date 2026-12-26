@@ -18,7 +18,7 @@ It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marath
 
 ## Choose a scene
 
-This branch contains Remap v2. The public link follows the deployed version of main. To review these controls before release, run the branch locally using the setup below.
+This branch contains Remap v3. Expand the scene details to inspect the offer, then retry a costly reply. With live judging configured, choose a new question after the retry to practise without hints. The comparison separates the first answer, coached retry and independent attempt. Your original receipt stays unchanged. The public link follows the deployed version of main. To review these controls before release, run the branch locally using the setup below.
 
 <img src="docs/remap-scenes.png" alt="Six illustrated choices including the bank, family, phone and personal practice" width="316">
 
