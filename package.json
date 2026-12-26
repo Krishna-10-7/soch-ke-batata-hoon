@@ -7,6 +7,7 @@
     "dev": "wrangler dev --port 8790",
     "test": "node --test",
     "deploy": "wrangler deploy",
+    "deploy:front": "cd front && wrangler pages deploy --branch main",
     "eval": "node evals/run.mjs",
     "eval:spoken": "node evals/spoken.mjs",
     "vendor": "node scripts/vendor.mjs"

@@ -1,0 +1,9 @@
+{
+  // An address without the account's name in it: https://soch-ke-batata-hoon.pages.dev
+  // Everything is handed straight to the Worker in the folder above.   npm run deploy:front
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "soch-ke-batata-hoon",
+  "pages_build_output_dir": "./site",
+  "compatibility_date": "2026-11-11",
+  "services": [{ "binding": "GAME", "service": "soch-ke-batata-hoon" }]
+}

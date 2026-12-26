@@ -294,7 +294,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     put(notice.material, canvasTexture(512, 222, (x, w, h) => {
       x.fillStyle = "#fbf6e6"; x.fillRect(0, 0, w, h);
       x.strokeStyle = "#b92c26"; x.lineWidth = 9; x.strokeRect(12, 12, w - 24, h - 24);
-      x.fillStyle = "#b92c26"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, s.away, 48, 800, s.body, w - 60); x.fillText(s.away, w / 2, s.awayEn ? 86 : h / 2 + 4);
+      x.fillStyle = "#b92c26"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, s.away, 48, 600, s.body, w - 60); x.fillText(s.away, w / 2, s.awayEn ? 86 : h / 2 + 4);
       if (s.awayEn) { x.fillStyle = "#3b4a50"; fit(x, s.awayEn, 29, 600, s.body, w - 60); x.fillText(s.awayEn, w / 2, 150); }
     }));
   }

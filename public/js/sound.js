@@ -14,6 +14,9 @@ export function role(type) {
   try { if (navigator.audioSession) navigator.audioSession.type = type; } catch {}
 }
 
+/** Browsers allow no sound before the first click, so the opening asks before it rings. */
+export const awake = () => ac?.state === "running";
+
 export function unlock() {
   if (!ac) {
     role("playback");

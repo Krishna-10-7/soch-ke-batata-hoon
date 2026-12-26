@@ -1,6 +1,6 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { createScene } from "./scene.js";
-import { doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
+import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
 import { wavData } from "./ear.js";
 import { FACTS } from "./facts.js";
@@ -113,7 +113,7 @@ async function opening() {
   const cut = () => room.skip();
   for (const e of ["pointerdown", "keydown"]) addEventListener(e, cut, { once: true });
   document.activeElement?.blur?.();
-  await room.opening((what) => { if (what === "reveal") document.body.dataset.film = "off"; });
+  await room.opening((what) => { if (what === "reveal") document.body.dataset.film = "off"; else if (what === "bell" && awake()) fx.bell(); });
   for (const e of ["pointerdown", "keydown"]) removeEventListener(e, cut);
   setTimeout(() => delete document.body.dataset.film, 1500);
 }

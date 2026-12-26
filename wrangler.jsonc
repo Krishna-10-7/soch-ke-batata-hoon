@@ -3,6 +3,8 @@
   "name": "soch-ke-batata-hoon",
   "main": "src/index.js",
   "compatibility_date": "2026-11-11",
+  "workers_dev": false, // visitors come in through front/, whose address has no account name in it
+  "preview_urls": false,
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "durable_objects": {
     "bindings": [

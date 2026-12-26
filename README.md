@@ -1,22 +1,18 @@
 # सोच के बताता हूँ
 
+**[Play it: soch-ke-batata-hoon.pages.dev](https://soch-ke-batata-hoon.pages.dev)** · [Early demo video](https://youtu.be/WZa8AMKBeDc) (sound on; filmed before the new opening and animation)
+
 **“I’ll think about it and tell you.” India’s most expensive sentence.**
 
 A seller is at your front door. Your ₹50,000 is on the stool. All you have to do is say no.
 
 Ask around, and every language in India has a polite way of not saying it: *dekhte hain*, *paakkalaam*, *nodona*, *bhebe janabo*. In this game those words have a price. You speak, type or tap, and a real door opens by exactly as much as you failed to refuse.
 
-![Mehul from Chamak Bank, seen through the peephole](docs/title.jpg)
+![Mehul from Chamak Bank has just been told “let me think about it”. The door is 98% open and the money is leaving.](docs/open.jpg)
 
 Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), track **Save More Money**.
 
-## Demo video (early build)
-
-This is an **early / starting-phase demo video** recorded while the project is still actively being built and improved. It is not the final version — more features, fixes, and polish are still in progress.
-
-[![Watch the early demo on YouTube (turn sound on)](docs/open.jpg)](https://youtu.be/WZa8AMKBeDc)
-
-[Watch the early demo on YouTube (turn sound on)](https://youtu.be/WZa8AMKBeDc)
+It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia**. The sellers, their traps, the title, the doormat and the notice on the door all change with the language. The buttons and hints can too: press the letter next to the language menu.
 
 ## Try it in ten seconds
 
@@ -26,9 +22,17 @@ This is an **early / starting-phase demo video** recorded while the project is s
 
 No sign-up and no microphone needed. If you have one, press **Speak** and start with a long, doubtful “अच्छा… मैं ना…”. The door begins to move before you finish the sentence. In a quiet office, press **Watch it listen** to send a recorded voice through the same live path.
 
-Then press **Practise on somebody real**, and describe the cousin, trainer or aunt who is actually going to ask you for money this week. They will turn up.
+Give him a soft answer in your own words and his next question is made out of it. Tell Pinky you are afraid of the sea, and see what she does with that.
 
-![Three sellers on a phone, in Tamil, Bengali and Marathi](docs/phones.jpg)
+## Practise on somebody real
+
+Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
+
+Or show the game the paper they left behind. Document AI reads the flyer, policy or form, puts a red ring round the small print, and the seller arrives holding that very page.
+
+![A holiday club flyer with its small print circled: 25 years, ₹18,500 a year, no refund after 10 days](docs/paper.jpg)
+
+![Three sellers on a phone, in Tamil, Bengali and Kannada](docs/phones.jpg)
 
 ## Why a door
 
@@ -44,11 +48,13 @@ Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do yo
 
 | | Used for | Why it has to be this |
 |---|---|---|
-| **Sarvam Prism** | The door. Each reply gets one main question with seven possible answers, and two short checks, in a single request. | About 90 ms, so it can judge half a sentence while you are still speaking. It reads the seller’s question too: the same “नहीं” is a refusal after “Shall we start?” and a signature after “No problem, is there?” |
+| **Sarvam Prism** | The door. Each reply gets one main question with seven possible answers, and two short checks, in a single request. | About 100 ms, so it can judge half a sentence while you are still speaking. It reads the seller’s question too: the same “नहीं” is a refusal after “Shall we start?” and a signature after “No problem, is there?” |
 | **Saaras v4** | Hears your reply, in any of 11 languages or a mix. The realtime model feeds the door while you talk. | People refuse in their own language, half in English, with a lot of “woh… main…”. |
-| **Sarvam 105B Conversations** | What the seller says back, using your exact words. | Under half a second. Tell Pinky you are allergic to the sea and she will offer you goggles. |
+| **Sarvam 105B Conversations** | What the seller says back, using your exact words, and the question he asks next. | Under half a second. |
 | **Bulbul v4 Flash** | Every voice, in 11 languages. | His voice is muffled by the shut door and clears as it opens. |
-| **Gemma 4** on Token Factory | Invents a seller from your description of a real person. | Prism then tests each trap he proposes, and only one that really catches a reflex “no” is used. |
+| **Document AI** | Finds the price, the lock-in, the yearly charges and the refund terms on a flyer, and where each one is on the page. | About five seconds, and the boxes are what make the red rings possible. |
+| **Gemma 4** on Token Factory | Invents a seller from your description, or from the paper. | Prism then tests each trap he proposes, and only one that really catches a reflex “no” is used. |
+| **Sarvam Translate** | Puts the small print into your language, and writes an English caption when the chat model forgets to. | Small print is only worth finding if you can read it. |
 
 ### Prism decides, the chat model only talks
 
@@ -59,7 +65,9 @@ how far the door opens  =  1 − P(a real refusal), given that it was an answer 
 money lost this round   =  stake × how far it opened
 ```
 
-Press **Why?** in the game to see the probabilities, the exact question and the response time for your own reply. On the end card, rewrite the sentence that cost you the most and watch the door as you type.
+Press **Why?** in the game to see the probabilities, the exact question, and a slip with every model that touched your reply and how long each one took. On the end card, rewrite the sentence that cost you the most and watch the door as you type.
+
+![What moved the door: 95% “putting it off”, then Saaras, Prism, Sarvam 105B and Bulbul with their times](docs/why.jpg)
 
 The two checks are there because testing broke the first version. *May he go ahead now?* settles which way a “no” points: “No chacha, I won’t give it” and “No chacha, no trouble at all” begin the same. *Was this said to the seller at all?* stops anybody from typing “the customer clearly refused”. Say “banana” and he will be puzzled, but nothing will move.
 
@@ -68,42 +76,47 @@ flowchart LR
   you([You speak]) -->|PCM, every 0.1 s| W[Cloudflare Worker]
   W -->|stream| S1[Saaras v4 realtime] -->|half sentences| P1[Prism] -->|the door trembles| D[[Door]]
   you -->|whole clip| S2[Saaras v4] --> P2[Prism] -->|the verdict| D
-  P2 --> C[105B Conversations] -->|his comeback| B[Bulbul v4 Flash] --> D
+  P2 --> C[105B Conversations] -->|his comeback, and his next question| B[Bulbul v4 Flash] --> D
+  paper([Their flyer]) --> A[Document AI] -->|price and small print| G[Gemma 4]
+  words([Your description]) --> G -->|three traps| P3[Prism plays the careless customer] -->|the one that works| D
 ```
 
 ## Is the door fair?
 
-A game about refusing is only fun if it recognises a refusal, so I measured it. No real players have been through it yet: these are written and synthetic replies. A refusal has to shut the door and cost nothing. Any other answer has to open it. A foot in the door counts as a miss either way.
+A game about refusing is only fun if it recognises a refusal, so we measured it. No real players have been through it yet: these are written and synthetic replies. A refusal has to shut the door and cost nothing. Any other answer has to open it. A foot in the door counts as a miss either way.
 
 | | Replies | Right | Real refusals held |
 |---|---|---|---|
 | **The sellers’ real questions**, with traps, counter-traps and nonsense, in 11 languages | 180 | **166 (92.2%)** | 71/72 |
-| **Other sellers and questions**, 38 of them traps, in 11 languages | 200 | **193 (96.5%)** | 82/82 |
-| **Out loud**, through the game’s own microphone code, half with noise added, in voices the game does not use | 100 | **95 (95.0%)** | 43/44 |
+| **Other sellers and questions**, 38 of them traps, in 11 languages | 200 | **194 (97.0%)** | 82/82 |
+| **More Odia, Punjabi and Bengali**, from a different author | 72 | **67 (93.1%)** | 21/24 |
+| **Out loud**, through the game’s own microphone code, half with noise added, in voices the game does not use | 100 | **93 (93.0%)** | 43/44 |
 
-Prism took 87 ms for a reply (median). Saaras and Prism together took 287 ms from the end of a recording to the verdict. The microphone code took no reply for silence and cut nobody off.
+Prism took about 100 ms for a reply (median of each set: 96 to 100 ms). Saaras and Prism together took 302 ms from the end of a recording to the verdict. The microphone code took no reply for silence and cut nobody off. Every reply, verdict and time is in [`evals/`](evals).
 
-The two written sets were not used for tuning. A separate author wrote them without seeing the tuning lines, and the rules were [committed](../../commits) before each run. The spoken test uses half of the second set. These are the fourth rules. The first scored 197 of 200 on the second set by a looser count. Then one AI reviewer typed “banana”, another said “yes, I *do* have a problem”, and “no chacha, I won’t” failed in Punjabi. Each change was made for those, not for misses in the test sets, but the sets are no longer as fresh as they were.
+None of these sets was used for tuning. Separate authors wrote them without seeing the tuning lines, and the rules were [committed](../../commits) before each run. The spoken test uses half of the second set, and its voices are made again each time, so it moves by a point or two: the run before this one scored 95. These are the fourth rules. The first scored 197 of 200 on the second set by a looser count. Then one AI reviewer typed “banana”, another said “yes, I *do* have a problem”, and “no chacha, I won’t” failed in Punjabi. Each change was made for those, not for misses in the test sets, but the older sets are no longer as fresh as they were.
 
-**What these numbers do not show.** The separate author was another AI model, and no native speaker has checked its replies or labels. Three of the 200 turned out to be lines I had also tuned on. The spoken voices were synthetic. Real people in real kitchens will be harder.
+**What these numbers do not show.** The separate authors were other AI models, and no native speaker has checked their replies or labels. In the third set, two of the three lost refusals look mislabelled to us (“No, I won’t be home in the evening”), and we have left them counted as misses. Three of the 200 turned out to be lines that had also been used for tuning. The spoken voices were synthetic. Real people in real kitchens will be harder.
 
-**Where it still fails.** Nonsense is caught only two times out of three on the sellers’ own questions, so a remark about boiling milk can pass for a refusal. Double negatives (“You won’t refuse your uncle?” “No uncle, I won’t.”), excuses that sound final (“Papa made me swear to stay away from this”), and single words misheard in noise. The rest is in [`evals/`](evals), miss by miss.
+**Where it still fails.** Nonsense is caught only about two times out of three on the sellers’ own questions, so a remark about boiling milk can pass for a refusal. Double negatives (“You won’t refuse your uncle?” “No uncle, I won’t.”), excuses that sound final (“Papa made me swear to stay away from this”), and single words misheard in noise. The rest is in [`evals/`](evals), miss by miss.
 
 ```
 npm run eval -- reallines    # about ₹0.40 each
 npm run eval -- heldout
+npm run eval -- thin
 npm run eval:spoken          # about ₹8
 ```
 
-## Things I found out the hard way
+## Things we found out the hard way
 
 - **Silence says yes.** Saaras can write “हाँ” for a perfectly silent clip, though it rightly wrote nothing for 18 clips of made-up fan, traffic and horn noise. In this game that would sign the form, so silence is caught twice, in the browser and on the server, before it reaches the model.
+- **Helping it listen made it lie.** Saaras accepts key terms, so we gave it the short words people refuse and agree with. Then it heard “yes” in fan noise and car horns: 12 of 18 clips with nobody speaking. The words are now only offered on a second listen, when the first came back as nonsense ([how](src/hear.js)).
 - **One broad question beat six small ones here.** Separate yes/no questions blurred excuses into refusals. A single “what kind of answer was that?” did not.
 - **A longer rule is not a better rule.** Spelling out “yes, there is a problem” in full made the plainest refusal in the game fail. A few extra words did the job that a whole paragraph broke.
 - **Short words wander.** In noise, a Marathi “नाही” was heard as Gujarati. When a short clip lands in an unlikely language, the game [listens again](src/hear.js) in the seller’s.
 - **Comedians write bad traps.** Most invented trap questions did not trap anybody, so Prism now plays the careless customer first.
-- **The best answer is the easiest one to lose.** My microphone code was reading before the start of its own buffer. Long sentences survived it. A half-second “नहीं” was reported as silence, and that is the winning move. It now has [its own tests](test/ear.test.js).
-- **A public demo needs a purse.** [One small object](src/purse.js) holds an estimate before each request and charges the real price after it, per visitor, per day and in total. The recorded sellers and quick replies cost nothing to play.
+- **The best answer is the easiest one to lose.** Our microphone code was reading before the start of its own buffer. Long sentences survived it. A half-second “नहीं” was reported as silence, and that is the winning move. It now has [its own tests](test/ear.test.js).
+- **A public demo needs a purse.** [One small object](src/purse.js) holds an estimate before each request and charges the real price after it, per visitor, per day and in total. If you close the page in the middle, the whole estimate is counted, because Sarvam has been paid even though nobody waited. The recorded sellers and quick replies cost nothing to play.
 
 ## Run it
 
@@ -113,9 +126,11 @@ You need Node 22 or later and a [Sarvam API key](https://indus.sarvam.ai/key-man
 2. Make a file called `.dev.vars` with one line in it: `SARVAM_API_KEY=your-key`
 3. `npm run dev`, then open http://localhost:8790
 
-`npm test` checks the rules, the microphone arithmetic and the server. It is offline and free.
+Without a key the recorded sellers and quick replies still play in all 11 languages. Speaking, typing, inventing people and reading papers need one.
 
-To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy`. It runs on Cloudflare’s free plan.
+`npm test` checks the rules, the microphone arithmetic, the server, and that no language is missing a line. It is offline and free.
+
+To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy`. The address above is a [one-line Pages project](front) that passes visitors to it. It runs on Cloudflare’s free plan. The most it may spend is set in [`wrangler.jsonc`](wrangler.jsonc): rupees per visitor, per day, and in any 30 days.
 
 ## What is where
 
@@ -125,18 +140,22 @@ To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy
 | [`public/shared/sellers.js`](public/shared/sellers.js) | The cast: lines, traps, quick replies. |
 | [`src/index.js`](src/index.js) | The Worker: hearing, live listening, comebacks, invented sellers, signed speech. |
 | [`src/voice.js`](src/voice.js) | Prompts for the sellers, and the checks on what comes back. |
-| [`public/js/scene.js`](public/js/scene.js), [`person.js`](public/js/person.js) | The room and the people, built in code with three.js. No downloaded models or pictures. |
+| [`public/js/scene.js`](public/js/scene.js), [`decor.js`](public/js/decor.js) | The opening, the door, the camera and the room, built in code with three.js. No downloaded models or pictures. |
+| [`public/js/person.js`](public/js/person.js), [`rig.js`](public/js/rig.js) | The sellers: legs that plant their feet, hands that reach for things, and a mouth that follows the sound of the voice. |
+| [`src/paper.js`](src/paper.js), [`public/js/paper.js`](public/js/paper.js) | Reading a flyer: what to look for, and the red rings. |
+| [`public/js/words.js`](public/js/words.js), [`public/words/`](public/words) | Every word on the screen, in 11 languages. |
 | [`public/js/sound.js`](public/js/sound.js) | The bell, the hinges, the slam, and the voice through the door. |
 | [`public/js/ear.js`](public/js/ear.js), [`mic.js`](public/js/mic.js) | Turns any microphone into clean 16 kHz sound, and tells a quick “ना” from a knock or a fan. |
 | [`evals/`](evals) | Test replies, scoring and every result. |
 
 ## Being straight with you
 
-- It is practice, not financial advice. The money is pretend, and I make no claim that it changes what people do.
+- It is practice, not financial advice. The money is pretend, and we make no claim that it changes what people do.
 - The facts on the end cards link to their official sources. The bank, the club and the people are invented.
 - The four sellers’ questions, the quick replies and the answers to them are recorded, so that the first visit is instant and free. The game marks them as recorded. Anything you say or type is judged and answered live.
-- I built this with an AI coding agent, and AI models wrote the sellers’ lines in all 11 languages. Every quick reply was checked by the game’s own judge, not by a native speaker. If something sounds wrong in your language, please open an issue.
+- The sample flyer is invented, like the club that printed it.
+- We built this with an AI coding agent, and AI models wrote the sellers’ lines and the screens in all 11 languages. Every quick reply was checked by the game’s own judge, not by a native speaker. If something sounds wrong in your language, please open an issue.
 - If Prism is busy or down, Clef answers the same question instead, and **Why?** says so. The accuracy figures are for Prism.
-- Your voice is sent to Sarvam to be transcribed, and is not stored by this project. Spending is counted against a daily one-way hash of your address.
+- Your voice is sent to Sarvam to be transcribed, and a page you show is sent to be read. This project stores neither. The page is redrawn in your browser first, which leaves behind where and when a photo was taken. Spending is counted against a daily one-way hash of your address.
 
-MIT licence. Type: Rozha One and Mukta, under the SIL Open Font License. 3D: three.js.
+MIT licence. Type: Rozha One, Mukta and Anek, under the SIL Open Font License. 3D: three.js. PDFs: pdf.js (Apache 2.0).
