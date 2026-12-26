@@ -292,6 +292,8 @@ $("answer").textContent = t("answer");
 $("answer").disabled = false;
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
+$("scan").onclick = () => { unlock(); invite({ scan: true }); };
+$("scan").disabled = false;
 
 /** For people who cannot see the door. */
 const announce = (text) => ($("announce").textContent = text);
@@ -1147,7 +1149,7 @@ function sayAgain(x) {
 
 // ---- practise on a real person ------------------------------------------------------------------------------------------------------------------------------------------
 
-function invite() {
+function invite({ scan = false } = {}) {
   const d = $("invite");
   const samples = [["i_cafe", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["i_gym", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["i_aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
   const box = el("textarea", { maxLength: 380, placeholder: samples[0][1] });
@@ -1158,7 +1160,7 @@ function invite() {
   let paper = null; // { found, paper, picture } once a page has been read
   const start = () => { pending?.abort(); note.textContent = ""; note.classList.remove("bad"); return [++waiting, (pending = new AbortController())]; };
   const fail = (err) => { note.textContent = err.message; note.classList.add("bad"); };
-  d.onclose = () => { waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper"); }; // closing the window calls the whole thing off
+  d.onclose = () => { waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper", "scan-first"); }; // closing the window calls the whole thing off
 
   go.onclick = async () => {
     const run = state.run;
@@ -1239,18 +1241,21 @@ function invite() {
     }
   }
   plain();
+  const prompt = el("p", { textContent: t("i_text") });
+  const chips = el("div", { className: "samples" }, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: t(name) }); b.onclick = () => { box.value = text; box.focus(); }; return b; }));
+  d.classList.toggle("scan-first", scan);
+  const body = scan
+    ? [desk, prompt, box, chips]
+    : [prompt, box, chips, desk];
 
   d.replaceChildren(
     closer(d),
-    el("h2", { id: "inviteTitle", textContent: t("i_title") }),
-    el("p", { textContent: t("i_text") }),
-    box,
-    el("div", { className: "samples" }, ...samples.map(([name, text]) => { const b = el("button", { type: "button", className: "link", textContent: t(name) }); b.onclick = () => { box.value = text; box.focus(); }; return b; })),
-    desk,
+    el("h2", { id: "inviteTitle", textContent: scan ? "Scan a shady offer or brochure" : t("i_title") }),
+    ...body,
     el("div", { className: "invite-foot" }, note, go),
   );
   d.showModal();
-  if (matchMedia("(pointer: fine)").matches) box.focus();
+  if (matchMedia("(pointer: fine)").matches) (scan ? add : box).focus();
 }
 
 /** Clothes, hair and luggage for somebody who was invented a second ago. The same person always looks the same. */
