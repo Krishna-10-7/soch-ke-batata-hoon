@@ -32,6 +32,7 @@ const state = {
   last: null,
   line: null, // the question being answered, which after a soft first answer is a new one
   callback: null,
+  calls: false, // set true when /api/health reports Sarvam Voice Agents is configured
 };
 
 // What this browser remembers: the best result against each seller, and the soft thing you said last time.
@@ -294,6 +295,14 @@ $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
 $("scan").onclick = () => { unlock(); invite({ scan: true }); };
 $("scan").disabled = false;
+$("callBtn").onclick = () => { unlock(); openCall(); };
+fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
+  if (!h?.calls) return;
+  state.calls = true;
+  $("callSep").hidden = false;
+  $("callBtn").hidden = false;
+  $("stackLine").textContent = "Saaras v4 · Sarvam Prism · 105B · Bulbul v4 · Token Factory · Document AI · Mayura · Voice Agents";
+}).catch(() => {});
 
 /** For people who cannot see the door. */
 const announce = (text) => ($("announce").textContent = text);
@@ -1057,6 +1066,7 @@ function showCard(sum) {
         perfect ? btn(t("next", { who: nextName }), () => ring(state.next), true) : btn(t("try_again"), again, true),
         perfect ? btn(t("play_again"), again) : btn(t("next", { who: nextName }), () => ring(state.next)),
         btn(t("share"), () => share(sum)),
+        state.calls ? btn("Take the callback", () => openCall(sum)) : null,
       ),
     ),
     el("div", { className: "tale" },
@@ -1271,6 +1281,115 @@ function lookFor(p) {
     hair: woman && older ? "#8d8a86" : base.hair, glasses: older && n % 3 !== 0, moustache: !woman && (older ? n % 2 === 0 : n % 5 === 0),
     prop: { papers: "paper", gift: "gift", phone: "phone" }[p.brings] ?? null,
   };
+}
+
+// ---- live callback (Sarvam Voice Agents) --------------------------------------------------------------------------------------------------------------------------------
+
+async function openCall(sum = null) {
+  hush();
+  const d = $("call");
+  let active = null;
+  let muted = false;
+  let ended = false;
+  const status = el("p", { className: "call-state", role: "status", textContent: "Connecting to Mehul…" });
+  const orb = el("div", { className: "call-orb", ariaHidden: "true" }, el("span", { textContent: "M" }));
+  const log = el("div", { className: "call-log" });
+  const muteBtn = el("button", { type: "button", className: "ghost", textContent: "Mute" });
+  const hangBtn = el("button", { type: "button", className: "solid call-end", textContent: "Hang up" });
+  const note = el("p", { className: "tiny", textContent: "Fictional practice call powered by Sarvam Voice Agents. Never share real OTPs or bank details." });
+
+  const transcript = [];
+  let mergeFn = (list, words) => [...list, words];
+  const addLine = (who, text) => {
+    const last = transcript.at(-1);
+    if (last && last.who === who) {
+      const merged = mergeFn([last.text], text);
+      if (merged.length === 1) last.text = merged[0];
+      else transcript.push({ who, text });
+    } else {
+      transcript.push({ who, text });
+    }
+    log.replaceChildren(...transcript.map((r) => el("p", { className: "turn-line " + r.who }, el("b", { textContent: r.who === "you" ? "You: " : "Mehul: " }), r.text)));
+    log.scrollTop = log.scrollHeight;
+  };
+
+  const labels = {
+    connecting: "Ringing Chamak Bank…",
+    connected: "Connected. Speak naturally.",
+    speaking: "Mehul is speaking…",
+    listening: "Your turn — say no clearly.",
+    you: "Call ended.",
+    done: "Call ended.",
+    long: "Call reached the 3-minute limit.",
+    lost: "Call disconnected. You can try again.",
+  };
+
+  muteBtn.onclick = () => {
+    if (!active || ended) return;
+    muted = !muted;
+    active.mute(muted);
+    muteBtn.textContent = muted ? "Unmute" : "Mute";
+  };
+  hangBtn.onclick = () => {
+    if (!ended && active) return active.hangUp();
+    d.close();
+  };
+  d.onclose = () => {
+    if (!ended && active) active.hangUp();
+    active = null;
+  };
+
+  d.replaceChildren(
+    closer(d),
+    el("div", { className: "call-head" },
+      orb,
+      el("div", {},
+        el("h2", { id: "callTitle", textContent: "Mehul · Chamak Bank" }),
+        status,
+      ),
+    ),
+    log,
+    note,
+    el("div", { className: "call-acts" }, muteBtn, hangBtn),
+  );
+  d.showModal();
+
+  try {
+    const mod = await import("./call.js");
+    mergeFn = mod.mergeLine;
+    const context = sum ? {
+      kept_money: String(sum.kept ?? START_MONEY),
+      previous_seller: state.who?.name?.en ?? "Mehul",
+      ...(state.who?.paper?.found?.what?.text ? { flyer_offer: state.who.paper.found.what.text.slice(0, 120) } : {}),
+    } : undefined;
+    active = await mod.startCall({
+      lang: state.lang,
+      context,
+      onState: (s) => {
+        status.textContent = labels[s] || s;
+        orb.dataset.state = s;
+      },
+      onLine: addLine,
+      onLevel: (dir, lvl) => orb.style.setProperty("--lvl", dir === "output" ? lvl.toFixed(2) : "0"),
+      onEnd: (why) => {
+        ended = true;
+        orb.dataset.state = "ended";
+        orb.style.setProperty("--lvl", "0");
+        status.textContent = labels[why] || "Call ended.";
+        muteBtn.disabled = true;
+        hangBtn.textContent = "Close";
+        hangBtn.classList.remove("call-end");
+      },
+    });
+  } catch (err) {
+    ended = true;
+    orb.dataset.state = "ended";
+    status.textContent = err?.message || "Could not start the call.";
+    status.classList.add("bad");
+    muteBtn.disabled = true;
+    hangBtn.textContent = "Close";
+    hangBtn.classList.remove("call-end");
+  }
 }
 
 // ---- share -----------------------------------------------------------------------------------------------------------------------------------------------------------------------

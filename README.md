@@ -55,6 +55,7 @@ Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do yo
 | **Document AI** | Finds the price, the lock-in, the yearly charges and the refund terms on a flyer, and where each one is on the page. | About five seconds, and the boxes are what make the red rings possible. |
 | **Gemma 4** on Token Factory | Invents a seller from your description, or from the paper. | Prism then tests each trap he proposes, and only one that really catches a reflex “no” is used. |
 | **Sarvam Translate** | Puts the small print into your language, and writes an English caption when the chat model forgets to. | Small print is only worth finding if you can read it. |
+| **Voice Agents** | Live follow-up phone call (*“Take Mehul’s callback”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Half of Indian mis-selling happens on phone calls, not just at the door. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
 
 ### Prism decides, the chat model only talks
 

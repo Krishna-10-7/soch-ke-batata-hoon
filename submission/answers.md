@@ -12,7 +12,7 @@ Our answers for the Sarvam Year-End Hackathon.
 
 **What it does:** You refuse four sellers by voice, typing or tapping, in 11 languages. How clearly you refuse decides how far a 3D door opens and how much of ₹50,000 you keep. The last question is always a trap, where a reflex "nahi" means yes. Describe a real person who is coming to ask you for money, or show the game the flyer they left, and you can practise on them first.
 
-**Sarvam products used:** Sarvam Prism, Saaras v4 (REST and realtime), Sarvam 105B Conversations, Bulbul v4 Flash, Document AI (Extract), Token Factory (Gemma 4), Sarvam Translate (Mayura).
+**Sarvam products used:** Sarvam Prism, Saaras v4 (REST and realtime), Sarvam 105B Conversations, Bulbul v4 Flash, Document AI (Extract), Token Factory (Gemma 4), Sarvam Translate (Mayura), Voice Agents.
 
 **What is technically interesting:** Prism judges half-finished realtime transcripts, so the door moves while you are still speaking. The language model never decides the score. Invented traps are tested by Prism before they are used. Document AI returns where each term sits on the page, so the game circles the small print on your own flyer. Accuracy was measured on 452 written replies in 11 languages by other authors (AI models), with every miss published: 174 of 178 refusals kept the seller out, and 427 of 452 replies of every kind were judged right (about 100 ms each).
 
