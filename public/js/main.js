@@ -1,5 +1,6 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { guidedChoices, lesson, progressFor } from "../shared/coach.js";
+import { PLAYBOOK_URL, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
@@ -383,6 +384,9 @@ function productGuide() {
     group("scan", "scan", [["Document AI", "ai_read"], ["Mayura / Sarvam Translate", "ai_translate"]], live),
     group("real", "real", [["Dictate", "ai_seller"], ["Token Factory · Gemma 4", "ai_seller"]], live),
     group("callBtn", "callback", [["Voice Agents", "ai_call"]], state.calls),
+    el("a", { href: PLAYBOOK_URL, target: "_blank", rel: "noopener", className: "route" },
+      el("strong", {}, "Indus Cowork · Consumer Rights Playbook"),
+      el("span", {}, el("b", { textContent: "Cowork" }), el("span", { textContent: "Cited RBI, IRDAI, NCH & DPDP rules" }))),
   );
   if (!d.open) present(d);
 }
@@ -1232,6 +1236,21 @@ function coaching(game, report, progress) {
   );
 }
 
+// Cited Indian consumer-protection rule matched to this seller, researched with Indus Cowork.
+function rightsCard(who) {
+  const r = rightsFor(who?.id);
+  return el("div", { className: "cut" },
+    el("b", { className: "source", textContent: "Indus Cowork · Consumer rights" }),
+    el("h3", { textContent: r.title }),
+    el("p", {}, r.rule),
+    el("p", {}, el("b", { textContent: "Say this: " }), el("q", { textContent: r.say })),
+    el("p", { className: "tiny" },
+      r.helpline, " · ",
+      el("a", { href: r.url, target: "_blank", rel: "noopener", textContent: r.source }), " · ",
+      el("a", { href: PLAYBOOK_URL, target: "_blank", rel: "noopener", textContent: "Full playbook" })),
+  );
+}
+
 // This example is printed on the bundled flyer. Only the explicit scan action calls Document AI.
 function tourOffer() {
   const scan = el("button", { type: "button", className: "link", textContent: "Document AI · " + t("p_sample") });
@@ -1294,6 +1313,7 @@ function showCard(sum) {
     ),
     el("div", { className: "tale" },
       coaching(game, report, progress),
+      rightsCard(who),
       state.guided ? tourOffer() : null,
       turns,
       who.paper ? smallPrint(who.paper.found) : null,
