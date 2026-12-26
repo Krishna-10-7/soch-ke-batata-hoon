@@ -387,6 +387,10 @@ function productGuide() {
     el("a", { href: PLAYBOOK_URL, target: "_blank", rel: "noopener", className: "route" },
       el("strong", {}, "Indus Cowork · Consumer Rights Playbook"),
       el("span", {}, el("b", { textContent: "Cowork" }), el("span", { textContent: "Cited RBI, IRDAI, NCH & DPDP rules" }))),
+    el("div", { className: "route" },
+      el("strong", {}, "Content Studio · 15s refusal tips"),
+      el("span", {}, el("b", { textContent: "Content Studio" }), el("span", { textContent: "Voiceover tips in Hindi, Tamil & Bengali" })),
+      tipLinks()),
   );
   if (!d.open) present(d);
 }
@@ -1236,9 +1240,16 @@ function coaching(game, report, progress) {
   );
 }
 
+const TIP_AUDIO = [["hi-IN", "हिन्दी"], ["ta-IN", "தமிழ்"], ["bn-IN", "বাংলা"]];
+const tipLinks = () => el("span", { className: "samples" }, ...TIP_AUDIO.map(([code, label]) =>
+  el("a", { href: `/voice/tips/${code}.mp3`, target: "_blank", rel: "noopener", textContent: label })));
+
 // Cited Indian consumer-protection rule matched to this seller, researched with Indus Cowork.
 function rightsCard(who) {
   const r = rightsFor(who?.id);
+  const pick = TIP_AUDIO.some(([code]) => code === state.lang) ? state.lang : "hi-IN";
+  const player = el("audio", { controls: true, preload: "none", src: `/voice/tips/${pick}.mp3` });
+  player.style.cssText = "width:100%;max-width:340px;height:36px;margin-top:8px";
   return el("div", { className: "cut" },
     el("b", { className: "source", textContent: "Indus Cowork · Consumer rights" }),
     el("h3", { textContent: r.title }),
@@ -1248,6 +1259,14 @@ function rightsCard(who) {
       r.helpline, " · ",
       el("a", { href: r.url, target: "_blank", rel: "noopener", textContent: r.source }), " · ",
       el("a", { href: PLAYBOOK_URL, target: "_blank", rel: "noopener", textContent: "Full playbook" })),
+    el("p", { className: "tiny" },
+      el("b", { textContent: "Content Studio · 15s tip: " }),
+      ...TIP_AUDIO.flatMap(([code, label], i) => {
+        const b = el("button", { type: "button", className: "link", textContent: label });
+        b.onclick = () => { player.src = `/voice/tips/${code}.mp3`; player.play().catch(() => {}); };
+        return i ? [" · ", b] : [b];
+      })),
+    player,
   );
 }
 

@@ -56,7 +56,7 @@ Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do yo
 
 ## What Sarvam does here
 
-Open **10 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
+Open **11 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
 
 - **Answer the door** and choose **Watch it listen** to send a voice sample through Saaras and the judge without enabling your microphone. Open **Why?** after a reply to see which models ran and how long each took. Quick replies marked **Recorded** use saved results.
 - **Scan an offer** and choose **Use a sample flyer** to try Document AI without uploading personal information. Select Hindi and switch the interface to Hindi to see translated terms when Mayura returns them.
@@ -75,6 +75,7 @@ Open **10 Sarvam products** on the first screen, on a phone or desktop. Pick a r
 | **Dictate** | Cleans and punctuates your spoken custom-seller pitch (*“Dictate pitch”*) inside **Practise on somebody real**, stripping filler words via `/v2/dictate` (`dictate-v1`). | People describe a pushy relative or bank caller naturally in Hinglish or their own language instead of typing a paragraph. |
 | **Voice Agents** | Live follow-up phone call (*“Take Mehul’s call”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Half of Indian mis-selling happens on phone calls, not just at the door. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
 | **Cowork (Indus Cowork)** | Research workflow that compiled the cited [Indian Consumer Protection Playbook](docs/rights-playbook.md) (RBI, IRDAI, NCDRC, NCH 1915, 1930, DPDP Act 2023), mapped into each seller’s end-card rights box. | Turns practice into real protection: after every pitch, players get the exact rule, sentence to say aloud, and official complaint portal. |
+| **Content Studio** | Produced the 15-second multilingual refusal voiceover tips in [Hindi](public/voice/tips/hi-IN.mp3), [Tamil](public/voice/tips/ta-IN.mp3) and [Bengali](public/voice/tips/bn-IN.mp3), playable directly on the end-card coaching receipt and product guide. | Lets players hear the crisp refusal tip in their own language without a live API wait. |
 
 ### Prism decides, the chat model only talks
 
