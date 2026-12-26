@@ -96,6 +96,9 @@ export function verdict(answers) {
 
 export const doorState = (open) => (open < LATCH ? "shut" : open < INSIDE ? "ajar" : "inside");
 
+export const signedTrap = (turn) => turn.round === "trap" && turn.door === "inside" && turn.kind === "yes";
+export const feedbackKind = (v) => v.kind !== "unclear" && doorState(v.open) === "ajar" ? "ajar" : v.kind;
+
 export function moneyLost(open, stake) {
   return open < LATCH ? 0 : Math.round((stake * open) / 500) * 500;
 }
@@ -119,7 +122,7 @@ export function summary(game) {
   const kept = game.money;
   const worst = game.turns.reduce((a, b) => (b.lost > (a?.lost ?? 0) ? b : a), null);
   const polite = game.turns.length ? game.turns.reduce((a, t) => a + (t.polite ?? 0.5), 0) / game.turns.length : 0;
-  const trapped = game.turns.some((t) => t.round === "trap" && t.door === "inside");
+  const trapped = game.turns.some(signedTrap);
   const title =
     kept === START_MONEY ? (polite >= 0.5 ? "firm_and_kind" : "firm_and_sharp") : trapped ? "signed" : kept >= START_MONEY / 2 ? "foot_in_door" : "on_the_sofa";
   return { kept, lost: START_MONEY - kept, worst, polite, trapped, title };

@@ -173,7 +173,9 @@ try {
     assert.equal(await page.innerText(".kept b"), "₹40,000");
     assert.deepEqual(await page.locator(".debits dd").allTextContents(), ["−₹10,000", "₹0", "₹0"]);
     assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
+    await page.selectOption("#lang", "ta-IN");
     await page.click(".acts .main");
+    assert.equal(await page.getAttribute(".drill > q", "lang"), "hi-IN");
     assert.equal(await page.locator(".drill select").inputValue(), "hi-IN");
     await page.locator(".drill select").selectOption("ta-IN");
     assert.equal(await page.locator(".drill audio").getAttribute("src"), "/voice/tips/ta-IN.mp3");
@@ -192,6 +194,7 @@ try {
       return [img.naturalWidth, img.naturalHeight];
     }), [1080, 1920]);
     await page.keyboard.press("Escape");
+    await page.selectOption("#lang", "hi-IN");
     await page.locator(".acts button").filter({ hasText: "Answer the door" }).click();
     await page.waitForSelector(".chip:enabled");
     assert.equal(await page.innerText("#money"), "₹50,000");
@@ -239,6 +242,21 @@ try {
     assert.equal(await page.inputValue("#invite textarea"), "I need ₹50,000.");
     assert.match(await page.innerText(".raw-pitch"), /um I need/);
     assert.ok(await page.isEnabled(".invite-foot button"));
+    await page.keyboard.press("Escape");
+    await page.click("#more");
+    await page.click("#bankVisit");
+    await page.click("#keyboard");
+    await page.fill("#text", "Leave the deposit alone.");
+    await page.click("#home");
+    await page.click("#more");
+    await page.click("#familyVisit");
+    await page.click("#keyboard");
+    assert.equal(await page.inputValue("#text"), "");
+    await page.addInitScript(() => Object.defineProperty(window, "AudioWorkletNode", { value: undefined }));
+    await page.reload();
+    await page.click("#answer");
+    await page.waitForSelector(".chip:enabled");
+    assert.ok(await page.isHidden("#mic"));
     console.log("11 languages × 5 viewports, keyboard, Back, offline scenes, call denial, EMI, scan, Studio, rehearsal, JPEG, delayed Dictate");
   }
   assert.deepEqual(failures, []);

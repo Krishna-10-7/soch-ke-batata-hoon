@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../public/shared/coach.js";
-import { newGame, play, ROUNDS, START_MONEY } from "../public/shared/door.js";
+import { feedbackKind, summary, newGame, play, ROUNDS, START_MONEY } from "../public/shared/door.js";
 import { LANGS } from "../public/shared/sellers.js";
 
 function book(lang) {
@@ -84,4 +84,16 @@ test("practice statistics measure only the visit and omit conversation data", ()
   assert.equal(practiceStats(newGame()).blocked, null);
   const trapped = visit(seller, [seller.chips.pitch[0], seller.chips.why[2], seller.chips.trap[0]]);
   assert.equal(practiceStats(trapped).blocked, false);
+});
+
+test("an ambiguous or deferred answer is not an agreement, including at both thresholds", () => {
+  for (const [open, kind, feedback, signed] of [[.349,"firm","firm",false],[.35,"firm","ajar",false],
+    [.4,"firm","ajar",false],[.499,"firm","ajar",false],[.5,"later","later",false],[.5,"yes","yes",true]]) {
+    let game = newGame();
+    for (const verdict of [{open:0,kind:"firm"},{open:0,kind:"firm"},{open,kind}])
+      game = play(game, {sellerSaid:"Proceed?",customerSaid:"Test",verdict});
+    assert.equal(feedbackKind(game.turns.at(-1)), feedback);
+    assert.equal(summary(game).trapped, signed);
+    if (open === .4) assert.equal(game.money, 40000);
+  }
 });

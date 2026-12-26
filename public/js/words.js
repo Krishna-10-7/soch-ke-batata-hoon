@@ -24,6 +24,7 @@ export const EN = {
   callDenied: "Allow microphone access to take this call.",
   callDone: "Call ended",
   callLost: "Call disconnected. Try again.",
+  k_ajar: "Still ambiguous",
   aka: "“I’ll think about it and tell you.” India’s most expensive sentence.",
   challenge: "A seller is at your door.{break}Can you say no and keep {money}?",
   more: "More ways to play",

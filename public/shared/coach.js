@@ -1,5 +1,5 @@
 // Both the walkthrough and coaching use the same recorded choices and game rules as normal play.
-import { LATCH, ROUNDS, START_MONEY, summary } from "./door.js";
+import { LATCH, ROUNDS, START_MONEY, summary, signedTrap } from "./door.js";
 
 export function guidedChoices(round, choices) {
   if (round === "trap") return choices;
@@ -13,7 +13,7 @@ export function lesson(game, seller, focus = summary(game).worst) {
   if (!focus) {
     return { held, advice: game.turns.some((turn) => turn.kind === "rude") ? "gentle" : "steady" };
   }
-  const advice = focus.round === "trap" ? "trap"
+  const advice = signedTrap(focus) ? "trap"
     : ["later", "excuse", "curious", "yes"].includes(focus.kind) ? focus.kind : "clear";
   // A generated follow-up can change the meaning of a recorded answer.
   const alternative = seller.lines[focus.round].text === focus.sellerSaid

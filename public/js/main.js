@@ -9,7 +9,7 @@ import { FACTS } from "./facts.js";
 import { ENDS, SCENERY, parts, t, useWords } from "./words.js";
 import { readPage, ringed } from "./paper.js";
 import { LANGS, SELLERS } from "../shared/sellers.js";
-import { LATCH, QUESTIONS, ROUNDS, START_MONEY, doorState, moneyLost, newGame, play, promptState, summary } from "../shared/door.js";
+import { LATCH, QUESTIONS, ROUNDS, START_MONEY, feedbackKind, signedTrap, doorState, moneyLost, newGame, play, promptState, summary } from "../shared/door.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -419,6 +419,7 @@ function setPlace(place) {
 }
 
 function goHome() {
+  clearDraft();
   setPlace("door");
   stopRehearsal();
   state.guided = false;
@@ -445,6 +446,7 @@ $("mute").onclick = () => {
 /** Somebody rings. `who` is a seller's number, or a whole invented person. */
 async function ring(who, { guided = false, place = "door" } = {}) {
   stopRehearsal();
+  clearDraft();
   const run = ++state.run;
   hush();
   stopListening();
@@ -463,6 +465,7 @@ async function ring(who, { guided = false, place = "door" } = {}) {
   } else person = who;
   const waiting = document.body.dataset.screen === "title" && state.greeted === person.id && !!room.person;
   setPlace(place);
+  state.visitLang = state.lang;
   state.who = person;
   const game = newGame();
   state.game = game;
@@ -652,7 +655,7 @@ function offer(round) {
     }),
   );
   $("chips").hidden = $("quick").hidden = !list.length;
-  replyMode(state.typed ? "type" : !canRecord() && list.length ? "quick" : "voice");
+  replyMode(state.typed ? "type" : canRecord() ? "voice" : list.length ? "quick" : "type");
   $("demo").hidden = state.guided || state.ready === false || round !== "pitch" || !list.length;
   layout();
 }
@@ -691,7 +694,7 @@ function readout(v) {
   receipt(v);
   $("why").hidden = !v;
   if (!v) return ($("read").textContent = state.guided ? "" : t(state.ready === false ? "offline" : "idle"));
-  $("read").replaceChildren(el("b", { textContent: kind(v.kind) }));
+  $("read").replaceChildren(el("b", { textContent: kind(feedbackKind(v)) }));
 }
 
 const howOpen = (open) => (open < 0.005 ? t("shut") : t("open", { n: Math.round(open * 100) }));
@@ -773,7 +776,7 @@ async function reply(input) {
   if (state.game.money !== before) countMoney(before, state.game.money);
   announce([howOpen(now.open), now.lost ? "−" + rupees(now.lost) : t("latch_held"),
     rupees(state.game.money), t("kept_of", { money: rupees(START_MONEY) })].join(" "));
-  if (round === "trap" && now.door === "inside") stampIt();
+  if (signedTrap(now)) stampIt();
 
   const slow = setTimeout(() => run === state.run && hint(t("thinking", { who: whoName() })), 1600);
   back = await Promise.race([back, wait(8000)]);
@@ -893,9 +896,9 @@ let markTimer;
 function consequence(turn) {
   const mark = $("outcome");
   clearTimeout(markTimer);
-  if (turn.round === "trap" && turn.door === "inside") { mark.hidden = true; return; }
+  if (signedTrap(turn)) { mark.hidden = true; return; }
   mark.classList.toggle("held-door", !turn.lost);
-  mark.textContent = turn.lost ? kind(turn.kind) + "  −" + rupees(turn.lost) : "✓  " + t("latch_held");
+  mark.textContent = turn.lost ? kind(feedbackKind(turn)) + "  −" + rupees(turn.lost) : "✓  " + t("latch_held");
   mark.hidden = false;
   markTimer = setTimeout(() => { mark.hidden = true; }, 1700);
 }
@@ -936,10 +939,15 @@ function stopPeeking() {
   clearTimeout(peekTimer);
   peekSeq++;
 }
+function clearDraft() {
+  stopPeeking();
+  $("text").value = "";
+  toggleSend();
+}
 function toggleSend() {
   const typing = $("text").value.trim().length > 0;
   $("send").hidden = !typing;
-  $("mic").hidden = typing;
+  $("mic").hidden = !canRecord() || typing;
 }
 $("text").oninput = () => {
   toggleSend();
@@ -1192,7 +1200,7 @@ function xray(x) {
     closer(d),
     el("h2", { id: "xrayTitle", textContent: t("x_title") }),
     el("p", { className: "asked", textContent: t(x.recorded ? "heard_recorded" : "heard", {
-      model: judgeName(x), kind: kind(x.kind), sure: Math.round(sure * 100), ms: x.ms,
+      model: judgeName(x), kind: kind(feedbackKind(x)), sure: Math.round(sure * 100), ms: x.ms,
     }) }),
     el("p", { className: "asked" }, t("x_asked", { who: whoName() }) + " ", el("q", { textContent: x.sellerSaid, lang: state.lang })),
     el("p", { className: "asked" }, t("x_said") + " ", el("q", { textContent: x.customerSaid })),
@@ -1258,7 +1266,7 @@ async function finish(run) {
   hint("");
   const sum = summary(state.game);
   const last = state.game.turns.at(-1);
-  const inside = last.door === "inside";
+  const inside = signedTrap(last);
   const line = state.who.lines[inside ? "signed" : "leave"];
   if (inside) {
     room.person.mood("greedy");
@@ -1407,21 +1415,21 @@ function openRewind(who, turn, better) {
     const last = state.game.turns.at(-1);
     room.money(state.game.money, { instant: true });
     room.setDoor(state.open);
-    if (last.door === "inside") room.place(2);
+    if (signedTrap(last)) room.place(2);
     else room.leave();
   };
 }
 
 function rehearsal(who, turn, better, controls) {
   const r = rightsFor(who.id);
-  const lang = state.lang;
+  const lang = state.visitLang;
   const guide = el("div", { className: "drill" });
   const player = el("audio", { controls: true, preload: "none", hidden: true });
   const caption = el("p", { hidden: true });
   const picker = el("select", { ariaLabel: t("ai_tip") },
     el("option", { value: "", textContent: t("ai_tip") }),
     ...Object.keys(TIPS).map(code => el("option", { value: code, textContent: LANGS[code].own })));
-  picker.value = Object.hasOwn(TIPS, state.lang) ? state.lang : "";
+  picker.value = Object.hasOwn(TIPS, lang) ? lang : "";
   picker.onchange = () => {
     player.pause();
     const code = picker.value;
@@ -1479,7 +1487,7 @@ function rehearsal(who, turn, better, controls) {
     }
     draw(v);
     controls?.replay(v);
-    status.textContent = [v.hearMs != null ? "Saaras" : "", judgeName(v), v.recorded ? t("recorded") : v.ms + " ms", kind(v.kind)].filter(Boolean).join(" · ");
+    status.textContent = [v.hearMs != null ? "Saaras" : "", judgeName(v), v.recorded ? t("recorded") : v.ms + " ms", kind(feedbackKind(v))].filter(Boolean).join(" · ");
   }
   async function score(body, me) {
     pending = new AbortController();
@@ -1540,7 +1548,7 @@ function rehearsal(who, turn, better, controls) {
   };
   const suggestion = (label, text, verdict) => {
     const b = el("button", { type: "button", className: "try-line" },
-      el("b", { textContent: label }), el("q", { textContent: text, lang: verdict ? state.lang : "en" }));
+      el("b", { textContent: label }), el("q", { textContent: text, lang: verdict ? lang : "en" }));
     b.onclick = () => {
       player.pause();
       const me = begin();
@@ -1551,7 +1559,7 @@ function rehearsal(who, turn, better, controls) {
     return b;
   };
   draw(turn);
-  guide.prepend(el("h3", { textContent: t("retry_line") }), el("q", { textContent: turn.sellerSaid, lang: state.lang }));
+  guide.prepend(el("h3", { textContent: t("retry_line") }), el("q", { textContent: turn.sellerSaid, lang }));
   if (live) guide.append(suggestion("Indus Cowork · " + t("ai_coach"), turn.round === "trap" ? r.stop : r.say));
   if (better) guide.append(suggestion(t("recorded"), better.text, better.verdict));
   box.readOnly = !live;
@@ -1652,7 +1660,7 @@ function showCard(sum) {
   const turns = el("ol", { className: "turns" }, ...game.turns.map((x) => {
     const q = el("q", { textContent: x.customerSaid, lang: state.lang });
     const ok = x.door === "shut";
-    const why = x.round === "trap" && !ok ? t("means_yes", { trap: state.own ? who.lines.trap.text : who.lines.trap.en }) : ok ? t("latch_held") : t("opened", { kind: kind(x.kind), n: Math.round(x.open * 100) });
+    const why = signedTrap(x) ? t("means_yes", { trap: state.own ? who.lines.trap.text : who.lines.trap.en }) : ok ? t("latch_held") : t("opened", { kind: kind(feedbackKind(x)), n: Math.round(x.open * 100) });
     return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why }));
   }));
 
@@ -2081,7 +2089,7 @@ async function connectCall(sum) {
 
 async function share(sum, metrics) {
   const text = "I kept " + rupees(sum.kept) + " of " + rupees(START_MONEY) + " in a simulated sales pitch. Can you say no?";
-  const url = `${location.origin}/${state.who.id === "yours" ? "" : `?who=${state.who.id}&lang=${state.lang}`}`;
+  const url = `${location.origin}/${state.who.id === "yours" ? "" : `?who=${state.who.id}&lang=${state.visitLang}`}`;
   try {
     const file = new File([await picture(sum, metrics)], "soch-ke-batata-hoon.jpg", { type: "image/jpeg" });
     const d = $("story");
@@ -2117,8 +2125,8 @@ async function picture(sum, metrics) {
   const c = el("canvas", { width: 1080, height: 1920 });
   const x = c.getContext("2d");
   const cream = "#fff1d1", gold = "#ffc13b", ink = "#062f2c";
-  const title = scenery().title.join(" ");
-  const badge = scenery().ends[ENDS.indexOf(sum.title)];
+  const title = SCENERY[state.visitLang].title.join(" ");
+  const badge = SCENERY[state.visitLang].ends[ENDS.indexOf(sum.title)];
   await Promise.all([document.fonts.load("800 72px Mukta", "₹"), document.fonts.load("800 72px Anek", title + badge)]);
   const rect = (a, b, w, h, r, color) => {
     x.fillStyle = color; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill();
