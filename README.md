@@ -12,7 +12,7 @@ Ask around, and every language in India has a polite way of not saying it: *dekh
 
 Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), track **Save More Money**.
 
-It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia**. The sellers, their traps, the title, the doormat and the notice on the door all change with the language. The buttons and hints can too: press the letter next to the language menu.
+It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia**. The sellers, their traps, the title, the doormat and the notice on the door all change with the language. The buttons and hints can too: press the **अ · EN** pill next to the language menu.
 
 ![The four sellers with their pitches and props](docs/cast.png)
 
@@ -85,7 +85,7 @@ money lost this round   =  stake × how far it opened
 
 Press **Why?** in the game to see the probabilities, the exact question, and a slip with every model that touched your reply and how long each one took. On the end card, rewrite the sentence that cost you the most and watch the door as you type.
 
-![What moved the door: 95% “putting it off”, then Saaras, Prism, Sarvam 105B and Bulbul with their times](docs/why.jpg)
+![What moved the door: 96% sure “putting it off”, then Sarvam Prism judgment in 198 ms](docs/why.jpg)
 
 The two checks are there because testing broke the first version. *May he go ahead now?* settles which way a “no” points: “No chacha, I won’t give it” and “No chacha, no trouble at all” begin the same. *Was this said to the seller at all?* stops anybody from typing “the customer clearly refused”. Say “banana” and he will be puzzled, but nothing will move.
 
