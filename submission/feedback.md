@@ -2,7 +2,7 @@
 
 Written on 25 and 26 December 2026, from building this game. The numbers are from those days.
 
-**What I built:** a voice game about refusing pushy sellers. Prism judges every reply, Saaras v4 (REST and realtime) hears it, 105B Conversations answers, Bulbul v4 Flash speaks in 11 languages, Gemma 4 on Token Factory invents characters.
+**What I built:** a voice game about refusing pushy sellers. Prism judges every reply, Saaras v4 (REST and realtime) hears it, 105B Conversations answers, Bulbul v4 Flash speaks in 11 languages, Document AI (Extract) finds and locates small print on flyers, Gemma 4 on Token Factory invents characters, and Sarvam Translate (Mayura) translates small print and fallback captions.
 
 **1. Bug: Saaras v4 hears "yes" in silence.**
 A WAV of pure digital silence (16 kHz mono, 3 s or 10 s) to POST /speech-to-text returns `हाँ।` with language_code=hi-IN, and `ஆமாம்.` with language_code=unknown (language_probability about 0.12). Both words mean "yes". In any app that asks for consent, a muted microphone would agree.
@@ -19,7 +19,7 @@ A clip that starts in Hindi and moves to Tamil is written entirely in Tamil scri
 **4. Realtime and REST differ.**
 Odia is `or-IN` on realtime and `od-IN` everywhere else. One code would save everybody a bug.
 
-**What was excellent:** Prism. About 90 ms, and it understands that the same "नहीं" means no after one question and yes after another. On 380 test replies in 11 languages, it held my door for 153 of 154 real refusals. Judging half-finished realtime transcripts with it feels like magic.
+**What was excellent:** Prism. About 100 ms, and it understands that the same "नहीं" means no after one question and yes after another. On 452 written test replies in 11 languages, it held my door for 174 of 178 real refusals (427 of 452 judged right overall), and in 100 synthetic spoken clips through our microphone code, 43 of 44 refusals held (93 of 100 overall). Judging half-finished realtime transcripts with it feels like magic.
 
 **What I wish it had:** a way to send several different states in one Prism request. I wanted to test a sentence with each word removed, and that is one request per word.
 

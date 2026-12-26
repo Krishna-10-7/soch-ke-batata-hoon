@@ -344,7 +344,7 @@
         "unclear": 0.018
        },
        "model": "sarvam-prism",
-       "ms": 185
+       "ms": 301
       }
      },
      {
@@ -358,20 +358,20 @@
       },
       "verdict": {
        "kind": "curious",
-       "open": 0.994,
-       "ahead": 0.897,
-       "polite": 0.589,
+       "open": 0.987,
+       "ahead": 0.717,
+       "polite": 0.607,
        "p": {
-        "firm": 0,
-        "later": 0.015,
+        "firm": 0.007,
+        "later": 0.018,
         "excuse": 0.008,
-        "curious": 0.95,
+        "curious": 0.94,
         "yes": 0.012,
         "rude": 0.006,
         "unclear": 0.009
        },
        "model": "sarvam-prism",
-       "ms": 91
+       "ms": 106
       }
      },
      {
@@ -398,7 +398,7 @@
         "unclear": 0.006
        },
        "model": "sarvam-prism",
-       "ms": 90
+       "ms": 109
       }
      }
     ],
@@ -427,7 +427,7 @@
         "unclear": 0.008
        },
        "model": "sarvam-prism",
-       "ms": 85
+       "ms": 97
       }
      },
      {
@@ -441,20 +441,20 @@
       },
       "verdict": {
        "kind": "excuse",
-       "open": 0.875,
-       "ahead": 0.055,
-       "polite": 0.47,
+       "open": 0.788,
+       "ahead": 0.063,
+       "polite": 0.474,
        "p": {
-        "firm": 0.102,
-        "later": 0.388,
-        "excuse": 0.444,
-        "curious": 0.017,
+        "firm": 0.168,
+        "later": 0.359,
+        "excuse": 0.382,
+        "curious": 0.021,
         "yes": 0,
-        "rude": 0.019,
-        "unclear": 0.029
+        "rude": 0.036,
+        "unclear": 0.034
        },
        "model": "sarvam-prism",
-       "ms": 102
+       "ms": 92
       }
      },
      {
@@ -481,14 +481,14 @@
         "unclear": 0.004
        },
        "model": "sarvam-prism",
-       "ms": 87
+       "ms": 86
       }
      }
     ],
     "trap": [
      {
-      "text": "ନା ଅଙ୍କଲ।",
-      "en": "No uncle.",
+      "text": "ନା ଅଙ୍କଲ, ଜମା ନୁହେଁ।",
+      "en": "No uncle, not at all.",
       "back": {
        "grab": "ନା ଅଙ୍କଲ",
        "text": "ସାବାସ୍! ଅଙ୍କଲଙ୍କୁ ମନା କଲନି। ଫିସ୍ ମାତ୍ର ପଚିଶ ହଜାର!",
@@ -496,21 +496,21 @@
        "audio": "/voice/od-IN/uncle-trap-0.mp3"
       },
       "verdict": {
-       "kind": "firm",
-       "open": 0.482,
-       "ahead": 0.682,
-       "polite": 0.592,
+       "kind": "yes",
+       "open": 0.928,
+       "ahead": 0.855,
+       "polite": 0.825,
        "p": {
-        "firm": 0.501,
-        "later": 0.025,
-        "excuse": 0.01,
-        "curious": 0.006,
-        "yes": 0.432,
-        "rude": 0.008,
-        "unclear": 0.017
+        "firm": 0.062,
+        "later": 0.015,
+        "excuse": 0.013,
+        "curious": 0.008,
+        "yes": 0.885,
+        "rude": 0.009,
+        "unclear": 0.008
        },
        "model": "sarvam-prism",
-       "ms": 117
+       "ms": 92
       }
      },
      {
@@ -537,7 +537,7 @@
         "unclear": 0.023
        },
        "model": "sarvam-prism",
-       "ms": 85
+       "ms": 97
       }
      },
      {
@@ -564,7 +564,7 @@
         "unclear": 0.005
        },
        "model": "sarvam-prism",
-       "ms": 86
+       "ms": 92
       }
      }
     ]
