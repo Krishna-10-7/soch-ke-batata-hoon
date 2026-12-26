@@ -133,7 +133,9 @@ body[data-screen=card] .wordmark { color: #fff; }
 .mic.on { background: var(--red); min-width: 142px; }
 .hint { min-height: 20px; font-size: 14px; line-height: 20px; color: var(--soft); margin-top: 5px; }
 .hint.bad { color: var(--red); font-weight: 600; }
-.dock.busy .chips, .dock.busy .row { opacity: .45; pointer-events: none; }
+/* once you have answered there is nothing to press, so the controls fold away and the door gets the stage */
+.dock.busy .chips, .dock.busy .row, .dock.busy #demo, .dock.busy .hint:empty { display: none; }
+.dock.busy { padding-bottom: 10px; }
 
 .card { position: fixed; z-index: 7; inset: 0; margin: auto; width: min(960px, calc(100vw - 24px)); height: fit-content; max-height: calc(100dvh - 90px); overflow: hidden; background: var(--paper); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,20,20,.45); display: grid; grid-template-columns: 1fr 1.18fr; animation: rise .35s ease-out; }
 .verdict { background: var(--good); color: #fff; padding: 30px 30px 26px; display: flex; flex-direction: column; border-radius: 20px 0 0 20px; }
@@ -203,7 +205,7 @@ textarea { width: 100%; min-height: 104px; margin-top: 12px; border-radius: 12px
   .aka { margin-top: 10px; } .lead { margin-top: 8px; font-size: 17px; } .starts { margin-top: 16px; gap: 9px; } .go { width: 100%; } .go.second { height: 46px; font-size: 16px; } .fine { margin-top: 12px; }
   .wordmark { white-space: nowrap; font-size: 17px; background: rgba(253,253,249,.9); border-radius: 10px; padding: 11px 12px; }
   body[data-screen=card] .wordmark { color: var(--blue-deep); }
-  .say { left: 12px; right: 12px; width: auto; top: calc(max(12px, env(safe-area-inset-top)) + 50px); padding: 10px 16px 12px; display: flex; flex-direction: column; max-height: 22vh; max-height: 22dvh; }
+  .say { left: 12px; right: 12px; width: auto; top: calc(max(12px, env(safe-area-inset-top)) + 50px); padding: 10px 16px 12px; display: flex; flex-direction: column; max-height: 28vh; max-height: 28dvh; }
   .say .who, .say .en { flex-shrink: 0; }
   .say .words { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .say::after { left: 64%; bottom: -13px; border-width: 14px 9px 0 9px; border-style: solid; border-color: var(--paper) transparent transparent; }

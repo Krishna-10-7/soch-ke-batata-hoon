@@ -914,6 +914,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     },
     skip: endFilm,
     get filming() { return !!film; },
+    /** Is he standing where he should be? */
+    get there() { return !person || person.root.position.distanceTo(walk.aim) < 0.3; },
     /** 0 outside, 1 foot in the door, 2 standing on your rug */
     place(s, { shoved = false } = {}) {
       walk.place = s;

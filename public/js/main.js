@@ -301,6 +301,7 @@ function goHome() {
   greet();
   room.money(START_MONEY, { instant: true });
   screen("title");
+  fitTitle();
   spin();
 }
 $("mute").onclick = () => {
@@ -354,6 +355,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   ROUNDS.forEach((r) => preload(sound(person.lines[r.id])));
   const back = remembers(person);
   if (!waiting) await wait(1150); // he has stairs to climb
+  for (let i = 0; i < 30 && !room.there; i++) await wait(50); // or was still climbing them when the film was skipped
   if (run !== state.run) return;
   room.person.act("bell");
   await wait(330);
@@ -976,6 +978,7 @@ for (const id of ["xray", "invite"]) $(id).addEventListener("click", (e) => { if
 async function finish(run) {
   release(); // the browser's recording light goes out as soon as the talking is over
   busy(true);
+  progress();
   $("chips").replaceChildren();
   hint("");
   const sum = summary(state.game);

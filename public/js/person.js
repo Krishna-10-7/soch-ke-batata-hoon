@@ -513,7 +513,10 @@ function buildProp(look, chest) {
   if (kind === "chart") {
     const t = paper(256, 320, (x) => {
       x.fillStyle = "#fbf8ee"; x.fillRect(0, 0, 256, 320);
-      x.fillStyle = "#1f5f8b"; x.font = `bold 30px ${look.font ?? "Mukta"}, sans-serif`; x.textAlign = "center"; x.fillText(look.words ?? "आपका भविष्य", 128, 42);
+      x.fillStyle = "#1f5f8b"; x.textAlign = "center";
+      let size = 32;
+      do x.font = `bold ${(size -= 2)}px ${look.font ?? "Mukta"}, sans-serif`; while (size > 14 && x.measureText(look.words ?? "").width > 226);
+      x.fillText(look.words ?? "आपका भविष्य", 128, 42);
       [1, 2, 4, 7].forEach((n, i) => {
         for (let j = 0; j < n; j++) {
           const px = 128 + (j - (n - 1) / 2) * 33;

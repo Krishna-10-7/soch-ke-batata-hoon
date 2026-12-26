@@ -174,8 +174,8 @@ export class Sarvam {
     const { job_id: job } = await res.json();
     this.onSpend({ api: "doc-ai extract", rupees: PRICE.page, ms: 0 });
     const ask = async (what) => (await this.request("doc-ai", `/doc-ai/v1/job/${encodeURIComponent(job)}/${what}`, { method: "GET" }, { timeoutMs: 6000, retries: 1 })).res.json();
-    for (;;) {
-      await sleep(every);
+    for (let n = 0; ; n++) {
+      await sleep(n < 8 ? every : every * 2); // a free Worker may make 50 requests of its own, and no more
       const { status } = await ask("status");
       if (status === "completed" || status === "partially_completed") break;
       if (status === "failed" || status === "rejected") throw new SarvamError("doc-ai", 422, status);

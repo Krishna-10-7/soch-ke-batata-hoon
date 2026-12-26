@@ -374,3 +374,23 @@ test("Saaras hears twice when the first time made no sense, and never when it he
   assert.equal((await post("hear", say())).said, "না, লাগবে না");
   assert.equal(terms().length, 1);
 });
+
+// ---- the purse ---------------------------------------------------------------------------------------------
+
+test("somebody who hangs up in the middle is charged the estimate, once", async () => {
+  const purse = await mf.getDurableObjectNamespace("PURSE").then((ns) => ns.get(ns.idFromName("a purse of its own")));
+  const limits = { total: 100, pool: 10, visitor: 5 };
+  const t = Date.now();
+  const spent = async () => (await purse.report()).days.reduce((a, d) => a + d.rupees, 0);
+  const left = await purse.ask({ who: "v1", pool: "public", fare: "read", limits, now: t });
+  assert.equal(left.ok, true);
+  assert.equal(await spent(), 0);
+  assert.equal((await purse.ask({ who: "v1", pool: "public", fare: "read", limits, now: t + 1000 })).reason, "too_fast", "one page at a time");
+  const next = await purse.ask({ who: "v2", pool: "public", fare: "turn", limits, now: t + 100_000 });
+  assert.ok((await spent()) >= 3, "the page nobody waited for");
+  const before = await spent();
+  await purse.settle({ hold: left.hold, who: "v1", pool: "public", entries: [{ api: "late", rupees: 1 }] });
+  assert.equal(await spent(), before, "a late answer is not charged twice");
+  await purse.settle({ hold: next.hold, who: "v2", pool: "public", entries: [{ api: "x", rupees: 0.01 }] });
+  assert.ok(Math.abs((await spent()) - before - 0.01) < 1e-9);
+});

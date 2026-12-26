@@ -7,7 +7,7 @@ import { DurableObject } from "cloudflare:workers";
 const MINUTE = 60_000;
 const DAY = 24 * 3600 * 1000;
 const WINDOW = 10 * MINUTE;
-const HOLD_FOR = 2 * MINUTE; // a crashed request gives its estimate back after this
+const HOLD_FOR = 1.5 * MINUTE; // longer than any request takes
 // Rolling 30-day IST window so TOTAL_RUPEES caps sustained spend without bricking the deployment forever.
 export const TOTAL_DAYS = 30;
 
@@ -42,14 +42,13 @@ export class Purse extends DurableObject {
    * May this visitor make this request? Returns a hold to hand back to settle().
    * @param {{who: string, pool: string, fare: keyof FARES, limits: {pool: number, visitor: number, total: number}}} q
    */
-  ask({ who, pool, fare, limits }) {
+  ask({ who, pool, fare, limits, now = Date.now() }) {
     const sql = this.ctx.storage.sql;
-    const now = Date.now();
     const day = indianDay(now);
     const f = FARES[fare];
     const one = (q, ...a) => sql.exec(q, ...a).one().n ?? 0;
     sql.exec("DELETE FROM requests WHERE at < ?", now - WINDOW);
-    sql.exec("DELETE FROM holds WHERE at < ?", now - HOLD_FOR);
+    this.#forgotten(now);
     if (one("SELECT COUNT(*) AS n FROM requests WHERE who = ? AND fare = ?", who, fare) >= f.often) return { ok: false, reason: "too_fast" };
     if (f.perVisitorMinute && one("SELECT COUNT(*) AS n FROM requests WHERE who = ? AND fare = ? AND at > ?", who, fare, now - MINUTE) >= f.perVisitorMinute) return { ok: false, reason: "too_fast" };
     if (f.perMinute && one("SELECT COUNT(*) AS n FROM requests WHERE fare = ? AND at > ?", fare, now - MINUTE) >= f.perMinute) return { ok: false, reason: "busy" };
@@ -65,11 +64,27 @@ export class Purse extends DurableObject {
     return { ok: true, hold };
   }
 
+  /**
+   * When somebody closes the page in the middle of a request, the Worker is stopped too and never
+   * says what it spent. Sarvam has still been paid, so the whole estimate is counted. Otherwise a
+   * visitor who keeps hanging up would cost money that no limit could see.
+   */
+  #forgotten(now) {
+    const sql = this.ctx.storage.sql;
+    for (const h of sql.exec("DELETE FROM holds WHERE at < ? RETURNING pool, who, rupees, at", now - HOLD_FOR).toArray()) {
+      this.#count(indianDay(h.at), h.pool, h.who, [{ api: "unfinished", rupees: h.rupees }]);
+    }
+  }
+
   /** Replace an estimate with what was really spent. */
   settle({ hold, who, pool, entries }) {
+    // A hold that is gone has already been counted in full.
+    if (!this.ctx.storage.sql.exec("DELETE FROM holds WHERE id = ? RETURNING id", hold).toArray().length) return;
+    this.#count(indianDay(), pool, who, entries);
+  }
+
+  #count(day, pool, who, entries) {
     const sql = this.ctx.storage.sql;
-    const day = indianDay();
-    sql.exec("DELETE FROM holds WHERE id = ?", hold);
     // One bad number must never stop the counting.
     const good = entries.filter((e) => Number.isFinite(e.rupees) && e.rupees >= 0);
     const total = good.reduce((a, e) => a + e.rupees, 0);
