@@ -490,7 +490,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
   const underCash = contact(stool, .51, .39, -.012, 0);
   underCash.position.y = .541;
-  const NOTE_MAX = 90;
+  const NOTE_MAX = 100;
   const noteShape = new THREE.PlaneGeometry(0.15, 0.066, 6, 1);
   for (let i = 0, p = noteShape.attributes.position; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) / 0.15 + 0.5) * Math.PI) * 0.018);
   noteShape.computeVertexNormals();
@@ -697,6 +697,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   let toranKick = 0;
   let calKick = 0;
   let shown = 10;
+  let cash = 50000;
+  const fraction = i => Math.min(1, Math.max(0, cash / NOTES_PER_BUNDLE - i));
   let sway = 0;
   let calm = false;
   let idle = false;
@@ -818,15 +820,16 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       if (n.wait > 0) continue;
       n.life += dt;
       const k = Math.min(1, n.life / n.span);
-      const e = k * k * (3 - 2 * k);
+      const travel = n.reverse ? 1 - k : k;
+      const e = travel * travel * (3 - 2 * travel);
       const loose = Math.sin(k * Math.PI);
-      const turn = n.seed + n.life * 7;
+      const turn = n.seed + travel * 7;
       dummy.position.set(
         n.from.x + (palm.x - n.from.x) * e + Math.cos(turn) * 0.13 * loose,
-        n.from.y + (palm.y - n.from.y) * e + loose * n.lift + Math.sin(turn * 1.3) * 0.05,
+        n.from.y + (palm.y - n.from.y) * e + 4 * n.lift * k * (1 - k) + Math.sin(turn * 1.3) * 0.05 * loose,
         n.from.z + (palm.z - n.from.z) * e + Math.sin(turn) * 0.13 * loose,
       );
-      dummy.rotation.set(n.life * n.spin + n.seed, n.life * n.spin * 0.7, Math.sin(n.life * 6 + n.seed) * 0.7);
+      dummy.rotation.set(travel * n.spin + n.seed, travel * n.spin * .7, Math.sin(turn) * .7);
       dummy.scale.setScalar(k > 0.86 ? (1 - k) * 7.1 : Math.min(1, k * 9));
       dummy.updateMatrix();
       notes.setMatrixAt(n.i, dummy.matrix);
@@ -839,8 +842,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     bundles.forEach((b, i) => {
       const keep = i < shown ? 1 : 0;
       const s = b.scale.x + (keep - b.scale.x) * (1 - Math.exp(-dt * 10));
-      b.scale.setScalar(Math.max(0.0001, s));
-      b.position.y = b.userData.home.y + (1 - s) * 0.12 * (keep ? 0 : 1);
+      const thickness = keep ? fraction(i) : 0;
+      b.scale.x = b.scale.z = Math.max(.0001, s);
+      b.scale.y += (thickness - b.scale.y) * (calm ? 1 : 1 - Math.exp(-dt * 13));
+      b.position.y = b.userData.home.y - .017 * (1 - thickness) + (1 - s) * .12 * (keep ? 0 : 1);
       b.visible = s > 0.02;
     });
     stool.rotation.z = calm ? 0 : wobble.to(0, dt) * 0.25;
@@ -1139,24 +1144,30 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     bell() { things.ring(); toranKick = Math.max(toranKick, 0.12); },
     /** Show what is left on the stool. */
     money(rupees, { instant = false } = {}) {
-      const before = shown;
+      const before = cash;
+      cash = rupees;
       shown = Math.ceil(rupees / NOTES_PER_BUNDLE);
       if (instant || calm) {
         for (const n of flying) notes.setMatrixAt(n.i, HIDE);
         notes.instanceMatrix.needsUpdate = true;
         flying.length = 0;
         notes.visible = false;
-        return bundles.forEach((b, i) => b.scale.setScalar(i < shown ? 1 : .0001));
+        return bundles.forEach((b, i) => {
+          b.scale.setScalar(i < shown ? 1 : .0001);
+          b.scale.y = Math.max(.0001, fraction(i));
+          b.visible = i < shown;
+        });
       }
-      const gone = Math.max(0, before - shown);
-      if (gone) { wobble.v += 0.9; this.shot("money", 1.15); }
-      const count = Math.min(NOTE_MAX - flying.length, gone * 9);
+      // Every note represents one ₹500 scoring increment, even within a bundle.
+      const reverse = rupees > before;
+      if (before !== rupees) { wobble.v += reverse ? -.55 : .9; this.shot("money", .95); }
+      const count = Math.min(NOTE_MAX - flying.length, Math.round(Math.abs(before - rupees) / 500));
       const used = new Set(flying.map((n) => n.i));
       for (let k = 0, i = 0; k < count && i < NOTE_MAX; i++) {
         if (used.has(i)) continue;
         k++;
         flying.push({
-          i, life: 0, wait: 0.16 + k * 0.024, span: 0.95 + Math.random() * 0.55, seed: Math.random() * 9, spin: 3 + Math.random() * 6, lift: 0.3 + Math.random() * 0.5,
+          i, reverse, life: 0, wait: .03 + .42 * k / count, span: .72 + Math.random() * .22, seed: Math.random() * 9, spin: 3 + Math.random() * 6, lift: 0.3 + Math.random() * 0.5,
           from: new THREE.Vector3(stool.position.x + (Math.random() - 0.5) * 0.15, 0.62 + Math.random() * 0.12, stool.position.z),
         });
       }

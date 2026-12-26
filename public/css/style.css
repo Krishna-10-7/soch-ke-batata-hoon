@@ -667,3 +667,12 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
   .dock .read { min-height: 0; }
   body[data-screen=play] .wordmark { max-width: 28vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+#outcome { position: fixed; top: 38%; left: 8vw; max-width: 32vw; padding: 8px 18px; z-index: 3; transform: rotate(-4deg); border: 2px dashed currentColor; background: #ffedcf; color: #952716; box-shadow: 0 6px 0 #52271430; border-radius: 5px; font-size: clamp(16px,2vw,28px); line-height: 1.2; font-weight: 800; pointer-events: none; }
+#outcome.held-door { color: #104b3b; background: #cff2d5; }
+@media (max-width: 860px) { #outcome { max-width: 88vw; top: auto; bottom: calc(var(--dock) + 14px); left: 50%; transform: translateX(-50%) rotate(-3deg); width: max-content; } }
+@media (max-height: 500px) and (orientation: landscape) { #outcome { left: 24%; top: 26%; bottom: auto; max-width: 46vw; } }
+@media (prefers-reduced-motion:no-preference) {
+  #outcome:not([hidden]) { animation: bill-in .34s cubic-bezier(.25,1.7,.5,1) both; }
+  @keyframes bill-in { from { opacity: 0; scale: 1.45; } }
+}

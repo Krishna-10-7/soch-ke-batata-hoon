@@ -317,6 +317,7 @@ async function post(path, body, signal) {
 
 function screen(name) {
   document.body.dataset.screen = name;
+  $("outcome").hidden = true;
   $("title").hidden = name !== "title";
   $("dock").hidden = name !== "play";
   $("price").hidden = name === "title" || name === "card";
@@ -752,6 +753,7 @@ async function reply(input) {
   else if (!state.guided) back = answerBack(said, line, v, round);
   setMeter(v.open);
   moveDoor(now, round);
+  consequence(now);
   if (state.game.money !== before) countMoney(before, state.game.money);
   announce([howOpen(now.open), now.lost ? "−" + rupees(now.lost) : t("latch_held"),
     rupees(state.game.money), t("kept_of", { money: rupees(START_MONEY) })].join(" "));
@@ -853,7 +855,7 @@ function moveDoor(t, round) {
     p.stance("beaten");
     state.open = 0;
     if (wasOpen) { fx.shove(); room.setDoor(0, { slam: true }); } // the door waits for him to be clear of it, then meets his nose
-    else { room.setDoor(0); room.nudge(); fx.knock(); p.act("wipe"); }
+    else { room.setDoor(0); room.nudge(); fx.bolt(); p.act("wipe"); }
   } else if (t.door === "ajar") {
     state.open = t.open;
     room.setDoor(t.open);
@@ -871,6 +873,16 @@ function moveDoor(t, round) {
   }
 }
 
+let markTimer;
+function consequence(turn) {
+  const mark = $("outcome");
+  clearTimeout(markTimer);
+  if (turn.round === "trap" && turn.door === "inside") { mark.hidden = true; return; }
+  mark.classList.toggle("held-door", !turn.lost);
+  mark.textContent = turn.lost ? kind(turn.kind) + "  −" + rupees(turn.lost) : "✓  " + t("latch_held");
+  mark.hidden = false;
+  markTimer = setTimeout(() => { mark.hidden = true; }, 1700);
+}
 function countMoney(from, to) {
   room.money(to);
   fx.notes(Math.ceil((from - to) / 900));
