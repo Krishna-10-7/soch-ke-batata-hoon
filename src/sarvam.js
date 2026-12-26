@@ -16,7 +16,38 @@ export const PRICE = {
   sttSecond: 0.49 / 60,
   translateChar: 20 / 10_000, // per character
   page: 1, // Document AI Extract, basic mode
+  call: 2, // conservative per-call estimate for Voice Agents budget guard
 };
+
+const AGENTS_BASE = "https://apps.sarvam.ai/api/app-runtime";
+const AGENT_PART = /^[\w.-]{3,80}$/;
+
+/** Are Sarvam Voice Agents credentials configured and validly shaped? */
+export const hasAgent = (env) =>
+  Boolean(env?.SARVAM_AGENTS_KEY) &&
+  [env.SARVAM_ORG_ID, env.SARVAM_WORKSPACE_ID, env.SARVAM_AGENT_ID].every((v) => AGENT_PART.test(v || ""));
+
+/** Request a one-time signed WebSocket URL from Sarvam Voice Agents without exposing the key to the browser. */
+export async function callAddress(env, { fetchImpl = fetch, onSpend = () => {} } = {}) {
+  if (!hasAgent(env)) throw new SarvamError("voice-agents", 503, "Voice Agents credentials are not configured.");
+  const base = (env.SARVAM_AGENTS_URL || AGENTS_BASE).replace(/\/+$/, "");
+  const path = `/orgs/${encodeURIComponent(env.SARVAM_ORG_ID)}/workspaces/${encodeURIComponent(env.SARVAM_WORKSPACE_ID)}/apps/${encodeURIComponent(env.SARVAM_AGENT_ID)}/url?interaction_type=call`;
+  const started = Date.now();
+  let res;
+  try {
+    res = await fetchImpl(base + path, { headers: { "X-API-Key": env.SARVAM_AGENTS_KEY }, signal: AbortSignal.timeout(15_000) });
+  } catch (err) {
+    throw new SarvamError("voice-agents", 0, String(err?.message ?? err).slice(0, 120));
+  }
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => "")).slice(0, 200);
+    throw new SarvamError("voice-agents", res.status, detail);
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!/^wss?:\/\//.test(data.url || "")) throw new SarvamError("voice-agents", 502, "No call WebSocket URL returned.");
+  onSpend({ api: "voice-agents call", rupees: PRICE.call, ms: Date.now() - started });
+  return { url: data.url, reference_id: data.reference_id };
+}
 
 export class SarvamError extends Error {
   constructor(api, status, detail) {

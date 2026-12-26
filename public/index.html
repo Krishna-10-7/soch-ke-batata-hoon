@@ -57,9 +57,9 @@
       <button class="go" id="answer" type="button" disabled>Hanging the door…</button>
       <button class="go second" id="scan" type="button" disabled>Scan an offer (PDF)</button>
     </div>
-    <p class="alt-start"><button class="link light" id="real" type="button" disabled>Practise on somebody real</button></p>
+    <p class="alt-start"><button class="link light" id="real" type="button" disabled>Practise on somebody real</button><span id="callSep" class="alt-sep" hidden> · </span><button class="link light" id="callBtn" type="button" hidden>Take Mehul’s callback</button></p>
     <p class="fine"><span data-t="fine">Speak, type or tap. Sarvam listens, judges and answers.</span> <span id="cycle" class="cycle"></span></p>
-    <p class="stack-line">Saaras v4 · Sarvam Prism · 105B · Bulbul v4 · Token Factory · Document AI · Mayura</p>
+    <p class="stack-line" id="stackLine">Saaras v4 · Sarvam Prism · 105B · Bulbul v4 · Token Factory · Document AI · Mayura</p>
   </section>
 
   <section class="say" id="say" aria-live="polite" hidden>
@@ -96,6 +96,7 @@
 
 <dialog id="xray" aria-labelledby="xrayTitle"></dialog>
 <dialog id="invite" aria-labelledby="inviteTitle"></dialog>
+<dialog id="call" aria-labelledby="callTitle"></dialog>
 <noscript><p class="nojs">This game needs JavaScript and a browser with WebGL.</p></noscript>
 <script type="module" src="/js/main.js"></script>
 </body>

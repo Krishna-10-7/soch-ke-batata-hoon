@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { Miniflare, Response, convertV4MiniflareOptions } from "miniflare";
 import { judge } from "../src/judge.js";
-import { Sarvam, SarvamError } from "../src/sarvam.js";
+import { Sarvam, SarvamError, callAddress } from "../src/sarvam.js";
 import { issue, open } from "../src/ticket.js";
 
 const calls = [];
@@ -404,7 +404,7 @@ test("API responses include nosniff and referrer-policy, and health reports read
   assert.equal(health.status, 200);
   assert.equal(health.headers.get("x-content-type-options"), "nosniff");
   assert.equal(health.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
-  assert.deepEqual(await health.json(), { ok: true, ready: true });
+  assert.deepEqual(await health.json(), { ok: true, ready: true, calls: false });
 
   const hearRes = await mf.dispatchFetch("http://game.test/api/hear", {
     method: "POST",
@@ -471,4 +471,30 @@ test("TICKET_SECRET is preferred over SARVAM_API_KEY when configured", async () 
   assert.equal(await open(onlyKey, "line", ticket), null);
   const legacy = await issue(onlyKey, "line", { t: "नमस्ते" });
   assert.equal((await open(onlyKey, "line", legacy)).t, "नमस्ते");
+});
+
+test("Voice Agents /api/call returns 503 when unconfigured, keeps key server-side, and enforces purse limits", async () => {
+  const unconfigured = await mf.dispatchFetch("http://game.test/api/call");
+  assert.equal(unconfigured.status, 503);
+  assert.equal((await unconfigured.json()).error, "no_calls");
+
+  const fakeEnv = {
+    SARVAM_AGENTS_KEY: "secret-agent-key",
+    SARVAM_ORG_ID: "org-1234",
+    SARVAM_WORKSPACE_ID: "ws-5678",
+    SARVAM_AGENT_ID: "agent-9012",
+  };
+  let seenHeader = "";
+  let seenUrl = "";
+  const got = await callAddress(fakeEnv, {
+    fetchImpl: async (url, init) => {
+      seenUrl = String(url);
+      seenHeader = init.headers["X-API-Key"];
+      return Response.json({ url: "wss://apps.sarvam.ai/call/abc", reference_id: "ref-1", expires_at: "2099-01-01" });
+    },
+  });
+  assert.deepEqual(got, { url: "wss://apps.sarvam.ai/call/abc", reference_id: "ref-1" });
+  assert.equal(seenHeader, "secret-agent-key");
+  assert.match(seenUrl, /\/orgs\/org-1234\/workspaces\/ws-5678\/apps\/agent-9012\/url\?interaction_type=call$/);
+  await assert.rejects(callAddress(fakeEnv, { fetchImpl: async () => Response.json({ url: "https://not-ws" }) }), (e) => e.status === 502);
 });

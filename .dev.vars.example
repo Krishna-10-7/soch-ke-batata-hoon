@@ -10,5 +10,11 @@ SARVAM_API_KEY=
 # Optional: opens a separate daily allowance for invited testers via /?guest=<GUEST_PASS>
 # GUEST_PASS=
 
+# Optional: enables live Sarvam Voice Agents callback drill (separate key from apps.sarvam.ai > Settings > API Key)
+# SARVAM_AGENTS_KEY=
+# SARVAM_ORG_ID=
+# SARVAM_WORKSPACE_ID=
+# SARVAM_AGENT_ID=
+
 # Rupee limits are configured in wrangler.jsonc "vars" (not secrets):
 # DAILY_RUPEES, VISITOR_RUPEES, GUEST_RUPEES, TOTAL_RUPEES

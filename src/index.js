@@ -1,4 +1,4 @@
-import { Sarvam, SarvamError } from "./sarvam.js";
+import { Sarvam, SarvamError, callAddress, hasAgent } from "./sarvam.js";
 import { KINDS, ROUNDS } from "../public/shared/door.js";
 import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
 import { CALLBACK_SCHEMA, COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, SPARE_TRAP, checkInvented, comebackMessages, fitToSay, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
@@ -60,7 +60,8 @@ async function route(request, env, ctx, path) {
     }
     if (origin === "null" || host !== new URL(request.url).host) throw new Refusal("elsewhere", "Please play on the game's own page.", 403);
   }
-  if (request.method === "GET" && path === "health") return json({ ok: true, ready: Boolean(env.SARVAM_API_KEY) });
+  if (request.method === "GET" && path === "health") return json({ ok: true, ready: Boolean(env.SARVAM_API_KEY), calls: hasAgent(env) });
+  if (request.method === "GET" && path === "call") return agentCall(request, env, ctx);
   if (request.method === "GET" && path === "spend") return spend(request, env);
   if (request.method === "GET" && path === "live") return live(request, env, ctx);
   if (request.method === "GET" && path.startsWith("say/")) return sayAloud(request, env, ctx, path.slice(4));
@@ -76,12 +77,8 @@ async function route(request, env, ctx, path) {
 
 // ---- money ------------------------------------------------------------------------------
 
-/** A Sarvam client with an estimate already put down for it. Call settle() exactly once. */
-async function sarvamFor(request, env, ctx, fare) {
-  if (!env.SARVAM_API_KEY) {
-    console.error(JSON.stringify({ at: "sarvamFor", error: "missing_key", message: "SARVAM_API_KEY is missing; copy .dev.vars.example to .dev.vars or set the Worker secret." }));
-    throw new Refusal("missing_key", "Live AI is not configured on this server (missing SARVAM_API_KEY).", 503);
-  }
+/** Reserve a purse hold for any paid API call. Call settle() exactly once. */
+async function reserve(request, env, ctx, fare) {
   const guest = !!env.GUEST_PASS && passOf(request) === env.GUEST_PASS;
   const pool = guest ? "guest" : "public";
   const who = `${pool}|${await visitor(request)}`;
@@ -94,7 +91,6 @@ async function sarvamFor(request, env, ctx, fare) {
   const entries = [];
   let done = false;
   return {
-    sarvam: new Sarvam(env.SARVAM_API_KEY, { onSpend: (e) => entries.push({ api: e.api, rupees: e.rupees }) }),
     charge: (entry) => entries.push(entry),
     settle: () => {
       if (done) return;
@@ -102,6 +98,31 @@ async function sarvamFor(request, env, ctx, fare) {
       ctx.waitUntil(purse.settle({ hold: go.hold, who, pool, entries }));
     },
   };
+}
+
+/** A Sarvam client with an estimate already put down for it. Call settle() exactly once. */
+async function sarvamFor(request, env, ctx, fare) {
+  if (!env.SARVAM_API_KEY) {
+    console.error(JSON.stringify({ at: "sarvamFor", error: "missing_key", message: "SARVAM_API_KEY is missing; copy .dev.vars.example to .dev.vars or set the Worker secret." }));
+    throw new Refusal("missing_key", "Live AI is not configured on this server (missing SARVAM_API_KEY).", 503);
+  }
+  const { charge, settle } = await reserve(request, env, ctx, fare);
+  return {
+    sarvam: new Sarvam(env.SARVAM_API_KEY, { onSpend: (e) => charge({ api: e.api, rupees: e.rupees }) }),
+    charge,
+    settle,
+  };
+}
+
+/** One-time signed WebSocket URL for a live Mehul callback drill via Sarvam Voice Agents. */
+async function agentCall(request, env, ctx) {
+  if (!hasAgent(env)) throw new Refusal("no_calls", "Voice calls are not configured on this server.", 503);
+  const { charge, settle } = await reserve(request, env, ctx, "call");
+  try {
+    return json(await callAddress(env, { onSpend: (e) => charge({ api: e.api, rupees: e.rupees }) }));
+  } finally {
+    settle();
+  }
 }
 
 const REFUSED = {

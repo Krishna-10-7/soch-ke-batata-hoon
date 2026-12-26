@@ -20,6 +20,7 @@ export const FARES = {
   invent: { hold: 0.6, often: 12 },
   read: { hold: 3, often: 5, atOnce: 1 }, // one page through Document AI, and its small print into one language
   live: { hold: 0.15, often: 45, atOnce: 2 },
+  call: { hold: 2, often: 3, perMinute: 12 }, // live Sarvam Voice Agents callback drill
 };
 
 export const indianDay = (now = Date.now()) => new Date(now + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
