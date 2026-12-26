@@ -60,7 +60,12 @@ body[data-screen=card] .wordmark { color: #fff; }
 .go.second:active { box-shadow: inset 0 0 0 2px #fff; }
 .go:disabled { opacity: .75; cursor: progress; }
 .go:active { transform: translateY(4px); box-shadow: 0 1px 0 #9fb9c9; }
-.fine { margin-top: 20px; font-size: 15px; color: #bcd5cc; }
+.fine { margin-top: 14px; font-size: 15px; color: #bcd5cc; }
+.alt-start { margin-top: 8px; }
+.link.light { color: #e6f4ef; font-size: 15px; padding: 4px 0; }
+.link.light:hover { color: #fff; }
+.link.light:disabled { color: rgba(230,244,239,.55); }
+.stack-line { margin-top: 6px; font-size: 12.5px; letter-spacing: .01em; color: rgba(214,235,228,.92); text-shadow: 0 1px 3px rgba(8,28,24,.75); }
 .cycle { display: block; min-height: 1.5em; transition: opacity .35s; }
 
 .say:not([hidden]) { animation: speak .34s cubic-bezier(.2,1.3,.4,1); }
@@ -202,6 +207,9 @@ textarea { width: 100%; min-height: 104px; margin-top: 12px; border-radius: 12px
 .invite-foot .hint { margin-top: 0; }
 .invite-foot .hint:empty { display: none; }
 .invite-foot .solid { margin-top: 6px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+dialog.scan-first .paper { margin-top: 10px; border-top: 0; padding-top: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+dialog.scan-first > p { margin-top: 12px; font-size: 15px; color: var(--soft); }
+dialog.scan-first textarea { min-height: 76px; margin-top: 8px; }
 dialog.has-paper textarea { min-height: 58px; margin-top: 8px; padding: 8px 12px; font-size: 16px; }
 dialog.has-paper > p { margin-top: 5px; font-size: 15px; }
 .nojs { position: fixed; inset: auto 0 0; background: #fff; padding: 16px; }
@@ -210,7 +218,7 @@ dialog.has-paper > p { margin-top: 5px; font-size: 15px; }
   .shade { background: linear-gradient(0deg, rgba(14,44,38,.96) 0, rgba(14,44,38,.86) 44%, rgba(14,44,38,0) 68%); }
   .title { left: var(--pad); right: var(--pad); width: auto; top: auto; bottom: max(24px, env(safe-area-inset-bottom)); transform: none; }
   .title h1 { font-size: clamp(56px, 17vw, 92px); }
-  .aka { margin-top: 10px; } .lead { margin-top: 8px; font-size: 17px; } .starts { margin-top: 16px; gap: 9px; } .go { width: 100%; } .go.second { height: 46px; font-size: 16px; } .fine { margin-top: 12px; }
+  .aka { margin-top: 10px; } .lead { margin-top: 8px; font-size: 17px; } .starts { margin-top: 16px; gap: 9px; } .go { width: 100%; } .go.second { height: 46px; font-size: 16px; } .alt-start { margin-top: 5px; } .fine { margin-top: 8px; } .stack-line { display: none; }
   .wordmark { white-space: nowrap; font-size: 17px; background: rgba(253,253,249,.9); border-radius: 10px; padding: 9px 10px; }
   body[data-screen=card] .wordmark { color: var(--blue-deep); }
   .say { left: 12px; right: 12px; width: auto; top: calc(max(12px, env(safe-area-inset-top)) + 50px); padding: 10px 16px 12px; display: flex; flex-direction: column; max-height: 28vh; max-height: 28dvh; }
