@@ -1,6 +1,6 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { guidedChoices, lesson, progressFor } from "../shared/coach.js";
-import { createScene } from "./scene.js";
+import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
 import { wavData } from "./ear.js";
@@ -52,20 +52,59 @@ const memory = {
 
 // ---- the room -----------------------------------------------------------------------------------------
 
-let room;
-try {
-  await Promise.race([Promise.all([["400 40px 'Rozha One'", "स्वागत"], ["600 20px Mukta", "चमक ₹"], ["800 20px Mukta", "₹5"]].map(([f, t]) => document.fonts.load(f, t))), wait(1800)]);
-  room = createScene($("room"), {
-    onSlam: (hit) => { fx.slam(hit); if (hit > 0.3) fx.bolt(); room.punch(-hit * 0.5); },
-    onCreak: (v, open) => creak(v, open),
-  });
-} catch (err) {
-  console.error(err);
-  $("answer").hidden = true;
-  $("title").append(el("p", { className: "fine", textContent: "This browser could not start the 3D room. Please try a recent version of Chrome, Edge, Safari or Firefox." }));
-  throw err;
+// The lightweight door accepts input while the 3D room loads. Upgrade on
+// the title or at the first knock, before anyone starts speaking.
+let room = flatRoom($("room"));
+document.body.classList.add("flat");
+let buildRoom;
+async function loadRoom() {
+  try {
+    const [{ createScene }] = await Promise.all([
+      import("./scene.js"),
+      Promise.race([document.fonts.ready, wait(1800)]),
+    ]);
+    buildRoom = createScene;
+    upgradeRoom();
+  } catch (err) {
+    console.warn("Using the lightweight door", err);
+  }
 }
-room.calm(still);
+function upgradeRoom() {
+  if (!buildRoom || document.hidden) return;
+  const title = document.body.dataset.screen === "title";
+  if (!title && (document.body.dataset.screen !== "play" || !$("say").hidden || state.game.turns.length)) return;
+  const canvas = $("room").cloneNode();
+  const create = buildRoom;
+  buildRoom = null;
+  const fallback = room;
+  try {
+    const next = create(canvas, {
+      onSlam: (hit) => { fx.slam(hit); if (hit > .3) fx.bolt(); room.punch(-hit * .5); },
+      onCreak: (v, open) => creak(v, open),
+    });
+    room = next;
+    room.calm(still);
+    room.onFrame = onFrame;
+    layout();
+    if (title) greet();
+    else {
+      room.arrive(dressed(state.who.look), { here: true, waiting: true });
+      room.wait(false);
+      room.peephole(true);
+      if (state.who.paper) room.paper(state.who.paper.picture);
+    }
+    sceneReady = scene();
+    room.start();
+    $("room").replaceWith(canvas);
+    document.body.classList.remove("flat");
+    $("intro").hidden = still;
+    if (!still) $("more").hidden = false;
+  } catch (err) {
+    room.stop();
+    room = fallback;
+    console.warn("Using the lightweight door", err);
+  }
+}
 
 function layout() {
   const dock = $("dock");
@@ -74,7 +113,7 @@ function layout() {
   const narrow = innerWidth <= 860 || innerWidth / innerHeight <= 0.85;
   const sideways = innerHeight <= 500 && innerWidth > innerHeight;
   const covered = sideways ? 0 : high ? high / innerHeight : titled && narrow ? $("title").offsetHeight / innerHeight : 0;
-  room.resize(innerWidth, innerHeight, { covered, aside: titled, side: sideways && high ? (dock.offsetWidth + 10) / innerWidth : 0 });
+  room.resize(innerWidth, innerHeight, { covered, aside: titled, instant: still, side: sideways && high ? (dock.offsetWidth + 10) / innerWidth : 0 });
   document.documentElement.style.setProperty("--dock", high + "px");
 }
 addEventListener("resize", layout);
@@ -82,7 +121,7 @@ const bounds = new ResizeObserver(layout);
 bounds.observe($("dock"));
 bounds.observe($("title"));
 layout();
-room.onFrame = () => {
+function onFrame() {
   const open = room.openness;
   doorAcoustics(open);
   const v = voiceNow();
@@ -93,9 +132,12 @@ room.onFrame = () => {
     const x = Math.min(innerWidth - tag.offsetWidth - 8, Math.max(8, p.x * innerWidth - tag.offsetWidth / 2));
     tag.style.transform = `translate(${x.toFixed(1)}px, ${(p.y * innerHeight - tag.offsetHeight - 8).toFixed(1)}px)`;
   }
-};
+}
 room.start();
-document.addEventListener("visibilitychange", () => (document.hidden ? room.stop() : room.start()));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) room.stop();
+  else { upgradeRoom(); room.start(); }
+});
 
 if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", (e) => room.pointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
 
@@ -109,11 +151,9 @@ function greet() {
 /** What is written on the papers he carries follows the language too. */
 const dressed = (look) => ({ ...look, words: SCENERY[state.lang].chart, font: state.lang === "en-IN" || state.lang === "hi-IN" || state.lang === "mr-IN" ? "Mukta" : "Anek" });
 
-/** Once a visit: he comes up the stairs, reads the notice, and rings anyway. Any key, click or tap ends it. */
+/** Optional intro: he comes up the stairs, reads the notice, and rings anyway. Any key, click or tap ends it. */
 async function opening() {
-  let seen = false;
-  try { seen = !!sessionStorage.getItem("opened"); sessionStorage.setItem("opened", "1"); } catch {}
-  if (seen || still || document.hidden) return;
+  if (document.hidden) return;
   document.body.dataset.film = "on";
   await Promise.race([sceneReady, wait(700)]); // the notice on the door should be in the right language
   const cut = () => room.skip();
@@ -182,6 +222,9 @@ async function chrome() {
   if (lang !== screenLang()) return;
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll("[data-t]")) n.textContent = t(n.dataset.t);
+  const [first, second = ""] = parts("challenge", "break");
+  const [before, after = ""] = second.split("{money}");
+  $("lead").replaceChildren(first, el("br"), before, el("strong", { textContent: rupees(START_MONEY) }), after);
   $("answer").textContent = t("answer");
   $("text").placeholder = t("type");
   const ownName = LANGS[state.lang].name;
@@ -193,10 +236,9 @@ async function chrome() {
   if (state.guided && !state.busy) instructions();
   layout();
 }
-const sceneReady = scene();
+let sceneReady = scene();
 chrome();
 greet();
-opening();
 
 $("lang").value = state.lang;
 $("lang").onchange = () => {
@@ -220,22 +262,6 @@ $("tongue").onclick = () => {
   try { localStorage.setItem("own", state.own ? "yes" : "no"); } catch {}
   chrome();
 };
-
-const cycle = Object.values(LANGS).filter((l) => l.name !== "English");
-let turn = 1;
-function spin() {
-  if (document.body.dataset.screen !== "title") return;
-  const c = $("cycle");
-  c.style.opacity = 0;
-  setTimeout(() => {
-    let l = cycle[turn++ % cycle.length];
-    if (l === LANGS[state.lang]) l = cycle[turn++ % cycle.length];
-    c.textContent = `${l.own}: ${l.phrase}`;
-    c.style.opacity = 1;
-  }, 340);
-}
-spin();
-setInterval(spin, 2600);
 
 async function book(lang) {
   if (!state.books[lang]) {
@@ -309,12 +335,27 @@ fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
   state.ready = h.ready;
   state.calls = !!h.calls;
   $("callBtn").hidden = !state.calls;
+  $("scan").disabled = $("real").disabled = h.ready === false;
+  if (!h.ready && !state.calls && $("intro").hidden) $("more").hidden = true;
   if ($("guide").open) productGuide();
   if (state.ready === false) {
     $("form").hidden = $("demo").hidden = true;
     if (document.body.dataset.screen === "play") readout(state.last);
   }
 }).catch(() => {});
+
+const modes = $("modes");
+$("more").disabled = false;
+$("more").onclick = () => {
+  modes.querySelector(".close")?.remove();
+  modes.prepend(closer(modes));
+  present(modes);
+};
+modes.querySelector(".modes").addEventListener("click", (e) => {
+  if (e.target.closest("button")) modes.close();
+}, true);
+$("intro").hidden = still || room.flat === true;
+$("intro").onclick = () => { unlock(); opening(); };
 
 $("products").disabled = false;
 $("products").onclick = productGuide;
@@ -343,7 +384,7 @@ function productGuide() {
     group("real", "real", [["Token Factory · Gemma 4", "ai_seller"]], live),
     group("callBtn", "callback", [["Voice Agents", "ai_call"]], state.calls),
   );
-  if (!d.open) d.showModal();
+  if (!d.open) present(d);
 }
 
 /** For people who cannot see the door. */
@@ -364,7 +405,7 @@ function goHome() {
   room.money(START_MONEY, { instant: true });
   screen("title");
   fitTitle();
-  spin();
+  upgradeRoom();
 }
 $("mute").onclick = () => {
   const on = $("mute").getAttribute("aria-pressed") !== "true";
@@ -410,16 +451,20 @@ async function ring(who, { guided = false } = {}) {
   $("chips").replaceChildren();
   setMeter(0);
   hint("");
+  $("price").classList.remove("hurt");
+  $("stamp").hidden = true;
   $("money").textContent = rupees(game.money);
   room.money(game.money, { instant: true });
   room.setDoor(0);
   if (!waiting) room.arrive(dressed(person.look));
   else room.wait(false);
   state.greeted = null;
+  $("say").hidden = true;
   if (person.paper) room.paper(person.paper.picture);
   room.person.mood("smile");
   room.person.stance("rest");
   room.peephole(true);
+  upgradeRoom();
   ROUNDS.forEach((r) => preload(sound(person.lines[r.id])));
   const back = guided ? null : remembers(person);
   if (!waiting) await wait(1150); // he has stairs to climb
@@ -561,7 +606,7 @@ function judgeName(v) {
 }
 
 function receipt(v) {
-  if (v?.recorded) return activity(t("recorded"));
+  if (v?.recorded) return activity(judgeName(v) + " · " + t("recorded"));
   if (v?.steps) return activity(...v.steps.map((s) => s.who));
   if (state.who?.model) return activity(state.who.model === "gemma4" ? "Token Factory · Gemma 4" : "Sarvam 105B");
   activity();
@@ -572,11 +617,8 @@ function readout(v) {
   receipt(v);
   $("why").hidden = !v;
   if (!v) return ($("read").textContent = state.guided ? "" : t(state.ready === false ? "offline" : "idle"));
-  const sure = Math.round((KIND_SHARE[v.kind] ?? ((p) => p[v.kind] ?? 0))(v.p) * 100);
-  const [before, after = ""] = parts(v.recorded ? "heard_recorded" : "heard", "kind", { model: v.model === "clef" ? "Clef" : "Prism", sure, ms: v.ms });
-  $("read").replaceChildren(before, el("b", { textContent: state.own ? kind(v.kind) : kind(v.kind).toLowerCase() }), after);
+  $("read").replaceChildren(el("b", { textContent: kind(v.kind) }));
 }
-const KIND_SHARE = { firm: (p) => (p.firm ?? 0) + (p.rude ?? 0) };
 
 const howOpen = (open) => (open < 0.005 ? t("shut") : t("open", { n: Math.round(open * 100) }));
 
@@ -654,7 +696,8 @@ async function reply(input) {
   setMeter(v.open);
   moveDoor(now, round);
   if (state.game.money !== before) countMoney(before, state.game.money);
-  announce(now.door === "shut" ? `The door stays shut. You keep ${rupees(state.game.money)}.` : `The door opens ${Math.round(now.open * 100)} percent. You lose ${rupees(now.lost)} and have ${rupees(state.game.money)} left.`);
+  announce([howOpen(now.open), now.lost ? "−" + rupees(now.lost) : t("latch_held"),
+    rupees(state.game.money), t("kept_of", { money: rupees(START_MONEY) })].join(" "));
   if (round === "trap" && now.door === "inside") stampIt();
 
   const slow = setTimeout(() => run === state.run && hint(t("thinking", { who: whoName() })), 1600);
@@ -685,7 +728,7 @@ async function baffled(said, line, v, run) {
   settleDoor(0);
   room.person.mood("shock");
   room.person.act("think");
-  announce(isWoman() ? "She did not understand that. Try again." : "He did not understand that. Try again.");
+  announce(t("not_an_answer"));
   const back = await Promise.race([answerBack(said, line, v), wait(6000)]);
   if (run !== state.run) return;
   if (back?.text) {
@@ -767,7 +810,7 @@ function moveDoor(t, round) {
     room.place(round === "pitch" ? 1.45 : 2);
     p.mood("greedy");
     p.stance("inside");
-    setTimeout(() => p.act("grab"), 260);
+    setTimeout(() => { if (room.person === p) p.act("grab"); }, 260);
   }
 }
 
@@ -775,6 +818,7 @@ function countMoney(from, to) {
   room.money(to);
   fx.notes(Math.ceil((from - to) / 900));
   const tag = $("price");
+  if (still) { $("money").textContent = rupees(to); return; }
   tag.classList.add("hurt");
   const t0 = performance.now();
   const run = state.run;
@@ -789,7 +833,14 @@ function countMoney(from, to) {
 }
 
 function stampIt() {
-  setTimeout(() => { $("stamp").hidden = false; fx.stamp(); room.punch(1); room.person?.act("sign"); }, 480);
+  const run = state.run;
+  setTimeout(() => {
+    if (run !== state.run) return;
+    $("stamp").hidden = false;
+    fx.stamp();
+    room.punch(1);
+    room.person?.act("sign");
+  }, 480);
 }
 
 // ---- typing: the door listens to every word --------------------------------------------------------------------------------------------
@@ -1050,9 +1101,13 @@ function xray(x) {
   const none = x.p.unclear ?? 0;
   const no = ((x.p.firm ?? 0) + (x.p.rude ?? 0)) / Math.max(0.001, 1 - none);
   const longest = Math.max(1, ...(x.steps ?? []).map((s) => s.ms));
+  const sure = x.kind === "firm" ? (x.p.firm ?? 0) + (x.p.rude ?? 0) : x.p[x.kind] ?? 0;
   d.replaceChildren(...[
     closer(d),
     el("h2", { id: "xrayTitle", textContent: t("x_title") }),
+    el("p", { className: "asked", textContent: t(x.recorded ? "heard_recorded" : "heard", {
+      model: judgeName(x), kind: kind(x.kind), sure: Math.round(sure * 100), ms: x.ms,
+    }) }),
     el("p", { className: "asked" }, t("x_asked", { who: whoName() }) + " ", el("q", { textContent: x.sellerSaid, lang: state.lang })),
     el("p", { className: "asked" }, t("x_said") + " ", el("q", { textContent: x.customerSaid })),
     el("div", { className: "bars" }, ...rows.map(([k, v]) => {
@@ -1072,7 +1127,22 @@ function xray(x) {
         : el("p", { textContent: t("x_slip_recorded") })),
     el("details", {}, el("summary", { textContent: t("x_exact") }), el("pre", { textContent: JSON.stringify({ state: promptState(x), questions: QUESTIONS }, null, 2) })),
   ].filter(Boolean));
-  if (!d.open) d.showModal();
+  if (!d.open) present(d);
+}
+
+// A panel gets one history entry even when it opens another panel. Back
+// dismisses the active dialog, and native dialog focus restoration still works.
+function present(d) {
+  if (!history.state?.doorPanel) history.pushState({ doorPanel: true }, "");
+  d.showModal();
+}
+addEventListener("popstate", () => {
+  if (!history.state?.doorPanel) document.querySelector("dialog[open]")?.close();
+});
+for (const dialog of document.querySelectorAll("dialog")) {
+  dialog.addEventListener("close", () => {
+    if (history.state?.doorPanel && !document.querySelector("dialog[open]")) history.back();
+  });
 }
 
 function closer(d) {
@@ -1080,7 +1150,7 @@ function closer(d) {
   b.onclick = () => d.close();
   return b;
 }
-for (const id of ["xray", "invite", "guide"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
+for (const id of ["xray", "invite", "guide", "modes"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
 
 // ---- the end --------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -1214,6 +1284,9 @@ function showCard(sum) {
       el("h2", { textContent: big, lang: state.lang, tabIndex: -1 }),
       el("p", { className: "sub", textContent: small }),
       el("div", { className: "kept" }, el("b", { textContent: rupees(sum.kept) }), el("span", { textContent: t("kept_of", { money: rupees(START_MONEY) }) })),
+      el("dl", { className: "debits" }, ...game.turns.map((turn, i) =>
+        el("div", {}, el("dt", { textContent: t("round", { n: i + 1 }) }),
+          el("dd", { textContent: (turn.lost ? "−" : "") + rupees(turn.lost) })))),
       el("div", { className: "acts" },
         ...actions,
         state.calls ? btn(t("callback"), () => openCall(sum)) : null,
@@ -1226,7 +1299,7 @@ function showCard(sum) {
       who.paper ? smallPrint(who.paper.found) : null,
       sum.worst && !state.guided && state.ready !== false ? sayAgain(sum.worst, report.alternative) : null,
       street(),
-      el("div", { className: "cut" },
+      state.ready === false ? null : el("div", { className: "cut" },
         el("h3", { textContent: t("coming") }),
         el("p", {}, t("describe") + " ", (() => { const b = el("button", { type: "button", className: "link", textContent: t("real") }); b.onclick = invite; return b; })()),
       ),
@@ -1237,7 +1310,7 @@ function showCard(sum) {
   card.scrollTop = 0;
   card.querySelector(".tale").scrollTop = 0;
   card.querySelector("h2").focus({ preventScroll: true });
-  announce(`${small} You kept ${rupees(sum.kept)} of ${rupees(START_MONEY)}.`);
+  announce([small, rupees(sum.kept), t("kept_of", { money: rupees(START_MONEY) })].join(" "));
 }
 
 /** Everybody on the landing, and the most you have kept against each. */
@@ -1425,7 +1498,7 @@ function invite({ scan = false, useSample = false } = {}) {
     ...body,
     el("div", { className: "invite-foot" }, note, go),
   );
-  d.showModal();
+  present(d);
   if (useSample) sample.click();
   else if (matchMedia("(pointer: fine)").matches) (scan ? add : box).focus();
 }
@@ -1517,7 +1590,7 @@ async function openCall(sum = null) {
     note,
     el("div", { className: "call-acts" }, muteBtn, hangBtn),
   );
-  d.showModal();
+  present(d);
 
   try {
     const mod = await import("./call.js");
@@ -1637,3 +1710,6 @@ async function picture(sum) {
 }
 
 addEventListener("pagehide", release);
+
+// Paint the controls and accept input before the first GPU work.
+requestAnimationFrame(() => setTimeout(loadRoom, 0));

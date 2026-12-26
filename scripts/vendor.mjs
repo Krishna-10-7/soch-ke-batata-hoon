@@ -8,7 +8,7 @@ for (const f of ["person.js", "rig.js", "scene.js", "decor.js"]) {
   for (const m of src.matchAll(/THREE\.([A-Za-z0-9]+)/g)) used.add(m[1]);
 }
 await build({
-  stdin: { contents: `export { ${[...used].sort().join(", ")} } from "three";`, resolveDir: new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1") },
+  stdin: { contents: `export { ${[...used].sort().join(", ")} } from "three"; export { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";`, resolveDir: new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1") },
   bundle: true, minify: true, format: "esm", target: "es2022", legalComments: "none",
   outfile: "public/vendor/three.js", banner: { js: "/* three.js, MIT licence, see three-LICENSE.txt */" },
 });

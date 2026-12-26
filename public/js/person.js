@@ -1,5 +1,6 @@
-// A seller, built from simple shapes. His face is drawn on a canvas and wrapped around the front
-// of his head, so he can talk, blink, scheme and sulk. How he moves is in rig.js.
+// A seller built from meshes with a painted expression layer. Mehul's brows,
+// eyes and moustache also move in 3D. The poses come from rig.js.
+import { GLTFLoader } from "../vendor/three.js";
 import * as THREE from "../vendor/three.js";
 import { ACTS, ARM, BEATS, LEG, STANCES, Spring, Spring3, bendLeg, blend, footfall, reachFor } from "./rig.js";
 
@@ -56,6 +57,154 @@ export const MOODS = {
   flat: { smile: -0.15, lid: 0.35, brow: -0.05, tilt: 0.05 },
 };
 
+// Each strand follows a cubic centreline in head space. Taper the cross section
+// at both ends and roll a few grooves into the surface of the swept hair.
+function lockGeometry(points, width, depth, grooves = 0) {
+  const rings = 24, sides = grooves ? 48 : 10;
+  const positions = [], triangles = [];
+  const [a, b, c, d] = points;
+  for (let i = 0; i <= rings; i++) {
+    const t = i / rings, u = 1 - t;
+    const at = (k) => u**3 * a[k] + 3*u*u*t * b[k] + 3*u*t*t * c[k] + t**3 * d[k];
+    const slope = (k) => u*u * (b[k]-a[k]) + 2*u*t * (c[k]-b[k]) + t*t * (d[k]-c[k]);
+    const angle = Math.atan2(slope(1), slope(0));
+    const radius = Math.max(0.008, Math.sin(Math.PI * t) ** 0.55) * (1.28 - t * 0.54);
+    for (let j = 0; j < sides; j++) {
+      const theta = 2 * Math.PI * j / sides;
+      const r = radius * (1 + 0.06 * Math.cos(grooves * theta + t));
+      const h = Math.cos(theta) * width * r;
+      positions.push(at(0) - Math.sin(angle) * h, at(1) + Math.cos(angle) * h, at(2) + depth * Math.sin(theta) * r);
+      if (!i) continue;
+      const m = i * sides + j, n = i * sides + (j + 1) % sides;
+      triangles.push(m - sides, n - sides, m, n - sides, n, m);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(positions), 3));
+  geo.setIndex(triangles);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+// Keep the skin and its transparent expression layer on the same contour.
+function sculptCheeks(geo) {
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    if (z <= 0) continue;
+    const cheek = Math.exp(-(((Math.abs(x) - 0.109) / 0.064)**2 + ((y + 0.049) / 0.062)**2));
+    const socket = Math.exp(-(((Math.abs(x) - 0.075) / 0.05)**2 + ((y - 0.035) / 0.05)**2));
+    p.setZ(i, z * (1 + 0.115 * cheek - 0.038 * socket));
+  }
+  geo.computeVertexNormals();
+}
+
+// A pair of small, reusable iris maps. The light glints travel with the pupils.
+function irisMaterial(rupee) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const x = c.getContext("2d");
+  const g = x.createRadialGradient(64, 92, 2, 64, 64, 64);
+  g.addColorStop(0, rupee ? "#52a676" : "#c07a35");
+  g.addColorStop(0.75, rupee ? "#137749" : "#622f1c");
+  g.addColorStop(1, "#200f0e");
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  if (rupee) {
+    x.fillStyle = "#ffda67";
+    x.font = "800 105px Mukta, sans-serif";
+    x.textAlign = "center";
+    x.fillText("₹", 64, 101);
+  } else {
+    for (const [cx, cy, r, color] of [[64, 62, 38, "#160f11"], [44, 34, 16, "#fff"], [93, 81, 6, "#ffe0ac"]]) {
+      x.fillStyle = color;
+      x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+    }
+  }
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshBasicMaterial({ map, toneMapped: false });
+}
+
+function sculptFace(head, hair, look) {
+  const pinky = !!look.lipstick;
+  const uncle = !!look.glasses;
+  const classic = !!look.moustache;
+  const white = mat("#fff7df", 0.33, { rim: 0 });
+  const iris = irisMaterial(false), coins = irisMaterial(true);
+  const brow = lockGeometry([[-.055,-.013,0],[-.036,.019,.006],[.018,.024,.009],[.055,-.011,-.01]], .011, .009);
+  const whisker = lockGeometry([[-.009,0,0],[.022,.007,.009],[.061,-.019,-.006],[.094,.013,-.023]], .011, .012);
+  const browMat = uncle ? mat("#53413b", .8) : hair;
+  const eyes = [-1, 1].map((side) => {
+    const socket = group(head, side * .073, .033, .19);
+    socket.rotation.y = side * .32;
+    socket.rotation.x = -.16;
+    const eye = group(socket);
+    const outline = mesh(new THREE.SphereGeometry(1, 24, 16), hair, eye, 0, .003, -.001);
+    outline.scale.set(.054, .058, .024);
+    const sclera = mesh(new THREE.SphereGeometry(1, 28, 18), white, eye, 0, 0, .001);
+    sclera.scale.set(.053, .056, .026);
+    const pupil = mesh(new THREE.CircleGeometry(.032, 32), iris, eye);
+    pupil.castShadow = false;
+    const eyebrow = mesh(brow, browMat, socket, 0, .077, -.008);
+    eyebrow.scale.y = pinky ? .7 : classic ? 1.36 : 1;
+    eyebrow.scale.x = side;
+    const curl = mesh(whisker, hair, head, 0, -.055, .207);
+    curl.scale.set(side * (classic ? 1.14 : 1), classic ? 1.66 : 1, 1);
+    curl.visible = !pinky;
+    if (uncle) eye.scale.x = .9;
+    if (pinky) {
+      const lash = mesh(brow, hair, eye, side * .032, .036, .008);
+      lash.scale.set(side * .65, .32, .3);
+      lash.rotation.z = side * .38;
+    }
+    return { side, eye, pupil, eyebrow, curl };
+  });
+  return {
+    pose(f, lid) {
+      for (const { side, eye, pupil, eyebrow, curl } of eyes) {
+        const arch = side === 1 ? f.cock : 0;
+        const openness = Math.max(.04, 1 - lid + arch * .1);
+        eye.scale.y = openness * (uncle ? .81 : pinky ? 1 : .94);
+        eye.rotation.z = side * (f.tilt * .16 - .06);
+        pupil.visible = openness > .15;
+        pupil.position.set(.011 * f.look - side * .014, -.007 - .009 * f.down, .028);
+        if (Math.hypot(pupil.position.x, pupil.position.y) > .02) {
+          const k = .02 / Math.hypot(pupil.position.x, pupil.position.y);
+          pupil.position.x *= k;
+          pupil.position.y *= k;
+        }
+        pupil.material = f.rupee > .5 ? coins : iris;
+        eyebrow.position.y = .074 + f.brow * .019 + arch * .013;
+        eyebrow.rotation.z = -side * (.09 + f.tilt * .35);
+        curl.rotation.z = side * (.15 * f.smile - (classic ? .13 : .06));
+        curl.position.y = (classic ? -.05 : -.055) + f.gape * .004;
+      }
+    },
+    // Only one of these materials is mounted at a time.
+    materials: [iris, coins],
+  };
+}
+
+// Keep one CPU template. Each visit owns and releases its own GPU buffers.
+// The existing face stays usable if the optional Blender export is unavailable.
+let template;
+export function loadFace() {
+  const net = navigator.connection;
+  if (net?.saveData || ["slow-2g", "2g", "3g"].includes(net?.effectiveType)) return;
+  template ??= new GLTFLoader().loadAsync("/models/face.glb").then(({ scene }) => {
+    const face = scene.getObjectByName("Face");
+    if (!face?.geometry?.attributes.uv || !["Blink", "Brow", "Smile", "Jaw"].every(
+      (key) => Number.isInteger(face.morphTargetDictionary?.[key]))) return null;
+    // GLTFLoader stores target names on the mesh. Carry them across clones.
+    for (const [name, index] of Object.entries(face.morphTargetDictionary)) {
+      face.geometry.morphAttributes.position[index].name = name;
+    }
+    return face.geometry;
+  }).catch(() => null);
+  return template;
+}
+
 export function createPerson(look) {
   const root = new THREE.Group();
   const body = group(root); // squash and stretch
@@ -69,6 +218,10 @@ export function createPerson(look) {
   const shoe = mat(look.shoes ?? "#1d1a18", 0.32);
   const b = look.body ?? 1;
   const woman = !!look.lipstick;
+  const sculpted = (look.hairStyle === "side" && !!look.tie)
+    || (look.hairStyle === "bun" && woman) || (look.moustache && ["bald", "thin"].includes(look.hairStyle));
+  const tempo = look.prop === "chart" ? .87 : look.prop === "gift" ? 1.13 : look.prop === "tiffin" ? .8 : 1;
+  const bearing = look.prop === "chart" ? -.054 : look.prop === "gift" ? .025 : look.prop === "tiffin" ? .073 : 0;
   const scale = (look.tall ?? 1) * 1.05;
 
   // legs, with knees
@@ -92,7 +245,7 @@ export function createPerson(look) {
   // body: a lathe whose profile follows the waistline
   const w = (x) => x * b;
   const prof = woman
-    ? [[0, 0.44], [w(0.2), 0.44], [w(0.215), 0.56], [w(0.178), 0.74], [w(0.152), 0.88], [w(0.182), 1.04], [w(0.17), 1.14], [0.1, 1.215], [0.062, 1.245], [0, 1.25]]
+    ? [[w(.24), .34], [w(.235), .40], [w(.215), .56], [w(0.178), 0.74], [w(0.152), 0.88], [w(0.182), 1.04], [w(0.17), 1.14], [0.1, 1.215], [0.062, 1.245], [0, 1.25]]
     : [[0, 0.64], [w(0.165), 0.64], [w(0.192), 0.74], [w(0.196), 0.88], [w(0.19), 1.0], [0.186 * Math.sqrt(b), 1.11], [0.15, 1.19], [0.075, 1.238], [0, 1.245]];
   const torso = mesh(new THREE.LatheGeometry(new THREE.SplineCurve(prof.map((p) => new THREE.Vector2(...p))).getPoints(40), 40), shirt, chest);
   torso.scale.z = woman ? 0.86 : 0.8;
@@ -139,6 +292,7 @@ export function createPerson(look) {
     for (let i = 0; i < 3; i++) { const stripe = mesh(new THREE.BoxGeometry(0.06 + i * 0.008, 0.012, 0.004), mat("#dfe9f2", 0.5, { rim: 0 }), tie, 0, -0.1 - i * 0.085, 0.0145); stripe.rotation.z = 0.5; stripe.scale.x = 0.62; }
     mesh(new THREE.SphereGeometry(0.022, 12, 10), cloth, tie, 0, 0, 0).scale.set(1.1, 1, 0.8);
   }
+  let drape;
   if (woman) {
     // a badge and a scarf
     mesh(soft(0.08, 0.044, 0.008, 0.008), mat("#f4efe2", 0.4), chest, 0.085, 1.05, 0.142);
@@ -146,9 +300,22 @@ export function createPerson(look) {
     const scarf = mesh(new THREE.TorusGeometry(0.085, 0.026, 10, 30), mat("#f2c744", 0.8), chest, 0, 1.212, 0.012);
     scarf.rotation.x = Math.PI / 2 - 0.25;
     for (const s of [-1, 1]) { const end = mesh(capsule(0.017, 0.09), mat("#f2c744", 0.8), chest, 0.02 * s, 1.125, 0.128); end.rotation.set(-0.12, 0, 0.16 * s); end.scale.z = 0.5; }
-    // the hem of her kurta covers the hips when she walks
-    const hem = mesh(new THREE.CylinderGeometry(w(0.206), w(0.235), 0.13, 36, 1, true), mat(look.shirt, 0.82, { side: THREE.DoubleSide }), pelvis, 0, 0.42, 0.012);
-    hem.scale.z = 0.94;
+    // Carry the bottom of the kurta forward with the leading knee, leaving
+    // the waist and shoulders fixed to the spine.
+    const trim = mesh(new THREE.CylinderGeometry(w(.24), w(.242), .012, 36, 1, true), mat("#f4be51"), chest, 0, .351, 0);
+    trim.scale.z = torso.scale.z;
+    const verts = torso.geometry.attributes.position;
+    const cloth = [];
+    for (let i = 0; i < verts.count; i++) {
+      if (verts.getY(i) < .69) cloth.push([i, verts.getZ(i), Math.min(1, (.69 - verts.getY(i)) / .29)]);
+    }
+    drape = () => {
+      const stride = Math.max(...legs.map((l) => -Math.sin(l.hip.rotation.x) * LEG.thigh));
+      const offset = .32 * Math.sin(spine.rotation.x) + stride * .84;
+      trim.position.z = offset;
+      for (const [i, z, weight] of cloth) verts.setZ(i, z + weight * offset / torso.scale.z);
+      verts.needsUpdate = true;
+    };
   }
 
   // arms with elbows, and hands with fingers
@@ -198,6 +365,13 @@ export function createPerson(look) {
   }
   const nose = mesh(new THREE.SphereGeometry(woman ? 0.026 : 0.036, 20, 16), skin, head, 0, -0.03, HEAD_R * 0.97);
   nose.scale.set(0.95, 0.9, 0.9);
+  if (sculpted && !woman) {
+    nose.scale.set(1.13, 1.04, 1.04);
+    nose.position.y = -.021;
+    const bridge = mesh(new THREE.SphereGeometry(.026, 20, 16), skin, head, 0, .005, .197);
+    bridge.scale.set(.93, 1.86, 1);
+    bridge.rotation.x = -.34;
+  }
   buildHair(look, hair, head, shape);
 
   // the drawn face
@@ -214,21 +388,35 @@ export function createPerson(look) {
   patch.scale.set(...shape);
   patch.receiveShadow = true;
   head.add(patch);
+  const features = sculpted ? sculptFace(head, hair, look) : null;
+  if (woman && sculpted) {
+    mesh(new THREE.SphereGeometry(.009, 12, 8), mat("#ba231c"), head, 0, .095, .189);
+    const gold = mat("#f6b640", .29, { metalness: .44 });
+    for (const s of [-1, 1]) {
+      mesh(new THREE.TorusGeometry(.022, .004, 8, 20), gold, head, s * .211, -.068, .012);
+    }
+  }
+  let disposed = false, enhanced = false;
+  if (features) {
+    sculptCheeks(skull.geometry);
+    sculptCheeks(patch.geometry);
+  }
 
   if (look.glasses) {
     const g = group(head);
     const frame = mat("#2b2421", 0.3);
     for (const s of [-1, 1]) {
-      const ring = mesh(new THREE.TorusGeometry(0.056, 0.0055, 10, 36), frame, g, 0.074 * s, 0.026, 0.202);
+      const ring = mesh(new THREE.TorusGeometry(.06, .0055, 10, 36), frame, g, .074 * s, .03, .222);
       ring.rotation.y = 0.33 * s;
       const arm = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.2, 6), frame, g, 0.166 * s, 0.03, 0.1);
       arm.rotation.set(Math.PI / 2, 0, 0.38 * s);
     }
-    const bridge = mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.04, 6), frame, g, 0, 0.032, 0.222);
+    const bridge = mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.04, 6), frame, g, 0, 0.032, 0.241);
     bridge.rotation.z = Math.PI / 2;
   }
 
-  const prop = buildProp(look, chest);
+  const prop = buildProp(look, chest, arms[0].wrist);
+  const idleMoves = { chart: ["read", "think"], gift: ["greet", "offer"], tiffin: ["watch", "heart"] }[look.prop] ?? ["comb", "tie"];
   root.scale.setScalar(scale);
 
   // ---- acting -----------------------------------------------------------------------------
@@ -273,7 +461,7 @@ export function createPerson(look) {
   function update(dt, t) {
     const k = 1 - Math.exp(-dt * 9);
     if (act) {
-      actT += dt;
+      actT += dt * (act === ACTS.bell || act === ACTS.knock ? 1 : tempo);
       if (actT > act.time) queue.length ? start(queue.shift()) : (act = null);
     }
 
@@ -284,7 +472,7 @@ export function createPerson(look) {
     if (talking && level > 0.3 && sound <= 0.3 && beatWait <= 0) {
       const i = BEATS.indexOf(beat);
       beat = BEATS[(i + 1 + ((Math.random() * (BEATS.length - 1)) | 0)) % BEATS.length];
-      beatWait = 0.42 + Math.random() * 0.5;
+      beatWait = (.42 + Math.random() * .5) / tempo;
       jelly.v += 0.12;
     }
     sound = level;
@@ -327,10 +515,11 @@ export function createPerson(look) {
     });
 
     // the trunk leads with the chest and drags the head after it
-    lean.to(p.lean + Math.min(0.12, Math.abs(speed) * 0.05) * Math.sign(speed || 1), dt);
+    lean.to(p.lean + bearing * (1 - stepping) + Math.min(0.12, Math.abs(speed) * 0.05) * Math.sign(speed || 1), dt);
     twist.to(Math.sin(phase * Math.PI * 2) * -0.13 * stepping + p.swing * 0.8 + (hand.p.z - 0.2) * -0.28, dt);
     spine.rotation.set(lean.p + p.slump * 0.13 + breathe, twist.p, -pelvis.rotation.z * 0.8 + shift);
-    const nod = talking ? Math.sin(t * 7.3) * 0.03 + level * -0.07 : 0;
+    drape?.();
+    const nod = talking ? Math.sin(t * 7.3 * tempo) * .03 + level * -0.07 : 0;
     head.rotation.set(
       heading[1].to(p.head[1] - lean.p * 0.55 + p.slump * 0.12 + nod, dt),
       heading[0].to(p.head[0] + now.look * 0.17 + Math.sin(t * 0.9) * 0.04 - twist.p * 0.7, dt),
@@ -382,22 +571,55 @@ export function createPerson(look) {
     const lid = Math.max(shut, now.lid - wide * 0.3);
     const open = Math.min(1, Math.max(level * 1.5, now.gape));
     const shapeOf = open > 0.1 ? bright : 0.5;
-    const sig = [lid, now.smile, now.brow, now.tilt, now.look, now.down, open, shapeOf, now.cock, now.rupee].map((n) => Math.round(n * 22)).join();
+    features?.pose(now, lid);
+    if (enhanced) {
+      const keys = skull.morphTargetDictionary, weights = skull.morphTargetInfluences;
+      weights[keys.Blink] = Math.max(0, lid);
+      weights[keys.Brow] = Math.max(0, now.brow);
+      weights[keys.Smile] = Math.max(0, now.smile);
+      weights[keys.Jaw] = open;
+    }
+    const expression = features ? [now.smile, open, shapeOf] :
+      [lid, now.smile, now.brow, now.tilt, now.look, now.down, open, shapeOf, now.cock, now.rupee];
+    const sig = expression.map((n) => Math.round(n * 22)).join();
     if (sig === drawn) return;
     drawn = sig;
-    paintFace(ctx, look, { lid, smile: now.smile, brow: now.brow + (look.brow ?? 0) * 0.25, tilt: now.tilt, look: now.look, down: now.down, open, bright: shapeOf, cock: now.cock, rupee: now.rupee });
+    paintFace(ctx, look, { sculpted, lid, smile: now.smile, brow: now.brow + (look.brow ?? 0) * 0.25, tilt: now.tilt, look: now.look, down: now.down, open, bright: shapeOf, cock: now.cock, rupee: now.rupee });
+    if (enhanced) {
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-over";
+      ctx.fillStyle = look.skin;
+      ctx.fillRect(0, 0, FACE, FACE);
+      ctx.restore();
+    }
     tex.needsUpdate = true;
   }
 
   const api = {
     root,
     update,
+    enhance(geometry) {
+      if (!geometry || !features || enhanced || disposed || level > .05) return;
+      skull.geometry.dispose();
+      skull.geometry = geometry.clone();
+      skull.updateMorphTargets();
+      skull.name = "Face";
+      head.remove(patch);
+      patch.geometry.dispose();
+      patch.material.dispose();
+      tex.flipY = false;
+      skull.material = mat("#ffffff", .6, { map: tex, rim: .5 });
+      enhanced = true;
+      drawn = "";
+      drawFace(0, 0);
+    },
     /** How far he is leaning towards the glass, for the scene to step him closer. */
     near: 0,
     mood: (name) => (want = MOODS[name] ?? MOODS.smile),
     /** Settle into a way of standing. */
     stance: (name) => (stance = STANCES[name] ?? STANCES.rest),
     /** Do one thing, or several in a row, then go back to standing. */
+    idleMoves,
     act: (...names) => { queue = names.slice(1); start(names[0]); },
     get acting() { return !!act; },
     /** Ground speed in metres a second, negative when he is being pushed backwards. */
@@ -408,12 +630,17 @@ export function createPerson(look) {
     jolt: (v) => (jelly.v += v),
     prop,
     /** Where his free hand is in the room, for money to fly to. */
+    headPoint: (v) => head.getWorldPosition(v),
     grip: (v) => arms[1].wrist.getWorldPosition(v),
     dispose() {
+      disposed = true;
+      const geometries = new Set(), materials = new Set(features?.materials);
       root.traverse((o) => {
-        o.geometry?.dispose();
-        if (o.material) [o.material].flat().forEach((m) => { m.map?.dispose(); m.dispose(); });
+        if (o.geometry) geometries.add(o.geometry);
+        if (o.material) [o.material].flat().forEach((m) => materials.add(m));
       });
+      geometries.forEach((g) => g.dispose());
+      materials.forEach((m) => { m.map?.dispose(); m.dispose(); });
     },
   };
   return api;
@@ -433,10 +660,17 @@ function buildHair(look, hair, head, shape) {
   };
   if (look.hairStyle === "side") {
     cap(1.05, 1.36, -0.5, 0.012, -0.012);
-    tuft(0.055, 0.178, 0.112, 2.0, 0.85, 1.2, -0.26);
-    tuft(-0.07, 0.168, 0.118, 1.35, 0.75, 1.1, 0.42);
+    // Broad locks with a combed ridge that catches the window light.
+    mesh(lockGeometry([[.045,.169,.114],[.001,.253,.108],[-.159,.174,.138],[-.181,.063,.047]], .047,.048,10), hair, head);
+    mesh(lockGeometry([[.042,.174,.125],[.004,.158,.176],[-.113,.15,.144],[-.19,.055,.066]], .025,.025,8), hair, head);
+    mesh(lockGeometry([[.029,.168,.115],[.079,.216,.139],[.173,.147,.109],[.19,.046,.053]], .04,.04,10), hair, head);
     for (const s of [-1, 1]) tuft(0.192 * s, 0.045, 0.045, 0.34, 1.15, 0.7);
   } else if (look.hairStyle === "bald") {
+    const silver = mat("#bbb4aa", .6);
+    for (const side of [-1, 1]) {
+      const fringe = mesh(lockGeometry([[.135,.115,.104],[.215,.11,.095],[.207,.079,.029],[.194,.018,.024]], .022,.024,6), silver, head);
+      fringe.scale.x = side;
+    }
     // hair only around the sides and back
     const ring = mesh(new THREE.SphereGeometry(HEAD_R * 1.055, 40, 20, 0, Math.PI * 2, 1.25, 0.72), hair, head, 0, 0.012, -0.03);
     ring.scale.set(shape[0], shape[1], shape[2] * 0.95);
@@ -453,6 +687,10 @@ function buildHair(look, hair, head, shape) {
       lock.rotation.z = -0.62 * s;
       tuft(0.196 * s, 0.0, 0.05, 0.3, 1.55, 0.62);
     }
+    for (const side of [-1, 1]) {
+      const wave = mesh(lockGeometry([[0,.178,.13],[.08,.204,.151],[.186,.119,.068],[.187,.009,.055]], .035,.036,8), hair, head);
+      wave.scale.x = side;
+    }
     const bun = mesh(new THREE.SphereGeometry(0.095, 24, 18), hair, head, 0, 0.215, -0.1);
     bun.scale.set(1.08, 0.95, 1);
     const tie = mesh(new THREE.TorusGeometry(0.062, 0.013, 8, 24), mat("#f2c744", 0.6), head, 0, 0.158, -0.088);
@@ -466,13 +704,20 @@ function buildHair(look, hair, head, shape) {
     boom.rotation.set(1.35, 0.15, -1.18);
     mesh(new THREE.SphereGeometry(0.014, 10, 10), mat("#26282c", 0.6), head, 0.098, -0.118, 0.205);
   } else {
+    if (look.hairStyle === "thin") {
+      mesh(lockGeometry([[-.173,.087,.074],[-.085,.182,.156],[.04,.155,.17],[.163,.104,.084]], .021,.026,6), hair, head);
+      for (const side of [-1, 1]) {
+        const temple = mesh(lockGeometry([[.151,.132,.077],[.182,.103,.094],[.198,.071,.075],[.192,-.004,.058]], .021,.014,5), mat("#8a8177"), head);
+        temple.scale.x = side;
+      }
+    }
     cap(1.035, 1.12, -0.62, 0.008, -0.014);
     for (const s of [-1, 1]) tuft(0.19 * s, 0.05, 0.0, 0.3, 1.3, 0.95);
   }
 }
 
 /** What he carries. It is held in front of his chest and turned towards you, whatever his arm is doing. */
-function buildProp(look, chest) {
+function buildProp(look, chest, wrist) {
   const g = group(chest);
   const paper = (w, h, draw) => {
     const c = document.createElement("canvas");
@@ -548,6 +793,29 @@ function buildProp(look, chest) {
     sheet(paper(128, 256, (x, w, h) => { const d = x.createLinearGradient(0, 0, 0, h); d.addColorStop(0, "#dcebe1"); d.addColorStop(1, "#f7f9f4"); x.fillStyle = d; x.fillRect(0, 0, w, h); x.fillStyle = "#24685a"; x.fillRect(0, 0, w, 34); x.fillStyle = "#fff"; for (let i = 0; i < 4; i++) x.fillRect(i % 2 ? 40 : 10, 52 + i * 46, 78, 32); }), 0.074, 0.152, g, 0, 0, 0.0062);
     return clutch(0.08);
   }
+  if (kind === "tiffin") {
+    const steel = mat("#b2c7c8", .29, { metalness: .48 });
+    const enamel = mat("#156862", .4);
+    for (let i = 0; i < 3; i++) {
+      const y = -.175 + i * .054;
+      mesh(new THREE.CylinderGeometry(.09, .085, .054, 28), i === 1 ? enamel : steel, g, 0, y, 0);
+      mesh(new THREE.TorusGeometry(.089, .005, 6, 28), steel, g, 0, y + .024, 0).rotation.x = Math.PI / 2;
+    }
+    for (const s of [-1, 1]) mesh(soft(.012,.17,.022,.004), steel, g, .09 * s, -.115, 0);
+    mesh(new THREE.TorusGeometry(.055,.008,8,22,Math.PI), steel, g, 0, -.042, 0);
+    mesh(new THREE.CylinderGeometry(.086, .093, .014, 28), enamel, g, 0, -.038, 0);
+    const swing = new Spring(0, 44, 6);
+    return {
+      hold: "carry",
+      update(at, p, dt, t, step) {
+        // Follow the actual palm even when the arm reaches its limit.
+        g.position.set(0, -.05, .012);
+        chest.worldToLocal(wrist.localToWorld(g.position));
+        g.position.y -= .01;
+        g.rotation.set(swing.to(step * .36 - p.give * .25, dt), .3, -.09);
+      },
+    };
+  }
   // a cloth bag that arrives empty
   const cloth = mat("#8a4b3a", 0.95);
   const bag = mesh(new THREE.SphereGeometry(0.1, 22, 18), cloth, g, 0, -0.2, 0);
@@ -596,10 +864,19 @@ export function paintFace(x, look, f) {
     x.globalAlpha = 1;
   }
 
-  // eyes
-  for (const s of [-1, 1]) {
+  // Soft contact shadows under the moving eyelids.
+  if (f.sculpted) {
+    for (const s of [-1, 1]) {
+      const ex = 256 + s * 94;
+      const shade = x.createRadialGradient(ex, cy, 38, ex, cy, 86);
+      shade.addColorStop(0, "#52230f94");
+      shade.addColorStop(1, "#6b231000");
+      x.fillStyle = shade;
+      x.fillRect(ex - 90, cy - 90, 180, 180);
+    }
+  } else for (const s of [-1, 1]) {
     const ex = 256 + s * gap;
-    const rx = 41, ry = 46;
+    const rx = 48, ry = 49;
     const cock = s > 0 ? f.cock ?? 0 : 0;
     const openness = Math.max(0, Math.min(1.12, 1 - f.lid + cock * 0.22));
     x.save();
@@ -702,7 +979,7 @@ export function paintFace(x, look, f) {
     x.stroke();
   }
 
-  if (look.moustache) {
+  if (look.moustache && !f.sculpted) {
     const lift = f.open * -7;
     const g = x.createLinearGradient(0, 306, 0, 352);
     const tone = look.hairStyle === "bald" ? "#8d8a86" : look.hair;

@@ -296,6 +296,7 @@ export function belongings(scene, env) {
 
   let ringing = 0;
   return {
+    clutter: g,
     ring() { ringing = 1; },
     update(dt, t) {
       const now = new Date();

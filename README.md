@@ -14,6 +14,8 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia**. The sellers, their traps, the title, the doormat and the notice on the door all change with the language. The buttons and hints can too: press the letter next to the language menu.
 
+![The four sellers with their pitches and props](docs/cast.png)
+
 ## Take the guided demo
 
 Choose **Guided demo** on the first screen. In three taps, try a hesitant reply, practise a firm refusal and decide how to stop Mehul from filling in the form. The walkthrough uses recorded replies in all 11 languages and leaves your practice scores untouched.
@@ -34,9 +36,9 @@ Give him a soft answer in your own words and his next question is made out of it
 
 ## Practise on somebody real
 
-Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
+Open **More ways to play** and choose **Practise on somebody real**. Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
 
-Or show the game the paper they left behind. Document AI reads the flyer, policy or form, puts a red ring round the small print, and the seller arrives holding that very page.
+Or choose **Scan an offer** and show the game the paper they left behind. Document AI reads the flyer, policy or form, puts a red ring round the small print, and the seller arrives holding that very page.
 
 ![A holiday club flyer with its small print circled: 25 years, ₹18,500 a year, no refund after 10 days](docs/paper.jpg)
 
@@ -54,7 +56,7 @@ Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do yo
 
 ## What Sarvam does here
 
-Open **Explore 8 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
+Open **8 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
 
 - **Answer the door** and choose **Watch it listen** to send a voice sample through Saaras and the judge without enabling your microphone. Open **Why?** after a reply to see which models ran and how long each took. Quick replies marked **Recorded** use saved results.
 - **Scan an offer** and choose **Use a sample flyer** to try Document AI without uploading personal information. Select Hindi and switch the interface to Hindi to see translated terms when Mayura returns them.
@@ -148,7 +150,15 @@ Voice Agents uses a separate key. Configure `SARVAM_AGENTS_KEY`, `SARVAM_ORG_ID`
 
 `npm test` checks the rules, the microphone arithmetic, the server, and that no language is missing a line. It is offline and free.
 
-To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy`. The address above is a [one-line Pages project](front) that passes visitors to it. It runs on Cloudflare’s free plan. The most it may spend is set in [`wrangler.jsonc`](wrangler.jsonc): rupees per visitor, per day, and in any 30 days.
+To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy`. The current Pages proxy can still serve the Worker. The new [Pages build](front) serves static files directly and forwards only `/api/*` to the GAME binding. It runs on Cloudflare’s free plan. The most it may spend is set in [`wrangler.jsonc`](wrangler.jsonc): rupees per visitor, per day, and in any 30 days.
+
+## Check the redesign
+
+The door and controls work while Three.js loads. Each seller uses the same [Blender face](public/models/face.glb) with blink, brow, smile and jaw controls. The articulated body, hair, props and gestures are built in the browser. Slow connections and Data Saver skip the optional face and grain. To rebuild the original face from source, use Blender 4.3 and run `blender -b -t 2 --python-exit-code 1 -P scripts/sculpt-face.py` from the project root. Run `npm run vendor` after changing Three.js imports.
+
+- `npm run check:ui` builds the Pages site and checks 11 languages, five viewports, keyboard access, the recorded tour and retry. Set `CHROMIUM` to the local browser executable if it is outside `/usr/bin/chromium`.
+- `node scripts/check-ui.mjs --benchmark` runs five cold visits and a warm reload at 4 Mbps and 150 ms latency. The local server simulates an offline API and uses Brotli quality 5.
+- `npm run build:front` creates `front/dist`. Run Pages commands from `front/` so Wrangler finds the Functions and GAME service binding. Check a preview against a compatible Worker before switching production. The main workflow publishes the matching Pages output after deploying the Worker when the repository variable `PAGES_STATIC_ENABLED` is set to `true`. For rollback, restore the previous Pages deployment and its matching Worker.
 
 ## What is where
 
@@ -158,7 +168,8 @@ To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy
 | [`public/shared/sellers.js`](public/shared/sellers.js) | The cast: lines, traps, quick replies. |
 | [`src/index.js`](src/index.js) | The Worker: hearing, live listening, comebacks, invented sellers, signed speech. |
 | [`src/voice.js`](src/voice.js) | Prompts for the sellers, and the checks on what comes back. |
-| [`public/js/scene.js`](public/js/scene.js), [`decor.js`](public/js/decor.js) | The opening, the door, the camera and the room, built in code with three.js. No downloaded models or pictures. |
+| [`public/js/scene.js`](public/js/scene.js), [`decor.js`](public/js/decor.js) | The doorway, camera and room are built in Three.js. The optional wood texture is skipped on Data Saver and connections reported as 3G or slower. |
+| [`scripts/bake-grain.mjs`](scripts/bake-grain.mjs) | Regenerate [the wood texture](public/img/grain.webp) with `node scripts/bake-grain.mjs`. Only this step needs FFmpeg with libwebp. |
 | [`public/js/person.js`](public/js/person.js), [`rig.js`](public/js/rig.js) | The sellers: legs that plant their feet, hands that reach for things, and a mouth that follows the sound of the voice. |
 | [`src/paper.js`](src/paper.js), [`public/js/paper.js`](public/js/paper.js) | Reading a flyer: what to look for, and the red rings. |
 | [`public/js/words.js`](public/js/words.js), [`public/words/`](public/words) | Every word on the screen, in 11 languages. |

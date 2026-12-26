@@ -4,6 +4,10 @@
 export const EN = {
   // title
   aka: "“I’ll think about it and tell you.” India’s most expensive sentence.",
+  challenge: "A seller is at your door.{break}Can you say no and keep {money}?",
+  more: "More ways to play",
+  intro: "Watch the intro",
+  productLink: "8 Sarvam products",
   lead: "A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no.",
   answer: "Answer the door",
   real: "Practise on somebody real",

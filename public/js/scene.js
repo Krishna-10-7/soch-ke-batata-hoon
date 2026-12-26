@@ -1,6 +1,6 @@
 // The room: one front door, a stool with your savings on it, and whoever is outside.
 import * as THREE from "../vendor/three.js";
-import { createPerson, soft } from "./person.js";
+import { createPerson, loadFace, soft } from "./person.js";
 import { belongings, canvasTexture, contact, landing, morning, reflections, rnd, std } from "./decor.js";
 import { Spring, ease, ramp } from "./rig.js";
 
@@ -15,8 +15,73 @@ const brass = (env) => new THREE.MeshStandardMaterial({ color: "#c79a3e", roughn
 /** What is written on things, until somebody picks another language. */
 const SIGNS = { mat: "स्वागत", bank: "चमक बैंक", motto: "आपका पैसा, हमारा प्यार", home: "हाँजी निवास", homeEn: "HAANJI NIWAS", away: "सेल्समैन कृपया घंटी न बजाएँ", awayEn: "Salesmen, please do not ring", loud: "'Rozha One', serif", body: "Mukta, sans-serif", locale: "en-IN" };
 
+// One baked grain tile for every wooden surface. The tint belongs to the
+// material. Keep the plain finish if the optional texture never arrives.
+function finishes() {
+  const tile = canvasTexture(1, 1, (x) => { x.fillStyle = "#ccc"; x.fillRect(0, 0, 1, 1); }, [1, 1]);
+  const panel = canvasTexture(512, 1024, drawPanel);
+  function drawPanel(x, w, h, image) {
+    if (image) x.drawImage(image, 0, 0, w, h);
+    else { x.fillStyle = "#ccc"; x.fillRect(0, 0, w, h); }
+    // Ambient darkening underneath the garland and frame.
+    const g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#001321c9");
+    g.addColorStop(0.21, "#00132100");
+    g.addColorStop(0.8, "#00132112");
+    g.addColorStop(1, "#00132163");
+    x.fillStyle = g;
+    x.fillRect(0, 0, w, h);
+    for (const edge of [0, w]) {
+      const fade = x.createLinearGradient(edge, 0, edge === 0 ? 65 : w - 65, 0);
+      fade.addColorStop(0, "#001321aa");
+      fade.addColorStop(1, "#00132100");
+      x.fillStyle = fade;
+      x.fillRect(0, 0, w, h);
+    }
+    // Paint short worn spots where the brass and edges get handled.
+    const noise = rnd(712);
+    for (let i = 0; i < 130; i++) {
+      const edge = i % 2 ? w - 1 : 0;
+      x.fillStyle = noise() > .5 ? "#ffe5ab60" : "#27180f68";
+      x.fillRect(edge + (noise() - .5) * 7, h * noise(), 1 + noise() * 2, 1 + noise() * 15);
+    }
+  }
+  const network = navigator.connection;
+  if (!network?.saveData && !["slow-2g", "2g", "3g"].includes(network?.effectiveType)) {
+    const grain = new Image();
+    grain.onload = () => {
+      tile.dispose();
+      tile.image = grain;
+      tile.needsUpdate = true;
+      drawPanel(panel.image.getContext("2d"), panel.image.width, panel.image.height, grain);
+      panel.needsUpdate = true;
+    };
+    grain.src = "/img/grain.webp";
+  }
+  return { tile, panel };
+}
+
+// Folded leaves with a raised centre vein. Shared by the toran and the pot.
+function leafGeometry() {
+  const shape = new THREE.PlaneGeometry(1, 1, 4, 12);
+  const p = shape.attributes.position;
+  const colors = [];
+  for (let i = 0; i < p.count; i++) {
+    const t = .5 - p.getY(i);
+    const x = p.getX(i) * 2;
+    const taper = .02 + Math.pow(Math.sin(Math.PI * t), .72);
+    p.setXYZ(i, x * taper, -t, (.24 * (1 - Math.abs(x)) - .29 * Math.sin(t * 5)) * taper);
+    const light = (.55 + .45 * t) * (x === 0 ? 1.3 : x > 0 ? 1.05 : .68);
+    colors.push(light, light, light * .82);
+  }
+  shape.setAttribute("color", new THREE.BufferAttribute(new Float32Array(colors), 3));
+  shape.computeVertexNormals();
+  return shape;
+}
+
 export function createScene(canvas, { onSlam, onCreak } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const compact = matchMedia("(max-width: 860px)").matches || navigator.connection?.saveData;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -43,17 +108,17 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
 
   // ---- light: a warm room, and a bright morning waiting outside ------------------------------
   scene.add(new THREE.HemisphereLight("#eaf3f5", "#5b6a5e", 0.95));
-  const lamp = new THREE.PointLight("#ffe2b0", 7.5, 9, 1.7);
-  lamp.position.set(-0.9, 2.75, 2.1);
+  const lamp = new THREE.PointLight("#ffe3ae", 8.5, 9, 1.7);
+  lamp.position.set(1.45, 2.25, 1.65);
   scene.add(lamp);
-  const fill = new THREE.DirectionalLight("#fff3df", 0.85);
-  fill.position.set(1.6, 2.6, 4.2);
+  const fill = new THREE.DirectionalLight("#fff3df", 0.95);
+  fill.position.set(-2.6, 2.6, 3.2);
   scene.add(fill);
   const sun = new THREE.DirectionalLight("#fff0cf", 5.2);
   sun.position.set(1.7, 3.3, -3.4);
   sun.target.position.set(-0.15, 0.1, 1.1);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(3072, 1024);
+  sun.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 512 : 1024);
   Object.assign(sun.shadow.camera, { left: -6.5, right: 6.5, top: 2.8, bottom: -2.6, near: 0.5, far: 11 });
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.025;
@@ -63,16 +128,34 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   // ---- the room ---------------------------------------------------------------------------------
   const wallTex = canvasTexture(1024, 1024, (x, w, h) => {
     const r = rnd(7);
-    const line = h * (1 - 1.18 / 3.4);
-    x.fillStyle = "#cfe2d6"; x.fillRect(0, 0, w, h);
-    x.fillStyle = "#24685a"; x.fillRect(0, line, w, h - line);
-    for (let i = 0; i < 900; i++) {
-      const y = r() * h;
-      x.fillStyle = y > line ? `rgba(${r() > 0.5 ? "255,255,255" : "0,30,25"},${0.012 + r() * 0.02})` : `rgba(${r() > 0.5 ? "255,255,255" : "60,90,75"},${0.02 + r() * 0.035})`;
-      x.fillRect(r() * w, y, 40 + r() * 190, 3 + r() * 12);
+    // Bake the window light into plaster so it costs no extra draw calls.
+    const plaster = x.createLinearGradient(0, 0, w, 0);
+    plaster.addColorStop(0, "#0b2828");
+    plaster.addColorStop(0.48, "#20534f");
+    plaster.addColorStop(0.7, "#356158");
+    plaster.addColorStop(1, "#103431");
+    x.fillStyle = plaster;
+    x.fillRect(0, 0, w, h);
+    x.save();
+    x.translate(w * 0.65, h * 0.52);
+    x.scale(w / 6, h / 3.4);
+    x.transform(1, -0.78, 0, 1, 0, 0);
+    x.filter = "blur(9px)";
+    x.fillStyle = "#ffb55765";
+    for (let i = 0; i < 3; i++) x.fillRect(-0.3, i * 0.31, 1.3, 0.21);
+    x.restore();
+    x.shadowColor = "#06110dec";
+    x.shadowBlur = 24;
+    x.shadowOffsetX = -9;
+    x.shadowOffsetY = 14;
+    x.fillStyle = "#102928";
+    x.fillRect(w * .4, h * .35, w * .2, h * .65);
+    const grain = x.getImageData(0, 0, w, h);
+    for (let i = 0; i < grain.data.length; i += 4) {
+      const v = (r() - 0.5) * 18;
+      for (let j = i; j < i + 3; j++) grain.data[j] += v;
     }
-    x.fillStyle = "#f3efe2"; x.fillRect(0, line - 7, w, 9);
-    x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(0, line + 2, w, 3);
+    x.putImageData(grain, 0, 0);
   }, [1 / 6, 1 / 3.4]);
   const wallShape = new THREE.Shape();
   wallShape.moveTo(-9, 0); wallShape.lineTo(9, 0); wallShape.lineTo(9, 3.4); wallShape.lineTo(-9, 3.4); wallShape.closePath();
@@ -113,10 +196,12 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   box(DOOR_W + 0.04, 0.012, 0.24, std("#8f8a7d", 0.5), 0, 0.0, -0.1);
 
   // frame, with a moulding on both faces
-  const wood = std("#4b3022", 0.55);
+  const { tile, panel } = finishes();
+  const wood = std("#995031", 0.56, { map: tile });
+  const trim = std("#804124", 0.5, { map: tile });
   for (const s of [-1, 1]) {
     round(0.085, DOOR_H + 0.08, 0.27, 0.012, wood, s * (hw + 0.03), DOOR_H / 2 + 0.02, -0.095);
-    for (const z of [0.045, -0.235]) round(0.05, DOOR_H + 0.12, 0.02, 0.008, std("#5b3c2b", 0.5), s * (hw + 0.062), DOOR_H / 2 + 0.03, z);
+    for (const z of [0.045, -0.235]) round(0.05, DOOR_H + 0.12, 0.02, 0.008, trim, s * (hw + 0.062), DOOR_H / 2 + 0.03, z);
   }
   round(DOOR_W + 0.27, 0.095, 0.27, 0.014, wood, 0, DOOR_H + 0.065, -0.095);
 
@@ -137,22 +222,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const hinge = new THREE.Group();
   hinge.position.set(-DOOR_W / 2, 0, -0.02);
   scene.add(hinge);
-  const strokes = (x, w, h) => {
-    x.fillStyle = "#2c6ca3"; x.fillRect(0, 0, w, h);
-    const r = rnd(9);
-    for (let i = 0; i < 700; i++) { x.fillStyle = r() > 0.5 ? "rgba(255,255,255,.03)" : "rgba(0,20,50,.05)"; x.fillRect(r() * w, r() * h, 1.5 + r() * 3, 60 + r() * 240); }
-  };
-  const paint = canvasTexture(512, 1024, (x, w, h) => {
-    strokes(x, w, h);
-    // forty years of hands around the latch
-    const g = x.createRadialGradient(w * 0.9, h * 0.5, 10, w * 0.9, h * 0.5, 150);
-    g.addColorStop(0, "rgba(20,35,50,.24)"); g.addColorStop(1, "rgba(20,35,50,0)");
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-  });
-  const gloss = { roughness: 0.4, envMap: env, envMapIntensity: 0.28 };
-  const blue = new THREE.MeshStandardMaterial({ map: paint, ...gloss });
-  const field = new THREE.MeshStandardMaterial({ map: canvasTexture(512, 512, strokes, [1, 1]), ...gloss });
-  const groove = std("#1c4c77", 0.6);
+  const gloss = { roughness: 0.5, envMap: env, envMapIntensity: 0.24 };
+  const blue = std("#1684c2", 0.5, { map: panel, ...gloss });
+  const field = std("#1775af", 0.5, { map: tile, ...gloss });
+  const groove = std("#092c48", 0.6);
   box(DOOR_W, DOOR_H, 0.045, blue, DOOR_W / 2, DOOR_H / 2 + 0.008, 0, hinge);
   for (const f of [1, -1]) {
     for (const [px, py, pw, ph] of [[0.28, 1.58, 0.35, 0.72], [0.74, 1.58, 0.35, 0.72], [0.28, 0.6, 0.35, 0.86], [0.74, 0.6, 0.35, 0.86]]) {
@@ -221,24 +294,40 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const toran = new THREE.Group();
   toran.position.set(0, DOOR_H + 0.09, 0.055);
   scene.add(toran);
-  const leafShape = new THREE.Shape();
-  leafShape.moveTo(0, 0); leafShape.bezierCurveTo(0.036, -0.045, 0.03, -0.14, 0, -0.2); leafShape.bezierCurveTo(-0.03, -0.14, -0.036, -0.045, 0, 0);
-  const leafGeo = new THREE.ShapeGeometry(leafShape, 8);
+  const leafGeo = leafGeometry();
+  const foliage = ["#94b834", "#569131"].map((color) => std(color, 0.58, { side: THREE.DoubleSide, vertexColors: true }));
   const swing = [];
-  for (let i = 0; i < 13; i++) {
-    const u = i / 12;
-    const y = -(Math.sin(u * Math.PI * 3) ** 2) * 0.045;
-    const px = (u - 0.5) * (DOOR_W + 0.16);
-    const l = new THREE.Mesh(leafGeo, std(i % 2 ? "#4b8a3f" : "#3b7436", 0.6, { side: THREE.DoubleSide }));
-    l.position.set(px, y, 0.012);
-    l.castShadow = true;
-    toran.add(l);
-    swing.push(l);
-    const f = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), std("#efc02f", 0.9));
-    f.position.set(px, y, 0.02);
-    f.scale.z = 0.8;
-    toran.add(f);
+  // Three scallops. Hundreds of petals share one geometry and one draw call.
+  const sag = (u) => -0.105 * Math.abs(Math.sin(u * Math.PI * 3));
+  const petalsPerBloom = 22;
+  const flowers = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 6, 4), std("#fff", 0.94), 25 * petalsPerBloom);
+  const petal = new THREE.Object3D();
+  const random = rnd(82);
+  const orange = ["#e3540a", "#ff9416", "#ffaf16", "#ff7305"].map((c) => new THREE.Color(c));
+  for (let i = 0; i < 25; i++) {
+    const u = i / 24;
+    const px = (u - 0.5) * (DOOR_W + 0.2);
+    const y = sag(u);
+    if (i % 2 === 0) {
+      const leaf = new THREE.Mesh(leafGeo, foliage[i % 4 ? 0 : 1]);
+      leaf.position.set(px, y, 0.012);
+      leaf.scale.set(0.037, 0.16 + random() * 0.085, 0.06);
+      toran.add(leaf);
+      swing.push(leaf);
+    }
+    for (let j = 0; j < petalsPerBloom; j++) {
+      const n = i * petalsPerBloom + j;
+      const angle = n * 2.4;
+      const radius = Math.sqrt(j / petalsPerBloom) * 0.043;
+      petal.position.set(px + radius * Math.cos(angle), y + radius * Math.sin(angle), 0.079 - radius * 0.72);
+      petal.rotation.set(random() * .9, random() * .8, angle);
+      petal.scale.set(0.015 + random() * 0.006, 0.009, 0.019);
+      petal.updateMatrix();
+      flowers.setMatrixAt(n, petal.matrix);
+      flowers.setColorAt(n, orange[Math.floor(random() * orange.length)]);
+    }
   }
+  toran.add(flowers);
 
   // switchboard, calendar, slippers
   round(0.17, 0.23, 0.018, 0.01, std("#efeadb", 0.4), 0.93, 1.4, 0.012).castShadow = false;
@@ -310,11 +399,41 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
 
   const things = belongings(scene, env);
+  // A pot at the bright edge of the room. One instanced canopy, one pot.
+  const clay = std("#d96733", 0.84, { map: tile });
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.135, 0.33, 32), clay);
+  const rimmed = new THREE.Mesh(new THREE.TorusGeometry(.189, .017, 10, 32), clay);
+  rimmed.rotation.x = Math.PI / 2;
+  rimmed.position.y = .16;
+  pot.add(rimmed);
+  const banding = std("#ffd594");
+  for (const y of [.02, .05]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.163 + y / 6, .004, 6, 32), banding);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = y;
+    pot.add(ring);
+  }
+  pot.position.set(1.26, 0.16, 0.22);
+  scene.add(pot);
+  contact(scene, 0.6, 0.55, 1.32, 0.22);
+  const canopy = new THREE.InstancedMesh(leafGeo, foliage[0], 22);
+  const blade = new THREE.Object3D();
+  for (let i = 0; i < canopy.count; i++) {
+    const angle = i * 2.4;
+    const length = 0.5 + random() * 0.47;
+    blade.rotation.set(0, angle, Math.PI - 0.1 - (i / canopy.count) * 1.15, "YXZ");
+    blade.scale.set(0.066 + random() * 0.065, length, 0.32);
+    blade.updateMatrix();
+    canopy.setMatrixAt(i, blade.matrix);
+    canopy.setColorAt(i, new THREE.Color(i % 3 ? "#88bd86" : "#f0ff96"));
+  }
+  canopy.position.set(1.26, 0.29, 0.22);
+  scene.add(canopy);
 
   // ---- your savings --------------------------------------------------------------------------------------------
   const stool = new THREE.Group();
   scene.add(stool);
-  const teak = std("#7a5033", 0.5);
+  const teak = std("#aa6039", 0.5, { map: tile });
   contact(stool, 0.78, 0.78, 0, 0);
   const top = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.245, 0.04, 40), teak);
   top.position.y = 0.52; top.castShadow = top.receiveShadow = true; stool.add(top);
@@ -334,23 +453,43 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     x.fillStyle = "#3f5148"; x.font = "800 42px Mukta, sans-serif"; x.textAlign = "right"; x.fillText("₹500", w - 16, h - 20);
     x.textAlign = "left"; x.font = "600 24px Mukta, sans-serif"; x.fillText("५००", 16, 36);
   });
-  const edge = canvasTexture(64, 64, (x) => { for (let i = 0; i < 64; i += 2) { x.fillStyle = i % 4 ? "#b9c0b0" : "#8d988c"; x.fillRect(0, i, 64, 2); } });
-  const side = new THREE.MeshStandardMaterial({ map: edge, roughness: 0.95 });
-  const face = new THREE.MeshStandardMaterial({ map: noteTex, roughness: 0.85 });
-  const band = std("#f4efe0", 0.8);
+  // An atlas puts all six sides of a cash bundle in one draw call.
+  const stackMap = canvasTexture(320, 208, (x, w) => {
+    x.drawImage(noteTex.image, 0, 0);
+    for (let i = 140; i < 208; i += 2) {
+      x.fillStyle = i % 4 ? "#c5c8a4" : "#959e80";
+      x.fillRect(0, i, w, 2);
+    }
+    const shade = x.createLinearGradient(0, 140, 0, 208);
+    shade.addColorStop(0, "#26180426"); shade.addColorStop(.6, "#42240900"); shade.addColorStop(1, "#35180065");
+    x.fillStyle = shade;
+    x.fillRect(0, 140, w, 68);
+  });
+  const stack = new THREE.BoxGeometry(.2, .034, .09);
+  const uv = stack.attributes.uv;
+  for (let i = 0; i < uv.count; i++) {
+    const topOrBottom = i >= 8 && i < 16;
+    uv.setY(i, topOrBottom ? (70 + 136 * uv.getY(i)) / 208 : (2 + 64 * uv.getY(i)) / 208);
+  }
+  const paper = std("#fff", .9, { map: stackMap });
+  const band = std("#fff4d2", 0.8);
   const bundles = [];
   const rl = rnd(12);
   for (let i = 0; i < 10; i++) {
     const g = new THREE.Group();
-    box(0.2, 0.034, 0.09, [side, side, face, face, side, side], 0, 0, 0, g);
+    const stackMesh = new THREE.Mesh(stack, paper);
+    stackMesh.castShadow = stackMesh.receiveShadow = true;
+    g.add(stackMesh);
     box(0.034, 0.036, 0.0925, band, 0, 0, 0, g);
     const col = i % 2, row = i >> 1;
     g.position.set(col ? 0.012 : -0.008, 0.56 + row * 0.0365, col ? 0.056 : -0.05);
-    g.rotation.y = (rl() - 0.5) * 0.16;
+    g.rotation.y = -0.36 + (rl() - 0.5) * 0.28;
     g.userData.home = g.position.clone();
     stool.add(g);
     bundles.push(g);
   }
+  const underCash = contact(stool, .51, .39, -.012, 0);
+  underCash.position.y = .541;
   const NOTE_MAX = 90;
   const noteShape = new THREE.PlaneGeometry(0.15, 0.066, 6, 1);
   for (let i = 0, p = noteShape.attributes.position; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) / 0.15 + 0.5) * Math.PI) * 0.018);
@@ -473,8 +612,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const ground = new THREE.Vector3();
 
   // ---- the peephole: a round, bulging view of whoever is still out there ----------------------------------------------
-  const lensTarget = new THREE.WebGLRenderTarget(384, 384, { samples: 4 });
-  const lensCam = new THREE.PerspectiveCamera(66, 1, 0.05, 12);
+  const lensSize = compact ? 320 : 512;
+  const lensTarget = new THREE.WebGLRenderTarget(lensSize, lensSize);
+  const gaze = new THREE.Vector3();
+  const lensCam = new THREE.PerspectiveCamera(57, 1, 0.05, 2.5);
   const lens = new THREE.Group();
   lens.position.set(DOOR_W / 2 - 0.03, 1.52, 0.082);
   hinge.add(lens);
@@ -486,10 +627,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       fragmentShader: `uniform sampler2D view; varying vec2 p;
         void main() {
           float r = length(p);
-          vec2 q = p * (0.52 + 0.48 * r * r);           // barrel distortion, like real door glass
+          vec2 q = p * (0.7 + 0.3 * r * r);           // barrel distortion, like real door glass
           vec3 c = texture2D(view, q * 0.5 + 0.5).rgb;
-          c *= smoothstep(1.02, 0.72, r) * 0.9 + 0.1;
-          c += vec3(0.9, 0.97, 1.0) * smoothstep(0.34, 0.0, length(p - vec2(-0.42, 0.5))) * 0.16;
+          c *= 1.0 - smoothstep(0.76, 1.02, r) * 0.9;
+          c += vec3(0.9, 0.97, 1.0) * (1.0 - smoothstep(0.0, 0.26, length(p - vec2(-0.54, 0.58)))) * 0.10;
           gl_FragColor = vec4(c, 1.0);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -500,14 +641,31 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.307, 0.023, 16, 64), metal);
   rim.castShadow = true;
   lens.add(rim);
+  const occlusion = contact(lens, .88, .88, 0, 0);
+  occlusion.rotation.x = 0;
+  occlusion.position.set(-.018, -.031, -.054);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.336, 0.007, 8, 64), metal);
+  lens.add(lip);
+  const marks = new THREE.Group();
+  const yellow = new THREE.MeshBasicMaterial({ color: "#ffb311" });
+  for (const a of [0.17, 0.49]) {
+    const stroke = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.054, 4, 8), yellow);
+    stroke.position.set(0.406 * Math.cos(a), 0.406 * Math.sin(a), 0);
+    stroke.rotation.z = a - Math.PI / 2;
+    marks.add(stroke);
+  }
+  lens.add(marks);
   lens.scale.setScalar(0.001);
   let lensAt = 0;
   let lensWant = 0;
   function renderLens() {
     if (lensAt < 0.03 || !person || film?.outside) return;
-    const head = 1.44 * person.root.scale.y;
-    lensCam.position.set(0.04, 1.5, -0.12);
-    lensCam.lookAt(person.root.position.x * 0.9, head, Math.min(-0.5, person.root.position.z));
+    // Follow his head as he leans in. Keep some motion inside the rim.
+    person.headPoint(gaze);
+    lensCam.position.set(gaze.x - 0.075, gaze.y + 0.014, gaze.z + 0.576 * person.root.scale.y);
+    gaze.y = 0.78 * gaze.y + 0.22 * 1.49 * person.root.scale.y;
+    lensCam.lookAt(gaze);
+    if (idle) lensCam.rotateZ(-.12);
     const shown = [hinge.visible, beam.visible, wall.visible, motes.visible];
     hinge.visible = beam.visible = wall.visible = motes.visible = false;
     renderer.shadowMap.autoUpdate = false;
@@ -516,6 +674,20 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     renderer.setRenderTarget(null);
     renderer.shadowMap.autoUpdate = true;
     [hinge.visible, beam.visible, wall.visible, motes.visible] = shown;
+  }
+
+  function renderRoom() {
+    renderLens();
+    // The solid door occludes the entire landing in the room camera.
+    // Keep it in the peephole pass and in the optional outdoor intro.
+    const shut = door.angle < .001 && !film && person?.root.position.z < -.4;
+    const visible = person?.root.visible;
+    if (shut) outside.visible = person.root.visible = shadow.visible = false;
+    renderer.render(scene, camera);
+    if (shut) {
+      outside.visible = true;
+      person.root.visible = shadow.visible = visible;
+    }
   }
 
   // ---- motion --------------------------------------------------------------------------------------------------------
@@ -622,14 +794,15 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     person.update(dt, t);
 
     // left alone at the glass, he passes the time
-    if (idle && !walk.gone && !person.acting && pace < 0.1) {
+    if (idle && !calm && !walk.gone && !person.acting && pace < 0.1) {
       idleWait -= dt;
       if (idleWait < 0) {
-        const bits = [["peer", "smile"], ["comb", "smile"], ["watch", "flat"], ["peer", "sly"], ["think", "sly"], ["knock", "smile"], ["tie", "greedy"]];
+        const bits = [["peer", "smile"], [person.idleMoves[0], "smile"], ["watch", "flat"], ["peer", "sly"], ["think", "sly"], ["knock", "smile"], [person.idleMoves[1], "greedy"]];
         const [name, mood] = bits[idleTurn++ % bits.length];
         person.act(name);
         person.mood(mood);
-        if (name === "knock") setTimeout(() => { if (idle) { toranKick = 0.25; lensJiggle.v += 1; } }, 320);
+        const visitor = person;
+        if (name === "knock") setTimeout(() => { if (idle && visitor === person) { toranKick = 0.25; lensJiggle.v += 1; } }, 320);
         idleWait = 0.7 + Math.random() * 1.1;
       }
     }
@@ -661,6 +834,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       if (k >= 1) { notes.setMatrixAt(n.i, HIDE); flying.splice(i, 1); }
     }
     if (dirty) notes.instanceMatrix.needsUpdate = true;
+    notes.visible = flying.length > 0;
+    underCash.visible = shown > 0;
     bundles.forEach((b, i) => {
       const keep = i < shown ? 1 : 0;
       const s = b.scale.x + (keep - b.scale.x) * (1 - Math.exp(-dt * 10));
@@ -679,11 +854,11 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     eyes.x += (eyes.wx - eyes.x) * (1 - Math.exp(-dt * 4));
     eyes.y += (eyes.wy - eyes.y) * (1 - Math.exp(-dt * 4));
     const zoom = punch.to(0, dt);
-    if (Math.abs(view.wantX - view.ox) + Math.abs(view.wantY - view.oy) + Math.abs(view.wantFov - view.fov) + Math.abs(zoom) > 0.0005 || film) frameUp(1 - Math.exp(-dt * 5), zoom);
+    if (Math.abs(view.wantX - view.ox) + Math.abs(view.wantY - view.oy) + Math.abs(view.wantFov - view.fov) + Math.abs(zoom) > 0.0005 || film) frameUp(calm ? 1 : 1 - Math.exp(-dt * 5), zoom);
     const sx = calm ? 0 : Math.sin(sway * 0.35) * 0.018 + (Math.random() - 0.5) * shake * 0.045 + eyes.x * 0.085;
     const sy = calm ? 0 : Math.sin(sway * 0.5) * 0.009 + (Math.random() - 0.5) * shake * 0.045 - eyes.y * 0.04;
     camera.position.set(view.x + cam.x.p + sx, view.y + cam.y.p + sy, view.z + cam.z.p);
-    look.set(view.lx + cam.lx.p + eyes.x * 0.02, view.ly + cam.ly.p, 0);
+    look.set(view.lx + cam.lx.p + (calm ? 0 : eyes.x * .02), view.ly + cam.ly.p, 0);
     if (film) stepFilm(dt, t);
     camera.lookAt(look);
   }
@@ -694,8 +869,11 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
 
     const outThere = person && door.angle < 0.05 && !walk.gone && person.root.position.x < 1.2 ? lensWant : 0;
     lensAt += (outThere - lensAt) * (1 - Math.exp(-dt * 9));
-    lens.scale.setScalar(Math.max(0.001, lensAt * (1 + Math.sin(t * 2) * 0.006 + lensJiggle.to(0, dt) * 0.4)));
+    const jiggle = calm ? 1 : 1 + Math.sin(t * 2) * .006 + lensJiggle.to(0, dt) * .4;
+    lens.scale.setScalar(Math.max(.001, lensAt * jiggle));
     lens.visible = lensAt > 0.02;
+    marks.visible = idle;
+    marks.scale.setScalar(calm ? 1 : 1 + 0.04 * Math.sin(t * 5));
 
     shake *= Math.exp(-dt * 7);
     toranKick *= Math.exp(-dt * 1.7);
@@ -777,14 +955,19 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   // slower phones get fewer pixels rather than fewer frames
   let quality = 1;
   let slow = 0;
+  let fast = 0;
   function pace(ms) {
-    slow = Math.max(0, slow + (ms > 30 ? 1 : -0.5));
-    if (slow > 45 && quality > 0.5) {
-      quality -= 0.25;
-      slow = 0;
-      renderer.setPixelRatio(ratio * quality);
-      renderer.setSize(view.w, view.h, false);
-    }
+    slow = idle ? 0 : Math.max(0, slow + (ms > 30 ? 1 : -0.5));
+    fast = ms < 22 ? fast + 1 : 0;
+    // Keep the landing sharp. Limit frame rate before sacrificing detail.
+    // A brief slowdown during a transition must not permanently blur the game.
+    const minimum = Math.min(1, 0.8 / ratio);
+    const next = idle ? 1 : slow > 45 ? Math.max(minimum, quality - 0.15)
+      : fast > 120 ? Math.min(1, quality + 0.15) : quality;
+    if (quality === next) return;
+    quality = next;
+    fast = slow = 0;
+    renderer.setPixelRatio(ratio * quality);
   }
 
   // ---- framing: a tall phone and a wide laptop both need the door and the stool --------------------------------------
@@ -797,7 +980,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   let ratio = 1;
   function resize(w, h, { covered = 0, aside = false, side = 0, instant = false } = {}) {
     const aspect = w / h;
-    const portrait = aspect < 0.85;
+    const portrait = aspect <= 0.85 || (w <= 860 && h > 500);
+    const titleSide = aside && !portrait;
+    things.clutter.visible = cal.visible = !aside;
+    canopy.visible = pot.visible = !portrait;
     const dpr = window.devicePixelRatio || 1;
     ratio = Math.min(dpr, portrait ? 1.75 : 1.5);
     renderer.setPixelRatio(ratio * quality);
@@ -805,13 +991,14 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     camera.aspect = aspect;
     Object.assign(view, { w, h, x: portrait ? 0.1 : 0.22, lx: portrait ? 0.06 : 0.3, close: portrait ? 0.5 : side ? 0.4 : 1 });
     // the door and the money have to fit in what is left above the controls
-    const needW = portrait ? 1.74 : side ? 2.0 / (1 - side) : 3.0;
-    const needH = 2.72 / Math.max(0.55, 1 - covered * (aside ? 0.45 : portrait ? 0.76 : 0.62));
+    const needW = titleSide ? 3.8 : portrait ? 1.74 : side ? 2.0 / (1 - side) : 3.0;
+    const needH = titleSide ? 2.49 : 2.72 / Math.max(0.55, 1 - covered * (aside ? 0.45 : portrait ? 0.76 : 0.62));
     view.wantFov = (Math.atan(Math.max(needH / 2, needW / 2 / aspect) / view.z) * 360) / Math.PI;
-    view.wantX = side ? side * 0.4 : aside && !portrait ? -0.13 : 0;
-    view.wantY = 0.03 + covered * (aside ? 0.34 : portrait ? 0.15 : 0.3);
+    view.wantX = side ? side * 0.4 : titleSide ? -0.19 - view.lx / Math.max(needW, needH * aspect) : 0;
+    view.wantY = titleSide ? 0.008 : aside ? Math.min(0.14, 0.01 + covered * 0.28) : 0.03 + covered * (portrait ? 0.15 : 0.3);
     if (instant || view.fov === 36) Object.assign(view, { ox: view.wantX, oy: view.wantY, fov: view.wantFov });
-    stool.position.set(portrait ? 0.52 : side ? 0.82 : 1.02, 0, portrait ? 0.98 : 0.72);
+    stool.position.set(portrait ? (aside ? 0.48 : 0.52) : side ? 0.82 : titleSide ? 0.82 : 1.02, 0, portrait ? 0.98 : 0.72);
+    stool.scale.setScalar(aside && portrait ? 1.32 : 1);
     frameUp(instant ? 1 : 0, 0);
   }
   function frameUp(k, zoom = 0) {
@@ -857,14 +1044,14 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     if (lost) { raf = 0; return; }
     raf = requestAnimationFrame(frame);
     const now = performance.now();
-    if (now - last < 500) pace(now - last);
+    if (idle && now - last < 1000 / 31) return;
+    if (idle || now - last < 500) pace(now - last);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     elapsed += dt;
     onFrame?.(dt, elapsed);
     step(dt, elapsed);
-    renderLens();
-    renderer.render(scene, camera);
+    renderRoom();
   }
 
   const shadow = contact(scene, 0.72, 0.6, 0, 0, 0.85);
@@ -888,6 +1075,11 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       if (film) endFilm();
       if (person) { scene.remove(person.root); person.dispose(); }
       person = createPerson(look);
+      const visitor = person;
+      loadFace()?.then((geometry) => {
+        if (person === visitor && (idle || !this.there || !visitor.acting)) visitor.enhance(geometry);
+      });
+      if (waiting) lensAt = 1;
       scene.add(person.root);
       Object.assign(walk, { place: 0, gone: false, hurry: 2.3, shoved: false });
       walk.v.set(0, 0, 0);
@@ -949,7 +1141,13 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     money(rupees, { instant = false } = {}) {
       const before = shown;
       shown = Math.ceil(rupees / NOTES_PER_BUNDLE);
-      if (instant) return bundles.forEach((b, i) => b.scale.setScalar(i < shown ? 1 : 0.0001));
+      if (instant || calm) {
+        for (const n of flying) notes.setMatrixAt(n.i, HIDE);
+        notes.instanceMatrix.needsUpdate = true;
+        flying.length = 0;
+        notes.visible = false;
+        return bundles.forEach((b, i) => b.scale.setScalar(i < shown ? 1 : .0001));
+      }
       const gone = Math.max(0, before - shown);
       if (gone) { wobble.v += 0.9; this.shot("money", 1.15); }
       const count = Math.min(NOTE_MAX - flying.length, gone * 9);
@@ -973,8 +1171,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     renderOnce(dt = 0.016, n = 1) {
       if (lost) return;
       for (let i = 0; i < n; i++) step(dt, (elapsed += dt));
-      renderLens();
-      renderer.render(scene, camera);
+      renderRoom();
     },
     renderer,
   };

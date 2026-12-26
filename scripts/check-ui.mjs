@@ -1,0 +1,157 @@
+// Run after build:front. Use a local, offline health response so these checks
+// never spend money or call a model. Only the real Pages output is served.
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import { brotliCompressSync, constants } from "node:zlib";
+import { LANGS } from "../public/shared/sellers.js";
+
+const root = new URL("../front/dist/", import.meta.url);
+const mime = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json",
+  woff2: "font/woff2", svg: "image/svg+xml", jpg: "image/jpeg", webp: "image/webp",
+  mp3: "audio/mpeg", wav: "audio/wav", glb: "model/gltf-binary" };
+const cache = new Map(), failures = [];
+const server = createServer((req, res) => {
+  const path = new URL(req.url, "http://localhost").pathname;
+  if (path === "/api/health") {
+    res.writeHead(200, { "Content-Type": mime.json, "Cache-Control": "no-store" });
+    return res.end(JSON.stringify({ ok: true, ready: false, calls: false }));
+  }
+  const file = new URL(path === "/" ? "index.html" : path.slice(1), root);
+  const ext = path === "/" ? "html" : path.split(".").pop();
+  const compress = ["html", "js", "css", "json", "svg"].includes(ext);
+  try {
+    if (!file.href.startsWith(root.href)) throw new Error("Outside the build");
+    if (!cache.has(path)) {
+      const bytes = readFileSync(file);
+      cache.set(path, compress ? brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }) : bytes);
+    }
+    res.setHeader("Content-Type", mime[ext] ?? "application/octet-stream");
+    if (compress) res.setHeader("Content-Encoding", "br");
+    if (path.startsWith("/assets/")) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    res.end(cache.get(path));
+  } catch {
+    failures.push(path);
+    res.writeHead(404).end();
+  }
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const origin = "http://127.0.0.1:" + server.address().port;
+const benchmark = process.argv.includes("--benchmark");
+const args = benchmark ? ["--enable-unsafe-swiftshader"] : ["--disable-webgl"];
+let browser;
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
+  console.log("Chromium", browser.version());
+  if (benchmark) {
+    const results = [];
+    for (let i = 0; i < 5; i++) {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 2 });
+      page.on("pageerror", (e) => failures.push(e.message));
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send("Network.enable");
+      await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150,
+        downloadThroughput: 500000, uploadThroughput: 500000, connectionType: "cellular4g" });
+      await page.addInitScript(() => {
+        // Include both optional assets even when the host estimates a slower connection.
+        Object.defineProperty(navigator, "connection", { value: { effectiveType: "4g" } });
+        window.report = { cls: 0 };
+        new PerformanceObserver((entries) => {
+          report.lcp = entries.getEntries().at(-1).startTime;
+        }).observe({ type: "largest-contentful-paint", buffered: true });
+        new PerformanceObserver((entries) => {
+          for (const item of entries.getEntries()) if (!item.hadRecentInput) report.cls += item.value;
+        }).observe({ type: "layout-shift", buffered: true });
+        const watch = new MutationObserver(() => {
+          if (document.querySelector("#answer:enabled")) {
+            report.ready = Math.round(performance.now());
+            watch.disconnect();
+          }
+        });
+        watch.observe(document, { subtree: true, attributes: true, attributeFilter: ["disabled"] });
+      });
+      for (const warm of i === 4 ? [false, true] : [false]) {
+        await page.goto(origin, { timeout: 120000 });
+        await page.waitForSelector("#answer:enabled", { timeout: 120000 });
+        await page.waitForTimeout(8500);
+        await page.waitForFunction(() => !document.body.classList.contains("flat") &&
+          performance.getEntriesByType("resource").some((e) => e.name.endsWith("/face.glb")), null, { timeout: 120000 });
+        await page.waitForLoadState("networkidle");
+        const report = await page.evaluate(() => {
+          const entries = [...performance.getEntriesByType("navigation"), ...performance.getEntriesByType("resource")];
+          return { ...window.report, flat: document.body.classList.contains("flat"), requests: entries.length,
+            bytes: entries.reduce((n, e) => n + e.encodedBodySize, 0),
+            assets: entries.filter((e) => e.name.includes("/assets/")).map((e) => e.transferSize),
+            face: entries.some((e) => e.name.endsWith("/face.glb")) };
+        });
+        console.log(warm ? "warm" : "cold", JSON.stringify(report));
+        assert.ok(!report.flat && report.face && report.requests <= 32 && report.bytes <= 900 * 1024);
+        if (!warm) results.push(report);
+        else assert.ok(report.assets.every((size) => size === 0));
+      }
+      await page.context().close();
+    }
+    for (const key of ["ready", "lcp", "cls", "bytes"]) {
+      const values = results.map((r) => r[key]).sort((a, b) => a - b);
+      console.log(key, "median", values[2], "worst", values[4]);
+    }
+  } else {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    page.on("pageerror", (e) => failures.push(e.message));
+    await page.goto(origin + "/?who=uncle&lang=ta-IN");
+    await page.waitForSelector(".flat #answer:enabled");
+    assert.equal(await page.inputValue("#lang"), "ta-IN");
+    for (const [width, height] of [[320,568],[390,844],[844,390],[768,1024],[1366,768]]) {
+      await page.setViewportSize({ width, height });
+      for (const lang of Object.keys(LANGS)) {
+        await page.selectOption("#lang", lang);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(80);
+        const unreachable = await page.evaluate(() => [...document.querySelectorAll("header button, #title button, #lang")].filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width && (r.left < -1 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight || r.height < 44);
+        }).map((b) => b.id));
+        if (unreachable.length) failures.push([width, lang, unreachable]);
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.selectOption("#lang", "hi-IN");
+    await page.click("#mute");
+    assert.equal(await page.getAttribute("#mute", "aria-pressed"), "true");
+    await page.focus("#products");
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#guide[open]");
+    assert.equal(await page.locator("#guide .route b").count(), 8);
+    await page.goBack();
+    await page.waitForSelector("#guide", { state: "hidden" });
+    assert.equal(await page.evaluate(() => document.activeElement.id), "products");
+    await page.click("#answer");
+    await page.waitForSelector(".chip:enabled");
+    assert.match(await page.innerText("#sayWho"), /Sharma/);
+    await page.click("#home");
+    await page.click("#tour");
+    for (let n = 0; n < 3; n++) {
+      await page.waitForSelector(".chip:enabled");
+      assert.ok(await page.isHidden("#form"));
+      if (n === 1) {
+        await page.click("#why");
+        assert.match(await page.innerText("#xray"), /Prism/);
+        await page.keyboard.press("Escape");
+      }
+      await page.locator(".chip").first().click();
+    }
+    await page.waitForSelector("#card:visible");
+    assert.equal(await page.innerText(".kept b"), "₹40,000");
+    assert.deepEqual(await page.locator(".debits dd").allTextContents(), ["−₹10,000", "₹0", "₹0"]);
+    assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
+    await page.click(".acts .main");
+    await page.waitForSelector(".chip:enabled");
+    assert.equal(await page.innerText("#money"), "₹50,000");
+    console.log("11 languages × 5 viewports, keyboard, Back, offline guided visit, receipt and retry");
+  }
+  assert.deepEqual(failures, []);
+} finally {
+  await browser?.close();
+  server.close();
+}

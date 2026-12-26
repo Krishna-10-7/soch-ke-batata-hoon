@@ -16,12 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/RozhaOne-400-devanagari.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="/vendor/three.js">
+<link rel="modulepreload" href="/js/flat.js">
 <link rel="modulepreload" href="/js/main.js">
-<link rel="modulepreload" href="/js/scene.js">
-<link rel="modulepreload" href="/js/person.js">
-<link rel="modulepreload" href="/js/rig.js">
-<link rel="modulepreload" href="/js/decor.js">
 <link rel="modulepreload" href="/js/sound.js">
 <link rel="modulepreload" href="/js/mic.js">
 <link rel="modulepreload" href="/js/ear.js">
@@ -40,11 +36,10 @@
 <div class="vignette" aria-hidden="true"></div>
 
 <header class="top">
-  <button type="button" id="tour" disabled>
-    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7Z" fill="currentColor"/></svg>
-    <span data-t="tour">Guided demo</span>
-    <small>~1 min</small>
-  </button>
+  <button class="products" id="products" type="button" aria-haspopup="dialog" aria-controls="guide" disabled>
+    <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-13v16m5-12v8m4-5v2"/></svg>
+    <span data-t="productLink">8 Sarvam products</span>
+    </button>
   <button class="wordmark" id="home" type="button" aria-label="Back to the start"><span id="small" lang="hi">सोच के बताता हूँ</span></button>
   <div class="top-right">
     <label class="lang"><span class="sr">Language the sellers speak</span><select id="lang"></select></label>
@@ -57,30 +52,15 @@
   <p class="sr" id="announce" role="status"></p>
   <section class="title" id="title">
     <h1 id="big" lang="hi"><span>सोच के</span><span>बताता हूँ</span></h1>
-    <p class="aka" data-t="aka">“I’ll think about it and tell you.” India’s most expensive sentence.</p>
-    <p class="lead" data-t="lead">A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no.</p>
+    <p class="lead" id="lead">A seller is at your door.<br>Can you say no and keep <strong>₹50,000</strong>?</p>
     <div class="starts">
-      <button class="go" id="answer" type="button" disabled>Hanging the door…</button>
-      <button class="go second" id="scan" type="button" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M2 12h20M9 8h6m-6 8h6"/></svg>
-        <span data-t="scan">Scan an offer</span>
+      <button class="go" id="answer" type="button" disabled>Answer the door</button>
+      <button type="button" id="tour" disabled>
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7Z" fill="currentColor"/></svg>
+        <span data-t="tour">Guided demo</span>
       </button>
     </div>
-    <div class="alt-start">
-      <button id="real" type="button" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 6 0 0 1 13-3m3-5v6m-3-3h6"/></svg>
-        <span data-t="real">Practise on somebody real</span>
-      </button>
-      <button id="callBtn" type="button" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1Q4 18 3 6q0-3 1-3Z"/></svg>
-        <span data-t="callback">Take Mehul’s call</span>
-      </button>
-    </div>
-    <button class="products" id="products" type="button" aria-haspopup="dialog" aria-controls="guide" disabled>
-      <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-13v16m5-12v8m4-5v2"/></svg>
-      <span data-t="products">Explore 8 Sarvam products</span>
-    </button>
-    <span id="cycle" class="cycle"></span>
+    <button id="more" type="button" aria-haspopup="dialog" aria-controls="modes" data-t="more" disabled>More ways to play</button>
   </section>
 
   <section class="say" id="say" aria-live="polite" hidden>
@@ -120,11 +100,29 @@
 
 <button type="button" class="skip" id="skip" data-t="skip" tabindex="-1">Skip</button>
 
+<dialog id="modes" aria-labelledby="modeTitle">
+  <h2 id="modeTitle" data-t="more">More ways to play</h2>
+  <div class="modes">
+    <button id="scan" type="button" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M2 12h20M9 8h6m-6 8h6"/></svg>
+      <span data-t="scan">Scan an offer</span>
+    </button>
+    <button id="real" type="button" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 6 0 0 1 13-3m3-5v6m-3-3h6"/></svg>
+      <span data-t="real">Practise on somebody real</span>
+    </button>
+    <button id="callBtn" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1Q4 18 3 6q0-3 1-3Z"/></svg>
+      <span data-t="callback">Take Mehul’s call</span>
+    </button>
+    <button id="intro" type="button" data-t="intro">Watch the intro</button>
+  </div>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle"></dialog>
 <dialog id="xray" aria-labelledby="xrayTitle"></dialog>
 <dialog id="invite" aria-labelledby="inviteTitle"></dialog>
 <dialog id="call" aria-labelledby="callTitle"></dialog>
-<noscript><p class="nojs">This game needs JavaScript and a browser with WebGL.</p></noscript>
+<noscript><p class="nojs">Enable JavaScript to play.</p></noscript>
 <script type="module" src="/js/main.js"></script>
 </body>
 </html>
