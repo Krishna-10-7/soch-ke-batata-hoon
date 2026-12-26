@@ -73,3 +73,29 @@ export function wavBytes(samples) {
   for (let i = 0; i < samples.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i] * gain)) * 32767, true);
   return v.buffer;
 }
+
+/** Locates the format and data chunk inside a RIFF/WAVE buffer, or null if invalid. */
+export function wavData(buffer) {
+  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < 12) return null;
+  const v = new DataView(buffer);
+  const tag = (o) => String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3));
+  if (tag(0) !== "RIFF" || tag(8) !== "WAVE") return null;
+  let at = 12;
+  let fmt = null;
+  let data = null;
+  while (at + 8 <= v.byteLength) {
+    const id = tag(at);
+    const size = v.getUint32(at + 4, true);
+    const start = at + 8;
+    if (start + size > v.byteLength) return null;
+    if (id === "fmt " && size >= 16) {
+      fmt = { format: v.getUint16(start, true), channels: v.getUint16(start + 2, true), rate: v.getUint32(start + 4, true), bits: v.getUint16(start + 14, true) };
+    } else if (id === "data") {
+      data = { offset: start, size };
+    }
+    const next = start + size + (size & 1);
+    if (next <= at) return null;
+    at = next;
+  }
+  return fmt && data ? { ...data, ...fmt } : null;
+}

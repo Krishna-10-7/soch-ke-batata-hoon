@@ -469,6 +469,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     swing.forEach((l, i) => (l.rotation.z = Math.sin(t * 1.4 + i) * 0.03 + Math.sin(t * 9 + i * 0.9) * 0.34 * toranKick));
 
     // money leaving
+    let notesDirty = false;
     for (let i = flying.length - 1; i >= 0; i--) {
       const n = flying[i];
       n.wait -= dt;
@@ -485,9 +486,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       dummy.scale.setScalar(k > 0.9 ? (1 - k) * 10 : 1);
       dummy.updateMatrix();
       notes.setMatrixAt(n.i, dummy.matrix);
+      notesDirty = true;
       if (k >= 1) { notes.setMatrixAt(n.i, HIDE); flying.splice(i, 1); }
     }
-    notes.instanceMatrix.needsUpdate = true;
+    if (notesDirty) notes.instanceMatrix.needsUpdate = true;
     bundles.forEach((b, i) => {
       const keep = i < shown ? 1 : 0;
       const s = b.scale.x + (keep - b.scale.x) * (1 - Math.exp(-dt * 10));
@@ -555,8 +557,22 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   let last = 0;
   let elapsed = 0;
   let raf = 0;
+  let lost = false;
   let onFrame = null;
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    lost = true;
+    cancelAnimationFrame(raf);
+    raf = 0;
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    lost = false;
+    renderer.setPixelRatio(ratio * quality);
+    renderer.setSize(view.w, view.h, false);
+    if (!document.hidden && !raf) { last = performance.now(); frame(); }
+  });
   function frame() {
+    if (lost) { raf = 0; return; }
     raf = requestAnimationFrame(frame);
     const now = performance.now();
     if (now - last < 500) pace(now - last);
@@ -570,7 +586,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
 
   return {
-    start: () => { if (!raf) { last = performance.now(); frame(); } },
+    start: () => { if (!raf && !lost) { last = performance.now(); frame(); } },
     stop: () => { cancelAnimationFrame(raf); raf = 0; },
     resize,
     set onFrame(f) { onFrame = f; },
@@ -625,6 +641,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     nudge() { toranKick = 0.35; shake = calm ? 0 : 0.18; },
     /** Draw one frame right now, for tests and pictures. */
     renderOnce(dt = 0.016, n = 1) {
+      if (lost) return;
       for (let i = 0; i < n; i++) step(dt, (elapsed += dt));
       renderLens();
       renderer.render(scene, camera);

@@ -43,7 +43,15 @@ const languageOf = (v, fallback) => (typeof v === "string" && Object.hasOwn(LANG
 async function route(request, env, ctx, path) {
   // Other websites may link here, but may not spend from here.
   const origin = request.headers.get("origin");
-  if (origin && origin !== "null" && new URL(origin).host !== new URL(request.url).host) throw new Refusal("elsewhere", "Please play on the game's own page.", 403);
+  if (origin) {
+    let host;
+    try {
+      host = new URL(origin).host;
+    } catch {
+      throw new Refusal("elsewhere", "Please play on the game's own page.", 403);
+    }
+    if (origin === "null" || host !== new URL(request.url).host) throw new Refusal("elsewhere", "Please play on the game's own page.", 403);
+  }
   if (request.method === "GET" && path === "health") return json({ ok: true });
   if (request.method === "GET" && path === "spend") return spend(request, env);
   if (request.method === "GET" && path === "live") return live(request, env, ctx);
@@ -61,6 +69,10 @@ async function route(request, env, ctx, path) {
 
 /** A Sarvam client with an estimate already put down for it. Call settle() exactly once. */
 async function sarvamFor(request, env, ctx, fare) {
+  if (!env.SARVAM_API_KEY) {
+    console.error(JSON.stringify({ at: "sarvamFor", error: "missing_key", message: "SARVAM_API_KEY is missing; copy .dev.vars.example to .dev.vars or set the Worker secret." }));
+    throw new Refusal("missing_key", "Live AI is not configured on this server (missing SARVAM_API_KEY).", 503);
+  }
   const guest = !!env.GUEST_PASS && passOf(request) === env.GUEST_PASS;
   const pool = guest ? "guest" : "public";
   const who = `${pool}|${await visitor(request)}`;
@@ -125,7 +137,7 @@ async function judge(sarvam, sellerSaid, customerSaid) {
   try {
     answers = await sarvam.decide(state, QUESTIONS, { model });
   } catch (err) {
-    if (!(err instanceof SarvamError) || (err.status && err.status < 429)) throw err;
+    if (!(err instanceof SarvamError) || (err.status !== 429 && err.status < 500)) throw err;
     model = "clef";
     answers = await sarvam.decide(state, QUESTIONS, { model });
   }
@@ -140,7 +152,7 @@ async function hear(request, env, ctx) {
     const body = await readJson(request);
     said = clean(body.said, MAX_SAID);
     sellerSaid = clean(body.sellerSaid, 400);
-    if (!said) throw new Refusal("silence", "You said nothing. He takes that as a maybe.");
+    if (!said) throw new Refusal("silence", "You said nothing. They take that as a maybe.");
     const { sarvam, settle } = await sarvamFor(request, env, ctx, "turn");
     try {
       return json({ said, ...(await judge(sarvam, sellerSaid, said)) });
@@ -148,8 +160,8 @@ async function hear(request, env, ctx) {
       settle();
     }
   }
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_AUDIO + 4096) throw new Refusal("too_long", "Keep it short. A no fits in three seconds.", 413);
-  const form = await request.formData();
+  const raw = await readCapped(request, MAX_AUDIO + 4096, "Keep it short. A no fits in three seconds.");
+  const form = await new Response(raw, { headers: { "content-type": request.headers.get("content-type") ?? "" } }).formData();
   const file = form.get("audio");
   sellerSaid = clean(form.get("sellerSaid"), 400);
   const lang = languageOf(form.get("lang"), null);
@@ -202,12 +214,13 @@ async function peek(request, env, ctx) {
  * tremble: the reply that counts is judged once, from the whole recording, in hear().
  */
 async function live(request, env, ctx) {
-  if (request.headers.get("upgrade") !== "websocket") throw new Refusal("bad_request", "This address is for live audio.", 426);
+  if ((request.headers.get("upgrade") ?? "").toLowerCase() !== "websocket") throw new Refusal("bad_request", "This address is for live audio.", 426);
   const url = new URL(request.url);
   const lang = languageOf(url.searchParams.get("lang"), "hi-IN");
   const sellerSaid = clean(url.searchParams.get("said"), 400);
   const { sarvam, settle, charge } = await sarvamFor(request, env, ctx, "live");
-  const query = new URLSearchParams({ model: "saaras:v4", language_code: lang === "od-IN" ? "or-IN" : lang, stream_type: "fast", encoding: "linear16", sample_rate: "16000", silence_duration_ms: "900" });
+  // Saaras realtime expects or-IN for Odia (app uses od-IN); mode=codemix keeps Hinglish/code-mixed speech readable.
+  const query = new URLSearchParams({ model: "saaras:v4", mode: "codemix", language_code: lang === "od-IN" ? "or-IN" : lang, stream_type: "fast", encoding: "linear16", sample_rate: "16000", silence_duration_ms: "900" });
   const up = await fetch("https://api.sarvam.ai/speech-to-text-realtime/ws?" + query, { headers: { upgrade: "websocket", "api-subscription-key": env.SARVAM_API_KEY }, signal: AbortSignal.timeout(6000) }).catch(() => null);
   const saaras = up?.webSocket;
   if (!saaras) {
@@ -218,7 +231,9 @@ async function live(request, env, ctx) {
   server.binaryType = "arraybuffer"; // newer Workers hand over a Blob otherwise
   saaras.accept();
   server.accept();
+  const MAX_LOOKS = 12; // caps judge calls per live session so it stays within FARES.live.hold
   let bytes = 0;
+  let looks = 0;
   let closed = false;
   let judging = false;
   let latest = "";
@@ -235,7 +250,8 @@ async function live(request, env, ctx) {
   };
   const send = (m) => { if (!closed) try { server.send(JSON.stringify(m)); } catch { close(); } };
   const look = async () => {
-    if (judging || closed || latest === judged) return;
+    if (judging || closed || latest === judged || looks >= MAX_LOOKS) return;
+    looks++;
     judging = true;
     judged = latest;
     try {
@@ -287,15 +303,16 @@ async function comeback(request, env, ctx) {
   const guest = known ? null : await open(env, "person", body.card);
   const persona = known?.persona ?? guest?.persona;
   if (!said || !persona) throw new Refusal("bad_request", "Something is missing from that reply.");
-  const speaker = known ? LANGS[lang].voices[known.id] : voiceFor(lang, guest.gender, guest.age);
+  const role = known ? known.id : voiceRoleFor(guest.gender, guest.age);
+  const speaker = LANGS[lang].voices[role];
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "comeback");
   try {
     for (let i = 0; i < 2; i++) {
       try {
-        const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind }), { schema: COMEBACK_SCHEMA, temperature: 0.8, maxTokens: 260, timeoutMs: 9000 });
+        const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind }), { schema: COMEBACK_SCHEMA, temperature: 0.8, maxTokens: 260, timeoutMs: 8000, retries: 0 });
         const text = speakable(r.say ?? "");
         if (!text || !LANGS[lang].script.test(text) || !fitToSay(text)) continue;
-        const sound = await issue(env, "line", { t: text, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: known ? pitchOf(lang, known.id) : 0 });
+        const sound = await issue(env, "line", { t: text, l: lang, s: speaker, p: known?.voice.pace ?? 1, i: pitchOf(lang, role) });
         const en = lang === "en-IN" ? text : isEnglish(r.say_en) ? clean(r.say_en, 300) : await inEnglish(sarvam, text, lang);
         return json({ grab: honestGrab(r.grab, said), text, en, sound });
       } catch (err) {
@@ -310,17 +327,16 @@ async function comeback(request, env, ctx) {
 
 async function inEnglish(sarvam, text, lang) {
   try {
-    const en = await sarvam.chat([{ role: "system", content: `Translate this line of ${LANGS[lang].name} comedy dialogue into natural spoken English. Reply with the English only.` }, { role: "user", content: text }], { temperature: 0.2, maxTokens: 120, timeoutMs: 4000 });
+    const en = await sarvam.chat([{ role: "system", content: `Translate this line of ${LANGS[lang].name} comedy dialogue into natural spoken English. Reply with the English only.` }, { role: "user", content: text }], { temperature: 0.2, maxTokens: 120, timeoutMs: 3500, retries: 0 });
     return isEnglish(en) ? clean(en, 300) : "";
   } catch {
     return "";
   }
 }
 
-function voiceFor(lang, gender, age) {
-  const v = LANGS[lang].voices;
-  if (gender === "woman") return v.pinky;
-  return age === "older" ? v.chacha : v.mehul;
+function voiceRoleFor(gender, age) {
+  if (gender === "woman") return "pinky";
+  return age === "older" ? "chacha" : "mehul";
 }
 
 /** Practise on the person who is really coming: describe them, and they turn up at the door. */
@@ -335,7 +351,7 @@ async function invent(request, env, ctx) {
       let c = null;
       try {
         // Gemma is the better comedian here; Sarvam 105B steps in if it is unavailable.
-        c = await sarvam.chat(inventMessages({ who, lang }), { model: i ? "sarvam-105b-conversations" : "gemma4", schema: INVENT_SCHEMA, temperature: 0.7, maxTokens: 1700, timeoutMs: 15000 });
+        c = await sarvam.chat(inventMessages({ who, lang }), { model: i ? "sarvam-105b-conversations" : "gemma4", schema: INVENT_SCHEMA, temperature: 0.7, maxTokens: 1700, timeoutMs: 12000, retries: 0 });
       } catch (err) {
         console.warn(JSON.stringify({ at: "invent", attempt: i, message: String(err?.message).slice(0, 200) }));
         continue;
@@ -344,13 +360,17 @@ async function invent(request, env, ctx) {
       if (!checkInvented(c, lang)) continue;
       const trap = (await bestTrap(sarvam, usableTraps(c, lang), lang)) ?? (await spareTrap(request, env, lang));
       if (!trap) continue;
-      const speaker = voiceFor(lang, c.gender, c.age);
-      const lines = {};
+      const role = voiceRoleFor(c.gender, c.age);
+      const speaker = LANGS[lang].voices[role];
+      const pitch = pitchOf(lang, role);
+      let lines = {};
       for (const id of [...ROUNDS.map((r) => r.id), "signed", "leave"]) {
         const line = id === "trap" ? trap : { text: c[id], en: c[id + "_en"] };
         const text = speakable(line.text);
-        lines[id] = { text, en: clean(line.en, 300), sound: await issue(env, "line", { t: text, l: lang, s: speaker, p: 1 }) };
+        if (!text) { lines = null; break; }
+        lines[id] = { text, en: clean(line.en, 300), sound: await issue(env, "line", { t: text, l: lang, s: speaker, p: 1, i: pitch }) };
       }
+      if (!lines) continue;
       const persona = clean(c.persona, 480);
       const card = await issue(env, "person", { persona, gender: c.gender, age: c.age });
       return json({ id: "yours", card, name: { text: clean(c.name, 40), en: clean(c.name_en, 40) }, role: clean(c.role, 90), wants: clean(c.wants, 120), gender: c.gender, age: c.age, lang, lines }, 201);
@@ -386,13 +406,16 @@ async function spareTrap(request, env, lang) {
 async function sayAloud(request, env, ctx, ticket) {
   const line = await open(env, "line", ticket);
   if (!line) throw new Refusal("no_ticket", "That line was never written here.", 404);
+  const text = speakable(line.t ?? "");
+  if (!text) throw new Refusal("no_ticket", "That line was never written here.", 404);
   const cache = caches.default;
   const key = new Request(new URL(request.url).origin + "/api/say/" + ticket);
   const hit = await cache.match(key);
   if (hit) return hit;
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "say");
   try {
-    const bytes = await sarvam.speak(line.t, { speaker: line.s, lang: line.l, pace: line.p, pitch: line.i ?? 0 });
+    const bytes = await sarvam.speak(text, { speaker: line.s, lang: line.l, pace: line.p, pitch: line.i ?? 0 });
+    if (!bytes.length) throw new SarvamError("tts", 502, "empty audio");
     const res = new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=604800, immutable" } });
     ctx.waitUntil(cache.put(key, res.clone()));
     return res;
@@ -403,9 +426,39 @@ async function sayAloud(request, env, ctx, ticket) {
 
 // ---- small things -------------------------------------------------------------------------------
 
+async function readCapped(request, max, message) {
+  if (Number(request.headers.get("content-length") ?? 0) > max) throw new Refusal("too_long", message, 413);
+  if (!request.body) return new Uint8Array(0);
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > max) {
+        await reader.cancel().catch(() => {});
+        throw new Refusal("too_long", message, 413);
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) {
+    out.set(c, off);
+    off += c.byteLength;
+  }
+  return out;
+}
+
 async function readJson(request) {
-  if (Number(request.headers.get("content-length") ?? 0) > 8192) throw new Refusal("too_long", "That is too much text.", 413);
-  const body = await request.json().catch(() => null);
+  const raw = await readCapped(request, 8192, "That is too much text.");
+  let body = null;
+  try { body = JSON.parse(new TextDecoder().decode(raw)); } catch {}
   if (!body || typeof body !== "object") throw new Refusal("bad_request", "That was not readable.");
   return body;
 }

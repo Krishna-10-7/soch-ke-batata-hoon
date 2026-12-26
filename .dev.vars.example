@@ -1,0 +1,14 @@
+# Copy this file to .dev.vars for local development (wrangler dev).
+# In production, set secrets with: wrangler secret put <NAME>
+
+# Required: Sarvam API subscription key (https://dashboard.sarvam.ai)
+SARVAM_API_KEY=
+
+# Optional: opens /api/spend?guest=<OWNER_PASS> to inspect spend reports
+# OWNER_PASS=
+
+# Optional: opens a separate daily allowance for invited testers via /?guest=<GUEST_PASS>
+# GUEST_PASS=
+
+# Rupee limits are configured in wrangler.jsonc "vars" (not secrets):
+# DAILY_RUPEES, VISITOR_RUPEES, GUEST_RUPEES, TOTAL_RUPEES
