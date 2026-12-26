@@ -3,6 +3,11 @@
 export function flatRoom(canvas) {
   const context = canvas.getContext("2d");
   let aside = true;
+  let place = "door";
+  const colours = {
+    door: ["#0b3734", "#12608e"], bank: ["#16304b", "#007c83"],
+    family: ["#5e2c30", "#b24a34"], shop: ["#28204c", "#6652a8"],
+  };
   let open = 0;
   const noop = () => {};
   function draw() {
@@ -12,7 +17,7 @@ export function flatRoom(canvas) {
     const x = w * (compact ? 0.5 : aside ? 0.7 : 0.42);
     const y = h * (compact && aside ? 0.28 : 0.47);
     const c = context;
-    c.fillStyle = "#0b3734";
+    c.fillStyle = colours[place][0];
     c.fillRect(0, 0, w, h);
     c.save();
     c.translate(x, y);
@@ -23,7 +28,7 @@ export function flatRoom(canvas) {
     c.fillRect(-0.5, -1, 1, 2);
     c.scale(1 - open * 0.94, 1);
     c.translate(-0.47 * open / (1 - open * 0.94), 0);
-    c.fillStyle = "#12608e";
+    c.fillStyle = colours[place][1];
     c.fillRect(-0.5, -1, 1, 2);
     c.strokeStyle = "#0a4167";
     c.lineWidth = 0.023;
@@ -47,6 +52,7 @@ export function flatRoom(canvas) {
       aside = options.aside;
       draw();
     },
+    setting(value) { place = value; draw(); },
     get openness() { return open; },
     setDoor(value) { open = value; draw(); },
     renderOnce: draw, start: draw, stop: noop, calm: noop, pointer: noop, signs: noop,

@@ -109,7 +109,17 @@ export const STANCES = {
 const mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 
 /** Things he does once. Each gives a pose for the time since it began, over whatever stance he is in. */
+// The free hand points, the other hand keeps the prop attached.
 export const ACTS = {
+  pitchChart: { time: 2.1, at: t => ({
+    k: bump(t, 0, .45, 1.7, 2.1), hand: [.105, 1.12 - .16 * ramp(t, .65, 1.5), .47],
+    curl: .87, point: 1, twist: -.65, give: .85, head: [-.15, .16, -.08], look: [-.38, .56], lean: .08,
+  }) },
+  pocket: { time: 2.5, at: t => {
+    const open = ramp(t, .9, 1.55);
+    return { k: bump(t, 0, .36, 1.95, 2.5), hand: [.215 + .1 * open, .66 + .32 * open + .019 * Math.sin(16 * t), .11 + .23 * open],
+      curl: .84 * (1 - open), twist: -.35 + 2 * open, shrug: .56 * open, head: [.2, .28 - open * .3, .16], look: [.36, .82 * (1 - open)], slump: .35 };
+  } },
   greet: { time: 1.35, at: (t) => { const k = bump(t, 0, 0.28, 1.05, 1.35); return { k, hand: [0.37 + Math.sin(t * 15) * 0.055 * k, 1.38, 0.17], curl: 0, twist: 2.9, head: [0, -0.05, 0.12 * Math.sin(t * 7)] }; } },
   heart: { time: 1.7, at: (t) => ({ k: bump(t, 0, 0.3, 1.3, 1.7), hand: [0.03, 1.06, 0.185], curl: 0.12, twist: -0.5, head: [0.05, 0.02, 0.2], lean: -0.04 }) },
   watch: { time: 1.9, at: (t) => { const k = bump(t, 0, 0.35, 1.45, 1.9); return { k, hand: [0.05, 1.05, 0.26], curl: 0.8, twist: -1.3, head: [-0.08, 0.3, 0], look: [-0.15, 0.9] }; } },

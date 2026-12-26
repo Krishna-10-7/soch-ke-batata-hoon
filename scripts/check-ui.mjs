@@ -115,8 +115,24 @@ try {
         if (unreachable.length) failures.push([width, lang, unreachable]);
       }
     }
+    // Exercise the actual translated controls too, especially long labels on narrow phones.
+    await page.setViewportSize({ width: 320, height: 568 });
+    if (await page.inputValue("#lang") === "en-IN") await page.selectOption("#lang", "hi-IN");
+    if (await page.getAttribute("#tongue", "aria-pressed") !== "true") await page.click("#tongue");
+    for (const lang of Object.keys(LANGS)) {
+      await page.selectOption("#lang", lang);
+      await page.waitForFunction(lang => document.documentElement.lang === lang, lang);
+      await page.click("#more");
+      await page.evaluate(() => document.fonts.ready);
+      assert.ok(await page.locator("#modes").evaluate(d => d.scrollWidth <= d.clientWidth &&
+        [...d.querySelectorAll(".modes button:not([hidden])")].every(b => b.offsetHeight >= 44 && b.scrollWidth <= b.clientWidth + 1)), lang);
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => !history.state?.doorPanel);
+    }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.selectOption("#lang", "hi-IN");
+    await page.click("#tongue");
+    await page.waitForFunction(() => document.documentElement.lang === "en-IN");
     await page.click("#mute");
     assert.equal(await page.getAttribute("#mute", "aria-pressed"), "true");
     await page.focus("#products");
@@ -130,6 +146,18 @@ try {
     await page.waitForSelector(".chip:enabled");
     assert.match(await page.innerText("#sayWho"), /Sharma/);
     await page.click("#home");
+    await page.click("#more");
+    assert.equal(await page.locator(".scene-choice").count(), 6);
+    for (const id of ["real", "callBtn", "emiVisit", "scan"]) assert.ok(await page.isDisabled("#" + id));
+    for (const [id, place] of [["bankVisit", "bank"], ["familyVisit", "family"], ["frontDoor", "door"]]) {
+      await page.click("#" + id);
+      await page.waitForSelector(".chip:enabled");
+      assert.equal(await page.getAttribute("body", "data-place"), place);
+      assert.equal(await page.isVisible("#placeName"), place !== "door");
+      await page.click("#home");
+      assert.equal(await page.getAttribute("body", "data-place"), "door");
+      if (place !== "door") await page.click("#more");
+    }
     await page.click("#tour");
     for (let n = 0; n < 3; n++) {
       await page.waitForSelector(".chip:enabled");
@@ -145,19 +173,33 @@ try {
     assert.equal(await page.innerText(".kept b"), "₹40,000");
     assert.deepEqual(await page.locator(".debits dd").allTextContents(), ["−₹10,000", "₹0", "₹0"]);
     assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
+    await page.selectOption("#lang", "ta-IN");
     await page.click(".acts .main");
+    assert.equal(await page.getAttribute(".drill > q", "lang"), "hi-IN");
     assert.equal(await page.locator(".drill select").inputValue(), "hi-IN");
     await page.locator(".drill select").selectOption("ta-IN");
     assert.equal(await page.locator(".drill audio").getAttribute("src"), "/voice/tips/ta-IN.mp3");
     await page.click(".try-line");
     assert.equal(await page.innerText(".retry-result strong"), "+₹10,000");
-    assert.equal(await page.innerText(".kept b"), "₹40,000");
+    assert.equal(await page.textContent(".kept b"), "₹40,000");
     assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
+    assert.equal(await page.innerText(".replay-cash"), "₹50,000");
+    await page.click("#rewind .close");
+    await page.waitForSelector("#rewind", { state: "hidden" });
+    assert.equal(await page.locator(".metrics dd").count(), 3);
+    await page.getByText("Share", { exact: true }).click();
+    await page.waitForSelector("#story img");
+    assert.deepEqual(await page.locator("#story img").evaluate(async img => {
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight];
+    }), [1080, 1920]);
+    await page.keyboard.press("Escape");
+    await page.selectOption("#lang", "hi-IN");
     await page.locator(".acts button").filter({ hasText: "Answer the door" }).click();
     await page.waitForSelector(".chip:enabled");
     assert.equal(await page.innerText("#money"), "₹50,000");
     // A response arriving after the click task catches accidental zero-timeout fetches.
-    await page.route("**/api/health", route => route.fulfill({ json: { ready: true, calls: false } }));
+    await page.route("**/api/health", route => route.fulfill({ json: { ready: true, calls: true } }));
     await page.route("**/api/dictate", async route => {
       assert.match(route.request().headers()["content-type"], /multipart/);
       assert.ok(route.request().postDataBuffer().includes(Buffer.from("RIFF")));
@@ -165,6 +207,34 @@ try {
       await route.fulfill({ json: { text: "I need ₹50,000.", transcript: "um I need fifty thousand", ms: 350 } });
     });
     await page.goto(origin + "/?lang=en-IN");
+    await page.click("#more");
+    await page.click("#emiVisit");
+    assert.match(await page.inputValue("#invite textarea"), /36,000.*3,000.*12/);
+    await page.fill("#invite textarea", "My own example");
+    await page.keyboard.press("Escape");
+    await page.click("#more");
+    await page.click("#scan");
+    await page.waitForSelector("#invite.scan-first .sample");
+    assert.equal(await page.inputValue("#invite textarea"), "");
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => {
+      window.micRequests = 0;
+      navigator.mediaDevices.getUserMedia = async () => {
+        window.micRequests++;
+        throw new DOMException("Blocked", "NotAllowedError");
+      };
+    });
+    await page.click("#more");
+    await page.click("#callBtn");
+    await page.click(".incoming .ghost");
+    assert.equal(await page.evaluate(() => window.micRequests), 0);
+    await page.click("#more");
+    await page.click("#callBtn");
+    await page.click(".incoming .solid");
+    await page.waitForSelector(".call-state.bad");
+    assert.match(await page.innerText(".call-state"), /microphone/);
+    assert.equal(await page.evaluate(() => window.micRequests), 1);
+    await page.click(".call-acts .solid");
     await page.click("#products");
     await page.locator("#guide button").filter({ hasText: "Dictate" }).click();
     await page.click(".try-pitch");
@@ -172,7 +242,22 @@ try {
     assert.equal(await page.inputValue("#invite textarea"), "I need ₹50,000.");
     assert.match(await page.innerText(".raw-pitch"), /um I need/);
     assert.ok(await page.isEnabled(".invite-foot button"));
-    console.log("11 languages × 5 viewports, keyboard, Back, offline visit, Studio, rehearsal, delayed Dictate");
+    await page.keyboard.press("Escape");
+    await page.click("#more");
+    await page.click("#bankVisit");
+    await page.click("#keyboard");
+    await page.fill("#text", "Leave the deposit alone.");
+    await page.click("#home");
+    await page.click("#more");
+    await page.click("#familyVisit");
+    await page.click("#keyboard");
+    assert.equal(await page.inputValue("#text"), "");
+    await page.addInitScript(() => Object.defineProperty(window, "AudioWorkletNode", { value: undefined }));
+    await page.reload();
+    await page.click("#answer");
+    await page.waitForSelector(".chip:enabled");
+    assert.ok(await page.isHidden("#mic"));
+    console.log("11 languages × 5 viewports, keyboard, Back, offline scenes, call denial, EMI, scan, Studio, rehearsal, JPEG, delayed Dictate");
   }
   assert.deepEqual(failures, []);
 } finally {

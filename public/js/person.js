@@ -354,6 +354,9 @@ export function createPerson(look) {
   const neck = group(chest, 0, 1.225, 0);
   mesh(new THREE.CylinderGeometry(0.056, 0.068, 0.12, 18), skin, neck, 0, 0.02, 0);
   const head = group(neck, 0, 0.255, 0);
+  // Scale ears, eyes, hair and the face together so the lens and room agree.
+  const profile = { folder: [.955, 1.045], chart: [1.09, .952], gift: [.97, .99], tiffin: [1.045, 1.015] }[look.prop];
+  if (profile) head.scale.set(profile[0], profile[1], 1);
   const skull = mesh(new THREE.SphereGeometry(HEAD_R, 48, 36), skin, head);
   const shape = [0.95, 1.07, 0.96];
   skull.scale.set(...shape);
@@ -458,7 +461,11 @@ export function createPerson(look) {
     actT = 0;
   }
 
+  let jaw = 0, vowel = .5;
   function update(dt, t) {
+    // Quick attack, softer release between syllables. Brightness shapes the lips.
+    jaw += (Math.min(1, level * 1.55) - jaw) * (1 - Math.exp(-dt * (level > jaw ? 35 : 16)));
+    vowel += (bright - vowel) * (1 - Math.exp(-dt * 18));
     const k = 1 - Math.exp(-dt * 9);
     if (act) {
       actT += dt * (act === ACTS.bell || act === ACTS.knock ? 1 : tempo);
@@ -485,6 +492,11 @@ export function createPerson(look) {
     // eyes: they settle, then flick somewhere else, and they get there before the head does
     glance -= dt;
     if (glance < 0) { glance = 0.5 + Math.random() * 1.9; dart = Math.random() < 0.55 ? [0, 0] : [(Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 0.4]; }
+    if (talking) {
+      now.brow += Math.min(.24, level * .25) * k;
+      dart[0] *= Math.exp(-dt * 6);
+      dart[1] *= Math.exp(-dt * 6);
+    }
     const fast = 1 - Math.exp(-dt * 22);
     now.look += ((want.look ?? 0) + p.look[0] + dart[0] - now.look) * fast;
     now.down += (p.look[1] + dart[1] - now.down) * fast;
@@ -569,8 +581,8 @@ export function createPerson(look) {
 
   function drawFace(shut, wide) {
     const lid = Math.max(shut, now.lid - wide * 0.3);
-    const open = Math.min(1, Math.max(level * 1.5, now.gape));
-    const shapeOf = open > 0.1 ? bright : 0.5;
+    const open = Math.min(1, Math.max(jaw, now.gape));
+    const shapeOf = open > 0.1 ? vowel : 0.5;
     features?.pose(now, lid);
     if (enhanced) {
       const keys = skull.morphTargetDictionary, weights = skull.morphTargetInfluences;
@@ -753,7 +765,17 @@ function buildProp(look, chest, wrist) {
     });
     const s = sheet(form, 0.204, 0.281, g, 0, -0.004, 0.0115);
     mesh(soft(0.09, 0.03, 0.014, 0.006), mat("#c9a24a", 0.3, { metalness: 0.7, rim: 0 }), g, 0, 0.142, 0.012);
-    return { ...clutch(0.05), show(tex) { s.material.map?.dispose(); s.material.map = tex; s.material.needsUpdate = true; } };
+    const grip = clutch(.05);
+    const pen = group(g, .101, .018, .022);
+    const brass = mat("#ecc468", .3, { metalness: .52 });
+    mesh(new THREE.CylinderGeometry(.008, .008, .15, 10), mat("#17304b"), pen);
+    const cap = mesh(new THREE.CylinderGeometry(.006, .006, .024, 10), brass, pen, 0, .08, 0);
+    mesh(new THREE.ConeGeometry(.008, .022, 10), brass, pen, 0, -.086, 0).rotation.z = Math.PI;
+    return { ...grip, update(at, p, dt, t) {
+      grip.update(at, p, dt, t);
+      pen.rotation.z = -.11 - p.give * .42;
+      cap.position.y = .083 - .01 * Math.sin(p.give * Math.PI) ** 8;
+    }, show(tex) { s.material.map?.dispose(); s.material.map = tex; s.material.needsUpdate = true; } };
   }
   if (kind === "chart") {
     const t = paper(256, 320, (x) => {
@@ -774,19 +796,43 @@ function buildProp(look, chest, wrist) {
     });
     mesh(soft(0.282, 0.352, 0.012, 0.01), mat("#d8d2c0"), g);
     sheet(t, 0.268, 0.336, g, 0, 0, 0.0068);
-    return clutch(0.04);
+    const holdChart = clutch(.04);
+    const pointer = mesh(soft(.19, .007, .006, .002), mat("#df4b29"), g, 0, .06, .011);
+    return { ...holdChart, update(at, p, dt, t) {
+      holdChart.update(at, p, dt, t);
+      pointer.visible = p.give > .1;
+      pointer.position.y = .058 - .125 * p.give;
+      g.rotation.y -= p.give * .2;
+    } };
   }
   if (kind === "gift") {
-    const ribbon = mat("#f2c744", 0.45);
-    mesh(soft(0.175, 0.15, 0.16, 0.012), mat("#2e8f86", 0.5), g);
-    mesh(soft(0.182, 0.156, 0.03, 0.004), ribbon, g);
-    mesh(soft(0.03, 0.156, 0.167, 0.004), ribbon, g);
-    for (const s of [-1, 1]) {
-      const bow = mesh(new THREE.TorusGeometry(0.032, 0.012, 8, 20), ribbon, g, 0.034 * s, 0.098, 0);
-      bow.rotation.z = 0.5 * s;
+    // A hinged two-panel holiday brochure, painted once and folded at its spine.
+    const grip = clutch(.055);
+    const hinge = group(g, -.102, 0, .009);
+    const coast = (inside) => paper(256, 320, x => {
+      x.fillStyle = inside ? "#175884" : "#197e86"; x.fillRect(0, 0, 256, 320);
+      x.fillStyle = "#ffcc57"; x.beginPath(); x.arc(158, 143, 55, 0, 7); x.fill();
+      x.fillStyle = "#68d3c6"; x.fillRect(0, 165, 256, 100);
+      x.fillStyle = "#ffe4a9"; x.beginPath(); x.ellipse(94, 273, 205, 59, -.12, 0, 7); x.fill();
+      x.strokeStyle = "#163b37"; x.lineWidth = 10;
+      x.beginPath(); x.moveTo(40, 252); x.quadraticCurveTo(34, 166, 76, 109); x.stroke();
+      for (let i = -2; i <= 2; i++) {
+        x.beginPath(); x.moveTo(76, 109); x.quadraticCurveTo(76 + 26*i, 60, 80 + 38*i, 115 + 7*i); x.stroke();
+      }
+      x.textAlign = "center"; x.fillStyle = "#fff4c4"; x.font = "900 48px sans-serif";
+      x.fillText(inside ? "CLUB" : "GOA", 128, 55);
+      x.fillStyle = "#b44323"; x.font = "bold 32px sans-serif"; x.fillText(inside ? "₹ ₹ ₹" : "★ ★ ★", 128, 291);
+    });
+    for (const left of [false, true]) {
+      const parent = left ? hinge : g, x = left ? -.101 : 0;
+      mesh(soft(.205, .269, .008, .003), mat("#fff1bf"), parent, x, 0, 0);
+      sheet(coast(left), .194, .255, parent, x, 0, .0045);
     }
-    mesh(new THREE.SphereGeometry(0.016, 10, 8), ribbon, g, 0, 0.088, 0);
-    return clutch(0.06);
+    return { ...grip, update(at, p, dt, t) {
+      grip.update(at, p, dt, t);
+      hinge.rotation.y = 1.25 - .97 * p.give + .06 * Math.sin(t * 3);
+      g.rotation.y -= .18;
+    } };
   }
   if (kind === "phone") {
     mesh(soft(0.082, 0.165, 0.011, 0.012), mat("#17191c", 0.25), g);

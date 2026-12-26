@@ -304,6 +304,13 @@ export const fx = {
     hiss(t, 0.16, 0.16, 700, 0.7);
     tone(230, t, 0.13, 0.16, "sine", 90);
   },
+  pen() {
+    const t = unlock().currentTime;
+    for (const offset of [0, .09]) {
+      hiss(t + offset, .024, .045, 4800, 3);
+      tone(1350, t + offset, .027, .035, "triangle", 830);
+    }
+  },
   bolt() {
     const t = unlock().currentTime + 0.12;
     hiss(t, 0.12, 0.13, 3200, 3);

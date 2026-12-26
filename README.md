@@ -16,6 +16,26 @@ It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marath
 
 ![The four sellers with their pitches and props](docs/cast.png)
 
+## Choose a scene
+
+This branch contains Remap v2. The public link follows the deployed version of main. To review these controls before release, run the branch locally using the setup below.
+
+<img src="docs/remap-scenes.png" alt="Six illustrated choices including the bank, family, phone and personal practice" width="316">
+
+The front door remains the pressure gauge in every room. Watch how far it opens as you speak. On phones, tap **Quick replies** to see the recorded choices, **Type** for the keyboard, or **EN** for English captions.
+
+| From the home screen | What happens |
+|---|---|
+| **Protect ₹50,000** | Start immediately and rotate through the four sellers, including Pinky from the holiday club. |
+| **Choose a scene → At the door** | Tell Sharma Uncle what you think of his business opportunity. |
+| **Bank counter** | Stop Mehul from treating a polite answer as permission to fill in a form. |
+| **Living room** | Say no to a family request without picking a fight. |
+| **Phone on EMI** | Edit a pitch for a ₹36,000 phone in 12 instalments, plus insurance and fees. Confirm the pitch to generate a live seller. |
+| **Take Mehul’s call** | Read the practice-call notice and answer to start a microphone session. Close the preview to decline. The browser call has its own mute and end controls and a three-minute limit. |
+| **Practise on somebody real** | Describe your situation by voice or text. For a written offer, choose **Scan an offer** instead. |
+
+The first three illustrated scenes support recorded replies without live inference once their assets load. The other three and scanning need configured services. If WebGL is unavailable, the lightweight renderer retains the location label, colour changes and turn rules. Changing the seller language restarts a recorded visit or clears a generated seller.
+
 ## Take the guided demo
 
 Choose **Guided demo** on the first screen. In three taps, try a hesitant reply, practise a firm refusal and decide how to stop Mehul from filling in the form. The walkthrough uses recorded replies in all 11 languages and leaves your practice scores untouched.
@@ -24,7 +44,7 @@ Your report shows which reply cost you the most simulated money, why it worked f
 
 **Retry your costliest reply.** In the Hindi demo, tap the hesitant first reply, follow the second prompt, then tell Mehul to stop filling the form. The receipt shows ₹40,000 kept. Replay the same first question, hear the Content Studio tip and try the Indus Cowork playbook line. Prism judges the new reply against the original question. A firm refusal can take that round’s simulated loss from ₹10,000 to ₹0. Your first attempt stays on the receipt.
 
-![Guided report with the original ₹40,000 balance, Hindi tip, playbook line and a live retry that would keep ₹10,000 more](docs/rehearsal.png)
+**Share** previews a 1080 × 1920 JPEG with the ending, balance, clear refusals, percentage protected and final trap result. It excludes your pitch, reply text and scans. Save the file or use the device share sheet where available.
 
 Speak or type a different answer to test it. The **Recorded** choice uses an existing verdict and works offline. See [how to reproduce the demo and what we tested](submission/practice-update.md).
 
@@ -32,9 +52,9 @@ For a second exercise, choose **Document AI** under the sample holiday flyer. Ch
 
 ## Try it in ten seconds
 
-1. Press **Answer the door**.
-2. When Mehul has finished, tap **सोच के बताता हूँ**. Watch the door, and your money.
-3. Now try to say no to him. Three times. Listen carefully to the third question.
+1. Press **Choose a scene → Bank counter** with Hindi selected.
+2. After Mehul speaks, open **Quick replies** on phones and tap **सोच के बताता हूँ**. Watch the door and your money.
+3. Refuse the next offer and listen carefully to the third question.
 
 No sign-up and no microphone needed. If you have one, press **Speak** and start with a long, doubtful “अच्छा… मैं ना…”. The door begins to move before you finish the sentence. In a quiet office, press **Watch it listen** to send a recorded voice through the same live path.
 
@@ -42,7 +62,7 @@ Give him a soft answer in your own words and his next question is made out of it
 
 ## Practise on somebody real
 
-Open **More ways to play** and choose **Practise on somebody real**. Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
+Open **Choose a scene** and choose **Practise on somebody real**. Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
 
 From the receipt, choose **Dictate · Practise on somebody real**. Use **Dictate · Speak** or **Try a recorded pitch**. Compare the original transcript with the editable text, check the amount, then ring the bell. The sample uses a fictional relative asking for ₹50,000 in your selected language. Leave out private details.
 
@@ -71,7 +91,7 @@ Open **11 Sarvam products** on the first screen, on a phone or desktop. Pick a r
 - **Answer the door** and choose **Watch it listen** to send a voice sample through Saaras and the judge without enabling your microphone. Open **Why?** after a reply to see which models ran and how long each took. Quick replies marked **Recorded** use saved results.
 - **Scan an offer** and choose **Use a sample flyer** to try Document AI without uploading personal information. Select Hindi and switch the interface to Hindi to see translated terms when Mayura returns them.
 - **Practise on somebody real**: tap **Dictate · Speak** to describe the pitch aloud in your language (cleaned by Dictate), or pick a sample situation. The game shows which model created the seller, including when Sarvam 105B steps in for Gemma 4.
-- **Take Mehul’s call** starts a Voice Agents exercise with microphone access. The guide marks it unavailable on servers without callback configuration.
+- **Take Mehul’s call** opens a preview. Confirm to start the Voice Agents exercise with microphone access. The guide marks it unavailable on servers without callback configuration.
 
 | | Used for | Why it has to be this |
 |---|---|---|
@@ -176,7 +196,7 @@ To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy
 
 The door and controls work while Three.js loads. Each seller uses the same [Blender face](public/models/face.glb) with blink, brow, smile and jaw controls. The articulated body, hair, props and gestures are built in the browser. Slow connections and Data Saver skip the optional face and grain. To rebuild the original face from source, use Blender 4.3 and run `blender -b -t 2 --python-exit-code 1 -P scripts/sculpt-face.py` from the project root. Run `npm run vendor` after changing Three.js imports.
 
-- `npm run check:ui` builds the Pages site and checks 11 languages, five viewports, keyboard access, the recorded tour, the retry comparison and a delayed Dictate response. Set `CHROMIUM` to the local browser executable if it is outside `/usr/bin/chromium`.
+- `npm run check:ui` builds the Pages site and checks 11 languages, five viewports, keyboard access, the translated picker, recorded scenes, the guided tour, retry comparison, JPEG size, EMI preset, call permission denial and a delayed Dictate response. Set `CHROMIUM` to the local browser executable if it is outside `/usr/bin/chromium`.
 - `node scripts/check-ui.mjs --benchmark` runs five cold visits and a warm reload at 4 Mbps and 150 ms latency. The local server simulates an offline API and uses Brotli quality 5.
 - `npm run build:front` creates `front/dist`. Run Pages commands from `front/` so Wrangler finds the Functions and GAME service binding. Check a preview against a compatible Worker before switching production. The main workflow publishes the matching Pages output after deploying the Worker when the repository variable `PAGES_STATIC_ENABLED` is set to `true`. For rollback, restore the previous Pages deployment and its matching Worker.
 

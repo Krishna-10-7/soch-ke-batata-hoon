@@ -1,5 +1,5 @@
 // Both the walkthrough and coaching use the same recorded choices and game rules as normal play.
-import { LATCH, ROUNDS, START_MONEY, summary } from "./door.js";
+import { LATCH, ROUNDS, START_MONEY, summary, signedTrap } from "./door.js";
 
 export function guidedChoices(round, choices) {
   if (round === "trap") return choices;
@@ -13,7 +13,7 @@ export function lesson(game, seller, focus = summary(game).worst) {
   if (!focus) {
     return { held, advice: game.turns.some((turn) => turn.kind === "rude") ? "gentle" : "steady" };
   }
-  const advice = focus.round === "trap" ? "trap"
+  const advice = signedTrap(focus) ? "trap"
     : ["later", "excuse", "curious", "yes"].includes(focus.kind) ? focus.kind : "clear";
   // A generated follow-up can change the meaning of a recorded answer.
   const alternative = seller.lines[focus.round].text === focus.sellerSaid
@@ -29,4 +29,22 @@ export function progressFor(game, previous) {
   const last = valid(previous?.kept) ? previous.kept : null;
   const best = Math.max(game.money, last ?? 0, valid(previous?.best) ? previous.best : 0);
   return { kept: game.money, best, delta: last === null ? null : game.money - last };
+}
+
+/** A retry is a projection from the original prefix, never another scored turn. */
+export function rewindFrame(game, turn) {
+  const index = game.turns.indexOf(turn);
+  if (index < 0 || !turn.lost) return null;
+  const before = START_MONEY - game.turns.slice(0, index).reduce((sum, t) => sum + t.lost, 0);
+  const previous = game.turns[index - 1];
+  return { index, before, after: before - turn.lost, stake: ROUNDS[index].stake,
+    opening: previous && previous.door !== "shut" ? previous.open : 0 };
+}
+
+/** Only quantities directly measured by this three-turn exercise. */
+export function practiceStats(game) {
+  const trap = game.turns.find(turn => turn.round === "trap");
+  const direct = game.turns.filter(turn => turn.kind === "firm" && turn.door === "shut").length;
+  return { direct, total: game.turns.length, protectedPct: Math.round(100 * game.money / START_MONEY),
+    blocked: trap ? trap.door === "shut" : null };
 }

@@ -79,7 +79,7 @@ function leafGeometry() {
   return shape;
 }
 
-export function createScene(canvas, { onSlam, onCreak } = {}) {
+export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   const compact = matchMedia("(max-width: 860px)").matches || navigator.connection?.saveData;
   renderer.shadowMap.enabled = true;
@@ -126,6 +126,38 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   scene.add(sun, sun.target);
 
   // ---- the room ---------------------------------------------------------------------------------
+  // Gathered cotton drape. The pleats are geometry, with the top edge pinned.
+  const textile = canvasTexture(256, 512, (x, w, h) => {
+    x.fillStyle = "#ac472c"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#f5b766";
+    for (const edge of [6, 13, w-16, w-9]) x.fillRect(edge, 0, 3, h);
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) {
+      x.save(); x.translate(34 + j * 55 + (i%2)*15, i * 60 + 17);
+      x.rotate(Math.PI / 4); x.fillRect(-4, -4, 8, 8); x.restore();
+    }
+    x.fillRect(0, h-22, w, 9);
+  });
+  const cotton = new THREE.PlaneGeometry(.68, 2.56, 48, 10);
+  const cloth = cotton.attributes.position;
+  for (let i = 0; i < cloth.count; i++) {
+    const y = cloth.getY(i), u = cloth.getX(i);
+    const cinch = Math.exp(-((y + .18) ** 2) * 6);
+    cloth.setXYZ(i, u * (1 - .61 * cinch) + .12 * cinch, y,
+      (.054 - .028 * cinch) * Math.cos(47 * u) + .018 * Math.sin(14*u));
+  }
+  cotton.translate(0, -1.28, 0);
+  cotton.computeVertexNormals();
+  const curtain = new THREE.Mesh(cotton, std("#fff6ed", .97, { map: textile, side: THREE.DoubleSide }));
+  curtain.position.set(1.33, 2.65, .18);
+  scene.add(curtain);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+    map: canvasTexture(128, 128, x => {
+      const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, "#ffc66f"); g.addColorStop(1, "#ffab2800");
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  pool.scale.set(.82, .74, 1);
   const wallTex = canvasTexture(1024, 1024, (x, w, h) => {
     const r = rnd(7);
     // Bake the window light into plaster so it costs no extra draw calls.
@@ -390,15 +422,121 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   signs();
   const sole = std("#2f4c5e", 0.7);
   const strap = std("#1c2a33", 0.6);
+  const slippers = new THREE.Group();
+  scene.add(slippers);
   for (const [sx, sz, ry] of [[-0.86, 0.36, 0.22], [-0.7, 0.43, -0.1]]) {
     const g = new THREE.Group();
     const s = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.14, 6, 14), sole);
     s.rotation.x = Math.PI / 2; s.scale.set(1, 1, 0.24); s.position.y = 0.014; s.castShadow = true; g.add(s);
     for (const k of [-1, 1]) { const v = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.075, 4, 8), strap); v.position.set(0.021 * k, 0.034, -0.02); v.rotation.set(Math.PI / 2 - 0.25, 0, 0.42 * k); g.add(v); }
-    g.position.set(sx, 0, sz); g.rotation.y = ry; scene.add(g);
+    g.position.set(sx, 0, sz); g.rotation.y = ry; slippers.add(g);
   }
 
   const things = belongings(scene, env);
+
+  // Keep the same opening angle, cash and camera for all exercises. Build just
+  // one set per visited place and reuse it across languages, retries and resizes.
+  let place = "door";
+  const sets = new Map();
+  const palettes = {
+    door: ["#1684c2", "#1775af", "#ffffff", "#000000", "#ffe3ae"],
+    bank: ["#164c7f", "#124274", "#98caff", "#173452", "#e1f5ff"],
+    family: ["#91401e", "#b95b28", "#ffbc63", "#6a3124", "#ffd394"],
+    shop: ["#553698", "#6440ab", "#c697ff", "#321f57", "#eee1ff"],
+  };
+  function buildSet(name) {
+    const group = new THREE.Group();
+    scene.add(group);
+    const timber = std("#703b28", .62, { map: tile });
+    const gold = std("#ffbb46", .48);
+    const navy = std("#102d48");
+    const paper = std("#ffefc9");
+    const panelArt = (w, h, x, y, z, paint) => {
+      const map = canvasTexture(512, Math.round(512*h/w), paint);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map }));
+      face.position.set(x, y, z);
+      group.add(face);
+    };
+    if (name === "family") {
+      const red = std("#ab283e", .88), coral = std("#ed6044");
+      box(1.31,.17,.62,timber,-1.36,.17,.35,group);
+      round(1.36,.75,.22,.085,red,-1.36,.53,.16,group);
+      for (const x of [-1.64,-1.09]) round(.54,.17,.55,.065,coral,x,.34,.43,group);
+      for (const x of [-1.99,-.73]) round(.15,.43,.7,.06,red,x,.39,.39,group);
+      round(.35,.34,.16,.055,gold,-1,.58,.37,group).rotation.set(-.28,.1,-.2);
+      // Framed sunset over the Western Ghats.
+      box(.79,.56,.05,timber,-1.11,1.55,.031,group);
+      panelArt(.73,.50,-1.11,1.55,.058,(c,w,h) => {
+        c.fillStyle="#ffcc78"; c.fillRect(0,0,w,h);
+        c.fillStyle="#ff6126"; c.beginPath(); c.arc(337,112,57,0,Math.PI*2); c.fill();
+        for (const [i,colour] of ["#c7603d","#4d8872","#144d50"].entries()) {
+          c.fillStyle=colour; c.beginPath(); c.moveTo(0,h);
+          for(let x=0;x<=w;x+=4) c.lineTo(x,159+i*65+46*Math.sin(x/83+i*2));
+          c.lineTo(w,h); c.fill();
+        }
+      });
+      box(.025,1.27,.025,metal,1.28,.64,.36,group);
+      box(.31,.035,.29,timber,1.28,.025,.36,group);
+      const shade = new THREE.Mesh(new THREE.CylinderGeometry(.14,.24,.34,20), std("#ffd06a", .8, { emissive:"#9c531b" }));
+      shade.position.set(1.28,1.29,.36);
+      group.add(shade);
+      return group;
+    }
+
+    const bank = name === "bank";
+    const brand = bank ? navy : std("#582693");
+    const edge = bank ? gold : std("#54fee8", .4, { emissive: "#075e59" });
+    box(1.34,.81,.48,brand,-1.36,.415,.255,group);
+    round(1.39,.065,.56,.025,bank ? timber : paper,-1.36,.855,.29,group);
+    for (const y of [.14,.76]) box(1.34,.024,.012,edge,-1.36,y,.5,group);
+    box(1.42,.18,.072,edge,0,2.295,.065,group);
+    panelArt(1.39,.16,0,2.295,.104,(c,w,h) => {
+      c.fillStyle = bank ? "#11315b" : "#431976"; c.fillRect(0,0,w,h);
+      c.textAlign="center"; c.textBaseline="middle"; c.fillStyle=bank ? "#ffda8a" : "#87ffed";
+      c.font="bold 49px sans-serif"; c.fillText(bank ? "CHAMAK BANK" : "MOBILE • EMI",w/2,h/2+2);
+    });
+    if (bank) {
+      // Counter number and the queue of application files.
+      box(.4,.5,.045,gold,-1.04,1.61,.035,group);
+      panelArt(.37,.47,-1.04,1.61,.06,(c,w,h) => {
+        c.fillStyle="#132c4a"; c.fillRect(0,0,w,h);
+        c.textAlign="center"; c.fillStyle="#ffe19f"; c.font="bold 104px sans-serif";
+        c.fillText("TOKEN",w/2,159); c.font="bold 290px sans-serif"; c.fillText("07",w/2,495);
+      });
+      for (let i=0;i<4;i++) {
+        const x = -1.36 + i*.09;
+        box(.08,.36,.23,i%2 ? navy : std("#259289"),x,1.066,.19,group);
+        box(.055,.11,.012,paper,x,1.12,.31,group);
+      }
+      box(.28,.036,.21,paper,-.932,.907,.407,group).rotation.y = .2;
+      box(.154,.014,.015,navy,-.93,.935,.4,group).rotation.y = -.4;
+    } else {
+      for (const y of [.89,1.37,1.81]) {
+        if (y>1) box(1.2,.035,.23,edge,-1.32,y-.02,.122,group);
+        for (let i=0;i<4;i++) {
+          const x=-.86-i*.26, z=y>1 ? .13 : .38;
+          const screen=std(["#ff5b58","#28c6c4","#ffbe3f","#9386ff"][(i+Math.floor(4*y))%4]);
+          round(.156,.29,.033,.013,navy,x,y+.145,z,group);
+          round(.14,.264,.01,.004,screen,x,y+.145,z+.02,group);
+          box(.052,.012,.01,navy,x,y+.266,z+.026,group);
+        }
+      }
+    }
+    return group;
+  }
+  function setting(next) {
+    if (next === place) return;
+    if (next !== "door" && !sets.has(next)) sets.set(next, buildSet(next));
+    for (const [name, group] of sets) group.visible = name === next;
+    place = next;
+    const [base, inset, tint, glow, light] = palettes[place];
+    blue.color.set(base);
+    field.color.set(inset);
+    wall.material[0].color.set(tint);
+    wall.material[0].emissive.set(glow);
+    lamp.color.set(light);
+    toran.visible = place === "door" || place === "family";
+  }
   // A pot at the bright edge of the room. One instanced canopy, one pot.
   const clay = std("#d96733", 0.84, { map: tile });
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.135, 0.33, 32), clay);
@@ -415,7 +553,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
   pot.position.set(1.26, 0.16, 0.22);
   scene.add(pot);
-  contact(scene, 0.6, 0.55, 1.32, 0.22);
+  const potShadow = contact(scene, 0.6, 0.55, 1.32, 0.22);
   const canopy = new THREE.InstancedMesh(leafGeo, foliage[0], 22);
   const blade = new THREE.Object3D();
   for (let i = 0; i < canopy.count; i++) {
@@ -432,6 +570,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
 
   // ---- your savings --------------------------------------------------------------------------------------------
   const stool = new THREE.Group();
+  pool.position.set(0, .62, -.16);
+  stool.add(pool);
   scene.add(stool);
   const teak = std("#aa6039", 0.5, { map: tile });
   contact(stool, 0.78, 0.78, 0, 0);
@@ -490,7 +630,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
   const underCash = contact(stool, .51, .39, -.012, 0);
   underCash.position.y = .541;
-  const NOTE_MAX = 90;
+  const NOTE_MAX = 100;
   const noteShape = new THREE.PlaneGeometry(0.15, 0.066, 6, 1);
   for (let i = 0, p = noteShape.attributes.position; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) / 0.15 + 0.5) * Math.PI) * 0.018);
   noteShape.computeVertexNormals();
@@ -564,7 +704,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       motePos[i * 3 + 2] = 0.2 + ((s * 5.3) % 1) * 1.7 + Math.cos(t * 0.19 + s * 30) * 0.14;
     }
     moteGeo.attributes.position.needsUpdate = true;
-    motes.material.opacity = 0.12 + Math.min(0.5, door.angle * 0.5);
+    motes.material.opacity = (idle ? .32 : .12) + Math.min(0.5, door.angle * 0.5);
     if (puffs.mesh.visible) {
       let alive = 0;
       puffs.bits.forEach((b, i) => {
@@ -697,6 +837,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   let toranKick = 0;
   let calKick = 0;
   let shown = 10;
+  let cash = 50000;
+  const fraction = i => Math.min(1, Math.max(0, cash / NOTES_PER_BUNDLE - i));
   let sway = 0;
   let calm = false;
   let idle = false;
@@ -797,12 +939,12 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     if (idle && !calm && !walk.gone && !person.acting && pace < 0.1) {
       idleWait -= dt;
       if (idleWait < 0) {
-        const bits = [["peer", "smile"], [person.idleMoves[0], "smile"], ["watch", "flat"], ["peer", "sly"], ["think", "sly"], ["knock", "smile"], [person.idleMoves[1], "greedy"]];
+        const bits = [["knock", "smile"], ["peer", "sly"], ["watch", "flat"], [person.idleMoves[0], "smile"], ["think", "sly"], [person.idleMoves[1], "greedy"]];
         const [name, mood] = bits[idleTurn++ % bits.length];
         person.act(name);
         person.mood(mood);
         const visitor = person;
-        if (name === "knock") setTimeout(() => { if (idle && visitor === person) { toranKick = 0.25; lensJiggle.v += 1; } }, 320);
+        if (name === "knock") setTimeout(() => { if (idle && visitor === person) { toranKick = .34; lensJiggle.v += 1; onKnock?.(); } }, 320);
         idleWait = 0.7 + Math.random() * 1.1;
       }
     }
@@ -818,15 +960,16 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       if (n.wait > 0) continue;
       n.life += dt;
       const k = Math.min(1, n.life / n.span);
-      const e = k * k * (3 - 2 * k);
+      const travel = n.reverse ? 1 - k : k;
+      const e = travel * travel * (3 - 2 * travel);
       const loose = Math.sin(k * Math.PI);
-      const turn = n.seed + n.life * 7;
+      const turn = n.seed + travel * 7;
       dummy.position.set(
         n.from.x + (palm.x - n.from.x) * e + Math.cos(turn) * 0.13 * loose,
-        n.from.y + (palm.y - n.from.y) * e + loose * n.lift + Math.sin(turn * 1.3) * 0.05,
+        n.from.y + (palm.y - n.from.y) * e + 4 * n.lift * k * (1 - k) + Math.sin(turn * 1.3) * 0.05 * loose,
         n.from.z + (palm.z - n.from.z) * e + Math.sin(turn) * 0.13 * loose,
       );
-      dummy.rotation.set(n.life * n.spin + n.seed, n.life * n.spin * 0.7, Math.sin(n.life * 6 + n.seed) * 0.7);
+      dummy.rotation.set(travel * n.spin + n.seed, travel * n.spin * .7, Math.sin(turn) * .7);
       dummy.scale.setScalar(k > 0.86 ? (1 - k) * 7.1 : Math.min(1, k * 9));
       dummy.updateMatrix();
       notes.setMatrixAt(n.i, dummy.matrix);
@@ -839,8 +982,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     bundles.forEach((b, i) => {
       const keep = i < shown ? 1 : 0;
       const s = b.scale.x + (keep - b.scale.x) * (1 - Math.exp(-dt * 10));
-      b.scale.setScalar(Math.max(0.0001, s));
-      b.position.y = b.userData.home.y + (1 - s) * 0.12 * (keep ? 0 : 1);
+      const thickness = keep ? fraction(i) : 0;
+      b.scale.x = b.scale.z = Math.max(.0001, s);
+      b.scale.y += (thickness - b.scale.y) * (calm ? 1 : 1 - Math.exp(-dt * 13));
+      b.position.y = b.userData.home.y - .017 * (1 - thickness) + (1 - s) * .12 * (keep ? 0 : 1);
       b.visible = s > 0.02;
     });
     stool.rotation.z = calm ? 0 : wobble.to(0, dt) * 0.25;
@@ -872,6 +1017,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     const jiggle = calm ? 1 : 1 + Math.sin(t * 2) * .006 + lensJiggle.to(0, dt) * .4;
     lens.scale.setScalar(Math.max(.001, lensAt * jiggle));
     lens.visible = lensAt > 0.02;
+    curtain.rotation.z = calm ? 0 : -.013 + .014 * Math.sin(t * 1.8) + .01 * Math.sin(t * 2.6);
+    curtain.rotation.x = calm ? 0 : -.025 * (1 + Math.sin(t * 1.7));
+    pool.visible = idle && cash > 0;
+    pool.material.opacity = calm ? .28 : .31 + .055 * Math.sin(t * 1.8);
     marks.visible = idle;
     marks.scale.setScalar(calm ? 1 : 1 + 0.04 * Math.sin(t * 5));
 
@@ -982,8 +1131,11 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     const aspect = w / h;
     const portrait = aspect <= 0.85 || (w <= 860 && h > 500);
     const titleSide = aside && !portrait;
-    things.clutter.visible = cal.visible = !aside;
-    canopy.visible = pot.visible = !portrait;
+    curtain.visible = !portrait && (place === "door" || place === "family");
+    curtain.position.x = titleSide ? 1.29 : 1.86;
+    things.clutter.visible = cal.visible = !aside && place === "door";
+    slippers.visible = place === "door";
+    potShadow.visible = canopy.visible = pot.visible = !portrait && place !== "family";
     const dpr = window.devicePixelRatio || 1;
     ratio = Math.min(dpr, portrait ? 1.75 : 1.5);
     renderer.setPixelRatio(ratio * quality);
@@ -1061,6 +1213,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     start: () => { if (!raf && !lost) { last = performance.now(); frame(); } },
     stop: () => { cancelAnimationFrame(raf); raf = 0; },
     resize,
+    setting,
     signs,
     set onFrame(f) { onFrame = f; },
     setDoor,
@@ -1139,24 +1292,30 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     bell() { things.ring(); toranKick = Math.max(toranKick, 0.12); },
     /** Show what is left on the stool. */
     money(rupees, { instant = false } = {}) {
-      const before = shown;
+      const before = cash;
+      cash = rupees;
       shown = Math.ceil(rupees / NOTES_PER_BUNDLE);
       if (instant || calm) {
         for (const n of flying) notes.setMatrixAt(n.i, HIDE);
         notes.instanceMatrix.needsUpdate = true;
         flying.length = 0;
         notes.visible = false;
-        return bundles.forEach((b, i) => b.scale.setScalar(i < shown ? 1 : .0001));
+        return bundles.forEach((b, i) => {
+          b.scale.setScalar(i < shown ? 1 : .0001);
+          b.scale.y = Math.max(.0001, fraction(i));
+          b.visible = i < shown;
+        });
       }
-      const gone = Math.max(0, before - shown);
-      if (gone) { wobble.v += 0.9; this.shot("money", 1.15); }
-      const count = Math.min(NOTE_MAX - flying.length, gone * 9);
+      // Every note represents one ₹500 scoring increment, even within a bundle.
+      const reverse = rupees > before;
+      if (before !== rupees) { wobble.v += reverse ? -.55 : .9; this.shot("money", .95); }
+      const count = Math.min(NOTE_MAX - flying.length, Math.round(Math.abs(before - rupees) / 500));
       const used = new Set(flying.map((n) => n.i));
       for (let k = 0, i = 0; k < count && i < NOTE_MAX; i++) {
         if (used.has(i)) continue;
         k++;
         flying.push({
-          i, life: 0, wait: 0.16 + k * 0.024, span: 0.95 + Math.random() * 0.55, seed: Math.random() * 9, spin: 3 + Math.random() * 6, lift: 0.3 + Math.random() * 0.5,
+          i, reverse, life: 0, wait: .03 + .42 * k / count, span: .72 + Math.random() * .22, seed: Math.random() * 9, spin: 3 + Math.random() * 6, lift: 0.3 + Math.random() * 0.5,
           from: new THREE.Vector3(stool.position.x + (Math.random() - 0.5) * 0.15, 0.62 + Math.random() * 0.12, stool.position.z),
         });
       }
