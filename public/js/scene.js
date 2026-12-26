@@ -1,44 +1,40 @@
 // The room: one front door, a stool with your savings on it, and whoever is outside.
 import * as THREE from "../vendor/three.js";
-import { createPerson } from "./person.js";
+import { createPerson, soft } from "./person.js";
+import { belongings, canvasTexture, contact, landing, morning, reflections, rnd, std } from "./decor.js";
+import { Spring, ease, ramp } from "./rig.js";
 
 const DOOR_W = 1.02;
 const DOOR_H = 2.08;
 const WIDE = 1.62; // radians when fully open
 const NOTES_PER_BUNDLE = 5000;
+const EXPOSURE = 1.06;
 
-const std = (color, roughness = 0.8, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, ...extra });
-const brass = () => new THREE.MeshStandardMaterial({ color: "#c79a3e", roughness: 0.28, metalness: 0.85 });
+const brass = (env) => new THREE.MeshStandardMaterial({ color: "#c79a3e", roughness: 0.26, metalness: 0.88, envMap: env, envMapIntensity: 1.15 });
 
-function canvasTexture(w, h, draw, repeat) {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  draw(c.getContext("2d"), w, h);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  if (repeat) {
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(...repeat);
-  }
-  return t;
-}
-
-const rnd = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+/** What is written on things, until somebody picks another language. */
+const SIGNS = { mat: "स्वागत", bank: "चमक बैंक", motto: "आपका पैसा, हमारा प्यार", home: "हाँजी निवास", homeEn: "HAANJI NIWAS", away: "सेल्समैन कृपया घंटी न बजाएँ", awayEn: "Salesmen, please do not ring", loud: "'Rozha One', serif", body: "Mukta, sans-serif", locale: "en-IN" };
 
 export function createScene(canvas, { onSlam, onCreak } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = EXPOSURE;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#dfe9ee");
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 30);
+  const env = reflections(renderer);
 
   const box = (w, h, d, m, x, y, z, parent = scene) => {
     const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    o.position.set(x, y, z);
+    o.castShadow = o.receiveShadow = true;
+    parent.add(o);
+    return o;
+  };
+  const round = (w, h, d, r, m, x, y, z, parent = scene) => {
+    const o = new THREE.Mesh(soft(w, h, d, r), m);
     o.position.set(x, y, z);
     o.castShadow = o.receiveShadow = true;
     parent.add(o);
@@ -79,7 +75,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(0, line + 2, w, 3);
   }, [1 / 6, 1 / 3.4]);
   const wallShape = new THREE.Shape();
-  wallShape.moveTo(-6, 0); wallShape.lineTo(6, 0); wallShape.lineTo(6, 3.4); wallShape.lineTo(-6, 3.4); wallShape.closePath();
+  wallShape.moveTo(-9, 0); wallShape.lineTo(9, 0); wallShape.lineTo(9, 3.4); wallShape.lineTo(-9, 3.4); wallShape.closePath();
   const hole = new THREE.Path();
   const hw = DOOR_W / 2 + 0.02;
   hole.moveTo(-hw, 0); hole.lineTo(hw, 0); hole.lineTo(hw, DOOR_H + 0.02); hole.lineTo(-hw, DOOR_H + 0.02); hole.closePath();
@@ -107,73 +103,32 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     x.strokeStyle = "rgba(70,70,60,.55)"; x.lineWidth = 2;
     for (const p of [0, 256, 512]) { x.beginPath(); x.moveTo(p, 0); x.lineTo(p, w); x.moveTo(0, p); x.lineTo(w, p); x.stroke(); }
   }, [10, 5]);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.36 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.3, envMap: env, envMapIntensity: 0.35 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, 0, 2.8);
   floor.receiveShadow = true;
   scene.add(floor);
   // skirting on both sides of the doorway, and a stone sill in it
-  for (const s of [-1, 1]) box(5.38, 0.11, 0.02, std("#1b4f45", 0.45), s * 3.3, 0.055, 0.011).castShadow = false;
+  for (const s of [-1, 1]) round(5.38, 0.11, 0.024, 0.008, std("#1b4f45", 0.45), s * 3.3, 0.055, 0.012).castShadow = false;
   box(DOOR_W + 0.04, 0.012, 0.24, std("#8f8a7d", 0.5), 0, 0.0, -0.1);
 
-  // frame
-  const wood = std("#4b3022", 0.6);
-  for (const s of [-1, 1]) box(0.085, DOOR_H + 0.08, 0.27, wood, s * (hw + 0.03), DOOR_H / 2 + 0.02, -0.095);
-  box(DOOR_W + 0.27, 0.095, 0.27, wood, 0, DOOR_H + 0.065, -0.095);
+  // frame, with a moulding on both faces
+  const wood = std("#4b3022", 0.55);
+  for (const s of [-1, 1]) {
+    round(0.085, DOOR_H + 0.08, 0.27, 0.012, wood, s * (hw + 0.03), DOOR_H / 2 + 0.02, -0.095);
+    for (const z of [0.045, -0.235]) round(0.05, DOOR_H + 0.12, 0.02, 0.008, std("#5b3c2b", 0.5), s * (hw + 0.062), DOOR_H / 2 + 0.03, z);
+  }
+  round(DOOR_W + 0.27, 0.095, 0.27, 0.014, wood, 0, DOOR_H + 0.065, -0.095);
 
   // ---- outside ---------------------------------------------------------------------------------------
   const outside = new THREE.Group();
   scene.add(outside);
-  const corridor = canvasTexture(1024, 768, (x, w, h) => {
-    const g = x.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#bcd9e6"); g.addColorStop(0.52, "#e9f1ea"); g.addColorStop(1, "#d6d8c4");
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    const r = rnd(3);
-    // far buildings, washing lines and trees, soft with distance
-    x.filter = "blur(3px)";
-    for (let i = 0; i < 9; i++) {
-      const bx = i * 122 - 30, bh = 210 + r() * 210;
-      x.fillStyle = ["#d8cdb8", "#c7d3cf", "#dcc3b4", "#cfd6df"][i % 4];
-      x.fillRect(bx, h * 0.8 - bh, 112, bh + 200);
-      x.fillStyle = "rgba(60,80,90,.35)";
-      for (let a = 0; a < 3; a++) for (let b = 0; b < 6; b++) x.fillRect(bx + 14 + a * 32, h * 0.8 - bh + 18 + b * 48, 18, 25);
-    }
-    for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(${50 + r() * 40},${105 + r() * 50},${70 + r() * 30},.85)`; x.beginPath(); x.arc(r() * w, h * 0.8 + r() * 50, 30 + r() * 48, 0, 7); x.fill(); }
-    x.filter = "none";
-  });
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(9, 6.2), new THREE.MeshBasicMaterial({ map: corridor }));
-  sky.position.set(0, 2.0, -4.6);
-  sky.material.color.set("#c9d2d2");
-  outside.add(sky);
-  const landing = new THREE.Mesh(new THREE.PlaneGeometry(7, 4.4), std("#c9c3b4", 0.8));
-  landing.rotation.x = -Math.PI / 2;
-  landing.position.set(0, -0.005, -2.35);
-  landing.receiveShadow = true;
-  outside.add(landing);
-  const rail = std("#3f6f8f", 0.5);
-  box(7, 0.05, 0.06, rail, 0, 1.02, -2.7, outside);
-  for (let i = -10; i <= 10; i++) box(0.022, 1, 0.022, rail, i * 0.3, 0.5, -2.7, outside);
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.115, 0.27, 22), std("#a34a33", 0.85));
-  pot.position.set(-0.36, 0.135, -2.1);
-  pot.castShadow = true;
-  outside.add(pot);
-  const leaf = std("#3f7f45", 0.8);
-  const rl = rnd(12);
-  for (let i = 0; i < 16; i++) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), leaf);
-    s.position.set(-0.36 + (rl() - 0.5) * 0.3, 0.38 + rl() * 0.36, -2.1 + (rl() - 0.5) * 0.24);
-    s.scale.set(1, 0.6, 1);
-    s.castShadow = true;
-    outside.add(s);
-  }
+  const weather = morning(outside);
+  const porch = landing(outside, { frameX: hw + 0.04 });
   // the doormat says welcome, which is the whole problem
-  const mat = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.02, 0.44), [std("#6d3a2a"), std("#6d3a2a"), new THREE.MeshStandardMaterial({ roughness: 1, map: canvasTexture(512, 272, (x, w, h) => {
-    x.fillStyle = "#8a4632"; x.fillRect(0, 0, w, h);
-    const r = rnd(5);
-    for (let i = 0; i < 2600; i++) { x.fillStyle = r() > 0.5 ? "rgba(255,220,180,.10)" : "rgba(30,10,0,.14)"; x.fillRect(r() * w, r() * h, 2, 7); }
-    x.strokeStyle = "#ecd9a8"; x.lineWidth = 7; x.strokeRect(20, 20, w - 40, h - 40);
-    x.fillStyle = "#ecd9a8"; x.font = "400 118px 'Rozha One', serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("स्वागत", w / 2, h / 2 + 8);
-  }) }), std("#6d3a2a"), std("#6d3a2a"), std("#6d3a2a")]);
+  const matTop = new THREE.MeshStandardMaterial({ roughness: 1 });
+  const jute = std("#6d3a2a");
+  const mat = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.02, 0.44), [jute, jute, matTop, jute, jute, jute]);
   mat.position.set(0.02, 0.008, -0.5);
   mat.receiveShadow = true;
   outside.add(mat);
@@ -182,25 +137,35 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const hinge = new THREE.Group();
   hinge.position.set(-DOOR_W / 2, 0, -0.02);
   scene.add(hinge);
-  const paint = canvasTexture(512, 1024, (x, w, h) => {
+  const strokes = (x, w, h) => {
     x.fillStyle = "#2c6ca3"; x.fillRect(0, 0, w, h);
     const r = rnd(9);
-    for (let i = 0; i < 700; i++) { x.fillStyle = r() > 0.5 ? "rgba(255,255,255,.028)" : "rgba(0,20,50,.045)"; x.fillRect(r() * w, r() * h, 1.5 + r() * 3, 60 + r() * 240); }
+    for (let i = 0; i < 700; i++) { x.fillStyle = r() > 0.5 ? "rgba(255,255,255,.03)" : "rgba(0,20,50,.05)"; x.fillRect(r() * w, r() * h, 1.5 + r() * 3, 60 + r() * 240); }
+  };
+  const paint = canvasTexture(512, 1024, (x, w, h) => {
+    strokes(x, w, h);
     // forty years of hands around the latch
     const g = x.createRadialGradient(w * 0.9, h * 0.5, 10, w * 0.9, h * 0.5, 150);
-    g.addColorStop(0, "rgba(20,35,50,.22)"); g.addColorStop(1, "rgba(20,35,50,0)");
+    g.addColorStop(0, "rgba(20,35,50,.24)"); g.addColorStop(1, "rgba(20,35,50,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const blue = new THREE.MeshStandardMaterial({ map: paint, roughness: 0.48 });
-  const blueDark = std("#235a8a", 0.5);
+  const gloss = { roughness: 0.4, envMap: env, envMapIntensity: 0.28 };
+  const blue = new THREE.MeshStandardMaterial({ map: paint, ...gloss });
+  const field = new THREE.MeshStandardMaterial({ map: canvasTexture(512, 512, strokes, [1, 1]), ...gloss });
+  const groove = std("#1c4c77", 0.6);
   box(DOOR_W, DOOR_H, 0.045, blue, DOOR_W / 2, DOOR_H / 2 + 0.008, 0, hinge);
-  for (const side of [0.026, -0.026]) {
+  for (const f of [1, -1]) {
     for (const [px, py, pw, ph] of [[0.28, 1.58, 0.35, 0.72], [0.74, 1.58, 0.35, 0.72], [0.28, 0.6, 0.35, 0.86], [0.74, 0.6, 0.35, 0.86]]) {
-      box(pw, ph, 0.012, blueDark, px, py, side, hinge);
-      box(pw - 0.055, ph - 0.055, 0.02, blue, px, py, side * 1.12, hinge);
+      box(pw, ph, 0.004, groove, px, py, f * 0.0235, hinge).castShadow = false;
+      round(pw - 0.062, ph - 0.062, 0.034, 0.018, field, px, py, f * 0.021, hinge);
+      // a bead of moulding round each panel
+      for (const s of [-1, 1]) {
+        round(pw + 0.018, 0.02, 0.022, 0.008, field, px, py + (s * ph) / 2, f * 0.026, hinge);
+        round(0.02, ph + 0.018, 0.022, 0.008, field, px + (s * pw) / 2, py, f * 0.026, hinge);
+      }
     }
   }
-  const metal = brass();
+  const metal = brass(env);
   for (const y of [0.3, 1.05, 1.8]) {
     const h = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.13, 10), metal);
     h.position.set(0.0, y, 0.03);
@@ -231,9 +196,26 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   eye.rotation.x = Math.PI / 2;
   eye.position.set(DOOR_W / 2, 1.52, 0.032);
   hinge.add(eye);
+  const eyeOut = eye.clone();
+  eyeOut.position.z = -0.032;
+  hinge.add(eyeOut);
   const glass = new THREE.Mesh(new THREE.CircleGeometry(0.0125, 18), new THREE.MeshStandardMaterial({ color: "#0c1418", roughness: 0.05, emissive: "#d9edf5", emissiveIntensity: 0.25 }));
   glass.position.set(DOOR_W / 2, 1.52, 0.0435);
   hinge.add(glass);
+  const glassOut = glass.clone();
+  glassOut.position.z = -0.0435;
+  glassOut.rotation.y = Math.PI;
+  hinge.add(glassOut);
+
+  // on the outside, a pull handle and a notice that has never worked
+  const pull = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.011, 10, 24, Math.PI), metal);
+  pull.position.set(DOOR_W - 0.1, 1.0, -0.03);
+  pull.rotation.set(0, Math.PI / 2, -Math.PI / 2);
+  hinge.add(pull);
+  const notice = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.2), new THREE.MeshStandardMaterial({ roughness: 0.7 }));
+  notice.position.set(DOOR_W / 2, 1.3, -0.041);
+  notice.rotation.set(0, Math.PI, 0.025);
+  hinge.add(notice);
 
   // mango leaves and yellow flowers over the frame
   const toran = new THREE.Group();
@@ -259,30 +241,64 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
 
   // switchboard, calendar, slippers
-  const board = box(0.17, 0.23, 0.018, std("#efeadb", 0.4), 0.93, 1.4, 0.012);
-  for (let i = 0; i < 4; i++) box(0.03, 0.055, 0.016, std(i === 1 ? "#d9d2be" : "#fbf8ef", 0.35), 0.895 + (i % 2) * 0.066, 1.445 - (i >> 1) * 0.09, 0.024);
-  board.castShadow = false;
-  const cal = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.6), new THREE.MeshStandardMaterial({ roughness: 0.85, map: canvasTexture(420, 600, (x, w, h) => {
-    x.fillStyle = "#fbf8ee"; x.fillRect(0, 0, w, h);
-    x.fillStyle = "#c5322b"; x.fillRect(0, 0, w, 196);
-    x.fillStyle = "#fff8e6"; x.textAlign = "center"; x.font = "400 74px 'Rozha One', serif"; x.fillText("चमक बैंक", w / 2, 92);
-    x.font = "600 27px Mukta, sans-serif"; x.fillText("आपका पैसा, हमारा प्यार", w / 2, 146);
-    const now = new Date();
-    x.fillStyle = "#1d2b33"; x.font = "800 38px Mukta, sans-serif";
-    x.fillText(now.toLocaleDateString("en-IN", { month: "long" }).toUpperCase(), w / 2, 246);
-    const first = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
-    const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-    x.font = "600 29px Mukta, sans-serif";
-    for (let d = 1; d <= days; d++) {
-      const k = first + d - 1, cx = 42 + (k % 7) * 56, cyy = 306 + ((k / 7) | 0) * 52;
-      if (d === now.getDate()) { x.strokeStyle = "#c5322b"; x.lineWidth = 4; x.beginPath(); x.arc(cx, cyy - 9, 24, 0, 7); x.stroke(); }
-      x.fillStyle = k % 7 === 0 ? "#c5322b" : "#1d2b33"; x.fillText(d, cx, cyy);
-    }
-  }) }));
-  cal.position.set(-0.98, 1.66, 0.012);
-  cal.rotation.z = 0.012;
-  cal.receiveShadow = true;
+  round(0.17, 0.23, 0.018, 0.01, std("#efeadb", 0.4), 0.93, 1.4, 0.012).castShadow = false;
+  for (let i = 0; i < 4; i++) round(0.03, 0.055, 0.016, 0.005, std(i === 1 ? "#d9d2be" : "#fbf8ef", 0.35), 0.895 + (i % 2) * 0.066, 1.445 - (i >> 1) * 0.09, 0.024).rotation.x = i === 1 ? 0.18 : -0.18;
+  const cal = new THREE.Group();
+  cal.position.set(-0.98, 1.97, 0.014);
   scene.add(cal);
+  const page = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.6, 1, 6), new THREE.MeshStandardMaterial({ roughness: 0.85 }));
+  page.position.y = -0.31;
+  page.castShadow = page.receiveShadow = true;
+  cal.add(page);
+  box(0.43, 0.016, 0.012, std("#2b3440", 0.4), 0, -0.008, 0.002, cal);
+  const nail = new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 8), metal);
+  nail.position.y = 0.035;
+  cal.add(nail);
+
+  /** Everything written in the room, in the language the sellers are speaking. */
+  function signs(words = {}) {
+    const s = { ...SIGNS, ...words };
+    const put = (material, tex) => { material.map?.dispose(); material.map = tex; material.needsUpdate = true; };
+    const fit = (x, text, size, weight, family, max) => { do { x.font = `${weight} ${size}px ${family}`; size -= 2; } while (size > 12 && x.measureText(text).width > max); };
+    put(matTop, canvasTexture(512, 272, (x, w, h) => {
+      x.fillStyle = "#8a4632"; x.fillRect(0, 0, w, h);
+      const r = rnd(5);
+      for (let i = 0; i < 2600; i++) { x.fillStyle = r() > 0.5 ? "rgba(255,220,180,.10)" : "rgba(30,10,0,.14)"; x.fillRect(r() * w, r() * h, 2, 7); }
+      x.strokeStyle = "#ecd9a8"; x.lineWidth = 7; x.strokeRect(20, 20, w - 40, h - 40);
+      x.fillStyle = "#ecd9a8"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, s.mat, 118, s.loudWeight ?? 400, s.loud, w - 90); x.fillText(s.mat, w / 2, h / 2 + 8);
+    }));
+    put(page.material, canvasTexture(420, 600, (x, w, h) => {
+      x.fillStyle = "#fbf8ee"; x.fillRect(0, 0, w, h);
+      x.fillStyle = "#c5322b"; x.fillRect(0, 0, w, 196);
+      x.fillStyle = "#fff8e6"; x.textAlign = "center"; fit(x, s.bank, 74, s.loudWeight ?? 400, s.loud, w - 50); x.fillText(s.bank, w / 2, 92);
+      fit(x, s.motto, 27, 600, s.body, w - 40); x.fillText(s.motto, w / 2, 146);
+      const now = new Date();
+      x.fillStyle = "#1d2b33"; const month = now.toLocaleDateString(s.locale, { month: "long" }).toUpperCase(); fit(x, month, 38, 800, s.body, w - 60);
+      x.fillText(month, w / 2, 246);
+      const first = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+      const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      x.font = "600 29px Mukta, sans-serif";
+      for (let d = 1; d <= days; d++) {
+        const k = first + d - 1, cx = 42 + (k % 7) * 56, cyy = 306 + ((k / 7) | 0) * 52;
+        if (d === now.getDate()) { x.strokeStyle = "#c5322b"; x.lineWidth = 4; x.beginPath(); x.arc(cx, cyy - 9, 24, 0, 7); x.stroke(); }
+        x.fillStyle = k % 7 === 0 ? "#c5322b" : "#1d2b33"; x.fillText(d, cx, cyy);
+      }
+    }));
+    put(porch.plateFace.material, canvasTexture(384, 204, (x, w, h) => {
+      const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#4a3323"); g.addColorStop(1, "#33221a");
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.strokeStyle = "#d8b25c"; x.lineWidth = 4; x.strokeRect(12, 12, w - 24, h - 24);
+      x.fillStyle = "#f0d48c"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, s.home, 66, s.loudWeight ?? 400, s.loud, w - 60); x.fillText(s.home, w / 2, s.homeEn ? 82 : h / 2 + 4);
+      if (s.homeEn) { x.font = "600 25px Mukta, sans-serif"; x.fillText(s.homeEn, w / 2, 146); }
+    }));
+    put(notice.material, canvasTexture(512, 222, (x, w, h) => {
+      x.fillStyle = "#fbf6e6"; x.fillRect(0, 0, w, h);
+      x.strokeStyle = "#b92c26"; x.lineWidth = 9; x.strokeRect(12, 12, w - 24, h - 24);
+      x.fillStyle = "#b92c26"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, s.away, 48, 800, s.body, w - 60); x.fillText(s.away, w / 2, s.awayEn ? 86 : h / 2 + 4);
+      if (s.awayEn) { x.fillStyle = "#3b4a50"; fit(x, s.awayEn, 29, 600, s.body, w - 60); x.fillText(s.awayEn, w / 2, 150); }
+    }));
+  }
+  signs();
   const sole = std("#2f4c5e", 0.7);
   const strap = std("#1c2a33", 0.6);
   for (const [sx, sz, ry] of [[-0.86, 0.36, 0.22], [-0.7, 0.43, -0.1]]) {
@@ -293,10 +309,13 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     g.position.set(sx, 0, sz); g.rotation.y = ry; scene.add(g);
   }
 
+  const things = belongings(scene, env);
+
   // ---- your savings --------------------------------------------------------------------------------------------
   const stool = new THREE.Group();
   scene.add(stool);
   const teak = std("#7a5033", 0.5);
+  contact(stool, 0.78, 0.78, 0, 0);
   const top = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.245, 0.04, 40), teak);
   top.position.y = 0.52; top.castShadow = top.receiveShadow = true; stool.add(top);
   for (let i = 0; i < 4; i++) {
@@ -320,6 +339,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const face = new THREE.MeshStandardMaterial({ map: noteTex, roughness: 0.85 });
   const band = std("#f4efe0", 0.8);
   const bundles = [];
+  const rl = rnd(12);
   for (let i = 0; i < 10; i++) {
     const g = new THREE.Group();
     box(0.2, 0.034, 0.09, [side, side, face, face, side, side], 0, 0, 0, g);
@@ -332,7 +352,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     bundles.push(g);
   }
   const NOTE_MAX = 90;
-  const notes = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.15, 0.066, 4, 1), new THREE.MeshStandardMaterial({ map: noteTex, roughness: 0.85, side: THREE.DoubleSide }), NOTE_MAX);
+  const noteShape = new THREE.PlaneGeometry(0.15, 0.066, 6, 1);
+  for (let i = 0, p = noteShape.attributes.position; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) / 0.15 + 0.5) * Math.PI) * 0.018);
+  noteShape.computeVertexNormals();
+  const notes = new THREE.InstancedMesh(noteShape, new THREE.MeshStandardMaterial({ map: noteTex, roughness: 0.85, side: THREE.DoubleSide }), NOTE_MAX);
   notes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   notes.castShadow = true;
   notes.frustumCulled = false;
@@ -354,11 +377,100 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   beam.rotation.set(-0.9, 0, 0.2);
   scene.add(beam);
 
+  // ---- small things in the air: dust in the light, dust off the frame, petals off the toran ------------------------------
+  const moteCount = 80;
+  const motePos = new Float32Array(moteCount * 3);
+  const moteSeed = Array.from({ length: moteCount }, () => Math.random());
+  const moteGeo = new THREE.BufferGeometry();
+  moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+  const dot = canvasTexture(32, 32, (x) => { const g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, "rgba(255,250,235,1)"); g.addColorStop(1, "rgba(255,250,235,0)"); x.fillStyle = g; x.fillRect(0, 0, 32, 32); });
+  const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ map: dot, size: 0.022, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+  motes.frustumCulled = false;
+  scene.add(motes);
+
+  const swarm = (count, geo, material) => {
+    const m = new THREE.InstancedMesh(geo, material, count);
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    m.frustumCulled = false;
+    m.visible = false;
+    for (let i = 0; i < count; i++) m.setMatrixAt(i, HIDE);
+    scene.add(m);
+    return { mesh: m, bits: [] };
+  };
+  const puffTex = canvasTexture(64, 64, (x) => { const g = x.createRadialGradient(32, 32, 2, 32, 32, 30); g.addColorStop(0, "rgba(240,234,218,.8)"); g.addColorStop(1, "rgba(240,234,218,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
+  const puffs = swarm(30, new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshBasicMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0.6 }));
+  const petalShape = new THREE.CircleGeometry(0.02, 8);
+  petalShape.scale(1, 1.5, 1);
+  const petals = swarm(90, petalShape, new THREE.MeshStandardMaterial({ color: "#f2bb32", roughness: 0.8, side: THREE.DoubleSide }));
+  function puff(hit) {
+    if (calm) return;
+    puffs.bits = Array.from({ length: 30 }, (_, i) => {
+      const u = i / 30, edge = i % 3;
+      const x = edge === 0 ? hw + 0.04 : edge === 1 ? -hw - 0.04 : (u - 0.5) * DOOR_W;
+      const y = edge === 2 ? DOOR_H + 0.08 : 0.2 + Math.random() * 1.8;
+      return { x, y, z: 0.1, vx: edge === 0 ? 0.5 : edge === 1 ? -0.5 : (Math.random() - 0.5) * 0.4, vy: 0.15 + Math.random() * 0.2, vz: 0.3 + Math.random() * 0.5, life: 0, span: 0.6 + Math.random() * 0.5, size: hit * (0.6 + Math.random()) };
+    });
+    puffs.mesh.visible = true;
+  }
+  function shower() {
+    if (calm) return;
+    petals.bits = Array.from({ length: 90 }, () => ({ x: (Math.random() - 0.5) * 1.5, y: DOOR_H + 0.05 + Math.random() * 0.12, z: 0.08 + Math.random() * 0.12, vx: (Math.random() - 0.5) * 0.7, vy: 0.5 + Math.random() * 0.8, vz: 0.35 + Math.random() * 0.8, life: -Math.random() * 1.1, span: 3.4 + Math.random(), size: 0.8 + Math.random() * 0.7, seed: Math.random() * 9 }));
+    petals.mesh.visible = true;
+  }
+  function air(dt, t) {
+    for (let i = 0; i < moteCount; i++) {
+      const s = moteSeed[i];
+      motePos[i * 3] = -0.9 + ((s * 7.13) % 1) * 2.0 + Math.sin(t * 0.23 + s * 40) * 0.16;
+      motePos[i * 3 + 1] = 0.25 + (((s * 3.7) % 1) * 1.9 + t * 0.018 * (0.4 + s)) % 1.95;
+      motePos[i * 3 + 2] = 0.2 + ((s * 5.3) % 1) * 1.7 + Math.cos(t * 0.19 + s * 30) * 0.14;
+    }
+    moteGeo.attributes.position.needsUpdate = true;
+    motes.material.opacity = 0.12 + Math.min(0.5, door.angle * 0.5);
+    if (puffs.mesh.visible) {
+      let alive = 0;
+      puffs.bits.forEach((b, i) => {
+        b.life += dt;
+        const k = Math.min(1, b.life / b.span);
+        if (k < 1) alive++;
+        const drag = 1 - Math.exp(-b.life * 4);
+        dummy.position.set(b.x + (b.vx * drag) / 4, b.y + (b.vy * drag) / 4, b.z + (b.vz * drag) / 4);
+        dummy.rotation.set(0, 0, i);
+        dummy.scale.setScalar(Math.max(0.0001, b.size * (0.4 + k * 1.3) * (1 - k)));
+        dummy.updateMatrix();
+        puffs.mesh.setMatrixAt(i, dummy.matrix);
+      });
+      puffs.mesh.instanceMatrix.needsUpdate = true;
+      puffs.mesh.visible = alive > 0;
+    }
+    if (petals.mesh.visible) {
+      let alive = 0;
+      petals.bits.forEach((b, i) => {
+        b.life += dt;
+        if (b.life < b.span) alive++;
+        if (b.life < 0) return petals.mesh.setMatrixAt(i, HIDE);
+        b.vy = Math.max(-0.62, b.vy - 2.6 * dt);
+        b.x += (b.vx * Math.exp(-b.life) + Math.sin(b.life * 3 + b.seed) * 0.22) * dt;
+        b.y = Math.max(0.01, b.y + b.vy * dt);
+        b.z += b.vz * Math.exp(-b.life * 1.2) * dt;
+        const down = b.y <= 0.011;
+        dummy.position.set(b.x, b.y, b.z);
+        dummy.rotation.set(down ? -Math.PI / 2 : b.life * 4 + b.seed, down ? 0 : b.life * 3, b.seed);
+        dummy.scale.setScalar(Math.max(0.0001, b.size * Math.min(1, (b.span - b.life) * 3)));
+        dummy.updateMatrix();
+        petals.mesh.setMatrixAt(i, dummy.matrix);
+      });
+      petals.mesh.instanceMatrix.needsUpdate = true;
+      petals.mesh.visible = alive > 0;
+    }
+  }
+
   // ---- the person outside -----------------------------------------------------------------------------------------
   let person = null;
-  // where he stands, from the landing (0) through the gap (1) to your rug (2)
+  // where he stands, from the landing (0) through the gap (1) to your rug (2), and the stairs he came up
   const SPOTS = [new THREE.Vector3(0.12, 0, -0.98), new THREE.Vector3(0.3, 0, -0.36), new THREE.Vector3(0.36, 0, 0.62)];
-  const at = { s: 0, want: 0, gone: 0, wantGone: 1 };
+  const STAIRS = new THREE.Vector3(2.7, 0, -1.4);
+  const walk = { place: 0, gone: true, hurry: 1.6, shoved: false, v: new THREE.Vector3(), yaw: new Spring(0, 46, 11), aim: new THREE.Vector3() };
+  const ground = new THREE.Vector3();
 
   // ---- the peephole: a round, bulging view of whoever is still out there ----------------------------------------------
   const lensTarget = new THREE.WebGLRenderTarget(384, 384, { samples: 4 });
@@ -392,39 +504,69 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   let lensAt = 0;
   let lensWant = 0;
   function renderLens() {
-    if (lensAt < 0.03 || !person) return;
+    if (lensAt < 0.03 || !person || film?.outside) return;
     const head = 1.44 * person.root.scale.y;
     lensCam.position.set(0.04, 1.5, -0.12);
-    lensCam.lookAt(person.root.position.x * 0.9, head, person.root.position.z);
-    const shown = [hinge.visible, beam.visible, wall.visible];
-    hinge.visible = beam.visible = wall.visible = false;
+    lensCam.lookAt(person.root.position.x * 0.9, head, Math.min(-0.5, person.root.position.z));
+    const shown = [hinge.visible, beam.visible, wall.visible, motes.visible];
+    hinge.visible = beam.visible = wall.visible = motes.visible = false;
     renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(lensTarget);
     renderer.render(scene, lensCam);
     renderer.setRenderTarget(null);
     renderer.shadowMap.autoUpdate = true;
-    [hinge.visible, beam.visible, wall.visible] = shown;
+    [hinge.visible, beam.visible, wall.visible, motes.visible] = shown;
   }
 
   // ---- motion --------------------------------------------------------------------------------------------------------
-  const door = { angle: 0, v: 0, target: 0, hold: 0 };
+  const door = { angle: 0, v: 0, target: 0, slam: false, since: 0 };
   let boltAt = 1, boltWant = 1;
   let shake = 0;
   let toranKick = 0;
+  let calKick = 0;
   let shown = 10;
   let sway = 0;
   let calm = false;
+  let idle = false;
+  let idleWait = 0.6;
+  let idleTurn = 0;
+  let film = null;
+  const wobble = new Spring(0, 160, 7);
+  const lensJiggle = new Spring(0, 210, 9);
+
+  // ---- the camera has a mind of its own: it leans in for the trap, and glances at the money when it goes ------------------
+  const SHOTS = {
+    wide: { x: 0, y: 0, z: 0, lx: 0, ly: 0 },
+    lean: { x: 0.05, y: 0.0, z: -0.42, lx: 0.02, ly: 0.09 },
+    close: { x: -0.02, y: 0.03, z: -0.62, lx: 0.04, ly: 0.12 },
+    money: { x: 0.12, y: -0.07, z: -0.3, lx: 0.16, ly: -0.1 },
+    low: { x: 0.0, y: -0.26, z: -0.12, lx: 0.02, ly: 0.12 },
+  };
+  let shot = SHOTS.wide;
+  let shotFor = 0;
+  let shotThen = SHOTS.wide;
+  const cam = Object.fromEntries(["x", "y", "z", "lx", "ly"].map((k) => [k, new Spring(0, 11, 6.4)]));
+  const punch = new Spring(0, 120, 12); // degrees of sudden zoom
+  const eyes = { x: 0, y: 0, wx: 0, wy: 0 }; // the pointer, so the room has depth when you move
 
   function setDoor(open, { slam = false } = {}) {
     door.target = open < 0.02 ? 0 : 0.1 + open * (WIDE - 0.1);
     boltWant = door.target === 0 ? 1 : 0;
-    if (slam) door.v -= 9;
+    door.slam = slam;
+    door.since = 0;
   }
 
-  function step(dt, t) {
+  function stepDoor(dt) {
     // spring for the door; the bolt has to be out before it can move
     const free = boltAt < 0.35 || door.angle > 0.02 ? 1 : 0;
-    const want = free ? door.target : 0;
+    let want = free ? door.target : 0;
+    door.since += dt;
+    // nobody is shut in the door: it waits until he has been pushed clear, then goes
+    const clear = !person || walk.gone || person.root.position.z < -0.42;
+    if (door.slam) {
+      if (!clear && door.since < 0.8) want = Math.max(0.55, door.angle);
+      else { door.v -= 9; door.slam = false; }
+    } else if (door.target === 0 && !clear && door.angle > 0.5 && door.since < 1.6) want = 0.6;
     door.v += ((want - door.angle) * 46 - door.v * 9.5) * dt;
     const before = door.angle;
     door.angle += door.v * dt;
@@ -432,8 +574,12 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       if (before > 0.03 && door.v < -0.9) {
         const hit = Math.min(1, -door.v / 6);
         shake = Math.max(shake, hit * (calm ? 0 : 1));
-        toranKick = hit;
+        toranKick = calKick = hit;
+        lensJiggle.v += hit * 3;
+        wobble.v += hit * 0.5;
+        puff(hit);
         onSlam?.(hit);
+        if (hit > 0.3 && person && !walk.gone) { person.act("bonk"); person.mood("shock"); person.jolt(-1.4 * hit); }
       }
       door.angle = 0;
       door.v = 0;
@@ -444,32 +590,55 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     boltAt += (canBolt - boltAt) * (1 - Math.exp(-dt * 13));
     rod.position.x = -0.05 + boltAt * 0.1;
     beam.material.opacity = Math.min(0.3, door.angle * 0.22);
+  }
 
-    if (person) {
-      at.s += (at.want - at.s) * (1 - Math.exp(-dt * 4.2));
-      at.gone += (at.wantGone - at.gone) * (1 - Math.exp(-dt * 3.6));
-      const i = Math.min(1, Math.floor(at.s));
-      const p = person.root.position.lerpVectors(SPOTS[i], SPOTS[i + 1], at.s - i);
-      p.x += at.gone * 1.9;
-      p.z -= at.gone * 0.35;
-      const moving = Math.abs(at.want - at.s) + Math.abs(at.wantGone - at.gone);
-      p.y = moving > 0.06 ? Math.abs(Math.sin(t * 9)) * 0.03 : 0;
-      person.root.rotation.y = -0.12 - at.gone * 0.9 + (at.s > 1.4 ? -0.18 : 0);
-      person.root.visible = at.gone < 0.97;
-      person.update(dt, t);
+  function stepPerson(dt, t) {
+    if (!person) return;
+    const p = person.root.position;
+    if (walk.gone) walk.aim.copy(STAIRS);
+    else {
+      const i = Math.min(1, Math.floor(walk.place));
+      walk.aim.lerpVectors(SPOTS[i], SPOTS[i + 1], walk.place - i);
+      if (walk.place === 0) walk.aim.z += Math.min(0.22, person.near);
     }
+    ground.copy(walk.aim).sub(p).setY(0);
+    const far = ground.length();
+    if (far > 0.001) ground.multiplyScalar(Math.min(walk.hurry, far * 5.2) / far);
+    walk.v.lerp(ground, 1 - Math.exp(-dt * (walk.shoved ? 16 : 8)));
+    p.addScaledVector(walk.v, dt);
+    if (far < 0.05) { walk.shoved = false; if (!walk.gone) walk.hurry = 1.5; }
+    // he looks where he is going, unless he is going there backwards
+    const pace = walk.v.length();
+    const heading = Math.atan2(walk.v.x, walk.v.z);
+    const facing = walk.place > 1.3 ? -0.3 : -0.12;
+    const travelling = !walk.shoved && far > 0.3 && pace > 0.25 && (walk.gone || Math.abs(heading) < 2.2);
+    walk.yaw.to(travelling ? heading * (walk.gone || far > 0.9 ? 1 : 0.5) : facing, dt);
+    person.root.rotation.y = walk.yaw.p;
+    const along = walk.v.x * Math.sin(walk.yaw.p) + walk.v.z * Math.cos(walk.yaw.p);
+    person.walk(Math.abs(along) > pace * 0.4 ? along : pace);
+    person.root.visible = !(walk.gone && far < 0.25);
+    shadow.position.set(p.x, 0.006, p.z);
+    shadow.visible = person.root.visible;
+    person.update(dt, t);
 
-    const peep = person && door.angle < 0.05 && at.gone < 0.9 ? lensWant : 0;
-    lensAt += (peep - lensAt) * (1 - Math.exp(-dt * 9));
-    lens.scale.setScalar(Math.max(0.001, lensAt * (1 + Math.sin(t * 2) * 0.006)));
-    lens.visible = lensAt > 0.02;
+    // left alone at the glass, he passes the time
+    if (idle && !walk.gone && !person.acting && pace < 0.1) {
+      idleWait -= dt;
+      if (idleWait < 0) {
+        const bits = [["peer", "smile"], ["comb", "smile"], ["watch", "flat"], ["peer", "sly"], ["think", "sly"], ["knock", "smile"], ["tie", "greedy"]];
+        const [name, mood] = bits[idleTurn++ % bits.length];
+        person.act(name);
+        person.mood(mood);
+        if (name === "knock") setTimeout(() => { if (idle) { toranKick = 0.25; lensJiggle.v += 1; } }, 320);
+        idleWait = 0.7 + Math.random() * 1.1;
+      }
+    }
+  }
 
-    shake *= Math.exp(-dt * 7);
-    toranKick *= Math.exp(-dt * 1.7);
-    swing.forEach((l, i) => (l.rotation.z = Math.sin(t * 1.4 + i) * 0.03 + Math.sin(t * 9 + i * 0.9) * 0.34 * toranKick));
-
-    // money leaving
-    let notesDirty = false;
+  const palm = new THREE.Vector3();
+  function stepMoney(dt) {
+    let dirty = false;
+    if (flying.length) (person ? person.grip(palm) : palm.copy(SPOTS[1]).setY(1));
     for (let i = flying.length - 1; i >= 0; i--) {
       const n = flying[i];
       n.wait -= dt;
@@ -477,32 +646,132 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       n.life += dt;
       const k = Math.min(1, n.life / n.span);
       const e = k * k * (3 - 2 * k);
+      const loose = Math.sin(k * Math.PI);
+      const turn = n.seed + n.life * 7;
       dummy.position.set(
-        n.from.x + (n.to.x - n.from.x) * e + Math.sin(n.life * 5 + n.seed) * 0.12 * (1 - k),
-        n.from.y + (n.to.y - n.from.y) * e + Math.sin(k * Math.PI) * n.lift + Math.sin(n.life * 8 + n.seed) * 0.03,
-        n.from.z + (n.to.z - n.from.z) * e,
+        n.from.x + (palm.x - n.from.x) * e + Math.cos(turn) * 0.13 * loose,
+        n.from.y + (palm.y - n.from.y) * e + loose * n.lift + Math.sin(turn * 1.3) * 0.05,
+        n.from.z + (palm.z - n.from.z) * e + Math.sin(turn) * 0.13 * loose,
       );
       dummy.rotation.set(n.life * n.spin + n.seed, n.life * n.spin * 0.7, Math.sin(n.life * 6 + n.seed) * 0.7);
-      dummy.scale.setScalar(k > 0.9 ? (1 - k) * 10 : 1);
+      dummy.scale.setScalar(k > 0.86 ? (1 - k) * 7.1 : Math.min(1, k * 9));
       dummy.updateMatrix();
       notes.setMatrixAt(n.i, dummy.matrix);
-      notesDirty = true;
+      dirty = true;
       if (k >= 1) { notes.setMatrixAt(n.i, HIDE); flying.splice(i, 1); }
     }
-    if (notesDirty) notes.instanceMatrix.needsUpdate = true;
+    if (dirty) notes.instanceMatrix.needsUpdate = true;
     bundles.forEach((b, i) => {
       const keep = i < shown ? 1 : 0;
       const s = b.scale.x + (keep - b.scale.x) * (1 - Math.exp(-dt * 10));
       b.scale.setScalar(Math.max(0.0001, s));
+      b.position.y = b.userData.home.y + (1 - s) * 0.12 * (keep ? 0 : 1);
       b.visible = s > 0.02;
     });
+    stool.rotation.z = calm ? 0 : wobble.to(0, dt) * 0.25;
+  }
 
+  function stepCamera(dt, t) {
     sway += dt;
-    if (Math.abs(view.wantX - view.ox) + Math.abs(view.wantY - view.oy) + Math.abs(view.wantFov - view.fov) > 0.0005) frameUp(1 - Math.exp(-dt * 5));
-    const sx = calm ? 0 : Math.sin(sway * 0.35) * 0.018 + (Math.random() - 0.5) * shake * 0.045;
-    const sy = calm ? 0 : Math.sin(sway * 0.5) * 0.009 + (Math.random() - 0.5) * shake * 0.045;
-    camera.position.set(view.x + sx, view.y + sy, view.z);
-    camera.lookAt(view.lx, view.ly, 0);
+    if (shotFor > 0 && (shotFor -= dt) <= 0) shot = shotThen;
+    const near = calm ? 0 : view.close;
+    for (const k in cam) cam[k].to(shot[k] * near, dt);
+    eyes.x += (eyes.wx - eyes.x) * (1 - Math.exp(-dt * 4));
+    eyes.y += (eyes.wy - eyes.y) * (1 - Math.exp(-dt * 4));
+    const zoom = punch.to(0, dt);
+    if (Math.abs(view.wantX - view.ox) + Math.abs(view.wantY - view.oy) + Math.abs(view.wantFov - view.fov) + Math.abs(zoom) > 0.0005 || film) frameUp(1 - Math.exp(-dt * 5), zoom);
+    const sx = calm ? 0 : Math.sin(sway * 0.35) * 0.018 + (Math.random() - 0.5) * shake * 0.045 + eyes.x * 0.085;
+    const sy = calm ? 0 : Math.sin(sway * 0.5) * 0.009 + (Math.random() - 0.5) * shake * 0.045 - eyes.y * 0.04;
+    camera.position.set(view.x + cam.x.p + sx, view.y + cam.y.p + sy, view.z + cam.z.p);
+    look.set(view.lx + cam.lx.p + eyes.x * 0.02, view.ly + cam.ly.p, 0);
+    if (film) stepFilm(dt, t);
+    camera.lookAt(look);
+  }
+
+  function step(dt, t) {
+    stepDoor(dt);
+    stepPerson(dt, t);
+
+    const outThere = person && door.angle < 0.05 && !walk.gone && person.root.position.x < 1.2 ? lensWant : 0;
+    lensAt += (outThere - lensAt) * (1 - Math.exp(-dt * 9));
+    lens.scale.setScalar(Math.max(0.001, lensAt * (1 + Math.sin(t * 2) * 0.006 + lensJiggle.to(0, dt) * 0.4)));
+    lens.visible = lensAt > 0.02;
+
+    shake *= Math.exp(-dt * 7);
+    toranKick *= Math.exp(-dt * 1.7);
+    calKick *= Math.exp(-dt * 1.5);
+    swing.forEach((l, i) => {
+      l.rotation.z = Math.sin(t * 1.4 + i) * 0.03 + Math.sin(t * 9 + i * 0.9) * 0.34 * toranKick;
+      l.rotation.x = -Math.min(0.5, door.angle * 0.12) * (1 + Math.sin(t * 2.3 + i) * 0.4);
+    });
+    cal.rotation.z = 0.012 + Math.sin(t * 7.5) * 0.1 * calKick;
+    page.rotation.x = Math.sin(t * 9) * 0.05 * calKick - Math.min(0.06, door.angle * 0.03) * (1 + Math.sin(t * 2.7));
+    stepMoney(dt);
+    air(dt, t);
+    weather(t);
+    porch.update(t);
+    things.update(dt, t);
+    stepCamera(dt, t);
+  }
+
+  // ---- the opening: he comes up the stairs, reads the notice, and rings anyway --------------------------------------------
+  const look = new THREE.Vector3();
+  const from = new THREE.Vector3();
+  const FILM = { bell: 2.62, press: 2.95, dive: 3.1, cut: 3.75, reveal: 4.15, end: 5.5 };
+  const path = (t, stops) => { // a smooth line through [time, x, y, z] points
+    let i = 0;
+    while (i < stops.length - 2 && t > stops[i + 1][0]) i++;
+    const [a, b] = [stops[i], stops[i + 1]];
+    const k = ease(Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))));
+    return [1, 2, 3].map((n) => a[n] + (b[n] - a[n]) * k);
+  };
+  function stepFilm(dt) {
+    const f = film;
+    const was = f.t;
+    f.t += dt;
+    const t = f.t;
+    const at = (when, what) => { if (was < when && t >= when) what(); };
+    at(1.05, () => { person.act("read"); person.mood("flat"); });
+    at(1.85, () => { person.act("shrug"); person.mood("sly"); });
+    at(FILM.bell, () => person.act("bell"));
+    at(FILM.press, () => { f.on?.("bell"); things.ring(); });
+    at(FILM.cut, () => { f.outside = false; lensAt = 1; person.act("peer"); person.mood("smile"); });
+    at(FILM.reveal, () => f.on?.("reveal"));
+    porch.button.material.emissiveIntensity = Math.max(0, 1 - Math.abs(t - FILM.press - 0.12) * 4) * 1.6;
+    porch.button.position.z = -0.226 + Math.max(0, 1 - Math.abs(t - FILM.press - 0.05) * 9) * 0.009;
+    const dark = Math.max(ramp(t, FILM.cut - 0.14, FILM.cut - 0.01) * (t < FILM.cut ? 1 : 0), t >= FILM.cut ? 1 - ramp(t, FILM.cut, FILM.cut + 0.3) : 0);
+    renderer.toneMappingExposure = EXPOSURE * (1 - dark) * (t < 0.35 ? ramp(t, 0, 0.35) : 1);
+    if (t < FILM.cut) {
+      const tall = view.w / view.h < 0.85;
+      const p = path(t, tall
+        ? [[0, -0.62, 1.52, -2.86], [FILM.dive, -0.4, 1.5, -2.75], [FILM.cut, 0, 1.52, -0.105]]
+        : [[0, -1.35, 1.42, -2.8], [FILM.dive, -0.72, 1.5, -2.62], [FILM.cut, 0, 1.52, -0.105]]);
+      const l = path(t, [[0, 0.75, 1.15, -0.6], [1.2, 0.22, 1.24, -0.4], [FILM.dive, 0.2, 1.3, -0.3], [FILM.cut - 0.12, 0, 1.52, 0]]);
+      camera.position.set(...p);
+      look.set(...l);
+      zoomTo((tall ? 62 : 44) - ramp(t, FILM.dive, FILM.cut) * (tall ? 30 : 14), 0);
+    } else {
+      const k = ramp(t, FILM.cut + 0.12, FILM.end);
+      from.set(-0.03, 1.52, 0.55);
+      camera.position.lerp(from, 1 - k);
+      from.set(-0.03, 1.52, 0);
+      look.lerp(from, 1 - k);
+      zoomTo(44 + (view.fov - 44) * k, k);
+    }
+    if (t >= FILM.end) endFilm();
+  }
+  function endFilm() {
+    const f = film;
+    if (!f) return;
+    film = null;
+    renderer.toneMappingExposure = EXPOSURE;
+    porch.button.material.emissiveIntensity = 0;
+    camera.near = 0.1;
+    frameUp(0, 0);
+    idle = true;
+    idleWait = 1.4;
+    f.on?.("reveal");
+    f.done();
   }
 
   // slower phones get fewer pixels rather than fewer frames
@@ -519,7 +788,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   }
 
   // ---- framing: a tall phone and a wide laptop both need the door and the stool --------------------------------------
-  const view = { x: 0.2, y: 1.46, z: 4.6, lx: 0.12, ly: 1.17, w: 1, h: 1, ox: 0, oy: 0, wantX: 0, wantY: 0, fov: 36, wantFov: 36 };
+  const view = { x: 0.2, y: 1.46, z: 4.6, lx: 0.12, ly: 1.17, w: 1, h: 1, ox: 0, oy: 0, wantX: 0, wantY: 0, fov: 36, wantFov: 36, close: 1 };
   /**
    * @param covered how much of the bottom of the screen the controls hide, 0 to 1
    * @param side    how much of the right of the screen they hide, on a phone held sideways
@@ -534,7 +803,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     renderer.setPixelRatio(ratio * quality);
     renderer.setSize(w, h, false);
     camera.aspect = aspect;
-    Object.assign(view, { w, h, x: portrait ? 0.1 : 0.22, lx: portrait ? 0.06 : 0.3 });
+    Object.assign(view, { w, h, x: portrait ? 0.1 : 0.22, lx: portrait ? 0.06 : 0.3, close: portrait ? 0.5 : side ? 0.4 : 1 });
     // the door and the money have to fit in what is left above the controls
     const needW = portrait ? 1.74 : side ? 2.0 / (1 - side) : 3.0;
     const needH = 2.72 / Math.max(0.55, 1 - covered * (aside ? 0.45 : portrait ? 0.76 : 0.62));
@@ -543,14 +812,17 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     view.wantY = 0.03 + covered * (aside ? 0.34 : portrait ? 0.15 : 0.3);
     if (instant || view.fov === 36) Object.assign(view, { ox: view.wantX, oy: view.wantY, fov: view.wantFov });
     stool.position.set(portrait ? 0.52 : side ? 0.82 : 1.02, 0, portrait ? 0.98 : 0.72);
-    frameUp(instant ? 1 : 0);
+    frameUp(instant ? 1 : 0, 0);
   }
-  function frameUp(k) {
+  function frameUp(k, zoom = 0) {
     view.ox += (view.wantX - view.ox) * k;
     view.oy += (view.wantY - view.oy) * k;
     view.fov += (view.wantFov - view.fov) * k;
-    camera.fov = view.fov;
-    camera.setViewOffset(view.w, view.h, view.ox * view.w, view.oy * view.h, view.w, view.h);
+    zoomTo(view.fov - zoom, 1);
+  }
+  function zoomTo(fov, shift) {
+    camera.fov = fov;
+    camera.setViewOffset(view.w, view.h, view.ox * view.w * shift, view.oy * view.h * shift, view.w, view.h);
     camera.updateProjectionMatrix();
   }
 
@@ -585,60 +857,99 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     renderer.render(scene, camera);
   }
 
+  const shadow = contact(scene, 0.72, 0.6, 0, 0, 0.85);
+  shadow.visible = false;
+
   return {
     start: () => { if (!raf && !lost) { last = performance.now(); frame(); } },
     stop: () => { cancelAnimationFrame(raf); raf = 0; },
     resize,
+    signs,
     set onFrame(f) { onFrame = f; },
     setDoor,
     get openness() { return door.angle / WIDE; },
     calm: (v) => (calm = v),
     /** Look through the glass while the door is shut. */
     peephole: (v) => (lensWant = v ? 1 : 0),
-    /** Somebody new comes up the stairs. */
-    arrive(look) {
+    /** Where the pointer is, from -1 to 1, so the room shifts a little as you move. */
+    pointer(x, y) { eyes.wx = x; eyes.wy = y; },
+    /** Somebody new comes up the stairs, or is already standing there. */
+    arrive(look, { here = false, waiting = false } = {}) {
+      if (film) endFilm();
       if (person) { scene.remove(person.root); person.dispose(); }
       person = createPerson(look);
       scene.add(person.root);
-      at.s = at.want = 0;
-      at.gone = 1;
-      at.wantGone = 0;
+      Object.assign(walk, { place: 0, gone: false, hurry: 2.3, shoved: false });
+      walk.v.set(0, 0, 0);
+      person.root.position.copy(here ? SPOTS[0] : STAIRS);
+      walk.yaw.p = here ? -0.12 : -1.5;
+      walk.yaw.v = 0;
+      idle = waiting;
+      idleWait = 0.5;
+      shot = shotThen = SHOTS.wide;
       return person;
     },
+    /** The first five seconds. Resolves when the title screen is ready to be used, or at once if skipped. */
+    opening(on) {
+      return new Promise((done) => {
+        if (calm || !person) { on?.("reveal"); return done(); }
+        film = { t: 0, on, done, outside: true };
+        idle = false;
+        person.root.position.copy(STAIRS);
+        walk.yaw.p = -1.5;
+        walk.hurry = 2.5;
+        lensAt = 0;
+        camera.near = 0.02;
+      });
+    },
+    skip: endFilm,
+    get filming() { return !!film; },
     /** 0 outside, 1 foot in the door, 2 standing on your rug */
-    place: (s) => (at.want = s),
-    leave() { at.want = 0; at.wantGone = 1; },
+    place(s, { shoved = false } = {}) {
+      walk.place = s;
+      walk.gone = false;
+      walk.shoved = shoved;
+      walk.hurry = shoved ? 4.2 : 1.7;
+    },
+    /** true: he passes the time at the glass. false: he has your attention. */
+    wait(v) { idle = v; if (!v && film) endFilm(), (idle = false); },
+    leave() { idle = false; walk.gone = true; walk.hurry = 1.35; },
     get person() { return person; },
+    /** Move the camera: "lean", "close", "money", "low" or "wide". With a time, it comes back by itself. */
+    shot(name, seconds = 0) {
+      if (seconds) shotThen = shot === SHOTS.money ? shotThen : shot;
+      else shotThen = SHOTS[name];
+      shot = SHOTS[name] ?? SHOTS.wide;
+      shotFor = seconds;
+    },
+    /** A sudden push of the lens, for a stamp or a slam. */
+    punch: (v = 1) => { if (!calm) punch.v += v * 26 * view.close; },
+    celebrate: shower,
+    bell() { things.ring(); toranKick = Math.max(toranKick, 0.12); },
     /** Show what is left on the stool. */
     money(rupees, { instant = false } = {}) {
       const before = shown;
       shown = Math.ceil(rupees / NOTES_PER_BUNDLE);
       if (instant) return bundles.forEach((b, i) => b.scale.setScalar(i < shown ? 1 : 0.0001));
       const gone = Math.max(0, before - shown);
+      if (gone) { wobble.v += 0.9; this.shot("money", 1.15); }
       const count = Math.min(NOTE_MAX - flying.length, gone * 9);
       const used = new Set(flying.map((n) => n.i));
-      const target = person ? person.root.position : SPOTS[1];
       for (let k = 0, i = 0; k < count && i < NOTE_MAX; i++) {
         if (used.has(i)) continue;
         k++;
         flying.push({
-          i, life: 0, wait: k * 0.022, span: 0.85 + Math.random() * 0.5, seed: Math.random() * 9, spin: 3 + Math.random() * 6, lift: 0.35 + Math.random() * 0.5,
+          i, life: 0, wait: 0.16 + k * 0.024, span: 0.95 + Math.random() * 0.55, seed: Math.random() * 9, spin: 3 + Math.random() * 6, lift: 0.3 + Math.random() * 0.5,
           from: new THREE.Vector3(stool.position.x + (Math.random() - 0.5) * 0.15, 0.62 + Math.random() * 0.12, stool.position.z),
-          to: new THREE.Vector3(target.x + 0.1, 0.95 + Math.random() * 0.4, target.z + 0.12),
         });
       }
-    },
-    /** Where the door edge is on screen, for things that fly to it. */
-    doorPoint() {
-      const v = new THREE.Vector3(DOOR_W - 0.1, 1.15, 0.05).applyMatrix4(hinge.matrixWorld).project(camera);
-      return { x: (v.x + 1) / 2, y: (1 - v.y) / 2 };
     },
     stoolPoint() {
       const v = new THREE.Vector3(stool.position.x, 0.8, stool.position.z).project(camera);
       return { x: (v.x + 1) / 2, y: (1 - v.y) / 2 };
     },
     /** A knock from the other side: the shut door shivers. */
-    nudge() { toranKick = 0.35; shake = calm ? 0 : 0.18; },
+    nudge() { toranKick = 0.35; shake = calm ? 0 : 0.18; lensJiggle.v += 1.6; },
     /** Draw one frame right now, for tests and pictures. */
     renderOnce(dt = 0.016, n = 1) {
       if (lost) return;

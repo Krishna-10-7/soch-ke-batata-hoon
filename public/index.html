@@ -20,6 +20,7 @@
 <body data-screen="title">
 <canvas id="room" aria-hidden="true"></canvas>
 <div class="shade" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
 
 <header class="top">
   <button class="wordmark" id="home" type="button" aria-label="Back to the start"><span lang="hi">सोच के बताता हूँ</span></button>
@@ -32,7 +33,7 @@
 <main>
   <p class="sr" id="announce" role="status"></p>
   <section class="title" id="title">
-    <h1 lang="hi">सोच के<br>बताता हूँ</h1>
+    <h1 id="big" lang="hi"><span>सोच के</span><span>बताता हूँ</span></h1>
     <p class="aka">“I’ll think about it and tell you.” India’s most expensive sentence.</p>
     <p class="lead">A seller is at your door. Your ₹50,000 is on the stool. All you have to do is say no.</p>
     <div class="starts">
@@ -70,6 +71,8 @@
 
   <section class="card" id="card" hidden aria-label="Result"></section>
 </main>
+
+<button type="button" class="skip" id="skip" tabindex="-1">Skip</button>
 
 <dialog id="xray" aria-labelledby="xrayTitle"></dialog>
 <dialog id="invite" aria-labelledby="inviteTitle"></dialog>

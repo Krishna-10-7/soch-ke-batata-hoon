@@ -1,6 +1,6 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { createScene } from "./scene.js";
-import { doorAcoustics, creak, fx, hush, mute, pass, playRaw, preload, speak, unlock, voiceLevel } from "./sound.js";
+import { doorAcoustics, creak, fx, hush, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
 import { wavData } from "./ear.js";
 import { FACTS } from "./facts.js";
@@ -47,7 +47,7 @@ let room;
 try {
   await Promise.race([Promise.all([["400 40px 'Rozha One'", "स्वागत"], ["600 20px Mukta", "चमक ₹"], ["800 20px Mukta", "₹5"]].map(([f, t]) => document.fonts.load(f, t))), wait(1800)]);
   room = createScene($("room"), {
-    onSlam: (hit) => fx.slam(hit),
+    onSlam: (hit) => { fx.slam(hit); if (hit > 0.3) fx.bolt(); room.punch(-hit * 0.5); },
     onCreak: (v, open) => creak(v, open),
   });
 } catch (err) {
@@ -71,11 +71,11 @@ function layout() {
 addEventListener("resize", layout);
 new ResizeObserver(layout).observe($("dock"));
 layout();
-greet();
 room.onFrame = () => {
   const open = room.openness;
   doorAcoustics(open);
-  room.person?.talk(voiceLevel());
+  const v = voiceNow();
+  room.person?.talk(v.level, v.sharp);
   if (!$("price").hidden) {
     const p = room.stoolPoint();
     const tag = $("price");
@@ -86,10 +86,27 @@ room.onFrame = () => {
 room.start();
 document.addEventListener("visibilitychange", () => (document.hidden ? room.stop() : room.start()));
 
+if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", (e) => room.pointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
+
 /** Before anyone rings, the next seller is already out there, checking his hair in your peephole. */
 function greet() {
-  room.arrive(SELLERS[state.next].look);
+  state.greeted = SELLERS[state.next].id;
+  room.arrive(SELLERS[state.next].look, { here: true, waiting: true });
   room.peephole(true);
+}
+
+/** Once a visit: he comes up the stairs, reads the notice, and rings anyway. Any key, click or tap ends it. */
+async function opening() {
+  let seen = false;
+  try { seen = !!sessionStorage.getItem("opened"); sessionStorage.setItem("opened", "1"); } catch {}
+  if (seen || still || document.hidden) return;
+  document.body.dataset.film = "on";
+  const cut = () => room.skip();
+  for (const e of ["pointerdown", "keydown"]) addEventListener(e, cut, { once: true });
+  document.activeElement?.blur?.();
+  await room.opening((what) => { if (what === "reveal") document.body.dataset.film = "off"; });
+  for (const e of ["pointerdown", "keydown"]) removeEventListener(e, cut);
+  setTimeout(() => delete document.body.dataset.film, 1500);
 }
 
 // ---- language ---------------------------------------------------------------------------------------------
@@ -105,7 +122,9 @@ if (LANGS[asked.get("lang")]) state.lang = asked.get("lang");
 const guest = asked.get("guest");
 if (guest) pass.headers = { "x-guest": guest };
 const named = SELLERS.findIndex((s) => s.id === asked.get("who"));
-if (named >= 0) { state.next = named; greet(); }
+if (named >= 0) state.next = named;
+greet();
+opening();
 $("lang").value = state.lang;
 $("lang").onchange = () => {
   state.lang = $("lang").value;
@@ -236,6 +255,7 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
     state.next = (who + 1) % SELLERS.length;
     person = { ...s, index: who, name: r.name, lines: r.lines, chips: r.chips };
   } else person = who;
+  const waiting = document.body.dataset.screen === "title" && state.greeted === person.id && !!room.person;
   state.who = person;
   state.game = game;
   state.open = 0;
@@ -249,19 +269,29 @@ async function ring(who, { from = 0, game = newGame() } = {}) {
   $("money").textContent = rupees(game.money);
   room.money(game.money, { instant: true });
   room.setDoor(0);
-  room.arrive(person.look);
+  if (!waiting) room.arrive(person.look);
+  else room.wait(false);
+  state.greeted = null;
   room.person.mood("smile");
+  room.person.stance("rest");
   room.peephole(true);
   ROUNDS.forEach((r) => preload(sound(person.lines[r.id])));
   const back = remembers(person);
+  if (!waiting) await wait(1150); // he has stairs to climb
+  if (run !== state.run) return;
+  room.person.act("bell");
+  await wait(330);
+  if (run !== state.run) return;
   fx.bell();
-  await wait(1150);
+  room.bell();
+  await wait(720);
   if (run !== state.run) return;
   const line = await Promise.race([back, wait(1800)]);
   if (run !== state.run) return;
   if (line?.text) {
     room.person.mood("greedy");
-    room.person.pose({ reach: 0.7, nod: 0.6 });
+    room.person.stance("sell");
+    room.person.act("greet");
     caption(line, "back again");
     await say(line);
     if (run !== state.run) return;
@@ -288,7 +318,10 @@ async function ask(n, run) {
   const { id } = ROUNDS[n];
   const line = who.lines[id];
   room.person.mood(id === "trap" ? "sly" : id === "why" ? "hurt" : "smile");
-  room.person.pose(id === "trap" ? { reach: 0.35, lean: 0.25, nod: 0.6 } : { reach: 0.6, lean: 0.15 });
+  const wedged = state.open > 0.02 && state.open < 0.5;
+  room.person.stance(wedged ? "wedge" : id === "trap" ? "sly" : id === "why" ? "plead" : "sell");
+  if (!wedged) room.person.act(id === "trap" ? "offer" : id === "why" ? "heart" : "greet");
+  room.shot(id === "trap" ? "close" : id === "why" ? "lean" : "wide");
   caption(line);
   offer(id);
   busy(false);
@@ -458,6 +491,7 @@ async function baffled(said, line, v, run) {
   readout(state.last);
   settleDoor(0);
   room.person.mood("shock");
+  room.person.act("think");
   announce(isWoman() ? "She did not understand that. Try again." : "He did not understand that. Try again.");
   const back = await Promise.race([answerBack(said, line, v), wait(6000)]);
   if (run !== state.run) return;
@@ -503,24 +537,27 @@ function moveDoor(t, round) {
   const p = room.person;
   if (t.door === "shut") {
     const wasOpen = state.open > 0.02 || room.openness > 0.03;
-    room.place(0);
+    room.shot("wide");
+    room.place(0, { shoved: wasOpen });
     p.mood(wasOpen ? "shock" : "hurt");
-    p.pose({ slump: 0.7 });
+    p.stance("beaten");
     state.open = 0;
-    if (wasOpen) setTimeout(() => { room.setDoor(0, { slam: true }); fx.bolt(); }, 130);
-    else { room.setDoor(0); room.nudge(); fx.knock(); }
+    if (wasOpen) { fx.shove(); room.setDoor(0, { slam: true }); } // the door waits for him to be clear of it, then meets his nose
+    else { room.setDoor(0); room.nudge(); fx.knock(); p.act("wipe"); }
   } else if (t.door === "ajar") {
     state.open = t.open;
     room.setDoor(t.open);
     room.place(1);
     p.mood("sly");
-    p.pose({ lean: 0.7, reach: 0.5 });
+    p.stance("wedge");
+    room.shot("low", 1.6);
   } else {
     state.open = t.open;
     room.setDoor(t.open);
     room.place(round === "pitch" ? 1.45 : 2);
     p.mood("greedy");
-    p.pose({ reach: 0.95, lean: 0.35 });
+    p.stance("inside");
+    setTimeout(() => p.act("grab"), 260);
   }
 }
 
@@ -542,7 +579,7 @@ function countMoney(from, to) {
 }
 
 function stampIt() {
-  setTimeout(() => { $("stamp").hidden = false; fx.stamp(); }, 480);
+  setTimeout(() => { $("stamp").hidden = false; fx.stamp(); room.punch(1); room.person?.act("sign"); }, 480);
 }
 
 // ---- typing: the door listens to every word --------------------------------------------------------------------------------------------
@@ -846,14 +883,18 @@ async function finish(run) {
   const line = state.who.lines[inside ? "signed" : "leave"];
   if (inside) {
     room.person.mood("greedy");
-    room.person.pose({ reach: 0.7, nod: 1 });
+    room.person.stance("inside");
+    room.person.act("dance");
+    room.shot("low", 2.6);
     fx.lose();
   } else {
     room.setDoor(0);
     room.place(0);
     room.person.mood("flat");
-    room.person.pose({ slump: 0.9 });
-    if (sum.kept === START_MONEY) fx.win();
+    room.person.stance("beaten");
+    room.person.act("shrug");
+    room.shot("wide");
+    if (sum.kept === START_MONEY) { fx.win(); room.celebrate(); }
   }
   state.open = inside ? last.open : 0;
   caption(line);

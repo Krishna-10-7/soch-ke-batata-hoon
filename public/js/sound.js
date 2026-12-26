@@ -225,13 +225,19 @@ export function playRaw(int16, rate) {
 }
 
 const wave = new Uint8Array(512);
-/** Loudness of the voice right now, 0 to 1, for his mouth. */
-export function voiceLevel() {
-  if (!ac || !current) return 0;
+const bands = new Uint8Array(256);
+const quietVoice = { level: 0, sharp: 0.5 };
+/** The voice right now, for his mouth: how loud, and how sharp. "ee" is mostly high sound, "oo" mostly low. */
+export function voiceNow() {
+  if (!ac || !current) return quietVoice;
   meter.getByteTimeDomainData(wave);
   let s = 0;
   for (let i = 0; i < wave.length; i++) s += ((wave[i] - 128) / 128) ** 2;
-  return Math.min(1, Math.sqrt(s / wave.length) * 4.2);
+  meter.getByteFrequencyData(bands);
+  const hz = ac.sampleRate / meter.fftSize;
+  const sum = (a, b) => { let n = 0; for (let i = Math.round(a / hz); i <= Math.round(b / hz); i++) n += bands[i]; return n / (Math.round(b / hz) - Math.round(a / hz) + 1); };
+  const low = sum(250, 900), high = sum(1700, 3600);
+  return { level: Math.min(1, Math.sqrt(s / wave.length) * 4.2), sharp: Math.min(1, Math.max(0, (high / Math.max(1, low)) * 1.5 - 0.35)) };
 }
 
 // ---- things --------------------------------------------------------------------------------------------
@@ -284,6 +290,11 @@ export const fx = {
     hiss(t, 0.13, 0.6 * hit, 500, 0.6, "lowpass");
     hiss(t + 0.015, 0.05, 0.35 * hit, 2600);
     hiss(t + 0.07, 0.22, 0.09 * hit, 1400);
+  },
+  shove() {
+    const t = unlock().currentTime;
+    hiss(t, 0.16, 0.16, 700, 0.7);
+    tone(230, t, 0.13, 0.16, "sine", 90);
   },
   bolt() {
     const t = unlock().currentTime + 0.12;
