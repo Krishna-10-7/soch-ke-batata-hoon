@@ -13,9 +13,9 @@ export const TOTAL_DAYS = 30;
 
 /** What a request may cost at most, and how often one visitor may make it in ten minutes. */
 export const FARES = {
-  turn: { hold: 0.35, often: 45 },
+  turn: { hold: 0.4, often: 45 }, // covers 2x 700 KB WAV (₹0.357) with margin
   peek: { hold: 0.01, often: 260, perMinute: 90, perVisitorMinute: 25 }, // per-visitor cap stops one noisy caller; global cap keeps headroom under Prism's shared 120/min
-  comeback: { hold: 0.45, often: 90 }, // the caption may need translating
+  comeback: { hold: 0.75, often: 90 }, // covers double mayura:v1 caption fallback (₹0.735)
   say: { hold: 0.6, often: 160 }, // covers max 259-char invented line (259 * ₹0.002 = ₹0.518) with margin
   invent: { hold: 0.6, often: 12 },
   read: { hold: 3, often: 5, atOnce: 1 }, // one page through Document AI, and its small print into one language

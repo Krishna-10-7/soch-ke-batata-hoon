@@ -6,8 +6,9 @@ const b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").
 const unb64 = (s) => Uint8Array.from(atob(s.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
 
 async function sign(env, bytes) {
-  // Derived from the API key, so there is no second secret to manage.
-  const raw = await crypto.subtle.digest("SHA-256", enc.encode("door-ticket|" + env.SARVAM_API_KEY));
+  // Prefer a dedicated TICKET_SECRET when set; fall back to the API key so no extra secret is required.
+  const secret = env.TICKET_SECRET || env.SARVAM_API_KEY;
+  const raw = await crypto.subtle.digest("SHA-256", enc.encode("door-ticket|" + secret));
   const key = await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return new Uint8Array(await crypto.subtle.sign("HMAC", key, bytes)).slice(0, 16);
 }

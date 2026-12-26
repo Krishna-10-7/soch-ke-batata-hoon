@@ -5,6 +5,7 @@ import { build } from "esbuild";
 import { Miniflare, Response, convertV4MiniflareOptions } from "miniflare";
 import { judge } from "../src/judge.js";
 import { Sarvam, SarvamError } from "../src/sarvam.js";
+import { issue, open } from "../src/ticket.js";
 
 const calls = [];
 let sarvam; // each test decides how Sarvam behaves
@@ -174,7 +175,7 @@ test("a hundred requests at once cannot slip past the limit together", async () 
   sarvam = { ...usual, prism: async () => { await new Promise((r) => setTimeout(r, 60)); return usual.prism(); } };
   const all = await Promise.all(Array.from({ length: 30 }, () => post("hear", { said: "देखते हैं", sellerSaid: "?" }, "10.7.7.7")));
   const through = all.filter((r) => r.status === 200).length;
-  assert.ok(through >= 1 && through <= 4, `${through} got through on a limit that covers four estimates`);
+  assert.ok(through >= 1 && through <= 3, `${through} got through on a limit that covers three estimates`);
 });
 
 test("an invited guest has a separate allowance", async () => {
@@ -393,4 +394,81 @@ test("somebody who hangs up in the middle is charged the estimate, once", async 
   assert.equal(await spent(), before, "a late answer is not charged twice");
   await purse.settle({ hold: next.hold, who: "v2", pool: "public", entries: [{ api: "x", rupees: 0.01 }] });
   assert.ok(Math.abs((await spent()) - before - 0.01) < 1e-9);
+});
+
+// ---- Stage 2 security & subrequest guards -----------------------------------------------------------------
+
+test("API responses include nosniff and referrer-policy, and health reports ready", async () => {
+  sarvam = { ...usual };
+  const health = await mf.dispatchFetch("http://game.test/api/health");
+  assert.equal(health.status, 200);
+  assert.equal(health.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(health.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  assert.deepEqual(await health.json(), { ok: true, ready: true });
+
+  const hearRes = await mf.dispatchFetch("http://game.test/api/hear", {
+    method: "POST",
+    headers: { "content-type": "application/json", "cf-connecting-ip": "10.12.0.1" },
+    body: JSON.stringify(no),
+  });
+  assert.equal(hearRes.status, 200);
+  assert.equal(hearRes.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(hearRes.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  await hearRes.json();
+
+  const line = { grab: "", say: "ये हेडर वाली बिल्कुल नई लाइन है।", say_en: "This is a fresh line for headers." };
+  sarvam = { ...usual, chat: () => Response.json({ choices: [{ message: { content: JSON.stringify(line) } }], usage: {} }) };
+  const back = await post("comeback", { seller: "mehul", lang: "hi-IN", said: "सोच के बताता हूँ", sellerSaid: "?", kind: "later" });
+  const sayRes = await mf.dispatchFetch("http://game.test/api/say/" + back.sound);
+  assert.equal(sayRes.status, 200);
+  assert.equal(sayRes.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(sayRes.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  await sayRes.arrayBuffer();
+});
+
+test("readPage caps status polls at 18 with no retries even on 429 or pending", async () => {
+  for (const [statusRes, wantStatus] of [
+    [() => Response.json({ status: "pending" }), 0],
+    [() => new Response("rate limited", { status: 429 }), 429],
+  ]) {
+    let extracts = 0;
+    let polls = 0;
+    const client = new Sarvam("k", {
+      fetch: async (url) => {
+        if (String(url).endsWith("/extract")) { extracts++; return Response.json({ job_id: "j1" }); }
+        if (String(url).endsWith("/status")) { polls++; return statusRes(); }
+        throw new Error("unexpected " + url);
+      },
+    });
+    await assert.rejects(client.readPage(new Uint8Array(100), { mime: "image/jpeg", schema: {}, every: 0 }), (err) => err instanceof SarvamError && err.status === wantStatus);
+    assert.equal(extracts, 1);
+    assert.equal(polls, 18);
+  }
+});
+
+test("readPaper translates up to 240 chars instead of truncating at 160", async () => {
+  const clause = "Fee rises every year. ".repeat(9) + "10% yearly"; // 208 chars (> 160, <= 240)
+  sarvam = {
+    ...usual,
+    "doc-ai": (_, form, path) => (path.endsWith("/extract") ? Response.json({ job_id: "j2", status: "pending" }) : path.endsWith("/status") ? Response.json({ status: "completed" }) : Response.json({
+      result: { what: "Membership", price: "₹10,000", lock_in: clause },
+      annotations: { what: { confidence: 0.9, sources: [] }, price: { confidence: 0.9, sources: [] }, lock_in: { confidence: 0.9, sources: [] } },
+    })),
+    translate: () => Response.json({ translated_text: "हर साल दस प्रतिशत बढ़ता है" }),
+  };
+  const r = await read(page(jpeg, "hi-IN"));
+  assert.equal(r.status, 201);
+  const sent = calls.find((c) => c.kind === "translate").body.input;
+  assert.equal(sent.length, clause.length);
+  assert.ok(sent.endsWith("10% yearly"));
+});
+
+test("TICKET_SECRET is preferred over SARVAM_API_KEY when configured", async () => {
+  const both = { TICKET_SECRET: "dedicated-secret", SARVAM_API_KEY: "api-key" };
+  const onlyKey = { SARVAM_API_KEY: "api-key" };
+  const ticket = await issue(both, "line", { t: "नमस्ते" });
+  assert.equal((await open(both, "line", ticket)).t, "नमस्ते");
+  assert.equal(await open(onlyKey, "line", ticket), null);
+  const legacy = await issue(onlyKey, "line", { t: "नमस्ते" });
+  assert.equal((await open(onlyKey, "line", legacy)).t, "नमस्ते");
 });
