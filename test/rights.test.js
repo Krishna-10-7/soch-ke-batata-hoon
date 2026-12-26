@@ -11,7 +11,7 @@ test("every seller maps to cited consumer rights and a ready-to-copy draft", () 
   }
 });
 
-test("Document AI findings are embedded in the cancellation draft when available", () => {
+test("Document AI findings are embedded in the refusal draft when available", () => {
   const d = draftFor("yours", {
     what: { text: "Holiday Club Gold" },
     seller: { text: "Goa Forever Club" },
@@ -24,4 +24,15 @@ test("Document AI findings are embedded in the cancellation draft when available
   assert.match(d.body, /₹1,49,000/);
   assert.match(d.body, /25 years/);
   assert.match(d.body, /No refund after 10 days/);
+});
+
+test("refusals match sellers and do not assume the player purchased or used anything", () => {
+  assert.match(rightsFor("mehul").say, /deposit/i);
+  assert.match(rightsFor("uncle").say, /recruit/i);
+  for (const id of ["mehul", "uncle", "pinky", "chacha", "yours"]) {
+    assert.match(rightsFor(id).stop, /object/);
+    const draft = draftFor(id, { price: "₹499" });
+    assert.doesNotMatch(draft.body, /cancel|not used|refund/i);
+    assert.match(draftFor(id, null, { cancel: true }).body, /refund amount, if any/);
+  }
 });

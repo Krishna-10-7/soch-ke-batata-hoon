@@ -22,7 +22,13 @@ Choose **Guided demo** on the first screen. In three taps, try a hesitant reply,
 
 Your report shows which reply cost you the most simulated money, why it worked for the seller and what to say instead. Choose **Answer the door** to practise freely. Repeat the same seller in the same language to compare how much you kept with your last attempt and your personal best.
 
-To try a live integration from the report, choose **Document AI** under the sample holiday flyer. Check the recurring fees before inviting a seller to pitch you that offer.
+**Retry your costliest reply.** In the Hindi demo, tap the hesitant first reply, follow the second prompt, then tell Mehul to stop filling the form. The receipt shows ₹40,000 kept. Replay the same first question, hear the Content Studio tip and try the Indus Cowork playbook line. Prism judges the new reply against the original question. A firm refusal can take that round’s simulated loss from ₹10,000 to ₹0. Your first attempt stays on the receipt.
+
+![Guided report with the original ₹40,000 balance, Hindi tip, playbook line and a live retry that would keep ₹10,000 more](docs/rehearsal.png)
+
+Speak or type a different answer to test it. The **Recorded** choice uses an existing verdict and works offline. See [how to reproduce the demo and what we tested](submission/practice-update.md).
+
+For a second exercise, choose **Document AI** under the sample holiday flyer. Check the recurring fees before inviting a seller to pitch you that offer.
 
 ## Try it in ten seconds
 
@@ -38,7 +44,9 @@ Give him a soft answer in your own words and his next question is made out of it
 
 Open **More ways to play** and choose **Practise on somebody real**. Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
 
-![Practise on somebody real with Dictate pitch voice input and Document AI flyer scanning](docs/dictate.jpg)
+From the receipt, choose **Dictate · Practise on somebody real**. Use **Dictate · Speak** or **Try a recorded pitch**. Compare the original transcript with the editable text, check the amount, then ring the bell. The sample uses a fictional relative asking for ₹50,000 in your selected language. Leave out private details.
+
+<img src="docs/dictate-review.png" alt="A live Hindi Dictate result with the original transcript, editable pitch and Ring the bell button" width="320">
 
 Or choose **Scan an offer** and show the game the paper they left behind. Document AI reads the flyer, policy or form, puts a red ring round the small print, and the seller arrives holding that very page.
 
@@ -62,7 +70,7 @@ Open **11 Sarvam products** on the first screen, on a phone or desktop. Pick a r
 
 - **Answer the door** and choose **Watch it listen** to send a voice sample through Saaras and the judge without enabling your microphone. Open **Why?** after a reply to see which models ran and how long each took. Quick replies marked **Recorded** use saved results.
 - **Scan an offer** and choose **Use a sample flyer** to try Document AI without uploading personal information. Select Hindi and switch the interface to Hindi to see translated terms when Mayura returns them.
-- **Practise on somebody real**: tap **Dictate pitch** to describe the pitch aloud in your language (cleaned by Dictate), or pick a sample situation. The game shows which model created the seller, including when Sarvam 105B steps in for Gemma 4.
+- **Practise on somebody real**: tap **Dictate · Speak** to describe the pitch aloud in your language (cleaned by Dictate), or pick a sample situation. The game shows which model created the seller, including when Sarvam 105B steps in for Gemma 4.
 - **Take Mehul’s call** starts a Voice Agents exercise with microphone access. The guide marks it unavailable on servers without callback configuration.
 
 | | Used for | Why it has to be this |
@@ -74,12 +82,12 @@ Open **11 Sarvam products** on the first screen, on a phone or desktop. Pick a r
 | **Document AI** | Finds the price, the lock-in, the yearly charges and the refund terms on a flyer, and where each one is on the page. | About five seconds, and the boxes are what make the red rings possible. |
 | **Gemma 4** on Token Factory | Invents a seller from your description, or from the paper. | Prism then tests each trap he proposes, and only one that really catches a reflex “no” is used. |
 | **Sarvam Translate** | Puts the small print into your language, and writes an English caption when the chat model forgets to. | Small print is only worth finding if you can read it. |
-| **Dictate** | Cleans and punctuates your spoken custom-seller pitch (*“Dictate pitch”*) inside **Practise on somebody real**, stripping filler words via `/v2/dictate` (`dictate-v1`). | People describe a pushy relative or bank caller naturally in Hinglish or their own language instead of typing a paragraph. |
-| **Voice Agents** | Live follow-up phone call (*“Take Mehul’s call”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Half of Indian mis-selling happens on phone calls, not just at the door. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
-| **Cowork (Indus Cowork)** | Research workflow that compiled the cited [Indian Consumer Protection Playbook](docs/rights-playbook.md) (RBI, IRDAI, NCDRC, NCH 1915, 1930, DPDP Act 2023), mapped into each seller’s end-card rights box. | Turns practice into real protection: after every pitch, players get the exact rule, sentence to say aloud, and official complaint portal. |
-| **Content Studio** | Produced the 15-second multilingual refusal voiceover tips in [Hindi](public/voice/tips/hi-IN.mp3), [Tamil](public/voice/tips/ta-IN.mp3) and [Bengali](public/voice/tips/bn-IN.mp3), playable directly on the end-card coaching receipt and product guide. | Lets players hear the crisp refusal tip in their own language without a live API wait. |
+| **Dictate** | Cleans and punctuates your spoken custom-seller pitch (*“Dictate · Speak”*) inside **Practise on somebody real**, stripping filler words via `/v2/dictate` (`dictate-v1`). | People describe a pushy relative or bank caller naturally in Hinglish or their own language instead of typing a paragraph. |
+| **Voice Agents** | Live follow-up phone call (*“Take Mehul’s call”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Practise the same boundary when a seller calls back. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
+| **Cowork (Indus Cowork)** | The team used Cowork for the [consumer playbook](docs/rights-playbook.md). The game selects a [practice line](public/shared/rights.js) for the seller and the consent trap, then sends it to Prism when you tap it. | Test the refusal against the question that caught you. Edit a refusal or, if you already signed up, a cancellation request before copying. |
+| **Content Studio** | The team’s exported coaching clips in [Hindi](public/voice/tips/hi-IN.mp3), [Tamil](public/voice/tips/ta-IN.mp3) and [Bengali](public/voice/tips/bn-IN.mp3) play inside the retry exercise. | Hear an example before speaking. Other languages get a choice of the three clips and a local-language recorded answer where available. |
 
-![End-card coaching receipt with Indus Cowork cited consumer rights, Copy RBI consent-refusal email draft, and Content Studio multilingual audio tip player](docs/rights.jpg)
+Cowork and Content Studio contributed research and audio during production. The game serves those materials locally. Live retries use Prism and, for speech, Saaras. The playbook examples and editable drafts are in English.
 
 ### Prism decides, the chat model only talks
 
@@ -103,7 +111,12 @@ flowchart LR
   you -->|whole clip| S2[Saaras v4] --> P2[Prism] -->|the verdict| D
   P2 --> C[105B Conversations] -->|his comeback, and his next question| B[Bulbul v4 Flash] --> D
   paper([Their flyer]) --> A[Document AI] -->|price and small print| G[Gemma 4]
-  words([Your description]) --> G -->|three traps| P3[Prism plays the careless customer] -->|the one that works| D
+  pitch([Spoken pitch]) --> D1[Dictate] --> words([Review or edit]) --> G
+  D --> R[Costliest turn]
+  CS[Content Studio audio] --> R
+  CW[Cowork playbook] --> R
+  R --> P4[Prism retry] --> Gain[Compare simulated loss]
+  G -->|three traps| P3[Prism plays the careless customer] -->|the one that works| D
 ```
 
 ## Is the door fair?
@@ -163,7 +176,7 @@ To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy
 
 The door and controls work while Three.js loads. Each seller uses the same [Blender face](public/models/face.glb) with blink, brow, smile and jaw controls. The articulated body, hair, props and gestures are built in the browser. Slow connections and Data Saver skip the optional face and grain. To rebuild the original face from source, use Blender 4.3 and run `blender -b -t 2 --python-exit-code 1 -P scripts/sculpt-face.py` from the project root. Run `npm run vendor` after changing Three.js imports.
 
-- `npm run check:ui` builds the Pages site and checks 11 languages, five viewports, keyboard access, the recorded tour and retry. Set `CHROMIUM` to the local browser executable if it is outside `/usr/bin/chromium`.
+- `npm run check:ui` builds the Pages site and checks 11 languages, five viewports, keyboard access, the recorded tour, the retry comparison and a delayed Dictate response. Set `CHROMIUM` to the local browser executable if it is outside `/usr/bin/chromium`.
 - `node scripts/check-ui.mjs --benchmark` runs five cold visits and a warm reload at 4 Mbps and 150 ms latency. The local server simulates an offline API and uses Brotli quality 5.
 - `npm run build:front` creates `front/dist`. Run Pages commands from `front/` so Wrangler finds the Functions and GAME service binding. Check a preview against a compatible Worker before switching production. The main workflow publishes the matching Pages output after deploying the Worker when the repository variable `PAGES_STATIC_ENABLED` is set to `true`. For rollback, restore the previous Pages deployment and its matching Worker.
 

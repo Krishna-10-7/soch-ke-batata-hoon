@@ -122,7 +122,7 @@ try {
     await page.focus("#products");
     await page.keyboard.press("Enter");
     await page.waitForSelector("#guide[open]");
-    assert.equal(await page.locator("#guide .route b").count(), 8);
+    assert.equal(await page.locator("#guide .route b").count(), 11);
     await page.goBack();
     await page.waitForSelector("#guide", { state: "hidden" });
     assert.equal(await page.evaluate(() => document.activeElement.id), "products");
@@ -146,9 +146,33 @@ try {
     assert.deepEqual(await page.locator(".debits dd").allTextContents(), ["−₹10,000", "₹0", "₹0"]);
     assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
     await page.click(".acts .main");
+    assert.equal(await page.locator(".drill select").inputValue(), "hi-IN");
+    await page.locator(".drill select").selectOption("ta-IN");
+    assert.equal(await page.locator(".drill audio").getAttribute("src"), "/voice/tips/ta-IN.mp3");
+    await page.click(".try-line");
+    assert.equal(await page.innerText(".retry-result strong"), "+₹10,000");
+    assert.equal(await page.innerText(".kept b"), "₹40,000");
+    assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
+    await page.locator(".acts button").filter({ hasText: "Answer the door" }).click();
     await page.waitForSelector(".chip:enabled");
     assert.equal(await page.innerText("#money"), "₹50,000");
-    console.log("11 languages × 5 viewports, keyboard, Back, offline guided visit, receipt and retry");
+    // A response arriving after the click task catches accidental zero-timeout fetches.
+    await page.route("**/api/health", route => route.fulfill({ json: { ready: true, calls: false } }));
+    await page.route("**/api/dictate", async route => {
+      assert.match(route.request().headers()["content-type"], /multipart/);
+      assert.ok(route.request().postDataBuffer().includes(Buffer.from("RIFF")));
+      await new Promise(resolve => setTimeout(resolve, 350));
+      await route.fulfill({ json: { text: "I need ₹50,000.", transcript: "um I need fifty thousand", ms: 350 } });
+    });
+    await page.goto(origin + "/?lang=en-IN");
+    await page.click("#products");
+    await page.locator("#guide button").filter({ hasText: "Dictate" }).click();
+    await page.click(".try-pitch");
+    await page.waitForSelector(".raw-pitch[open]");
+    assert.equal(await page.inputValue("#invite textarea"), "I need ₹50,000.");
+    assert.match(await page.innerText(".raw-pitch"), /um I need/);
+    assert.ok(await page.isEnabled(".invite-foot button"));
+    console.log("11 languages × 5 viewports, keyboard, Back, offline visit, Studio, rehearsal, delayed Dictate");
   }
   assert.deepEqual(failures, []);
 } finally {

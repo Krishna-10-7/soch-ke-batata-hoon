@@ -1,0 +1,31 @@
+# A second chance at the same question
+
+27 December 2026 · Save More Money
+
+A player says “सोच के बताता हूँ” and the seller gets another opening. We want the player to leave with one sentence they can use tomorrow. The practice report now lets them test a different reply against the exact question that cost them the most.
+
+## Try it in one minute
+
+1. Choose Hindi and start **Guided demo**. Tap the first two suggested replies. At the end, tell Mehul to stop filling in the form. This route uses recorded results.
+2. Choose **Retry your costliest reply**. Play the Hindi tip. Try the **Indus Cowork** line about keeping the deposit in place. Check the live verdict and the simulated loss on that round. The [example receipt](../docs/rehearsal.png) shows a ₹10,000 improvement alongside an unchanged ₹40,000 balance. Choose **Speak** or type to test your own words.
+3. Choose **Dictate · Practise on somebody real** and **Try a recorded pitch**. Open **Original transcript**, check the ₹50,000 request in the [editable text](../docs/dictate-review.png), change the amount if you like, then ring the bell. Answer the new seller.
+
+## Where the products enter
+
+| Product | What the player uses | Where to verify |
+| --- | --- | --- |
+| Dictate | The microphone and sample both send a WAV clip for live transcription and cleanup. A degraded response keeps the raw words available for review. | [Worker](../src/index.js), [API client](../src/sarvam.js), [browser](../public/js/main.js) |
+| Indus Cowork | The team's research informed the seller-specific refusal and the line that stops a consent trap. Tapping the line sends it to Prism. Drafts are editable and a scan alone never implies a purchase. | [Research notes](../docs/rights-playbook.md), [practice lines and drafts](../public/shared/rights.js) |
+| Content Studio | A player can listen to the team's exported tip and read a short takeaway before trying the reply. The app offers three recordings, with no automatic switch to Hindi for other languages. | [Hindi](../public/voice/tips/hi-IN.mp3), [Tamil](../public/voice/tips/ta-IN.mp3), [Bengali](../public/voice/tips/bn-IN.mp3) |
+
+The last two are production tools. Playback and playbook lookup work without a service request. A recorded answer also works offline when the original question matches. Live results can vary. All money in the game is simulated.
+
+## Checks on this change
+
+- **Dictate** returned text from the bundled relative’s pitch in all 11 game languages after mapping Odia to `or-IN`. The browser also sent a Hindi clip through a simulated microphone and the local Worker to the live API.
+- **Prism** classified 16 playbook replies as firm with zero simulated loss. This small check covered four sellers, their opening and final questions, and Hindi and English seller dialogue. The playbook replies were in English. This is a regression check on those examples, not an accuracy estimate for new users.
+- **Guided report** retained the original result during a live spoken retry through Saaras and Prism. The playbook retry reduced the example loss from ₹10,000 to ₹0. A recorded retry also worked offline.
+- **Custom seller** used Dictate, Gemma 4 on Token Factory, Prism and Bulbul. A typed refusal triggered a live 105B comeback and the next question.
+- **Sample flyer** returned a ₹1,49,000 price and ₹18,500 annual maintenance charge from Document AI. Mayura translated the recurring charge into Hindi.
+- **Voice Agents** returned a signed web call address. This check stopped before starting a conversation.
+- **Local checks** used `npm test`, `npm run check:ui` and the Pages Functions build. The UI check includes delayed network delivery, recorded retry accounting, language selection, keyboard access and five viewport sizes. No personal recordings were used.

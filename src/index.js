@@ -7,7 +7,7 @@ import { hearReply } from "./hear.js";
 import { judge } from "./judge.js";
 import { PAPER_SCHEMA, SMALL_PRINT, describe, findings, imageType } from "./paper.js";
 import { clean } from "./text.js";
-import { loudness } from "./wav.js";
+import { loudness, seconds } from "./wav.js";
 import { indianDay } from "./purse.js";
 
 export { Purse } from "./purse.js";
@@ -211,8 +211,8 @@ async function dictate(request, env, ctx) {
   if (loudness(bytes) < 0.006) throw new Refusal("silence", "I could not hear you. Tap Dictate and describe the pitch.");
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "dictate");
   try {
-    const out = await sarvam.dictate(bytes, { mime: file.type || "audio/wav", lang });
-    return json({ text: clean(out.text, 380), transcript: clean(out.transcript, 380), lang: out.lang, ms: out.ms });
+    const out = await sarvam.dictate(bytes, { mime: file.type || "audio/wav", lang, seconds: seconds(bytes) });
+    return json({ text: clean(out.text, 380), transcript: clean(out.transcript, 380), lang: out.lang, ms: out.ms, degraded: out.degraded });
   } finally {
     settle();
   }
