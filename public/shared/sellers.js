@@ -22,6 +22,7 @@ const reply = (text, en, grab, back, backEn) => ({ text, en, back: { grab, text:
 export const SELLERS = [
   {
     id: "mehul",
+    gender: "man",
     name: say("मेहुल", "Mehul"),
     role: "Relationship manager, Chamak Bank",
     wants: "your fixed deposit, for a plan that pays him a commission",
@@ -56,6 +57,7 @@ export const SELLERS = [
   },
   {
     id: "uncle",
+    gender: "man",
     name: say("शर्मा अंकल", "Sharma Uncle"),
     role: "Papa's old friend, with a business opportunity",
     wants: "ten new members under him, starting with you",
@@ -90,6 +92,7 @@ export const SELLERS = [
   },
   {
     id: "pinky",
+    gender: "woman",
     name: say("पिंकी", "Pinky"),
     role: "Congratulations desk, Goa Forever Club",
     wants: "a lifetime holiday membership",
@@ -124,6 +127,7 @@ export const SELLERS = [
   },
   {
     id: "chacha",
+    gender: "man",
     name: say("चाचाजी", "Chachaji"),
     role: "Family. Will return it next month, pakka",
     wants: "fifty thousand rupees, again",

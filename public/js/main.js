@@ -149,7 +149,7 @@ book(state.lang);
 
 const PATIENCE = { peek: 4000, hear: 20_000, comeback: 12_000, invent: 60_000 };
 
-const isWoman = (who = state.who) => who?.gender === "woman" || who?.id === "pinky";
+const isWoman = (who = state.who) => who?.gender === "woman";
 
 async function post(path, body, signal) {
   const form = body instanceof FormData;
@@ -768,7 +768,7 @@ $("demo").onclick = async () => {
     raw = null;
     me.line?.end();
     if (ear === me) { ear = null; micFace(null); }
-    if (run === state.run && state.lang === "hi-IN" && ROUNDS[state.game.round]?.id === "pitch") $("demo").hidden = false;
+    if (run === state.run && state.lang === "hi-IN" && !state.busy && ROUNDS[state.game.round]?.id === "pitch") $("demo").hidden = false;
   };
   me = ear = { dead: false, session: { stop: stopDemo, cancel: stopDemo }, line: liveLine(run) };
   try {

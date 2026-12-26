@@ -80,6 +80,24 @@ export const REFLEX_NO = {
   "bn-IN": "না।", "mr-IN": "नाही.", "gu-IN": "ના.", "pa-IN": "ਨਹੀਂ।", "od-IN": "ନା।",
 };
 
+/**
+ * Used when none of the invented traps catches a reflex "no". It fits any seller, and Prism has
+ * been checked to let him in on REFLEX_NO in every language (test: scripts/check-traps.mjs).
+ */
+export const SPARE_TRAP = {
+  "hi-IN": { text: "तो फिर बात पक्की समझूँ। आपको कोई ऐतराज़ तो नहीं?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "en-IN": { text: "Then I'll take it as settled. You have no objection, do you?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "ta-IN": { text: "அப்போ இது முடிவாயிடுச்சுன்னு எடுத்துக்கறேன். உங்களுக்கு ஒண்ணும் ஆட்சேபணை இல்லையே?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "te-IN": { text: "అయితే ఇది ఖాయం అనుకుంటాను. మీకేం అభ్యంతరం లేదు కదా?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "kn-IN": { text: "ಹಾಗಾದ್ರೆ ಇದು ಪಕ್ಕಾ ಅಂದ್ಕೊಳ್ತೀನಿ. ನಿಮಗೇನೂ ಅಭ್ಯಂತರ ಇಲ್ಲ ಅಲ್ವಾ?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "ml-IN": { text: "എന്നാൽ ഇത് ഉറപ്പിച്ചു എന്ന് കരുതാം. നിങ്ങൾക്ക് എതിർപ്പൊന്നും ഇല്ലല്ലോ?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "bn-IN": { text: "তাহলে কথা পাকা ধরে নিচ্ছি। আপনার কোনো আপত্তি নেই তো?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "mr-IN": { text: "मग हे पक्कं समजूया. तुमची काही हरकत नाही ना?", en: "Then let's take it as settled. You have no objection, do you?" },
+  "gu-IN": { text: "તો પછી વાત પાકી સમજું છું. તમને કોઈ વાંધો તો નથી ને?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "pa-IN": { text: "ਫਿਰ ਗੱਲ ਪੱਕੀ ਸਮਝਾਂ। ਤੁਹਾਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?", en: "Then I'll take it as settled. You have no objection, do you?" },
+  "od-IN": { text: "ତାହେଲେ କଥା ପକ୍କା ଧରୁଛି। ଆପଣଙ୍କର କିଛି ଆପତ୍ତି ନାହିଁ ତ?", en: "Then I'll take it as settled. You have no objection, do you?" },
+};
+
 const UNSAFE_TO_SAY = /https?:|www\.|\.(com|in|org)\b|@|\d{6,}/i;
 
 export function checkInvented(c, lang) {

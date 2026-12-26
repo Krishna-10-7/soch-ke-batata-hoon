@@ -129,6 +129,7 @@ export class Sarvam {
     const plain = codec === "mp3";
     const { res, ms } = await this.json("tts", plain ? "/text-to-speech/stream" : "/text-to-speech", body, { timeoutMs: 25000, retries: 2 });
     const bytes = plain ? new Uint8Array(await res.arrayBuffer()) : fromBase64((await res.json()).audios[0]);
+    if (!bytes.length) throw new SarvamError("tts", 502, "empty audio"); // nothing came, so nothing is counted
     this.onSpend({ api: model, rupees: text.length * (model === "bulbul:v3" ? PRICE.ttsV3Char : PRICE.ttsChar), ms });
     return bytes;
   }

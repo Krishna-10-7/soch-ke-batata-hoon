@@ -3,6 +3,8 @@ import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { Miniflare, Response, convertV4MiniflareOptions } from "miniflare";
+import { judge } from "../src/judge.js";
+import { Sarvam, SarvamError } from "../src/sarvam.js";
 
 const calls = [];
 let sarvam; // each test decides how Sarvam behaves
@@ -236,21 +238,33 @@ test("non-WAV audio is rejected safely before reaching Saaras", async () => {
   assert.equal(calls.length, 0);
 });
 
-test("empty TTS response is not cached as immutable", async () => {
-  sarvam = { ...usual, tts: () => new Response(new Uint8Array(0), { headers: { "content-type": "audio/mpeg" } }) };
+test("an empty answer from the voice is an error, and is not kept", async () => {
+  // a line no other test has asked for, or the good copy would already be in the cache
+  const line = { grab: "", say: "यह आवाज़ अभी तक किसी ने नहीं सुनी।", say_en: "Nobody has heard this line yet." };
+  const chat = () => Response.json({ choices: [{ message: { content: JSON.stringify(line) } }], usage: { prompt_tokens: 100, completion_tokens: 50 } });
+  sarvam = { ...usual, chat, tts: () => new Response(new Uint8Array(0), { headers: { "content-type": "audio/mpeg" } }) };
   const r = await post("comeback", { seller: "mehul", lang: "hi-IN", said: "सोच के बताता हूँ", sellerSaid: "?", kind: "later" });
   const first = await mf.dispatchFetch("http://game.test/api/say/" + r.sound);
   assert.equal(first.status, 502);
+  await first.text();
   sarvam = { ...usual };
   const second = await mf.dispatchFetch("http://game.test/api/say/" + r.sound);
   assert.equal(second.status, 200);
+  assert.equal(await second.text(), "mp3");
 });
 
-test("judge does not double-timeout via Clef when Prism times out (status 0)", async () => {
-  sarvam = { ...usual, prism: () => { throw new TypeError("aborted"); } };
+test("when Prism answers with an error, Clef takes over", async () => {
+  sarvam = { ...usual, prism: (body) => (body.model === "sarvam-prism" ? new Response("down", { status: 500 }) : usual.prism()) };
   const r = await post("hear", no);
-  assert.equal(r.status, 502);
-  assert.ok(calls.every((c) => c.body.model === "sarvam-prism"));
+  assert.equal(r.status, 200);
+  assert.equal(r.model, "clef");
+});
+
+test("when Prism never answers, nobody waits a second time for Clef", async () => {
+  const asked = [];
+  const dead = new Sarvam("k", { fetch: async (_, init) => { asked.push(JSON.parse(init.body).model); throw new TypeError("timed out"); } });
+  await assert.rejects(judge(dead, "?", "नहीं"), (err) => err instanceof SarvamError && err.status === 0);
+  assert.ok(asked.length && asked.every((m) => m === "sarvam-prism"), asked.join());
 });
 
 test("a noisy visitor hitting peek does not block another visitor", async () => {

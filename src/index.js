@@ -1,9 +1,10 @@
 import { Sarvam, SarvamError } from "./sarvam.js";
-import { KINDS, QUESTIONS, ROUNDS, promptState, verdict } from "../public/shared/door.js";
+import { KINDS, ROUNDS } from "../public/shared/door.js";
 import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
-import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, checkInvented, comebackMessages, fitToSay, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
+import { COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, SPARE_TRAP, checkInvented, comebackMessages, fitToSay, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
 import { issue, open } from "./ticket.js";
 import { hearReply } from "./hear.js";
+import { judge } from "./judge.js";
 import { loudness } from "./wav.js";
 
 import { indianDay } from "./purse.js";
@@ -127,22 +128,6 @@ async function spend(request, env) {
 }
 
 // ---- judging a reply ---------------------------------------------------------------------
-
-/** Sarvam Prism first. If it is busy or down, Clef answers the same questions. */
-async function judge(sarvam, sellerSaid, customerSaid) {
-  const state = promptState({ sellerSaid, customerSaid });
-  const started = Date.now();
-  let model = "sarvam-prism";
-  let answers;
-  try {
-    answers = await sarvam.decide(state, QUESTIONS, { model });
-  } catch (err) {
-    if (!(err instanceof SarvamError) || (err.status !== 429 && err.status < 500)) throw err;
-    model = "clef";
-    answers = await sarvam.decide(state, QUESTIONS, { model });
-  }
-  return { ...verdict(answers), model, ms: Date.now() - started };
-}
 
 /** A full reply, spoken or typed. */
 async function hear(request, env, ctx) {
@@ -358,8 +343,7 @@ async function invent(request, env, ctx) {
       }
       if (c?.ok === false) throw new Refusal("not_a_seller", "That does not sound like someone asking you for money. Who is it, and what do they want?", 422);
       if (!checkInvented(c, lang)) continue;
-      const trap = (await bestTrap(sarvam, usableTraps(c, lang), lang)) ?? (await spareTrap(request, env, lang));
-      if (!trap) continue;
+      const trap = (await bestTrap(sarvam, usableTraps(c, lang), lang)) ?? SPARE_TRAP[lang];
       const role = voiceRoleFor(c.gender, c.age);
       const speaker = LANGS[lang].voices[role];
       const pitch = pitchOf(lang, role);
@@ -394,12 +378,6 @@ async function bestTrap(sarvam, traps, lang) {
   return tried[0]?.open >= 0.7 ? tried[0].t : null;
 }
 
-/** Mehul lends his. It has been tested. */
-async function spareTrap(request, env, lang) {
-  const res = await env.ASSETS.fetch(new URL(`/voice/${lang}.json`, request.url));
-  return res.ok ? (await res.json()).sellers?.mehul?.lines.trap ?? null : null;
-}
-
 // ---- sound -----------------------------------------------------------------------------------
 
 /** Only lines this Worker wrote and signed can be spoken, so nobody can use it as free text to speech. */
@@ -415,7 +393,6 @@ async function sayAloud(request, env, ctx, ticket) {
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "say");
   try {
     const bytes = await sarvam.speak(text, { speaker: line.s, lang: line.l, pace: line.p, pitch: line.i ?? 0 });
-    if (!bytes.length) throw new SarvamError("tts", 502, "empty audio");
     const res = new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=604800, immutable" } });
     ctx.waitUntil(cache.put(key, res.clone()));
     return res;
