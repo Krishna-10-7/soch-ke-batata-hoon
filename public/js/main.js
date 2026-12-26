@@ -1726,7 +1726,11 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
   const d = $("invite");
   const samples = [["i_cafe", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["i_gym", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["i_aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
   const box = el("textarea", { ariaLabel: t("i_title"), maxLength: 380, placeholder: samples[0][1] });
-  if (shop) box.value = t("emiPitch");
+  if (shop) {
+    box.value = t("emiPitch");
+    box.setSelectionRange(0, 0);
+    box.className = "emi-pitch";
+  }
   const go = el("button", { type: "button", className: "solid", textContent: t("i_ring") });
   const note = el("p", { className: "hint", role: "status" });
   let waiting = 0;
@@ -1907,11 +1911,11 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
   d.classList.toggle("scan-first", scan);
   const body = scan
     ? [desk, prompt, voice, raw, box, chips]
-    : [prompt, voice, raw, box, chips, desk];
+    : shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips, desk];
 
   d.replaceChildren(
     closer(d),
-    el("h2", { id: "inviteTitle", textContent: scan ? t("scan") : t("i_title") }),
+    el("h2", { id: "inviteTitle", textContent: t(scan ? "scan" : shop ? "shopScene" : "i_title") }),
     ...body,
     el("div", { className: "invite-foot" }, note, go),
   );
@@ -1937,7 +1941,28 @@ function lookFor(p) {
 
 // ---- live callback (Sarvam Voice Agents) --------------------------------------------------------------------------------------------------------------------------------
 
-async function openCall(sum = null) {
+function openCall(sum = null) {
+  stopRehearsal();
+  hush();
+  const d = $("call");
+  const answer = el("button", { type: "button", className: "solid", textContent: t("callback") });
+  const decline = el("button", { type: "button", className: "ghost", textContent: t("close") });
+  decline.onclick = () => d.close();
+  answer.onclick = () => { unlock(); connectCall(sum); };
+  d.replaceChildren(
+    el("div", { className: "incoming" },
+      el("b", { className: "source", textContent: "Sarvam Voice Agents" }),
+      el("p", { textContent: t("incoming") }),
+      el("div", { className: "call-orb", ariaHidden: "true", textContent: "M" }),
+      el("h2", { id: "callTitle", textContent: "Mehul · Chamak Bank" }),
+      el("p", { textContent: t("callSafe") }),
+      el("div", { className: "call-acts" }, decline, answer),
+    ),
+  );
+  present(d);
+}
+
+async function connectCall(sum) {
   stopRehearsal();
   hush();
   const d = $("call");
@@ -1945,12 +1970,12 @@ async function openCall(sum = null) {
   let active = null;
   let muted = false;
   let ended = false;
-  const status = el("p", { className: "call-state", role: "status", textContent: "Connecting to Mehul…" });
+  const status = el("p", { className: "call-state", role: "status", textContent: t("starting") + "…" });
   const orb = el("div", { className: "call-orb", ariaHidden: "true" }, el("span", { textContent: "M" }));
   const log = el("div", { className: "call-log" });
-  const muteBtn = el("button", { type: "button", disabled: true, className: "ghost", textContent: "Mute" });
-  const hangBtn = el("button", { type: "button", className: "solid call-end", textContent: "Hang up" });
-  const note = el("p", { className: "tiny", textContent: "Fictional practice call powered by Sarvam Voice Agents. Never share real OTPs or bank details." });
+  const muteBtn = el("button", { type: "button", disabled: true, className: "ghost", textContent: t("micOff") });
+  const hangBtn = el("button", { type: "button", className: "solid call-end", textContent: t("endCall") });
+  const note = el("p", { className: "tiny", textContent: t("callSafe") });
 
   const transcript = [];
   let mergeFn = (list, words) => [...list, words];
@@ -1968,21 +1993,22 @@ async function openCall(sum = null) {
   };
 
   const labels = {
-    connecting: "Ringing Chamak Bank…",
-    connected: "Connected. Speak naturally.",
-    speaking: "Mehul is speaking…",
-    listening: "Your turn — say no clearly.",
-    you: "Call ended.",
-    done: "Call ended.",
-    long: "Call reached the 3-minute limit.",
-    lost: "Call disconnected. You can try again.",
+    connecting: t("starting") + "…",
+    connected: t("listening"),
+    speaking: "Mehul…",
+    listening: t("speak"),
+    you: t("callDone"),
+    done: t("callDone"),
+    long: t("callDone") + " · 3:00",
+    lost: t("callLost"),
   };
 
   muteBtn.onclick = () => {
     if (!active || ended) return;
     muted = !muted;
     active.mute(muted);
-    muteBtn.textContent = muted ? "Unmute" : "Mute";
+    muteBtn.textContent = t(muted ? "micOn" : "micOff");
+    muteBtn.setAttribute("aria-pressed", String(muted));
   };
   hangBtn.onclick = () => {
     if (!ended && active) return active.hangUp();
@@ -2008,7 +2034,7 @@ async function openCall(sum = null) {
     note,
     el("div", { className: "call-acts" }, muteBtn, hangBtn),
   );
-  present(d);
+  hangBtn.focus();
 
   try {
     const mod = await import("./call.js");
@@ -2035,7 +2061,7 @@ async function openCall(sum = null) {
         orb.style.setProperty("--lvl", "0");
         status.textContent = labels[why] || "Call ended.";
         muteBtn.disabled = true;
-        hangBtn.textContent = "Close";
+        hangBtn.textContent = t("close");
         hangBtn.classList.remove("call-end");
       },
     });
@@ -2043,10 +2069,10 @@ async function openCall(sum = null) {
   } catch (err) {
     ended = true;
     orb.dataset.state = "ended";
-    status.textContent = err?.message || "Could not start the call.";
+    status.textContent = err?.name === "NotAllowedError" ? t("callDenied") : err?.message || t("callLost");
     status.classList.add("bad");
     muteBtn.disabled = true;
-    hangBtn.textContent = "Close";
+    hangBtn.textContent = t("close");
     hangBtn.classList.remove("call-end");
   }
 }

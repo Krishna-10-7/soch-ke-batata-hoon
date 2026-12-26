@@ -96,7 +96,8 @@ export async function startCall({ lang, context, signal, onState, onLine, onLeve
     signal?.removeEventListener("abort", cancel);
   }
 
-  agent.waitForDisconnect().then(() => finish("done"));
+  if (over) return { hangUp: () => {}, mute: () => {} };
+  agent.waitForDisconnect().then(() => finish("done"), () => finish("lost"));
   timer = setTimeout(() => finish("long"), MAX_CALL_MS);
   watch = setInterval(() => {
     if (!lastVoice) return;
