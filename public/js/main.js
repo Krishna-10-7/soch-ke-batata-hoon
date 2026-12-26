@@ -1,6 +1,6 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { guidedChoices, lesson, progressFor } from "../shared/coach.js";
-import { PLAYBOOK_URL, rightsFor } from "../shared/rights.js";
+import { PLAYBOOK_URL, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
@@ -1139,17 +1139,27 @@ function xray(x) {
 }
 
 // A panel gets one history entry even when it opens another panel. Back
-// dismisses the active dialog, and native dialog focus restoration still works.
+// dismisses the active dialog, and focus returns to the original opener.
+let returnFocus = null;
+let closingBack = 0;
 function present(d) {
+  if (!document.querySelector("dialog[open]")) returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   if (!history.state?.doorPanel) history.pushState({ doorPanel: true }, "");
   d.showModal();
 }
 addEventListener("popstate", () => {
+  if (closingBack > 0) { closingBack--; return; }
   if (!history.state?.doorPanel) document.querySelector("dialog[open]")?.close();
 });
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.addEventListener("close", () => {
-    if (history.state?.doorPanel && !document.querySelector("dialog[open]")) history.back();
+    setTimeout(() => {
+      if (document.querySelector("dialog[open]")) return;
+      if (history.state?.doorPanel) { closingBack++; history.back(); }
+      const back = returnFocus;
+      returnFocus = null;
+      if (back?.isConnected && !back.disabled) back.focus({ preventScroll: true });
+    }, 0);
   });
 }
 
@@ -1247,6 +1257,22 @@ const tipLinks = () => el("span", { className: "samples" }, ...TIP_AUDIO.map(([c
 // Cited Indian consumer-protection rule matched to this seller, researched with Indus Cowork.
 function rightsCard(who) {
   const r = rightsFor(who?.id);
+  const draft = draftFor(who?.id, who?.paper?.found);
+  const status = el("span", { className: "tiny", role: "status" });
+  const copy = el("button", { type: "button", className: "ghost", textContent: draft.label });
+  copy.onclick = async () => {
+    const full = `${draft.subject ? "Subject: " + draft.subject + "\n\n" : ""}${draft.body}`;
+    try {
+      await navigator.clipboard.writeText(full);
+      status.textContent = " Copied. Edit [Your Name] before sending.";
+    } catch {
+      const box = el("textarea", { value: full, readOnly: true });
+      box.style.cssText = "width:100%;min-height:92px;margin-top:6px";
+      copy.after(box);
+      box.select();
+      status.textContent = " Select and copy the draft below.";
+    }
+  };
   const pick = TIP_AUDIO.some(([code]) => code === state.lang) ? state.lang : "hi-IN";
   const player = el("audio", { controls: true, preload: "none", src: `/voice/tips/${pick}.mp3` });
   player.style.cssText = "width:100%;max-width:340px;height:36px;margin-top:8px";
@@ -1255,6 +1281,7 @@ function rightsCard(who) {
     el("h3", { textContent: r.title }),
     el("p", {}, r.rule),
     el("p", {}, el("b", { textContent: "Say this: " }), el("q", { textContent: r.say })),
+    el("p", { className: "samples" }, copy, status),
     el("p", { className: "tiny" },
       r.helpline, " · ",
       el("a", { href: r.url, target: "_blank", rel: "noopener", textContent: r.source }), " · ",

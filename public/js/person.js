@@ -201,7 +201,7 @@ export function loadFace() {
       face.geometry.morphAttributes.position[index].name = name;
     }
     return face.geometry;
-  }).catch(() => null);
+  }).catch(() => { template = undefined; return null; });
   return template;
 }
 

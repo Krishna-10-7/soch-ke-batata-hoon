@@ -569,8 +569,6 @@ dt { font-weight: 800; max-width: 128px; } dd { margin: 0; color: #2b3d44; overf
   .dock, .dock:has(#lesson:not([hidden])) { max-height: 53dvh; overflow: auto; overscroll-behavior: contain; }
   .dock:focus-within:has(input:focus) .chips { display: none; }
   .dock:has(input:focus) .row { position: sticky; bottom: 0; background: var(--night); }
-  .say { overflow: auto; }
-  .say .words { flex-shrink: 0; overflow: visible; }
   .foot .link { white-space: normal; }
 }
 @media (max-width: 345px) {
