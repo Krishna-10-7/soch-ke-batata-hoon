@@ -1,6 +1,8 @@
 # What we submitted
 
-Our answers for the Sarvam Year-End Hackathon.
+Our original answers for the Sarvam Year-End Hackathon.
+
+**27 December update** · The [practice flow and test notes](practice-update.md) cover three subsequent additions. Dictate prepares custom pitches. Content Studio clips and the Indus Cowork playbook guide a retry of the player’s most expensive answer.
 
 **Project name:** Soch Ke Batata Hoon (सोच के बताता हूँ)
 
