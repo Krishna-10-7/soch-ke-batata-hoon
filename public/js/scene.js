@@ -15,6 +15,70 @@ const brass = (env) => new THREE.MeshStandardMaterial({ color: "#c79a3e", roughn
 /** What is written on things, until somebody picks another language. */
 const SIGNS = { mat: "स्वागत", bank: "चमक बैंक", motto: "आपका पैसा, हमारा प्यार", home: "हाँजी निवास", homeEn: "HAANJI NIWAS", away: "सेल्समैन कृपया घंटी न बजाएँ", awayEn: "Salesmen, please do not ring", loud: "'Rozha One', serif", body: "Mukta, sans-serif", locale: "en-IN" };
 
+// One baked grain tile for every wooden surface. The tint belongs to the
+// material. Keep the plain finish if the optional texture never arrives.
+function finishes() {
+  const tile = canvasTexture(1, 1, (x) => { x.fillStyle = "#ccc"; x.fillRect(0, 0, 1, 1); }, [1, 1]);
+  const panel = canvasTexture(512, 1024, drawPanel);
+  function drawPanel(x, w, h, image) {
+    if (image) x.drawImage(image, 0, 0, w, h);
+    else { x.fillStyle = "#ccc"; x.fillRect(0, 0, w, h); }
+    // Ambient darkening underneath the garland and frame.
+    const g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#001321c9");
+    g.addColorStop(0.21, "#00132100");
+    g.addColorStop(0.8, "#00132112");
+    g.addColorStop(1, "#00132163");
+    x.fillStyle = g;
+    x.fillRect(0, 0, w, h);
+    for (const edge of [0, w]) {
+      const fade = x.createLinearGradient(edge, 0, edge === 0 ? 65 : w - 65, 0);
+      fade.addColorStop(0, "#001321aa");
+      fade.addColorStop(1, "#00132100");
+      x.fillStyle = fade;
+      x.fillRect(0, 0, w, h);
+    }
+    // Paint short worn spots where the brass and edges get handled.
+    const noise = rnd(712);
+    for (let i = 0; i < 130; i++) {
+      const edge = i % 2 ? w - 1 : 0;
+      x.fillStyle = noise() > .5 ? "#ffe5ab60" : "#27180f68";
+      x.fillRect(edge + (noise() - .5) * 7, h * noise(), 1 + noise() * 2, 1 + noise() * 15);
+    }
+  }
+  const network = navigator.connection;
+  if (!network?.saveData && !["slow-2g", "2g", "3g"].includes(network?.effectiveType)) {
+    const grain = new Image();
+    grain.onload = () => {
+      tile.dispose();
+      tile.image = grain;
+      tile.needsUpdate = true;
+      drawPanel(panel.image.getContext("2d"), panel.image.width, panel.image.height, grain);
+      panel.needsUpdate = true;
+    };
+    grain.src = "/img/grain.webp";
+  }
+  return { tile, panel };
+}
+
+// Folded leaves with a raised centre vein. Shared by the toran and the pot.
+function leafGeometry() {
+  const shape = new THREE.PlaneGeometry(1, 1, 4, 12);
+  const p = shape.attributes.position;
+  const colors = [];
+  for (let i = 0; i < p.count; i++) {
+    const t = .5 - p.getY(i);
+    const x = p.getX(i) * 2;
+    const taper = .02 + Math.pow(Math.sin(Math.PI * t), .72);
+    p.setXYZ(i, x * taper, -t, (.24 * (1 - Math.abs(x)) - .29 * Math.sin(t * 5)) * taper);
+    const light = (.55 + .45 * t) * (x === 0 ? 1.3 : x > 0 ? 1.05 : .68);
+    colors.push(light, light, light * .82);
+  }
+  shape.setAttribute("color", new THREE.BufferAttribute(new Float32Array(colors), 3));
+  shape.computeVertexNormals();
+  return shape;
+}
+
 export function createScene(canvas, { onSlam, onCreak } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   const compact = matchMedia("(max-width: 860px)").matches || navigator.connection?.saveData;
@@ -44,10 +108,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
 
   // ---- light: a warm room, and a bright morning waiting outside ------------------------------
   scene.add(new THREE.HemisphereLight("#eaf3f5", "#5b6a5e", 0.95));
-  const lamp = new THREE.PointLight("#ffdda0", 6.8, 9, 1.7);
+  const lamp = new THREE.PointLight("#ffe3ae", 8.5, 9, 1.7);
   lamp.position.set(1.45, 2.25, 1.65);
   scene.add(lamp);
-  const fill = new THREE.DirectionalLight("#fff3df", 1.18);
+  const fill = new THREE.DirectionalLight("#fff3df", 0.95);
   fill.position.set(-2.6, 2.6, 3.2);
   scene.add(fill);
   const sun = new THREE.DirectionalLight("#fff0cf", 5.2);
@@ -80,6 +144,12 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     x.fillStyle = "#ffb55765";
     for (let i = 0; i < 3; i++) x.fillRect(-0.3, i * 0.31, 1.3, 0.21);
     x.restore();
+    x.shadowColor = "#06110dec";
+    x.shadowBlur = 24;
+    x.shadowOffsetX = -9;
+    x.shadowOffsetY = 14;
+    x.fillStyle = "#102928";
+    x.fillRect(w * .4, h * .35, w * .2, h * .65);
     const grain = x.getImageData(0, 0, w, h);
     for (let i = 0; i < grain.data.length; i += 4) {
       const v = (r() - 0.5) * 18;
@@ -126,10 +196,12 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   box(DOOR_W + 0.04, 0.012, 0.24, std("#8f8a7d", 0.5), 0, 0.0, -0.1);
 
   // frame, with a moulding on both faces
-  const wood = std("#683822", 0.55);
+  const { tile, panel } = finishes();
+  const wood = std("#995031", 0.56, { map: tile });
+  const trim = std("#804124", 0.5, { map: tile });
   for (const s of [-1, 1]) {
     round(0.085, DOOR_H + 0.08, 0.27, 0.012, wood, s * (hw + 0.03), DOOR_H / 2 + 0.02, -0.095);
-    for (const z of [0.045, -0.235]) round(0.05, DOOR_H + 0.12, 0.02, 0.008, std("#5b3c2b", 0.5), s * (hw + 0.062), DOOR_H / 2 + 0.03, z);
+    for (const z of [0.045, -0.235]) round(0.05, DOOR_H + 0.12, 0.02, 0.008, trim, s * (hw + 0.062), DOOR_H / 2 + 0.03, z);
   }
   round(DOOR_W + 0.27, 0.095, 0.27, 0.014, wood, 0, DOOR_H + 0.065, -0.095);
 
@@ -150,22 +222,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const hinge = new THREE.Group();
   hinge.position.set(-DOOR_W / 2, 0, -0.02);
   scene.add(hinge);
-  const strokes = (x, w, h) => {
-    x.fillStyle = "#1366a0"; x.fillRect(0, 0, w, h);
-    const r = rnd(9);
-    for (let i = 0; i < 700; i++) { x.fillStyle = r() > 0.5 ? "rgba(255,255,255,.03)" : "rgba(0,20,50,.05)"; x.fillRect(r() * w, r() * h, 1.5 + r() * 3, 60 + r() * 240); }
-  };
-  const paint = canvasTexture(512, 1024, (x, w, h) => {
-    strokes(x, w, h);
-    // forty years of hands around the latch
-    const g = x.createRadialGradient(w * 0.9, h * 0.5, 10, w * 0.9, h * 0.5, 150);
-    g.addColorStop(0, "rgba(20,35,50,.24)"); g.addColorStop(1, "rgba(20,35,50,0)");
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-  });
-  const gloss = { roughness: 0.4, envMap: env, envMapIntensity: 0.28 };
-  const blue = new THREE.MeshStandardMaterial({ map: paint, ...gloss });
-  const field = new THREE.MeshStandardMaterial({ map: canvasTexture(512, 512, strokes, [1, 1]), ...gloss });
-  const groove = std("#1c4c77", 0.6);
+  const gloss = { roughness: 0.5, envMap: env, envMapIntensity: 0.24 };
+  const blue = std("#1684c2", 0.5, { map: panel, ...gloss });
+  const field = std("#1775af", 0.5, { map: tile, ...gloss });
+  const groove = std("#092c48", 0.6);
   box(DOOR_W, DOOR_H, 0.045, blue, DOOR_W / 2, DOOR_H / 2 + 0.008, 0, hinge);
   for (const f of [1, -1]) {
     for (const [px, py, pw, ph] of [[0.28, 1.58, 0.35, 0.72], [0.74, 1.58, 0.35, 0.72], [0.28, 0.6, 0.35, 0.86], [0.74, 0.6, 0.35, 0.86]]) {
@@ -234,14 +294,13 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const toran = new THREE.Group();
   toran.position.set(0, DOOR_H + 0.09, 0.055);
   scene.add(toran);
-  const leafShape = new THREE.Shape();
-  leafShape.moveTo(0, 0); leafShape.bezierCurveTo(0.036, -0.045, 0.03, -0.14, 0, -0.2); leafShape.bezierCurveTo(-0.03, -0.14, -0.036, -0.045, 0, 0);
-  const leafGeo = new THREE.ShapeGeometry(leafShape, 8);
+  const leafGeo = leafGeometry();
+  const foliage = ["#94b834", "#569131"].map((color) => std(color, 0.58, { side: THREE.DoubleSide, vertexColors: true }));
   const swing = [];
   // Three scallops. Hundreds of petals share one geometry and one draw call.
   const sag = (u) => -0.105 * Math.abs(Math.sin(u * Math.PI * 3));
-  const petalsPerBloom = 13;
-  const flowers = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 7, 5), std("#fff", 0.95), 25 * petalsPerBloom);
+  const petalsPerBloom = 22;
+  const flowers = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 6, 4), std("#fff", 0.94), 25 * petalsPerBloom);
   const petal = new THREE.Object3D();
   const random = rnd(82);
   const orange = ["#e3540a", "#ff9416", "#ffaf16", "#ff7305"].map((c) => new THREE.Color(c));
@@ -250,19 +309,19 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     const px = (u - 0.5) * (DOOR_W + 0.2);
     const y = sag(u);
     if (i % 2 === 0) {
-      const leaf = new THREE.Mesh(leafGeo, std(i % 4 ? "#679238" : "#3d702c", 0.6, { side: THREE.DoubleSide }));
+      const leaf = new THREE.Mesh(leafGeo, foliage[i % 4 ? 0 : 1]);
       leaf.position.set(px, y, 0.012);
-      leaf.scale.set(1.15, 0.74 + random() * 0.34, 1);
+      leaf.scale.set(0.037, 0.16 + random() * 0.085, 0.06);
       toran.add(leaf);
       swing.push(leaf);
     }
     for (let j = 0; j < petalsPerBloom; j++) {
       const n = i * petalsPerBloom + j;
       const angle = n * 2.4;
-      const radius = Math.sqrt(j / petalsPerBloom) * 0.038;
-      petal.position.set(px + radius * Math.cos(angle), y + radius * Math.sin(angle), 0.072 - radius * 0.72);
-      petal.rotation.z = angle;
-      petal.scale.set(0.016 + random() * 0.005, 0.013, 0.019);
+      const radius = Math.sqrt(j / petalsPerBloom) * 0.043;
+      petal.position.set(px + radius * Math.cos(angle), y + radius * Math.sin(angle), 0.079 - radius * 0.72);
+      petal.rotation.set(random() * .9, random() * .8, angle);
+      petal.scale.set(0.015 + random() * 0.006, 0.009, 0.019);
       petal.updateMatrix();
       flowers.setMatrixAt(n, petal.matrix);
       flowers.setColorAt(n, orange[Math.floor(random() * orange.length)]);
@@ -341,29 +400,40 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
 
   const things = belongings(scene, env);
   // A pot at the bright edge of the room. One instanced canopy, one pot.
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.135, 0.33, 24), std("#bc5129"));
-  pot.position.set(1.32, 0.16, 0.22);
+  const clay = std("#d96733", 0.84, { map: tile });
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.135, 0.33, 32), clay);
+  const rimmed = new THREE.Mesh(new THREE.TorusGeometry(.189, .017, 10, 32), clay);
+  rimmed.rotation.x = Math.PI / 2;
+  rimmed.position.y = .16;
+  pot.add(rimmed);
+  const banding = std("#ffd594");
+  for (const y of [.02, .05]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.163 + y / 6, .004, 6, 32), banding);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = y;
+    pot.add(ring);
+  }
+  pot.position.set(1.26, 0.16, 0.22);
   scene.add(pot);
   contact(scene, 0.6, 0.55, 1.32, 0.22);
-  const canopy = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), std("#7ba138", 0.52), 18);
+  const canopy = new THREE.InstancedMesh(leafGeo, foliage[0], 22);
   const blade = new THREE.Object3D();
   for (let i = 0; i < canopy.count; i++) {
     const angle = i * 2.4;
-    const length = 0.22 + random() * 0.27;
-    blade.rotation.set(0, angle, 0.12 + (i / canopy.count) * 1.1, "YXZ");
-    blade.position.set(0, length * 0.76, 0).applyEuler(blade.rotation);
-    blade.scale.set(0.035 + random() * 0.045, length, 0.024);
+    const length = 0.5 + random() * 0.47;
+    blade.rotation.set(0, angle, Math.PI - 0.1 - (i / canopy.count) * 1.15, "YXZ");
+    blade.scale.set(0.066 + random() * 0.065, length, 0.32);
     blade.updateMatrix();
     canopy.setMatrixAt(i, blade.matrix);
     canopy.setColorAt(i, new THREE.Color(i % 3 ? "#88bd86" : "#f0ff96"));
   }
-  canopy.position.set(1.32, 0.29, 0.22);
+  canopy.position.set(1.26, 0.29, 0.22);
   scene.add(canopy);
 
   // ---- your savings --------------------------------------------------------------------------------------------
   const stool = new THREE.Group();
   scene.add(stool);
-  const teak = std("#7a5033", 0.5);
+  const teak = std("#aa6039", 0.5, { map: tile });
   contact(stool, 0.78, 0.78, 0, 0);
   const top = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.245, 0.04, 40), teak);
   top.position.y = 0.52; top.castShadow = top.receiveShadow = true; stool.add(top);
@@ -383,15 +453,33 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     x.fillStyle = "#3f5148"; x.font = "800 42px Mukta, sans-serif"; x.textAlign = "right"; x.fillText("₹500", w - 16, h - 20);
     x.textAlign = "left"; x.font = "600 24px Mukta, sans-serif"; x.fillText("५००", 16, 36);
   });
-  const edge = canvasTexture(64, 64, (x) => { for (let i = 0; i < 64; i += 2) { x.fillStyle = i % 4 ? "#b9c0b0" : "#8d988c"; x.fillRect(0, i, 64, 2); } });
-  const side = new THREE.MeshStandardMaterial({ map: edge, roughness: 0.95 });
-  const face = new THREE.MeshStandardMaterial({ map: noteTex, roughness: 0.85 });
+  // An atlas puts all six sides of a cash bundle in one draw call.
+  const stackMap = canvasTexture(320, 208, (x, w) => {
+    x.drawImage(noteTex.image, 0, 0);
+    for (let i = 140; i < 208; i += 2) {
+      x.fillStyle = i % 4 ? "#c5c8a4" : "#959e80";
+      x.fillRect(0, i, w, 2);
+    }
+    const shade = x.createLinearGradient(0, 140, 0, 208);
+    shade.addColorStop(0, "#26180426"); shade.addColorStop(.6, "#42240900"); shade.addColorStop(1, "#35180065");
+    x.fillStyle = shade;
+    x.fillRect(0, 140, w, 68);
+  });
+  const stack = new THREE.BoxGeometry(.2, .034, .09);
+  const uv = stack.attributes.uv;
+  for (let i = 0; i < uv.count; i++) {
+    const topOrBottom = i >= 8 && i < 16;
+    uv.setY(i, topOrBottom ? (70 + 136 * uv.getY(i)) / 208 : (2 + 64 * uv.getY(i)) / 208);
+  }
+  const paper = std("#fff", .9, { map: stackMap });
   const band = std("#fff4d2", 0.8);
   const bundles = [];
   const rl = rnd(12);
   for (let i = 0; i < 10; i++) {
     const g = new THREE.Group();
-    box(0.2, 0.034, 0.09, [side, side, face, face, side, side], 0, 0, 0, g);
+    const stackMesh = new THREE.Mesh(stack, paper);
+    stackMesh.castShadow = stackMesh.receiveShadow = true;
+    g.add(stackMesh);
     box(0.034, 0.036, 0.0925, band, 0, 0, 0, g);
     const col = i % 2, row = i >> 1;
     g.position.set(col ? 0.012 : -0.008, 0.56 + row * 0.0365, col ? 0.056 : -0.05);
@@ -400,6 +488,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     stool.add(g);
     bundles.push(g);
   }
+  const underCash = contact(stool, .51, .39, -.012, 0);
+  underCash.position.y = .541;
   const NOTE_MAX = 90;
   const noteShape = new THREE.PlaneGeometry(0.15, 0.066, 6, 1);
   for (let i = 0, p = noteShape.attributes.position; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) / 0.15 + 0.5) * Math.PI) * 0.018);
@@ -522,9 +612,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const ground = new THREE.Vector3();
 
   // ---- the peephole: a round, bulging view of whoever is still out there ----------------------------------------------
-  const lensTarget = new THREE.WebGLRenderTarget(compact ? 256 : 384, compact ? 256 : 384);
+  const lensSize = compact ? 320 : 512;
+  const lensTarget = new THREE.WebGLRenderTarget(lensSize, lensSize);
   const gaze = new THREE.Vector3();
-  const lensCam = new THREE.PerspectiveCamera(57, 1, 0.05, 12);
+  const lensCam = new THREE.PerspectiveCamera(57, 1, 0.05, 2.5);
   const lens = new THREE.Group();
   lens.position.set(DOOR_W / 2 - 0.03, 1.52, 0.082);
   hinge.add(lens);
@@ -538,8 +629,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
           float r = length(p);
           vec2 q = p * (0.7 + 0.3 * r * r);           // barrel distortion, like real door glass
           vec3 c = texture2D(view, q * 0.5 + 0.5).rgb;
-          c *= smoothstep(1.02, 0.72, r) * 0.9 + 0.1;
-          c += vec3(0.9, 0.97, 1.0) * smoothstep(0.34, 0.0, length(p - vec2(-0.42, 0.5))) * 0.16;
+          c *= 1.0 - smoothstep(0.76, 1.02, r) * 0.9;
+          c += vec3(0.9, 0.97, 1.0) * (1.0 - smoothstep(0.0, 0.26, length(p - vec2(-0.54, 0.58)))) * 0.10;
           gl_FragColor = vec4(c, 1.0);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -550,6 +641,9 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.307, 0.023, 16, 64), metal);
   rim.castShadow = true;
   lens.add(rim);
+  const occlusion = contact(lens, .88, .88, 0, 0);
+  occlusion.rotation.x = 0;
+  occlusion.position.set(-.018, -.031, -.054);
   const lip = new THREE.Mesh(new THREE.TorusGeometry(0.336, 0.007, 8, 64), metal);
   lens.add(lip);
   const marks = new THREE.Group();
@@ -568,9 +662,10 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     if (lensAt < 0.03 || !person || film?.outside) return;
     // Follow his head as he leans in. Keep some motion inside the rim.
     person.headPoint(gaze);
-    lensCam.position.set(gaze.x - 0.075, gaze.y + 0.014, gaze.z + 0.555 * person.root.scale.y);
+    lensCam.position.set(gaze.x - 0.075, gaze.y + 0.014, gaze.z + 0.576 * person.root.scale.y);
     gaze.y = 0.78 * gaze.y + 0.22 * 1.49 * person.root.scale.y;
     lensCam.lookAt(gaze);
+    if (idle) lensCam.rotateZ(-.12);
     const shown = [hinge.visible, beam.visible, wall.visible, motes.visible];
     hinge.visible = beam.visible = wall.visible = motes.visible = false;
     renderer.shadowMap.autoUpdate = false;
@@ -579,6 +674,20 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     renderer.setRenderTarget(null);
     renderer.shadowMap.autoUpdate = true;
     [hinge.visible, beam.visible, wall.visible, motes.visible] = shown;
+  }
+
+  function renderRoom() {
+    renderLens();
+    // The solid door occludes the entire landing in the room camera.
+    // Keep it in the peephole pass and in the optional outdoor intro.
+    const shut = door.angle < .001 && !film && person?.root.position.z < -.4;
+    const visible = person?.root.visible;
+    if (shut) outside.visible = person.root.visible = shadow.visible = false;
+    renderer.render(scene, camera);
+    if (shut) {
+      outside.visible = true;
+      person.root.visible = shadow.visible = visible;
+    }
   }
 
   // ---- motion --------------------------------------------------------------------------------------------------------
@@ -724,6 +833,8 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
       if (k >= 1) { notes.setMatrixAt(n.i, HIDE); flying.splice(i, 1); }
     }
     if (dirty) notes.instanceMatrix.needsUpdate = true;
+    notes.visible = flying.length > 0;
+    underCash.visible = shown > 0;
     bundles.forEach((b, i) => {
       const keep = i < shown ? 1 : 0;
       const s = b.scale.x + (keep - b.scale.x) * (1 - Math.exp(-dt * 10));
@@ -938,8 +1049,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     elapsed += dt;
     onFrame?.(dt, elapsed);
     step(dt, elapsed);
-    renderLens();
-    renderer.render(scene, camera);
+    renderRoom();
   }
 
   const shadow = contact(scene, 0.72, 0.6, 0, 0, 0.85);
@@ -1049,8 +1159,7 @@ export function createScene(canvas, { onSlam, onCreak } = {}) {
     renderOnce(dt = 0.016, n = 1) {
       if (lost) return;
       for (let i = 0; i < n; i++) step(dt, (elapsed += dt));
-      renderLens();
-      renderer.render(scene, camera);
+      renderRoom();
     },
     renderer,
   };

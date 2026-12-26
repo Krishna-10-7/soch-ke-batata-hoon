@@ -34,9 +34,9 @@ Give him a soft answer in your own words and his next question is made out of it
 
 ## Practise on somebody real
 
-Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
+Open **More ways to play** and choose **Practise on somebody real**. Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
 
-Or show the game the paper they left behind. Document AI reads the flyer, policy or form, puts a red ring round the small print, and the seller arrives holding that very page.
+Or choose **Scan an offer** and show the game the paper they left behind. Document AI reads the flyer, policy or form, puts a red ring round the small print, and the seller arrives holding that very page.
 
 ![A holiday club flyer with its small print circled: 25 years, ₹18,500 a year, no refund after 10 days](docs/paper.jpg)
 
@@ -54,7 +54,7 @@ Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do yo
 
 ## What Sarvam does here
 
-Open **Explore 8 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
+Open **8 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
 
 - **Answer the door** and choose **Watch it listen** to send a voice sample through Saaras and the judge without enabling your microphone. Open **Why?** after a reply to see which models ran and how long each took. Quick replies marked **Recorded** use saved results.
 - **Scan an offer** and choose **Use a sample flyer** to try Document AI without uploading personal information. Select Hindi and switch the interface to Hindi to see translated terms when Mayura returns them.
@@ -158,7 +158,8 @@ To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy
 | [`public/shared/sellers.js`](public/shared/sellers.js) | The cast: lines, traps, quick replies. |
 | [`src/index.js`](src/index.js) | The Worker: hearing, live listening, comebacks, invented sellers, signed speech. |
 | [`src/voice.js`](src/voice.js) | Prompts for the sellers, and the checks on what comes back. |
-| [`public/js/scene.js`](public/js/scene.js), [`decor.js`](public/js/decor.js) | The opening, the door, the camera and the room, built in code with three.js. No downloaded models or pictures. |
+| [`public/js/scene.js`](public/js/scene.js), [`decor.js`](public/js/decor.js) | The doorway, camera and room are built in Three.js. The optional wood texture is skipped on Data Saver and connections reported as 3G or slower. |
+| [`scripts/bake-grain.mjs`](scripts/bake-grain.mjs) | Regenerate [the wood texture](public/img/grain.webp) with `node scripts/bake-grain.mjs`. Only this step needs FFmpeg with libwebp. |
 | [`public/js/person.js`](public/js/person.js), [`rig.js`](public/js/rig.js) | The sellers: legs that plant their feet, hands that reach for things, and a mouth that follows the sound of the voice. |
 | [`src/paper.js`](src/paper.js), [`public/js/paper.js`](public/js/paper.js) | Reading a flyer: what to look for, and the red rings. |
 | [`public/js/words.js`](public/js/words.js), [`public/words/`](public/words) | Every word on the screen, in 11 languages. |
