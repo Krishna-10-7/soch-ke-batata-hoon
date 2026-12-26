@@ -528,7 +528,13 @@ async function ask(n, run) {
   room.person.mood(id === "trap" ? "sly" : id === "why" ? "hurt" : "smile");
   const wedged = state.open > 0.02 && state.open < 0.5;
   room.person.stance(wedged ? "wedge" : id === "trap" ? "sly" : id === "why" ? "plead" : "sell");
-  if (!wedged) room.person.act(id === "trap" ? "offer" : id === "why" ? "heart" : "greet");
+  if (!still && id !== "trap" && (wedged || state.open > 0.02)) {
+    const moves = { mehul: ["tie", "offer"], pinky: ["offer", "greet"], uncle: ["pitchChart"], chacha: ["pocket", "heart"] };
+    room.person.act(...(moves[who.id] ?? ["heart"]));
+    if (who.id === "mehul") setTimeout(() => {
+      if (state.run === run && !state.busy && !ear && state.game.round === n) fx.pen();
+    }, 1800);
+  } else if (!wedged) room.person.act(id === "trap" ? "offer" : id === "why" ? "heart" : "greet");
   room.shot(id === "trap" ? "close" : id === "why" ? "lean" : "wide");
   caption(line);
   offer(id);
