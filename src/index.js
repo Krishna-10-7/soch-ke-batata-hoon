@@ -39,7 +39,12 @@ class Refusal extends Error {
   }
 }
 
-const json = (body, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
+const SEC_HEADERS = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+};
+
+const json = (body, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store", ...SEC_HEADERS } });
 
 const languageOf = (v, fallback) => (typeof v === "string" && Object.hasOwn(LANGS, v) ? v : fallback);
 
@@ -55,7 +60,7 @@ async function route(request, env, ctx, path) {
     }
     if (origin === "null" || host !== new URL(request.url).host) throw new Refusal("elsewhere", "Please play on the game's own page.", 403);
   }
-  if (request.method === "GET" && path === "health") return json({ ok: true });
+  if (request.method === "GET" && path === "health") return json({ ok: true, ready: Boolean(env.SARVAM_API_KEY) });
   if (request.method === "GET" && path === "spend") return spend(request, env);
   if (request.method === "GET" && path === "live") return live(request, env, ctx);
   if (request.method === "GET" && path.startsWith("say/")) return sayAloud(request, env, ctx, path.slice(4));
@@ -419,7 +424,7 @@ async function readPaper(request, env, ctx) {
     if (lang !== "en-IN") {
       // the small print in the player's own language, which is half the point of reading it
       await Promise.all(SMALL_PRINT.filter((k) => found[k]).map(async (k) => {
-        const own = await sarvam.translate(found[k].text.slice(0, 160), { from: "en-IN", to: lang, mode: "formal" }).catch(() => "");
+        const own = await sarvam.translate(found[k].text.slice(0, 240), { from: "en-IN", to: lang, mode: "formal" }).catch(() => "");
         if (LANGS[lang].script.test(own)) found[k].own = clean(own, 300);
       }));
     }
@@ -448,7 +453,7 @@ async function sayAloud(request, env, ctx, ticket) {
   try {
     const started = Date.now();
     const bytes = await sarvam.speak(text, { speaker: line.s, lang: line.l, pace: line.p, pitch: line.i ?? 0 });
-    const res = new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=604800, immutable", "x-made-in": String(Date.now() - started) } });
+    const res = new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=604800, immutable", "x-made-in": String(Date.now() - started), ...SEC_HEADERS } });
     ctx.waitUntil(cache.put(key, res.clone()));
     return res;
   } finally {

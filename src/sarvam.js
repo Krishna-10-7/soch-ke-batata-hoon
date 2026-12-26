@@ -54,7 +54,7 @@ export class Sarvam {
     this.fetch = opts.fetch ?? ((...a) => fetch(...a));
   }
 
-  async request(api, path, init, { timeoutMs = 20000, retries = 1, budgetMs } = {}) {
+  async request(api, path, init, { timeoutMs = 20000, retries = 1, max429 = 3, budgetMs } = {}) {
     const deadline = Date.now() + (budgetMs ?? Math.min(Math.round(timeoutMs * 1.5), timeoutMs + 10_000));
     let last;
     let limited = 0; // rate-limit waits are counted apart from real failures
@@ -73,7 +73,7 @@ export class Sarvam {
         last = new SarvamError(api, res.status, detail);
         // 4xx other than 429 will not get better by asking again.
         if (res.status !== 429 && res.status < 500) throw last;
-        if (res.status === 429 && limited < 3) {
+        if (res.status === 429 && limited < max429) {
           limited++;
           const wait = retryAfterMs(res.headers.get("retry-after"), 1000 * limited);
           if (Date.now() + wait + 500 >= deadline) break;
@@ -155,7 +155,7 @@ export class Sarvam {
   async translate(input, { from, to, gender, mode = "modern-colloquial", timeoutMs = 4000 } = {}) {
     const text = input.slice(0, 950);
     const body = { input: text, source_language_code: from, target_language_code: to, model: "mayura:v1", mode, ...(gender ? { speaker_gender: gender === "woman" ? "Female" : "Male" } : {}) };
-    const { res, ms } = await this.json("translate", "/translate", body, { timeoutMs, retries: 0 });
+    const { res, ms } = await this.json("translate", "/translate", body, { timeoutMs, retries: 0, max429: 0 });
     const out = (await res.json()).translated_text ?? "";
     this.onSpend({ api: "mayura:v1", rupees: text.length * PRICE.translateChar, ms });
     return out;
@@ -165,22 +165,30 @@ export class Sarvam {
    * Document AI: hand over one page and a list of questions, get the answers and where each was
    * found. It is a job, so this waits for it, usually about five seconds.
    */
-  async readPage(bytes, { mime, schema, waitMs = 26_000, every = 700 }) {
+  async readPage(bytes, { mime, schema, waitMs = 26_000, every = 700, maxPolls = 18 }) {
     const form = new FormData();
     form.set("file", new Blob([bytes], { type: mime }), mime === "image/png" ? "page.png" : "page.jpg");
     form.set("schema", JSON.stringify(schema));
     const started = Date.now();
-    const { res } = await this.request("doc-ai", "/doc-ai/v1/job/extract", { method: "POST", body: form }, { timeoutMs: 12_000, retries: 0 });
+    const { res } = await this.request("doc-ai", "/doc-ai/v1/job/extract", { method: "POST", body: form }, { timeoutMs: 12_000, retries: 0, max429: 0 });
     const { job_id: job } = await res.json();
     this.onSpend({ api: "doc-ai extract", rupees: PRICE.page, ms: 0 });
-    const ask = async (what) => (await this.request("doc-ai", `/doc-ai/v1/job/${encodeURIComponent(job)}/${what}`, { method: "GET" }, { timeoutMs: 6000, retries: 1 })).res.json();
-    for (let n = 0; ; n++) {
-      await sleep(n < 8 ? every : every * 2); // a free Worker may make 50 requests of its own, and no more
-      const { status } = await ask("status");
-      if (status === "completed" || status === "partially_completed") break;
+    const ask = async (what) => (await this.request("doc-ai", `/doc-ai/v1/job/${encodeURIComponent(job)}/${what}`, { method: "GET" }, { timeoutMs: 6000, retries: 0, max429: 0 })).res.json();
+    let done = false;
+    for (let n = 0; n < maxPolls; n++) {
+      await sleep(n < 8 ? every : every * 2); // capped with retries: 0 so total subrequests stay <= 26 (free Worker limit is 50)
+      let status;
+      try {
+        ({ status } = await ask("status"));
+      } catch (err) {
+        if (err instanceof SarvamError && (err.status === 429 || err.status >= 500 || err.status === 0) && n < maxPolls - 1 && Date.now() - started <= waitMs) continue;
+        throw err;
+      }
+      if (status === "completed" || status === "partially_completed") { done = true; break; }
       if (status === "failed" || status === "rejected") throw new SarvamError("doc-ai", 422, status);
-      if (Date.now() - started > waitMs) throw new SarvamError("doc-ai", 0, "still reading");
+      if (Date.now() - started > waitMs) break;
     }
+    if (!done) throw new SarvamError("doc-ai", 0, "still reading");
     return { ...(await ask("results")), ms: Date.now() - started };
   }
 }
