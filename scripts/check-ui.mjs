@@ -151,8 +151,11 @@ try {
     assert.equal(await page.locator(".drill audio").getAttribute("src"), "/voice/tips/ta-IN.mp3");
     await page.click(".try-line");
     assert.equal(await page.innerText(".retry-result strong"), "+₹10,000");
-    assert.equal(await page.innerText(".kept b"), "₹40,000");
+    assert.equal(await page.textContent(".kept b"), "₹40,000");
     assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
+    assert.equal(await page.innerText(".replay-cash"), "₹50,000");
+    await page.click("#rewind .close");
+    await page.waitForSelector("#rewind", { state: "hidden" });
     await page.locator(".acts button").filter({ hasText: "Answer the door" }).click();
     await page.waitForSelector(".chip:enabled");
     assert.equal(await page.innerText("#money"), "₹50,000");

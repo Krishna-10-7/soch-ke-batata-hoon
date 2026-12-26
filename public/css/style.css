@@ -615,3 +615,27 @@ dt { font-weight: 800; max-width: 128px; } dd { margin: 0; color: #2b3d44; overf
 .voice-pitch .link { min-height: 44px; }
 .raw-pitch { overflow-wrap: anywhere; }
 button[aria-pressed=true].ghost { color: white; background: var(--red); }
+
+/* A second take in the original room, keeping the receipt behind the modal. */
+body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
+#rewind { position: fixed; inset: 14px 18px 14px auto; width: min(440px, 43vw); padding: 0; max-height: calc(100dvh - 32px); overscroll-behavior: contain; }
+#rewind::backdrop { background: linear-gradient(90deg,transparent 30%,#071e1c69); }
+.replay-head { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--night); color: var(--cream); }
+.replay-head small { display: block; font-size: 13px; }
+.replay-head .close { position: static; color: var(--night); flex: none; }
+.replay-total { margin-left: auto; text-align: right; line-height: 1.15; }
+.replay-change { color: #94ebc6; }
+.replay-cash { color: var(--gold); font-size: 24px; font-variant-numeric: tabular-nums; }
+#rewind[data-phase=held] .replay-cash { color: #80efbd; }
+#rewind[data-phase=back] .replay-cash { color: #ffaf88; }
+#rewind .drill { border: none; border-radius: 0; gap: 8px; background: var(--paper); }
+#rewind p { margin: 0; }
+#rewind .drill h3 { font-size: 16px; color: var(--blue); }
+#rewind .drill > q { font-size: 19px; font-weight: 700; line-height: 1.28; }
+#rewind .retry-result { background: white; border-radius: 10px; padding: 6px 10px; }
+@media (max-width: 860px) and (min-height: 501px), (orientation: portrait) {
+  #rewind { inset: auto 0 max(8px,env(safe-area-inset-bottom)); width: min(520px,calc(100vw - 16px)); max-height: 61dvh; }
+  #rewind::backdrop { background: linear-gradient(transparent 25%,#061e1cd9); }
+  .replay-head { padding: 6px 10px; }
+  .replay-cash { font-size: 19px; }
+}

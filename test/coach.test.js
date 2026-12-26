@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { guidedChoices, lesson, progressFor } from "../public/shared/coach.js";
+import { guidedChoices, lesson, progressFor, rewindFrame } from "../public/shared/coach.js";
 import { newGame, play, ROUNDS, START_MONEY } from "../public/shared/door.js";
 import { LANGS } from "../public/shared/sellers.js";
 
@@ -64,4 +64,15 @@ test("score history compares complete attempts with the last score, preserving a
     kept: game.money, best: START_MONEY, delta: game.money,
   });
   assert.equal(progressFor(game, { kept: START_MONEY }).delta, game.money - START_MONEY);
+});
+
+test("rewind uses the prefix balance and actual previous opening without changing history", () => {
+  const s = book("hi-IN").mehul;
+  const game = visit(s, [s.chips.pitch[0], s.chips.why[2], s.chips.trap[0]]);
+  const saved = structuredClone(game);
+  assert.deepEqual(rewindFrame(game, game.turns[2]), { index: 2, before: 40000, after: game.money, stake: 25000, opening: 0 });
+  assert.equal(rewindFrame(game, game.turns[0]).before, 50000);
+  assert.equal(rewindFrame(game, game.turns[1]), null);
+  assert.equal(rewindFrame(game, {}), null);
+  assert.deepEqual(game, saved);
 });

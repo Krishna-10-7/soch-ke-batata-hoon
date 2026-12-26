@@ -30,3 +30,13 @@ export function progressFor(game, previous) {
   const best = Math.max(game.money, last ?? 0, valid(previous?.best) ? previous.best : 0);
   return { kept: game.money, best, delta: last === null ? null : game.money - last };
 }
+
+/** A retry is a projection from the original prefix, never another scored turn. */
+export function rewindFrame(game, turn) {
+  const index = game.turns.indexOf(turn);
+  if (index < 0 || !turn.lost) return null;
+  const before = START_MONEY - game.turns.slice(0, index).reduce((sum, t) => sum + t.lost, 0);
+  const previous = game.turns[index - 1];
+  return { index, before, after: before - turn.lost, stake: ROUNDS[index].stake,
+    opening: previous && previous.door !== "shut" ? previous.open : 0 };
+}

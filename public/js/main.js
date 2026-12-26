@@ -1,5 +1,5 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
-import { guidedChoices, lesson, progressFor } from "../shared/coach.js";
+import { guidedChoices, lesson, progressFor, rewindFrame } from "../shared/coach.js";
 import { PLAYBOOK_URL, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
@@ -109,17 +109,21 @@ function upgradeRoom() {
 
 function layout() {
   const dock = $("dock");
-  const high = dock.hidden ? 0 : dock.offsetHeight + 16;
+  const rewind = $("rewind");
+  const panel = rewind.open ? rewind : dock;
+  const high = panel.hidden ? 0 : panel.offsetHeight + 16;
   const titled = document.body.dataset.screen === "title";
   const narrow = innerWidth <= 860 || innerWidth / innerHeight <= 0.85;
   const sideways = innerHeight <= 500 && innerWidth > innerHeight;
-  const covered = sideways ? 0 : high ? high / innerHeight : titled && narrow ? $("title").offsetHeight / innerHeight : 0;
-  room.resize(innerWidth, innerHeight, { covered, aside: titled, instant: still, side: sideways && high ? (dock.offsetWidth + 10) / innerWidth : 0 });
+  const split = rewind.open && (!narrow || sideways);
+  const covered = split || sideways ? 0 : high ? high / innerHeight : titled && narrow ? $("title").offsetHeight / innerHeight : 0;
+  room.resize(innerWidth, innerHeight, { covered, aside: titled, instant: still, side: (split || sideways) && high ? (panel.offsetWidth + 10) / innerWidth : 0 });
   document.documentElement.style.setProperty("--dock", high + "px");
 }
 addEventListener("resize", layout);
 const bounds = new ResizeObserver(layout);
 bounds.observe($("dock"));
+bounds.observe($("rewind"));
 bounds.observe($("title"));
 layout();
 function onFrame() {
@@ -444,6 +448,7 @@ async function ring(who, { guided = false } = {}) {
   state.who = person;
   const game = newGame();
   state.game = game;
+  state.questions = {};
   state.guided = guided;
   state.tapped = 0;
   state.typed = false;
@@ -516,6 +521,7 @@ async function ask(n, run) {
   const { id } = ROUNDS[n];
   // After a soft first answer his second question is a new one, made out of your own words.
   const line = (state.line = (n === 1 && state.callback) || who.lines[id]);
+  (state.questions ??= {})[id] = line;
   state.callback = null;
   progress();
   room.person.mood(id === "trap" ? "sly" : id === "why" ? "hurt" : "smile");
@@ -1257,7 +1263,83 @@ const TIPS = {
 };
 let stopRehearsal = () => {};
 
-function rehearsal(who, turn, better) {
+function openRewind(who, turn, better) {
+  const frame = rewindFrame(state.game, turn);
+  if (!frame) return;
+  const d = $("rewind");
+  const run = state.run;
+  const balance = el("b", { className: "replay-cash", textContent: rupees(frame.after) });
+  const change = el("small", { className: "replay-change" });
+  const head = el("div", { className: "replay-head" },
+    el("div", {}, el("strong", { id: "rewindTitle", textContent: "◀◀  " + t("round", { n: frame.index + 1 }) }),
+      el("small", { textContent: t("simulated") + " · " + t("stake", { money: rupees(frame.stake) }) })),
+    el("div", { className: "replay-total" }, balance, change), closer(d));
+  let active = true;
+  let timer;
+  const resetScene = (animate = false) => {
+    clearTimeout(timer);
+    if (!active) return;
+    room.place(frame.opening >= .5 ? 1.45 : frame.opening ? 1 : 0);
+    room.setDoor(frame.opening);
+    room.money(frame.before, { instant: !animate });
+    room.person.stance(turn.round === "trap" ? "sly" : "sell");
+    room.person.mood(turn.round === "trap" ? "sly" : "smile");
+    balance.textContent = rupees(frame.before);
+    change.textContent = "";
+    d.dataset.phase = "ready";
+  };
+  const replay = (v) => {
+    clearTimeout(timer);
+    if (!active) return;
+    const loss = moneyLost(v.open, frame.stake);
+    const closed = v.open < LATCH;
+    room.place(closed ? 0 : v.open < .5 ? 1 : 1.45, { shoved: closed });
+    room.setDoor(closed ? 0 : v.open, { slam: closed });
+    room.person.mood(closed ? "shock" : "greedy");
+    room.person.stance(closed ? "beaten" : "inside");
+    room.money(frame.before - loss);
+    if (closed) fx.bolt();
+    balance.textContent = rupees(frame.before - loss);
+    const gain = turn.lost - loss;
+    change.textContent = (gain >= 0 ? "+" : "−") + rupees(Math.abs(gain));
+    if (d.scrollHeight > d.clientHeight && document.activeElement?.tagName !== "TEXTAREA") {
+      d.scrollTo({ top: d.scrollHeight, behavior: still ? "instant" : "smooth" });
+    }
+    d.dataset.phase = closed ? "held" : "open";
+  };
+  const drill = rehearsal(who, turn, better, { replay, resetScene });
+  d.replaceChildren(head, drill);
+  d.dataset.phase = "back";
+  present(d);
+  d.scrollTop = 0;
+  layout();
+  room.shot("wide");
+  room.place(1.45);
+  room.setDoor(turn.open);
+  room.money(frame.after, { instant: true });
+  room.person.mood("greedy");
+  const question = state.questions?.[turn.round];
+  timer = setTimeout(() => {
+    resetScene(true);
+    if (question?.text === turn.sellerSaid && sound(question) && drill.querySelector("audio").paused) say(question);
+  }, still ? 0 : 620);
+  d.onclose = () => {
+    active = false;
+    clearTimeout(timer);
+    stopRehearsal();
+    hush();
+    d.replaceChildren();
+    layout();
+    if (run !== state.run) return;
+    const last = state.game.turns.at(-1);
+    room.money(state.game.money, { instant: true });
+    room.setDoor(state.open);
+    if (last.door === "inside") room.place(2);
+    else room.leave();
+  };
+}
+
+function rehearsal(who, turn, better, controls) {
   const r = rightsFor(who.id);
   const lang = state.lang;
   const guide = el("div", { className: "drill" });
@@ -1276,6 +1358,7 @@ function rehearsal(who, turn, better) {
     caption.lang = code;
     caption.textContent = TIPS[code];
   };
+  player.onplay = () => { hush(); };
   picker.onchange();
   guide.append(el("div", { className: "drill-head" },
     el("b", { textContent: "Content Studio" }), picker), player, caption);
@@ -1322,6 +1405,7 @@ function rehearsal(who, turn, better) {
       return;
     }
     draw(v);
+    controls?.replay(v);
     status.textContent = [v.hearMs != null ? "Saaras" : "", judgeName(v), v.recorded ? t("recorded") : v.ms + " ms", kind(v.kind)].filter(Boolean).join(" · ");
   }
   async function score(body, me) {
@@ -1338,6 +1422,9 @@ function rehearsal(who, turn, better) {
     }
   }
   function begin() {
+    hush();
+    player.pause();
+    controls?.resetScene();
     reset();
     draw(turn);
     status.textContent = "";
@@ -1487,11 +1574,9 @@ function showCard(sum) {
   }));
 
   const fact = FACTS[who.id];
-  const drill = rehearsal(who, sum.worst, report.alternative);
-  const retry = sum.worst && (state.ready !== false || report.alternative) ? btn(t("retry_line"), () => {
-    drill.scrollIntoView({ block: "center", behavior: still ? "instant" : "smooth" });
-    drill.querySelector("select").focus({ preventScroll: true });
-  }, true) : null;
+  const drill = sum.worst ? null : rehearsal(who, null, null);
+  const retry = sum.worst && (state.ready !== false || report.alternative) ? btn("◀◀  " + t("retry_line"),
+    () => openRewind(who, sum.worst, report.alternative), true) : null;
   if (retry) actions[0].classList.remove("main");
   card.replaceChildren(
     el("div", { className: "verdict" },
