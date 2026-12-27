@@ -1,4 +1,6 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
+import { exerciseFor } from "../shared/situations.js";
+import { transferResult } from "../shared/practice.js";
 import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
 import { PLAYBOOK_URL, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
@@ -6,7 +8,7 @@ import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, pre
 import { canRecord, listen, release } from "./mic.js";
 import { wavBytes, wavData } from "./ear.js";
 import { FACTS } from "./facts.js";
-import { ENDS, SCENERY, parts, t, useWords } from "./words.js";
+import { ENDS, SCENERY, parts, t, useWords, visitWords } from "./words.js";
 import { readPage, ringed } from "./paper.js";
 import { LANGS, SELLERS } from "../shared/sellers.js";
 import { LATCH, QUESTIONS, ROUNDS, START_MONEY, feedbackKind, signedTrap, doorState, moneyLost, newGame, play, promptState, summary } from "../shared/door.js";
@@ -242,7 +244,7 @@ async function chrome() {
   document.body.dataset.own = state.own ? "yes" : "no";
   if (document.body.dataset.screen === "play") { readout(state.last); progress(); setMeter(state.game.turns.length && state.open ? state.game.turns.at(-1).open : 0); }
   if (state.guided && !state.busy && !state.game.over) instructions();
-  if (document.body.dataset.screen === "play") toggleCaptions();
+  if (document.body.dataset.screen === "play") { toggleCaptions(); refreshTicket(); }
   layout();
 }
 let sceneReady = scene();
@@ -295,6 +297,10 @@ const isWoman = (who = state.who) => who?.gender === "woman";
 
 async function post(path, body, signal) {
   const form = body instanceof FormData;
+  if (path === "peek" || path === "hear") {
+    if (form) body.set("scene", state.exercise);
+    else body = { ...body, scene: state.exercise };
+  }
   const ctl = new AbortController();
   const onAbort = () => ctl.abort(signal.reason);
   if (signal?.aborted) ctl.abort(signal.reason);
@@ -327,6 +333,7 @@ function screen(name) {
   $("card").hidden = name !== "card";
   if (name !== "play") { $("say").hidden = true; $("you").hidden = true; }
   if (name !== "play") $("stamp").hidden = true;
+  $("ticket").hidden = true;
   layout();
 }
 
@@ -465,7 +472,11 @@ async function ring(who, { guided = false, place = "door" } = {}) {
   } else person = who;
   const waiting = document.body.dataset.screen === "title" && state.greeted === person.id && !!room.person;
   setPlace(place);
+  state.exercise = exerciseFor(place, person.id);
+  state.preset = !!person.preset;
+  if (place === "shop" && !person.preset) state.exercise = "custom";
   state.visitLang = state.lang;
+  state.visitWords = visitWords(state.lang);
   state.who = person;
   const game = newGame();
   state.game = game;
@@ -557,6 +568,7 @@ async function ask(n, run) {
   } else if (!wedged) room.person.act(id === "trap" ? "offer" : id === "why" ? "heart" : "greet");
   room.shot(id === "trap" ? "close" : id === "why" ? "lean" : "wide");
   caption(line);
+  refreshTicket();
   offer(id);
   busy(false);
   // give people their place back: the text box to those who type, the first reply to those who tab
@@ -584,6 +596,29 @@ function progress() {
   $("stake").textContent = state.game.over ? t("savings") : t("stake", { money: rupees(Math.min(state.game.money, ROUNDS[n].stake)) });
 }
 
+function refreshTicket() {
+  const b = $("ticket");
+  const key = ({ bank: "bankPaper", family: "familyPaper", shop: "shopScene" })[state.exercise];
+  b.hidden = !key || state.game.over || document.body.dataset.screen !== "play";
+  if (b.hidden) return;
+  b.dataset.scene = state.exercise;
+  b.replaceChildren(el("span", {textContent:t(key)}), el("strong", {
+    textContent:state.exercise === "shop" ? "₹3,000 × 12" : state.exercise === "family" ? "₹50,000" : "FD → "+t("bankPaper")
+  }), el("small", {textContent:t("inspectOffer")+" ↗"}));
+  if (state.exercise === "bank") b.firstChild.textContent = "CHAMAK BANK";
+}
+$("ticket").onclick = () => {
+  const d = $("requestSlip"), scene = state.exercise;
+  const bank = scene === "bank", shop = scene === "shop";
+  const detail = el("details", { className:"request-detail" },
+    el("summary",{textContent:shop ? "₹3,000 × 12" : bank ? "FD → "+t("bankPaper") : "₹50,000"}),
+    el("b",{textContent:shop ? t("costPaper")+" · ₹36,000" : t("stake",{money:rupees(ROUNDS[state.game.round].stake)})}),
+    el("p",{textContent:shop ? t("emiPitch") : t(bank ? "declineBank" : "declineFamily")}));
+  d.replaceChildren(closer(d), el("small",{textContent:t("simulated")}),
+    el("h2",{id:"requestTitle",textContent:t(shop?"shopScene":bank?"bankPaper":"familyPaper")}),
+    el("q",{textContent:state.line.text,lang:state.visitLang}),detail);
+  present(d);
+};
 function caption(line, extra = "") {
   const { who } = state;
   $("say").hidden = false;
@@ -764,6 +799,7 @@ async function reply(input) {
   if (v.kind === "unclear") return baffled(said, line, v, run);
 
   const before = state.game.money;
+  $("ticket").hidden = true;
   state.game = play(state.game, { sellerSaid: line.text, customerSaid: said, verdict: v });
   const now = state.game.turns.at(-1);
   state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: now.door, steps: steps(v) };
@@ -1002,7 +1038,7 @@ function liveLine(run) {
   let ended = false;
   const early = [];
   try {
-    const q = new URLSearchParams({ lang: state.lang, said: state.line.text });
+    const q = new URLSearchParams({ lang: state.lang, said: state.line.text, scene: state.exercise });
     if (guest) q.set("guest", guest);
     ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/live?${q}`);
     ws.binaryType = "arraybuffer";
@@ -1219,7 +1255,7 @@ function xray(x) {
       x.steps
         ? el("ol", {}, ...x.steps.map((s) => { const i = el("i"); i.style.width = Math.max(3, (s.ms / longest) * 100) + "%"; return el("li", {}, el("b", { textContent: s.who }), el("span", { textContent: t(s.what) }), el("em", {}, i), el("strong", { textContent: `${Math.round(s.ms)} ms` })); }))
         : el("p", { textContent: t("x_slip_recorded") })),
-    el("details", {}, el("summary", { textContent: t("x_exact") }), el("pre", { textContent: JSON.stringify({ state: promptState(x), questions: QUESTIONS }, null, 2) })),
+    el("details", {}, el("summary", { textContent: t("x_exact") }), el("pre", { textContent: JSON.stringify({ state: promptState({ ...x, scene: state.exercise }), questions: QUESTIONS }, null, 2) })),
   ].filter(Boolean));
   if (!d.open) present(d);
 }
@@ -1421,7 +1457,7 @@ function openRewind(who, turn, better) {
 }
 
 function rehearsal(who, turn, better, controls) {
-  const r = rightsFor(who.id);
+  const r = state.exercise === "shop" ? {say:"Only the charger. No phone, EMI or insurance.",stop:"Do not start any instalments or insurance."} : rightsFor(who.id);
   const lang = state.visitLang;
   const guide = el("div", { className: "drill" });
   const player = el("audio", { controls: true, preload: "none", hidden: true });
@@ -1444,6 +1480,7 @@ function rehearsal(who, turn, better, controls) {
   guide.append(el("div", { className: "drill-head" },
     el("b", { textContent: "Content Studio" }), picker), player, caption);
   let rec, pending, timer, seq = 0;
+  let solo = false;
   const mic = el("button", { type: "button", className: "ghost", textContent: t("speak") });
   mic.setAttribute("aria-pressed", "false");
   const box = el("textarea", { rows: 2, maxLength: 280, ariaLabel: t("type"), value: turn?.customerSaid ?? "" });
@@ -1455,6 +1492,7 @@ function rehearsal(who, turn, better, controls) {
     pending = null;
     if (rec) { rec.cancel(); release(); rec = null; }
     mic.disabled = box.disabled = false;
+    if (solo) check.disabled = !box.value.trim();
     mic.textContent = t("speak");
     mic.setAttribute("aria-pressed", "false");
   }
@@ -1468,12 +1506,44 @@ function rehearsal(who, turn, better, controls) {
   const meter = el("div", { className: "meter" }, el("span", { textContent: t("door") }),
     el("div", { className: "track" }, fill, el("em")), pct);
   const result = el("output", { className: "retry-result" });
+  let question = turn.sellerSaid, assisted;
+  const next = el("button", { type:"button", className:"solo-start solid", textContent:t("solo") + " →", hidden:true });
+  const check = el("button", { type:"button", className:"solo-check solid", textContent:t("judgeReply") });
+  next.onclick = async () => {
+    const me = begin();
+    next.disabled = true;
+    const words = await state.visitWords;
+    if (seq !== me || !guide.isConnected) { next.disabled = false; return; }
+    solo = true;
+    const key = ({bank:"newBank",family:"newFamily",shop:"newShop"})[state.exercise] || "newOffer";
+    question = words[key];
+    if (lang === "hi-IN" && state.exercise === "pinky") question = "इनाम कल ले लीजिए, आज मेंबरशिप बुक कर दूँ?";
+    if (lang === "hi-IN" && state.exercise === "uncle") question = "पैसे बाद में देना, अभी टीम में नाम लिख दूँ?";
+    box.value = "";
+    check.disabled = true;
+    const modal = guide.closest("dialog");
+    modal.querySelector(".replay-total").hidden = true;
+    modal.querySelector("#rewindTitle").textContent = t("independent");
+    modal.querySelector(".replay-head small").textContent = t("practiceOnly");
+    guide.replaceChildren(el("h3", {textContent:t("solo")}), el("q", {textContent:question,lang}),
+      el("div", {className:"drill-input"}, box, ...(canRecord() ? [mic] : [])), check, status, result);
+    modal.scrollTop = 0;
+    box.focus({preventScroll:true});
+  };
+  check.onclick = () => {
+    const said = box.value.trim();
+    if (!solo || !said || check.disabled) return;
+    const me = begin();
+    box.disabled = mic.disabled = check.disabled = true;
+    status.textContent = t("starting");
+    score({said,sellerSaid:question},me);
+  };
   function draw(v) {
     meter.dataset.at = doorState(v.open);
     fill.style.transform = `scaleX(${v.open})`;
     pct.textContent = howOpen(v.open);
     result.textContent = "";
-    if (v === turn) return;
+    if (v === turn) { next.hidden = true; return; }
     const loss = moneyLost(v.open, stake);
     const delta = turn.lost - loss;
     result.dataset.gain = String(delta > 0);
@@ -1485,8 +1555,23 @@ function rehearsal(who, turn, better, controls) {
       status.textContent = v.why || t(v.skip ? "dropped" : "k_unclear");
       return;
     }
-    draw(v);
-    controls?.replay(v);
+    if (solo) {
+      const final = transferResult(v);
+      const row = (name, reason) => el("div", {}, el("span", {textContent:t(name)}), el("b", {textContent:kind(reason)}));
+      result.className = "solo-summary";
+      result.dataset.held = String(final.held);
+      result.replaceChildren(row("original",feedbackKind(turn)),row("assisted",assisted),row("independent",final.reason),
+        el("p",{textContent:final.held ? "✓ " + t("latch_held") : t("coach_" + (v.kind==="rude" ? "gentle" : "clear"))}));
+      check.hidden = box.hidden = mic.hidden = true;
+      room.person.mood(final.held ? "shock" : "sly");
+      room.setDoor(final.held ? 0 : v.open);
+      if (final.held) fx.bolt();
+    } else {
+      assisted = feedbackKind(v);
+      draw(v);
+      next.hidden = !live;
+      controls?.replay(v);
+    }
     status.textContent = [v.hearMs != null ? "Saaras" : "", judgeName(v), v.recorded ? t("recorded") : v.ms + " ms", kind(feedbackKind(v))].filter(Boolean).join(" · ");
   }
   async function score(body, me) {
@@ -1512,6 +1597,7 @@ function rehearsal(who, turn, better, controls) {
     return seq;
   }
   box.oninput = () => {
+    if (solo) { check.disabled = !box.value.trim(); return; }
     const me = begin();
     const said = box.value.trim();
     if (said) timer = setTimeout(() => score({ said, sellerSaid: turn.sellerSaid }, me), 450);
@@ -1521,6 +1607,7 @@ function rehearsal(who, turn, better, controls) {
     player.pause();
     const me = begin();
     box.disabled = mic.disabled = true;
+    if (solo) check.disabled = true;
     status.textContent = t("starting");
     try {
       const session = await listen();
@@ -1539,7 +1626,7 @@ function rehearsal(who, turn, better, controls) {
       status.textContent = "Saaras…";
       const form = new FormData();
       form.set("audio", got.wav, "retry.wav");
-      form.set("sellerSaid", turn.sellerSaid);
+      form.set("sellerSaid", question);
       form.set("lang", lang);
       await score(form, me);
     } catch (err) {
@@ -1560,11 +1647,25 @@ function rehearsal(who, turn, better, controls) {
   };
   draw(turn);
   guide.prepend(el("h3", { textContent: t("retry_line") }), el("q", { textContent: turn.sellerSaid, lang }));
-  if (live) guide.append(suggestion("Indus Cowork · " + t("ai_coach"), turn.round === "trap" ? r.stop : r.say));
+  // Use the playbook as the coaching source, keeping the original Studio clip separate.
+  const advice = lesson(state.game, who, turn).advice;
+  guide.querySelector("h3").after(el("p", { className:"coach-note", textContent:t("coach_" + advice) }));
+  if (live) {
+    const playbook = suggestion("Indus Cowork · " + t("ai_coach"), turn.round === "trap" ? r.stop : r.say);
+    guide.append(playbook);
+    state.visitWords.then(words => {
+      if (!playbook.isConnected || solo || lang === "en-IN") return;
+      const key = ({bank:"declineBank",shop:"declineShop",family:"declineFamily"})[state.exercise];
+      if (!key) return;
+      const native = suggestion("Indus Cowork · " + t("ai_coach"), words[key]);
+      native.querySelector("q").lang = lang;
+      playbook.replaceWith(native);
+    });
+  }
   if (better) guide.append(suggestion(t("recorded"), better.text, better.verdict));
   box.readOnly = !live;
   if (live) guide.append(el("div", { className: "drill-input" }, box, ...(canRecord() ? [mic] : [])));
-  guide.append(meter, result, status);
+  guide.append(meter, result, status, next);
   return guide;
 }
 
@@ -1734,8 +1835,9 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
   const d = $("invite");
   const samples = [["i_cafe", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["i_gym", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["i_aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
   const box = el("textarea", { ariaLabel: t("i_title"), maxLength: 380, placeholder: samples[0][1] });
+  const preset = shop ? t("emiPitch") : "";
   if (shop) {
-    box.value = t("emiPitch");
+    box.value = preset;
     box.setSelectionRange(0, 0);
     box.className = "emi-pitch";
   }
@@ -1833,7 +1935,7 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
       if (me !== waiting || run !== state.run) return;
       pending = null;
       d.close();
-      ring({ ...p, paper, look: lookFor(p) }, { place: shop ? "shop" : "door" });
+      ring({ ...p, paper, preset: shop && box.value.trim() === preset, look: lookFor(p) }, { place: shop ? "shop" : "door" });
     } catch (err) {
       if (!ctl.signal.aborted && me === waiting) fail(err);
     } finally {

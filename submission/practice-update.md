@@ -1,14 +1,15 @@
-# A second chance at the same question
+# From a coached retry to an independent refusal
 
 27 December 2026 · Save More Money
 
 A player says “सोच के बताता हूँ” and the seller gets another opening. We want the player to leave with one sentence they can use tomorrow. The practice report now lets them test a different reply against the exact question that cost them the most.
 
-## Try it in one minute
+## Try the practice flow
 
 1. Choose Hindi and start **Guided demo**. Tap the first two suggested replies. At the end, tell Mehul to stop filling in the form. This route uses recorded results.
-2. Choose **Retry your costliest reply**. Play the Hindi tip. Try the **Indus Cowork** line about keeping the deposit in place. Check the live verdict and the simulated loss on that round. The [example receipt](../docs/rehearsal.png) shows a ₹10,000 improvement alongside an unchanged ₹40,000 balance. Choose **Speak** or type to test your own words.
-3. Choose **Dictate · Practise on somebody real** and **Try a recorded pitch**. Open **Original transcript**, check the ₹50,000 request in the [editable text](../docs/dictate-review.png), change the amount if you like, then ring the bell. Answer the new seller.
+2. Choose **Retry your costliest reply**. Play the Hindi tip. Try the **Indus Cowork** line about keeping the deposit in place. Check the live verdict and the simulated loss on that round. The [retry](../docs/v3/retry.jpg) shows how a different answer could have avoided the ₹10,000 loss. The [original receipt](../docs/v3/receipt.jpg) still says ₹40,000. Choose **Speak** or type to test your own words.
+3. With live judging available, choose **Try a new question without hints**. Answer the [verification question](../docs/v3/challenge.jpg) and select **Check my answer** if you typed it. The [comparison](../docs/v3/comparison.jpg) shows the original, coached and independent verdicts. Close it to return to the receipt.
+4. Choose **Dictate · Practise on somebody real** and **Try a recorded pitch**. Open **Original transcript**, check the ₹50,000 request in the [editable text](../docs/v3/dictate.jpg), change the amount if you like, then ring the bell. Answer the new seller.
 
 ## Where the products enter
 
@@ -20,7 +21,9 @@ A player says “सोच के बताता हूँ” and the seller ge
 
 The last two are production tools. Playback and playbook lookup work without a service request. A recorded answer also works offline when the original question matches. Live results can vary. All money in the game is simulated.
 
-## Checks on this change
+## Verification
+
+The V3 browser test uses a mocked judge to check the independent question, the absence of hints, the result and the unchanged receipt. The earlier integration checks below cover the original coaching and pitch features.
 
 - **Dictate** returned text from the bundled relative’s pitch in all 11 game languages after mapping Odia to `or-IN`. The browser also sent a Hindi clip through a simulated microphone and the local Worker to the live API.
 - **Prism** classified 16 playbook replies as firm with zero simulated loss. This small check covered four sellers, their opening and final questions, and Hindi and English seller dialogue. The playbook replies were in English. This is a regression check on those examples, not an accuracy estimate for new users.

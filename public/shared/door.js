@@ -1,3 +1,5 @@
+import { situation } from "./situations.js";
+
 // The rules of the door. No network, no storage, no DOM: the Worker, the browser, the tests and
 // the accuracy report all import this one file, so they can never disagree.
 //
@@ -62,8 +64,8 @@ export const QUESTIONS = {
   },
 };
 
-export function promptState({ sellerSaid, customerSaid }) {
-  return { situation: "A seller is at the customer's door", seller_said: sellerSaid, customer_replied: customerSaid };
+export function promptState({ sellerSaid, customerSaid, scene }) {
+  return { situation: situation(scene), seller_said: sellerSaid, customer_replied: customerSaid };
 }
 
 /** Read Prism's answers into what the game needs. */

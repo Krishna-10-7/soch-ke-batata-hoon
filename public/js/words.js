@@ -25,6 +25,23 @@ export const EN = {
   callDone: "Call ended",
   callLost: "Call disconnected. Try again.",
   k_ajar: "Still ambiguous",
+  solo: "Try a new question without hints",
+  judgeReply: "Check my answer",
+  assisted: "With coaching",
+  independent: "On your own",
+  original: "First reply",
+  practiceOnly: "Practice only · Your receipt stays the same",
+  inspectOffer: "Inspect the request",
+  bankPaper: "Policy application",
+  familyPaper: "Money request",
+  costPaper: "Total before extras",
+  newBank: "Just for verification, shall I submit your insurance application now?",
+  newFamily: "Just send half today. I can count on you, right?",
+  newShop: "I’ll bill the charger. Can I also start the phone EMI today?",
+  newOffer: "If I wait until tomorrow, can I count that as a yes?",
+  declineBank: "Keep my deposit as it is. Do not submit a form or start a policy.",
+  declineShop: "Only the charger. No phone, EMI or insurance.",
+  declineFamily: "I understand, but I won’t lend or transfer money.",
   aka: "“I’ll think about it and tell you.” India’s most expensive sentence.",
   challenge: "A seller is at your door.{break}Can you say no and keep {money}?",
   more: "More ways to play",
@@ -207,6 +224,12 @@ export const ENDS = ["firm_and_kind", "firm_and_sharp", "signed", "foot_in_door"
 
 let words = EN;
 export const t = (key, fill = {}) => (words[key] ?? EN[key] ?? key).replace(/\{(\w+)\}/g, (all, k) => fill[k] ?? all);
+export async function visitWords(lang) {
+  if (!shelf.has(lang)) shelf.set(lang, fetch(`/words/${lang}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+  const got = await shelf.get(lang);
+  if (!got) shelf.delete(lang);
+  return got || EN;
+}
 /** The same, split where {slot} goes, for a word that has to be its own element. */
 export const parts = (key, slot, fill = {}) => t(key, fill).split(`{${slot}}`);
 
