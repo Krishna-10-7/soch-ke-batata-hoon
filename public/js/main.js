@@ -1835,7 +1835,7 @@ function shieldCard(who, pitch = "") {
   const live = state.ready !== false;
   let disposed = false;
   const section = el("section", { className: "cut shield" });
-  const heading = el("h3", { textContent: t("draftTab") });
+  section.ariaLabel = t("draftTab");
 
   // Tabs inside the Real-Life Shield
   const tabList = el("div", { className: "shield-tabs", role: "tablist", ariaLabel: t("draftTab") });
@@ -1876,11 +1876,21 @@ function shieldCard(who, pitch = "") {
   };
   const syncGen = () => { genBtn.disabled = !live || state.clone === false || !sampleWav || !consentCheck.checked || !cloneText.value.trim(); };
   consentCheck.onchange = syncGen;
-  cloneText.oninput = syncGen;
+  function resetClip() {
+    audioEl.pause();
+    revokeCloneUrl();
+    audioEl.hidden = dlBtn.hidden = true;
+    lastCloneBlob = null;
+    cloneStatus.textContent = "";
+    syncGen();
+  }
+  cloneText.oninput = cloneLang.onchange = resetClip;
   recBtn.onclick = async () => {
     if (sampleRec) { sampleRec.stop(); return; }
     hush();
     try {
+      sampleWav = null;
+      resetClip();
       recBtn.disabled = true;
       cloneStatus.textContent = t("recordClip");
       const rec = await listen({ maxSeconds: 8, quietAfter: 2.0, giveUpAfter: 8 });
@@ -1912,6 +1922,7 @@ function shieldCard(who, pitch = "") {
   };
   genBtn.onclick = async () => {
     if (genBtn.disabled) return;
+    const inputText = cloneText.value, inputLang = cloneLang.value, inputSample = sampleWav;
     genBtn.disabled = true;
     genBtn.classList.add("loading");
     cloneStatus.textContent = "Content Studio…";
@@ -1927,7 +1938,7 @@ function shieldCard(who, pitch = "") {
         throw new Error(err.message || t("dropped"));
       }
       const blob = await res.blob();
-      if (disposed || !consentCheck.checked) return;
+      if (disposed || !consentCheck.checked || inputText !== cloneText.value || inputLang !== cloneLang.value || inputSample !== sampleWav) return;
       revokeCloneUrl();
       lastCloneBlob = blob;
       cloneUrl = URL.createObjectURL(blob);
@@ -1960,12 +1971,15 @@ function shieldCard(who, pitch = "") {
   const pDraft = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-draft", hidden: true });
   pDraft.setAttribute("aria-labelledby", "st-draft");
   const draft = draftFor(who.id, who.paper?.found);
+  // Keep the original evidence in the report, outside the shareable message.
+  const localReply = pitch && screenLang() !== "en-IN";
+  if (pitch) draft.body = localReply ? t("refuse") : draftFor(who.id).body;
   const status = el("span", { className: "tiny", role: "status" });
   const options = { refuse: "polite", firm: "firmReply", family: "familyReply" };
   if (who.id !== "chacha") options.cancel = "agreed";
   const mode = el("select", { ariaLabel: t("draftTab") },
     ...Object.entries(options).map(([value, key]) => el("option", { value, textContent: t(key) })));
-  const guidance = el("p", { className: "tiny", lang: "en-IN", textContent: r.rule });
+  const guidance = el("p", { className: "tiny", lang: "en-IN", textContent: r.rule, hidden: !!pitch });
   const trLang = el("select", { ariaLabel: t("translatedNote") },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
   trLang.value = pitch ? state.lang : state.visitLang || state.lang;
@@ -1979,12 +1993,14 @@ function shieldCard(who, pitch = "") {
   const book = draftBook({
     refuse: draft.body, firm: r.stop,
     family: "I care about you. I won’t commit any money to this. Please respect my decision.",
-    cancel: draftFor(who.id, who.paper?.found, { cancel: true }).body,
+    cancel: draftFor(who.id, pitch ? null : who.paper?.found, { cancel: true }).body,
   });
+  if (localReply) book.edit(draft.body, screenLang());
   let noteRec = null;
   const renderDraft = () => {
     box.value = book.text;
     box.lang = book.lang;
+    box.ariaLabel = mode.selectedOptions[0].textContent + " · " + LANGS[book.lang].own;
     dicDiff.hidden = true;
     status.textContent = "";
   };
@@ -1992,6 +2008,7 @@ function shieldCard(who, pitch = "") {
   mode.onchange = () => {
     book.select(mode.value);
     box.ariaLabel = mode.selectedOptions[0].textContent;
+    guidance.hidden = !!pitch && mode.value !== "cancel";
     guidance.lang = mode.value === "cancel" ? screenLang() : "en-IN";
     guidance.textContent = mode.value === "cancel" ? t("recovery") : mode.value === "family" ? rightsFor("chacha").rule : r.rule;
     pDraft.querySelector(".follow").open = mode.value === "cancel";
@@ -2015,7 +2032,7 @@ function shieldCard(who, pitch = "") {
     } catch (err) {
       status.textContent = err.message;
     } finally {
-      trBtn.disabled = !live;
+      trBtn.disabled = !live || box.readOnly;
     }
   };
   dicBtn.onclick = async () => {
@@ -2024,7 +2041,7 @@ function shieldCard(who, pitch = "") {
     try {
       book.invalidate();
       box.readOnly = true;
-      if (mode) mode.disabled = true;
+      mode.disabled = true;
       trBtn.disabled = trLang.disabled = dicBtn.disabled = true;
       status.textContent = t("listening");
       const rec = await listen({ maxSeconds: 18, quietAfter: 2.0, giveUpAfter: 8 });
@@ -2063,7 +2080,7 @@ function shieldCard(who, pitch = "") {
       status.textContent = err?.name === "NotAllowedError" ? t("mic_blocked") : err.message;
     } finally {
       box.readOnly = false;
-      if (mode) mode.disabled = false;
+      mode.disabled = false;
       trLang.disabled = false;
       trBtn.disabled = !live;
       dicBtn.disabled = !live || !canRecord();
@@ -2149,21 +2166,23 @@ function shieldCard(who, pitch = "") {
   let lastSpokenDraft = r.say;
   const pick = (active) => {
     if (active === tVoice && cloneText.value === lastSpokenDraft && book.text.length <= 380) {
-      lastSpokenDraft = cloneText.value = book.text;
-      cloneLang.value = book.lang;
-      syncGen();
+      if (book.text !== cloneText.value || cloneLang.value !== book.lang) {
+        lastSpokenDraft = cloneText.value = book.text;
+        cloneLang.value = book.lang;
+        resetClip();
+      }
     }
     pairs.forEach(([tab, panel]) => {
-    const on = tab === active;
-    tab.setAttribute("aria-selected", String(on));
-    panel.hidden = !on;
+      const on = tab === active;
+      tab.setAttribute("aria-selected", String(on));
+      panel.hidden = !on;
     });
   };
   pairs.forEach(([tab]) => { tab.onclick = () => pick(tab); });
   tabKeys(tabList);
   pick(tDraft);
 
-  section.append(heading, tabList, pVoice, pDraft, pMcp);
+  section.append(tabList, pDraft, pVoice, pMcp);
   return section;
 }
 
@@ -2390,6 +2409,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
   }
 
   go.onclick = async () => {
+    if (check) unlock();
     const run = state.run;
     const [me, ctl] = start();
     setBusy(true);
@@ -2456,7 +2476,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
       const rows = PRINT.filter((k) => got.found[k]);
       sheet.append(ringed(page.canvas, rows.map((k) => got.found[k].box)));
       const other = el("button", { type: "button", className: "link", textContent: t("p_other") });
-      other.onclick = () => { if (check) { d.querySelector(".link").click(); showTab(true); } else { paper = null; plain(); } };
+      other.onclick = () => { if (check) editOffer(true); else { paper = null; plain(); } };
       const totalBox = !check && got.total?.breakdown
         ? el("div", { className: "paper-total" },
             el("b", { textContent: "Estimated total over lock-in" }),
@@ -2494,20 +2514,23 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
   const example = el("button", { type: "button", className: "link", textContent: t("example") });
   example.onclick = () => { box.value = sampleOffer; raw.hidden = true; showReport(); };
   review.onclick = showReport;
+  function editOffer(scanAgain) {
+    clearCloneUrl();
+    paper = null;
+    file.value = "";
+    plain();
+    note.textContent = state.ready === false ? t("localOffer") : "";
+    compose();
+    showTab(scanAgain);
+    (scanAgain ? add : box).focus();
+  }
   function showReport() {
     const source = paper?.found || box.value.trim();
-    if (!source) { box.focus(); return; }
-    const pitch = paper ? Object.values(source).map(item => item.text).join(". ") : source;
+    if (!source) { note.textContent = t("paste"); box.focus(); return; }
+    note.textContent = "";
+    const pitch = paper ? Object.values(source).map(item => item.text).join(". ") || t("p_none") : source;
     const back = el("button", { type: "button", className: "link", textContent: "‹ " + t("editOffer") });
-    back.onclick = () => {
-      clearCloneUrl();
-      paper = null;
-      plain();
-      note.textContent = state.ready === false ? t("localOffer") : "";
-      compose();
-      showTab(false);
-      box.focus();
-    };
+    back.onclick = () => editOffer(false);
     const title = el("h2", { id: "inviteTitle", tabIndex: -1, textContent: t("checkOffer") });
     const evidence = paper ? desk : el("blockquote", { textContent: pitch });
     const panel = shieldCard({ id: "yours", paper }, pitch);

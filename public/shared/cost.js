@@ -43,8 +43,9 @@ export function costFields(source) {
     [text("price"), text("later_costs")].filter(Boolean);
   const all = lines.join(" ") + " " + text("lock_in");
   const durations = new Set(periods(all));
+  if (durations.has(0) || /\d+\s*(?:years?|yrs?)\s*(?:and\s*)?\d+\s*months?/i.test(all)) return null;
   if (durations.size > 1 || !lines.length ||
-      /(?:\d\.\d+\s*(?:yr|year|mo)|\d\s*(?:-|to)\s*\d|\d+\s*[-–]\s*₹|-\s*₹|up to|starting (?:at|from)|quarterly|waived|variable|may (?:rise|increase)|\bextra\b|plus tax|gst|interest|discount|cashback)/i.test(all)) return null;
+      /(?:\d\.\d+\s*(?:yr|year|mo)|\d\s*(?:-|to)\s*\d|\d+\s*[-–]\s*₹|-\s*₹|up to|starting (?:at|from)|quarterly|weekly|fortnight|daily|per (?:day|week|quarter)|\/(?:day|week|wk|qtr)|waived|variable|may (?:rise|increase)|\bextra\b|plus tax|gst|interest|discount|cashback)/i.test(all)) return null;
   if (!pasted && (!text("price") || ["price", "later_costs", "lock_in"].some(k => source?.[k]?.sure < .7))) return null;
   const result = { months: [...durations][0] };
   let sticker;
@@ -55,7 +56,7 @@ export function costFields(source) {
     const [, raw, unit] = hits[0];
     if (!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d+)?$/.test(raw)) return null;
     const value = Number(raw.replaceAll(",", "")) * (scale[unit?.toLowerCase()] ?? 1);
-    if (!value) return null;
+    if (!value || /\d+\.\d{3,}|\d+\s*(?:-|–|to)\s*₹|\d+\s*%\s*off/i.test(line)) return null;
     const mo = monthly.test(line), yr = annual.test(line);
     if (mo && yr) return null;
     if (/%|increase|rise|grow|escalat/i.test(line)) {

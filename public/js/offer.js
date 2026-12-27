@@ -14,7 +14,9 @@ export function worksheet(source, el) {
     const values = Object.fromEntries(Object.entries(inputs).map(([k, input]) => [k, input.value]));
     const result = calculateCost(values);
     output.textContent = result ? "₹" + result.totalRupees.toLocaleString("en-IN") : t("checkTerms");
-    formula.textContent = result?.breakdown ?? "";
+    formula.textContent = result?.breakdown
+      .replace(/\/mo × (\d+) mos/, " × $1 " + t("months"))
+      .replace(/\/yr × (\d+) yrs/, " × $1 (" + t("annual") + ")") ?? "";
     gap.textContent = "";
     other.setCustomValidity("");
     if (result && other.value.trim()) {
@@ -47,5 +49,5 @@ export function worksheet(source, el) {
     el("p", { className: "tiny", textContent: t("costNote") }),
     el("details", { className: "alternative" },
       el("summary", { textContent: t("compareOther") }),
-      el("label", {}, t("compareOther") + " (₹)", other), gap));
+      el("label", {}, el("span", { className: "sr", textContent: t("compareOther") + " (₹)" }), other), gap));
 }
