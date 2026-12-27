@@ -30,13 +30,17 @@ export function calculateCost(fields) {
 
 const amount = /(?:₹|\brs\.?|\binr)\s*([\d,]+(?:\.\d{1,2})?)\s*(crore|cr|lakh|lac|thousand|k)?\b/gi;
 const amounts = s => [...s.matchAll(amount)];
-const monthly = /\/\s*(mo|month)\b|\b(per|every|each)\s+month\b|\bmonthly\b/i;
-const annual = /\/\s*(yr|year)\b|\b(per|every|each)\s+year\b|\b(yearly|annual|annually)\b/i;
+const monthly = /\/\s*(mo|month)\b|\b(per|every|each|a)\s+month\b|\bmonthly\b/i;
+const annual = /\/\s*(yr|year)\b|\b(per|every|each|a)\s+year\b|\b(yearly|annual|annually)\b/i;
 const scale = { crore: 1e7, cr: 1e7, lakh: 1e5, lac: 1e5, thousand: 1e3, k: 1e3 };
 const periods = s => [...s.matchAll(/\b(\d+)\s*[- ]?(years?|yrs?|months?|mos?)\b/gi)]
   .map(m => Number(m[1]) * (/^y/i.test(m[2]) ? 12 : 1));
 
-export function costFields(source) {
+export function needsReview(source) {
+  return ["price", "later_costs", "lock_in"].some(k => source?.[k]?.sure < .7);
+}
+
+export function costFields(source, { preview = false } = {}) {
   const text = key => source?.[key]?.text ?? source?.[key] ?? "";
   const pasted = typeof source === "string";
   const lines = pasted ? source.split(/[\n;+]|,\s+|[.!?]\s+/).filter(s => s.trim()) :
@@ -45,8 +49,8 @@ export function costFields(source) {
   const durations = new Set(periods(all));
   if (durations.has(0) || /\d+\s*(?:years?|yrs?)\s*(?:and\s*)?\d+\s*months?/i.test(all)) return null;
   if (durations.size > 1 || !lines.length ||
-      /(?:\d\.\d+\s*(?:yr|year|mo)|\d\s*(?:-|to)\s*\d|\d+\s*[-–]\s*₹|-\s*₹|up to|starting (?:at|from)|quarterly|weekly|fortnight|daily|per (?:day|week|quarter)|\/(?:day|week|wk|qtr)|waived|variable|may (?:rise|increase)|\bextra\b|plus tax|gst|interest|discount|cashback)/i.test(all)) return null;
-  if (!pasted && (!text("price") || ["price", "later_costs", "lock_in"].some(k => source?.[k]?.sure < .7))) return null;
+      /(?:\d\.\d+\s*(?:yr|year|mo)|\d\s*(?:-|to)\s*\d|\d+\s*[-–]\s*₹|-\s*₹|up to|starting (?:at|from)|quarterly|weekly|fortnight|daily|per (?:day|week|quarter)|\/(?:day|week|wk|qtr)|waived|variable|(?:can|may|might) (?:rise|increase)|\bextra\b|plus tax|gst|interest|discount|cashback)/i.test(all)) return null;
+  if (!pasted && (!text("price") || (!preview && needsReview(source)))) return null;
   const result = { months: [...durations][0] };
   let sticker;
   for (const line of lines) {
@@ -60,7 +64,7 @@ export function costFields(source) {
     const mo = monthly.test(line), yr = annual.test(line);
     if (mo && yr) return null;
     if (/%|increase|rise|grow|escalat/i.test(line)) {
-      const rise = /(?:rises?|increases?|grows?)\s*(?:by\s*)?(\d+(?:\.\d+)?)\s*%\s*(?:every year|per year|annually|yearly|\/yr)/i.exec(line);
+      const rise = /(?:rises?|increases?|grows?)\s*(?:by\s*)?(\d+(?:\.\d+)?)\s*%\s*(?:(?:each|every|per|a) year|annually|yearly|\/yr)/i.exec(line);
       if (!yr || !rise || line.split("%").length !== 2) return null;
       result.growth = Number(rise[1]);
     }

@@ -1,9 +1,11 @@
-import { calculateCost, costFields } from "../shared/cost.js";
+import { calculateCost, costFields, needsReview } from "../shared/cost.js";
 import { t } from "./words.js";
 
 export const sampleOffer = "Phone ₹36,000. ₹3,000/month for 12 months. ₹999 processing fee. Today only!";
 export function worksheet(source, el) {
-  const initial = costFields(source);
+  const initial = costFields(source, { preview: true });
+  const review = !!initial && needsReview(source);
+  const confirm = el("input", { type: "checkbox" });
   const output = el("output", { className: "estimate", ariaLive: "polite" });
   const formula = el("p", { className: "formula" });
   const fields = el("div", { className: "cost-fields" });
@@ -12,8 +14,8 @@ export function worksheet(source, el) {
   const gap = el("output", { className: "cost-gap", ariaLive: "polite" });
   const recalculate = () => {
     const values = Object.fromEntries(Object.entries(inputs).map(([k, input]) => [k, input.value]));
-    const result = calculateCost(values);
-    output.textContent = result ? "₹" + result.totalRupees.toLocaleString("en-IN") : t("checkTerms");
+    const result = review && !confirm.checked ? null : calculateCost(values);
+    output.textContent = review && !confirm.checked ? t("editCosts") : result ? "₹" + result.totalRupees.toLocaleString("en-IN", { minimumFractionDigits: Number.isInteger(result.totalRupees) ? 0 : 2 }) : t("checkTerms");
     formula.textContent = result?.breakdown
       .replace(/\/mo × (\d+) mos/, " × $1 " + t("months"))
       .replace(/\/yr × (\d+) yrs/, " × $1 (" + t("annual") + ")") ?? "";
@@ -37,15 +39,17 @@ export function worksheet(source, el) {
       name: key, type: "text", inputMode: key === "months" ? "numeric" : "decimal",
       value: initial?.[key] ?? "", placeholder: "0", autocomplete: "off", maxLength: 14,
     });
-    input.oninput = recalculate;
+    input.oninput = () => { confirm.checked = false; recalculate(); };
     fields.append(el("label", {}, t(key), input));
   }
+  confirm.onchange = recalculate;
   other.oninput = recalculate;
   recalculate();
   return el("section", { className: "worksheet" },
     el("div", { className: "quote-total" },
       el("b", { textContent: t("estimate") }), output, formula),
-    el("details", { open: !initial }, el("summary", { textContent: t("editCosts") }), fields),
+    el("details", { open: !initial || review }, el("summary", { textContent: t("editCosts") }), fields,
+      review ? el("label", { className: "consent-row" }, confirm, t("confirmTerms")) : null),
     el("p", { className: "tiny", textContent: t("costNote") }),
     el("details", { className: "alternative" },
       el("summary", { textContent: t("compareOther") }),

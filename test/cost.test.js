@@ -15,3 +15,11 @@ test("no false precision for unreadable prices, changing terms and unsupported s
   assert.equal(estimateTotal({ price: { text: "₹3000", sure: .5 } }), null);
   for (const upfront of ["1e20", "-20", "NaN", "2.333", 1e16]) assert.equal(calculateCost({ upfront }), null);
 });
+
+test("the flyer uses a rising annual fee and its own monthly financing is a separate choice", () => {
+  const found = { price: "₹1,49,000", lock_in: "25 years", later_costs:
+    "An annual maintenance charge of ₹18,500 is payable every year whether or not you travel, and rises by 10% a year." };
+  assert.equal(estimateTotal(found).totalRupees, 1968420.60);
+  assert.equal(estimateTotal({ ...found, later_costs: "₹18,500 may increase 10% a year" }), null);
+  assert.equal(estimateTotal("₹4,999 a month for 36 months").totalRupees, 179964);
+});

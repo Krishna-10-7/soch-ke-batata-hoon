@@ -92,10 +92,17 @@ export async function checkOffer(browser, origin) {
   await page.click("#it-scan");
   await page.route("**/api/read", r => r.fulfill({ json: { paper: "signed-example", found: {
     what: { text: "Club" }, price: { text: "₹1,49,000", box: [.1,.1,.5,.3] },
-    later_costs: { text: "₹18,500/year" }, lock_in: { text: "25 years" },
+    later_costs: { text: "₹18,500/year, rises by 10% a year", sure: .63 }, lock_in: { text: "25 years" },
   } } }));
   await page.click("#invite .sample");
   await page.waitForSelector(".estimate");
+  assert.doesNotMatch(await page.innerText(".estimate"), /₹/);
+  const confirm = page.locator(".worksheet input[type=checkbox]");
+  await confirm.check();
+  assert.equal(await page.innerText(".estimate"), "₹19,68,420.60");
+  await page.fill("[name=growth]", "0");
+  assert.doesNotMatch(await page.innerText(".estimate"), /₹/);
+  await confirm.check();
   assert.equal(await page.innerText(".estimate"), "₹6,11,500");
   await noOverflow();
   await page.route("**/api/invent", r => {

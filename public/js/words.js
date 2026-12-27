@@ -47,6 +47,7 @@ export const EN = {
   reviewNumbers: "Check the numbers. Your original is unchanged.",
   importCalendar: "Import the file into your calendar",
   practiceNext: "Next practice",
+  confirmTerms: "I checked these amounts and periods against the original.",
   // title
   quick: "Quick replies",
   type_short: "Type",

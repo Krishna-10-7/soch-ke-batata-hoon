@@ -374,7 +374,7 @@ $("checkOffer").disabled = false;
 $("checkOffer").onclick = () => invite({ check: true });
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
-$("scan").onclick = () => { unlock(); invite({ scan: true }); };
+$("scan").onclick = () => { unlock(); invite({ scan: true, check: document.body.dataset.screen === "title" }); };
 $("scan").disabled = false;
 $("callBtn").onclick = () => { unlock(); openCall(); };
 const onlineActions = ["callBtn", "scan", "real", "emiVisit"];
@@ -2490,7 +2490,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
         el("h3", { textContent: got.found.what?.text ?? t("p_found") }),
         totalBox,
         rows.length > (got.found.price ? 1 : 0) ? el("p", { className: "tiny", textContent: t("p_found") }) : el("p", { className: "tiny", textContent: t("p_none") }),
-        el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", { textContent: (state.own && got.found[k].own) || got.found[k].text })])),
+        el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", {}, (state.own && got.found[k].own) || got.found[k].text, got.found[k].sure < .7 ? el("strong", { textContent: " · ⚠ " + Math.round(got.found[k].sure * 100) + "%" }) : null)])),
         other));
       setBusy(false);
       if (check) showReport();
