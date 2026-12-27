@@ -207,7 +207,6 @@ The door and controls work while Three.js loads. Each seller uses the same [Blen
 - The facts on the end cards link to their official sources. The bank, the club and the people are invented.
 - The four sellers’ questions, the quick replies and the answers to them are recorded, so that the first visit is instant and free. The game marks them as recorded. Anything you say or type is judged and answered live.
 - The sample flyer is invented, like the club that printed it.
-- We built this with an AI coding agent, and AI models wrote the sellers’ lines and the screens in all 11 languages. Every quick reply was checked by the game’s own judge, not by a native speaker. If something sounds wrong in your language, please open an issue.
 - If Prism is busy or down, Clef answers the same question instead, and **Why?** says so. The accuracy figures are for Prism.
 - Your voice is sent to Sarvam to be transcribed, and a page you show is sent to be read. This project stores neither. The page is redrawn in your browser first, which leaves behind where and when a photo was taken. Spending is counted against a daily one-way hash of your address.
 
