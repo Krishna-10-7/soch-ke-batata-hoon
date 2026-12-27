@@ -1673,13 +1673,13 @@ function rehearsal(who, turn, better, controls) {
       const row = (name, reason) => el("div", {}, el("span", { textContent: t(name) }), el("b", { textContent: kind(reason) }));
       result.className = "solo-summary";
       result.dataset.held = String(final.held);
-      result.replaceChildren(
+      result.replaceChildren(...[
         heard ? el("p", { className: "solo-heard" }, el("strong", { textContent: t("x_said") + " " }), el("q", { textContent: heard, lang })) : null,
         row("original", feedbackKind(turn)),
         row("assisted", assisted),
         row("independent", final.reason),
         el("p", { textContent: final.held ? "✓ " + t("latch_held") : t("coach_" + (v.kind === "rude" ? "gentle" : "clear")) }),
-      );
+      ].filter(Boolean));
       if (final.held) {
         check.hidden = box.hidden = mic.hidden = true;
         doneBtn.hidden = false;
@@ -2620,14 +2620,14 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
   showTab(scan);
 
   function compose() {
-    d.replaceChildren(
+    d.replaceChildren(...[
       closer(d),
       el("h2", { id: "inviteTitle", textContent: t(check ? "checkOffer" : shop ? "shopScene" : "i_title") }),
       check ? el("p", { className: "tiny", textContent: t("redact") }) : null,
       check && state.ready !== false ? el("label", { className: "consent-row draft-opt" }, personalise, t("draftOpt")) : null,
       tabBar, pDescribe, pScan,
       el("div", { className: "invite-foot" }, note, check ? review : go),
-    );
+    ].filter(Boolean));
   }
   compose();
   present(d);
@@ -2773,13 +2773,13 @@ async function connectCall(sum) {
     if (!valid.length) { verdictBox.hidden = true; return; }
     const held = valid.filter((r) => r.v.open < LATCH).length;
     const softest = valid.filter((r) => r.v.open >= LATCH).sort((a, b) => b.v.open - a.v.open)[0];
-    verdictBox.replaceChildren(
+    verdictBox.replaceChildren(...[
       el("strong", { textContent: held === valid.length ? `✓ Held firm on ${held}/${valid.length} pushes · ₹${START_MONEY.toLocaleString("en-IN")} protected!` : `Held firm on ${held}/${valid.length} pushes` }),
       softest ? el("p", { className: "tiny" }, "Softest reply: ", el("q", { textContent: softest.said }), ` (${Math.round(softest.v.open * 100)}% open)`) : null,
       el("ul", {}, ...valid.map((r) => el("li", { className: r.v.open < LATCH ? "ok" : "soft" },
         el("q", { textContent: r.said }),
         el("span", { textContent: `${kind(feedbackKind(r.v))} · ${Math.round(r.v.open * 100)}%` })))),
-    );
+    ].filter(Boolean));
   }
 
   try {
