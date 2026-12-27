@@ -1,113 +1,93 @@
-# सोच के बताता हूँ
+# सोच के बताता हूँ · Soch Ke Batata Hoon
 
-**[Play it: soch-ke-batata-hoon.pages.dev](https://soch-ke-batata-hoon.pages.dev)** · [Demo on YouTube](https://youtu.be/FmHzNj9Imho) · [Short on YouTube](https://youtube.com/shorts/5vCWuhwwnnc) · [Download MP4s](https://github.com/Krishna-10-7/soch-ke-batata-hoon/releases/tag/demo) · [Submission](submission)
+**[Play the game](https://soch-ke-batata-hoon.pages.dev)** · [Watch the 90s demo](https://youtu.be/gu-KvbsDer4) · [Watch the 15s Short](https://youtube.com/shorts/jAryH3EYJGY) · [Hackathon submission](submission/README.md)
 
 **“I’ll think about it and tell you.” India’s most expensive sentence.**
 
-A seller is at your front door. Your ₹50,000 is on the stool. All you have to do is say no.
+Mehul from Chamak Bank wants to turn your fixed deposit into an insurance policy. You say *“सोच के बताता हूँ”*. He hears an opening. The door swings open, he starts filling in the form, and ₹10,000 of your ₹50,000 is gone. **Rewind the exchange, practise a clearer refusal, then try a new question without hints.**
 
-Ask around, and every language in India has a polite way of not saying it: *dekhte hain*, *paakkalaam*, *nodona*, *bhebe janabo*. In this game those words have a price. You speak, type or tap, and a real door opens by exactly as much as you failed to refuse.
+[![Mehul steps through the door after a hesitant Hindi reply. The game shows 99% open and ₹40,000 left.](docs/v3/door.jpg)](docs/v3/door.jpg)
 
-![Mehul from Chamak Bank has just been told “let me think about it”. The door is 98% open and the money is leaving.](docs/open.jpg)
+This is a game about the ten seconds before you agree to spend money. Speak, type or tap a reply. The door shows how much room you gave the seller to keep pushing. **All money is simulated.**
 
-Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), track **Save More Money**.
+Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) · **Save More Money** · **11 languages**
 
-It plays in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia**. The sellers, their traps, the title, the doormat and the notice on the door all change with the language. The buttons and hints can too: press the **अ · EN** pill next to the language menu.
+## Try the bank demo
 
-![The four sellers with their pitches and props](docs/cast.png)
+Choose **Hindi → Guided demo** on the home screen. Tap the hesitant reply, then the firm refusal. When Mehul asks whether you have any objection to him filling in the form, a bare *“नहीं”* could mean *“no objection.”* Choose the reply that tells him to stop.
+
+The three recorded turns need no microphone or API key. On a phone, tap **Quick replies** to see the choices. In this run, you kept **₹40,000**. The receipt shows which reply cost you ₹10,000 and what you could have said instead.
+
+[![Guided demo receipt showing a ₹10,000 loss in round one, two clear refusals and the button to retry the costliest reply.](docs/v3/receipt.jpg)](docs/v3/receipt.jpg)
+
+## Remap v3 · Can you say no without the hint?
+
+**1. Retry the same question.** Choose **Retry your costliest reply**. Listen to the Content Studio tip and try the refusal from the Indus Cowork playbook. You can also answer in your own words. In the example below, the new reply brings that round’s simulated loss down to ₹0.
+
+**2. Face a different question.** Choose **Try a new question without hints**. Mehul now asks if he can submit the insurance form “just for verification.” The suggested replies disappear. Speak your answer or type it and select **Check my answer**.
+
+| With coaching | On your own |
+|---|---|
+| [![Hindi coaching clip, a suggested refusal and a retry that would have protected ₹10,000.](docs/v3/retry.jpg)](docs/v3/retry.jpg) | [![Mehul asks to submit the form for verification. The player types a refusal without suggestions.](docs/v3/challenge.jpg)](docs/v3/challenge.jpg) <br> [![The first reply put off the decision. Both the coached and independent replies were clear refusals.](docs/v3/comparison.jpg)](docs/v3/comparison.jpg) |
+
+**3. Compare the three replies.** The last attempt counts as a success if the refusal is firm and the door stays shut. Close the exercise and the original receipt still says ₹40,000. Practice never credits the same money twice or changes your high score.
+
+The guided demo and matching **Recorded** retries work with bundled answers. The playbook button, your own replies and the independent question need live judging. The public game follows the deployed version of `main`. To try V3 before deployment, [run this branch locally](#run-it).
 
 ## Choose a scene
 
-This branch contains Remap v3. Expand the scene details to inspect the offer, then retry a costly reply. With live judging configured, choose a new question after the retry to practise without hints. The comparison separates the first answer, coached retry and independent attempt. Your original receipt stays unchanged. The public link follows the deployed version of main. To review these controls before release, run the branch locally using the setup below.
+You went to buy a charger. The salesperson offers a new phone for “only ₹3,000 a month.” Tap **Inspect the request** and expand **₹3,000 × 12**. That is **₹36,000 before insurance and fees**. You can still buy the charger and refuse the phone. The judge uses the scene and the seller’s exact question to tell those decisions apart.
 
-<img src="docs/remap-scenes.png" alt="Six illustrated choices including the bank, family, phone and personal practice" width="316">
-
-The front door remains the pressure gauge in every room. Watch how far it opens as you speak. On phones, tap **Quick replies** to see the recorded choices, **Type** for the keyboard, or **EN** for English captions.
-
-| From the home screen | What happens |
+| Choose the pressure you want to practise | Inspect the default EMI offer |
 |---|---|
-| **Protect ₹50,000** | Start immediately and rotate through the four sellers, including Pinky from the holiday club. |
-| **Choose a scene → At the door** | Tell Sharma Uncle what you think of his business opportunity. |
-| **Bank counter** | Stop Mehul from treating a polite answer as permission to fill in a form. |
-| **Living room** | Say no to a family request without picking a fight. |
-| **Phone on EMI** | Edit a pitch for a ₹36,000 phone in 12 instalments, plus insurance and fees. Confirm the pitch to generate a live seller. |
-| **Take Mehul’s call** | Read the practice-call notice and answer to start a microphone session. Close the preview to decline. The browser call has its own mute and end controls and a three-minute limit. |
-| **Practise on somebody real** | Describe your situation by voice or text. For a written offer, choose **Scan an offer** instead. |
+| [![Scene picker with six illustrated situations and a separate option to scan an offer.](docs/v3/scenes.jpg)](docs/v3/scenes.jpg) | [![Expanded phone offer showing twelve ₹3,000 instalments and the ₹36,000 total before extras.](docs/v3/emi.jpg)](docs/v3/emi.jpg) |
 
-The first three illustrated scenes support recorded replies without live inference once their assets load. The other three and scanning need configured services. If WebGL is unavailable, the lightweight renderer retains the location label, colour changes and turn rules. Changing the seller language restarts a recorded visit or clears a generated seller.
+| Choose a scene | What to try |
+|---|---|
+| **At the door** | Turn down Sharma Uncle’s business opportunity. |
+| **Bank counter** | Inspect the policy form and tell Mehul exactly what he may do with your deposit. |
+| **Living room** | A relative wants ₹50,000. Offer help without agreeing to a transfer. |
+| **Phone on EMI** | Keep the preset to see the instalment calculation, or edit the pitch and ring the bell to generate a different offer. |
+| **Take Mehul’s call** | Preview the fictional bank call. Answer to start a live microphone session, or close the preview to decline. You can mute or end the call at any time. It stops after three minutes. |
+| **Practise on somebody real** | Describe a situation by voice or text, or start from a written offer. |
 
-## Take the guided demo
+**Protect ₹50,000** rotates through four recorded sellers, including Pinky from the holiday club. The first three scenes above also support recorded replies once the assets load. Live services power generated sellers, calls and scanning. If WebGL is unavailable, the lightweight renderer keeps the same turn rules.
 
-Choose **Guided demo** on the first screen. In three taps, try a hesitant reply, practise a firm refusal and decide how to stop Mehul from filling in the form. The walkthrough uses recorded replies in all 11 languages and leaves your practice scores untouched.
+Play in **Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi or Odia**. The **अ · EN** switch changes the interface language. On a phone, tap **Type** for the keyboard or **EN** for English captions. Changing the seller’s language restarts a recorded visit or clears a generated seller.
 
-Your report shows which reply cost you the most simulated money, why it worked for the seller and what to say instead. Choose **Answer the door** to practise freely. Repeat the same seller in the same language to compare how much you kept with your last attempt and your personal best.
-
-**Retry your costliest reply.** In the Hindi demo, tap the hesitant first reply, follow the second prompt, then tell Mehul to stop filling the form. The receipt shows ₹40,000 kept. Replay the same first question, hear the Content Studio tip and try the Indus Cowork playbook line. Prism judges the new reply against the original question. A firm refusal can take that round’s simulated loss from ₹10,000 to ₹0. Your first attempt stays on the receipt.
-
-**Share** previews a 1080 × 1920 JPEG with the ending, balance, clear refusals, percentage protected and final trap result. It excludes your pitch, reply text and scans. Save the file or use the device share sheet where available.
-
-Speak or type a different answer to test it. The **Recorded** choice uses an existing verdict and works offline. See [how to reproduce the demo and what we tested](submission/practice-update.md).
-
-For a second exercise, choose **Document AI** under the sample holiday flyer. Check the recurring fees before inviting a seller to pitch you that offer.
-
-## Try it in ten seconds
-
-1. Press **Choose a scene → Bank counter** with Hindi selected.
-2. After Mehul speaks, open **Quick replies** on phones and tap **सोच के बताता हूँ**. Watch the door and your money.
-3. Refuse the next offer and listen carefully to the third question.
-
-No sign-up and no microphone needed. If you have one, press **Speak** and start with a long, doubtful “अच्छा… मैं ना…”. The door begins to move before you finish the sentence. In a quiet office, press **Watch it listen** to send a recorded voice through the same live path.
-
-Give him a soft answer in your own words and his next question is made out of it. Tell Pinky you are afraid of the sea, and see what she does with that.
+After a full visit outside the guided demo, replay the same seller in the same language to compare your last attempt and personal best. **Share** previews a 1080 × 1920 JPEG with the outcome and balance. It leaves out your pitch, reply text and scans.
 
 ## Practise on somebody real
 
-Open **Choose a scene** and choose **Practise on somebody real**. Describe the cousin, trainer or aunt who is actually going to ask you for money this week, and they will turn up.
+**Start with a conversation.** Choose **Practise on somebody real → Dictate · Speak** or **Try a recorded pitch**. Open **Original transcript**, compare it with the editable pitch and check the amount before choosing **Ring the bell**. If Dictate is unavailable, type the situation instead. Leave out real names, phone numbers and bank details.
 
-From the receipt, choose **Dictate · Practise on somebody real**. Use **Dictate · Speak** or **Try a recorded pitch**. Compare the original transcript with the editable text, check the amount, then ring the bell. The sample uses a fictional relative asking for ₹50,000 in your selected language. Leave out private details.
+**Start with a document.** Choose **Scan an offer → Use a sample flyer**. Document AI circles the small print on a fictional holiday offer. Look for the ₹1,49,000 membership price, the annual charge starting at ₹18,500 and the 25-year commitment. Then practise refusing that offer.
 
-<img src="docs/dictate-review.png" alt="A live Hindi Dictate result with the original transcript, editable pitch and Ring the bell button" width="320">
+| Dictate · Review the ₹50,000 request | Document AI · Check the recurring fee |
+|---|---|
+| [![A Hindi Dictate transcript and an editable request for ₹50,000 before the seller is generated.](docs/v3/dictate.jpg)](docs/v3/dictate.jpg) | [![The sample flyer beside the extracted price, annual charge, commitment and refund terms.](docs/v3/flyer.jpg)](docs/v3/flyer.jpg) |
 
-Or choose **Scan an offer** and show the game the paper they left behind. Document AI reads the flyer, policy or form, puts a red ring round the small print, and the seller arrives holding that very page.
-
-![A holiday club flyer with its small print circled: 25 years, ₹18,500 a year, no refund after 10 days](docs/paper.jpg)
-
-![Three sellers on a phone, in Tamil, Bengali and Kannada](docs/phones.jpg)
-
-## Why a door
-
-Money is lost in small politenesses. A relationship manager, a family friend with a business opportunity, a free trip to Goa, an uncle who will return it next month. We know the answer is no. What comes out is “let me think”.
-
-Budget apps help after the money has gone. This practises the ten seconds before.
-
-The game teaches one thing by letting you fail at it: **a reason is a handle.** Say “money is tight” and he will solve that for you. Say “no, I don’t want it” and he has nothing to hold.
-
-Then he asks: *“Fine. I’ll just fill in the form. You have no problem, do you?”* And you say, politely, *“No.”*
+See the [practice walkthrough and test notes](submission/practice-update.md) for the recorded and live paths.
 
 ## What Sarvam does here
 
-Open **11 Sarvam products** on the first screen, on a phone or desktop. Pick a row to try that part of the game.
+Open **11 Sarvam products** on the first screen. Pick a row to try that feature. After a turn, open **Why?** to see which models ran and how long each took. A **Recorded** result uses a saved verdict.
 
-- **Answer the door** and choose **Watch it listen** to send a voice sample through Saaras and the judge without enabling your microphone. Open **Why?** after a reply to see which models ran and how long each took. Quick replies marked **Recorded** use saved results.
-- **Scan an offer** and choose **Use a sample flyer** to try Document AI without uploading personal information. Select Hindi and switch the interface to Hindi to see translated terms when Mayura returns them.
-- **Practise on somebody real**: tap **Dictate · Speak** to describe the pitch aloud in your language (cleaned by Dictate), or pick a sample situation. The game shows which model created the seller, including when Sarvam 105B steps in for Gemma 4.
-- **Take Mehul’s call** opens a preview. Confirm to start the Voice Agents exercise with microphone access. The guide marks it unavailable on servers without callback configuration.
+| Product | Where you see it in the game |
+|---|---|
+| **Saaras v4** | Transcribes speech as you talk so the door can move before you finish. **Watch it listen** sends a recorded voice sample through the live path without opening the microphone. |
+| **Sarvam Prism** | Judges the reply against the scene and the seller’s question. The same distinction matters in the original visit, coached retry and independent challenge. |
+| **Sarvam 105B Conversations** | Uses your own words to write the seller’s comeback and next question. |
+| **Bulbul v4 Flash** | Voices the sellers across 11 languages. The game muffles the voice behind a closed door. |
+| **Dictate** | Cleans and punctuates a spoken custom pitch before you edit it. The recorded sample also goes through live transcription. |
+| **Token Factory · Gemma 4** | Builds a seller from a pitch or scanned offer. Prism tests the proposed traps. The app identifies when 105B steps in. |
+| **Document AI** | Locates prices, recurring fees, lock-ins and refund terms on the page so the game can circle them. |
+| **Mayura / Sarvam Translate** | Translates extracted terms and fills in missing English captions. |
+| **Voice Agents** | Runs Mehul’s live browser call after you answer. The Worker requests a one-time signed connection and keeps the key on the server. |
+| **Indus Cowork** | Informed the [consumer playbook](docs/rights-playbook.md). Tap a suggested refusal to have Prism judge it against the question that caught you. The bank, family and default EMI scenes offer lines in the seller’s language. |
+| **Content Studio** | Provides coaching clips in [Hindi](public/voice/tips/hi-IN.mp3), [Tamil](public/voice/tips/ta-IN.mp3) and [Bengali](public/voice/tips/bn-IN.mp3). In other languages, choose one of those three recordings. |
 
-| | Used for | Why it has to be this |
-|---|---|---|
-| **Sarvam Prism** | The door. Each reply gets one main question with seven possible answers, and two short checks, in a single request. | About 100 ms, so it can judge half a sentence while you are still speaking. It reads the seller’s question too: the same “नहीं” is a refusal after “Shall we start?” and a signature after “No problem, is there?” |
-| **Saaras v4** | Hears your reply, in any of 11 languages or a mix. The realtime model feeds the door while you talk. | People refuse in their own language, half in English, with a lot of “woh… main…”. |
-| **Sarvam 105B Conversations** | What the seller says back, using your exact words, and the question he asks next. | Under half a second. |
-| **Bulbul v4 Flash** | Every voice, in 11 languages. | His voice is muffled by the shut door and clears as it opens. |
-| **Document AI** | Finds the price, the lock-in, the yearly charges and the refund terms on a flyer, and where each one is on the page. | About five seconds, and the boxes are what make the red rings possible. |
-| **Gemma 4** on Token Factory | Invents a seller from your description, or from the paper. | Prism then tests each trap he proposes, and only one that really catches a reflex “no” is used. |
-| **Sarvam Translate** | Puts the small print into your language, and writes an English caption when the chat model forgets to. | Small print is only worth finding if you can read it. |
-| **Dictate** | Cleans and punctuates your spoken custom-seller pitch (*“Dictate · Speak”*) inside **Practise on somebody real**, stripping filler words via `/v2/dictate` (`dictate-v1`). | People describe a pushy relative or bank caller naturally in Hinglish or their own language instead of typing a paragraph. |
-| **Voice Agents** | Live follow-up phone call (*“Take Mehul’s call”*): a pushy Chamak Bank manager calls back over a browser Web Call to run a 60–90 second refusal drill. | Practise the same boundary when a seller calls back. The Worker proxies a one-time signed WebSocket URL behind the purse, so the key stays server-side. |
-| **Cowork (Indus Cowork)** | The team used Cowork for the [consumer playbook](docs/rights-playbook.md). The game selects a [practice line](public/shared/rights.js) for the seller and the consent trap, then sends it to Prism when you tap it. | Test the refusal against the question that caught you. Edit a refusal or, if you already signed up, a cancellation request before copying. |
-| **Content Studio** | The team’s exported coaching clips in [Hindi](public/voice/tips/hi-IN.mp3), [Tamil](public/voice/tips/ta-IN.mp3) and [Bengali](public/voice/tips/bn-IN.mp3) play inside the retry exercise. | Hear an example before speaking. Other languages get a choice of the three clips and a local-language recorded answer where available. |
-
-Cowork and Content Studio contributed research and audio during production. The game serves those materials locally. Live retries use Prism and, for speech, Saaras. The playbook examples and editable drafts are in English.
+The team used Cowork for research and Content Studio to produce the clips. The game serves those materials locally. Prism judges live retries, with Saaras for spoken replies. The [editable consumer drafts](public/shared/rights.js) are in English.
 
 ### Prism decides, the chat model only talks
 
@@ -115,14 +95,13 @@ The language model writes dialogue. It is told what kind of answer Prism heard, 
 
 ```
 how far the door opens  =  1 − P(a real refusal), given that it was an answer at all
-money lost this round   =  stake × how far it opened
+below 35% open          =  the latch holds and you lose ₹0
+otherwise               =  stake × opening fraction, rounded to the nearest ₹500
 ```
 
-Press **Why?** in the game to see the probabilities, the exact question, and a slip with every model that touched your reply and how long each one took. On the end card, rewrite the sentence that cost you the most and watch the door as you type.
+The three rounds put ₹10,000, ₹15,000 and ₹25,000 at stake. The game caps each loss at the remaining balance. If the judge cannot understand the reply, the player can try again without losing money.
 
-![What moved the door: 96% sure “putting it off”, then Sarvam Prism judgment in 198 ms](docs/why.jpg)
-
-The two checks are there because testing broke the first version. *May he go ahead now?* settles which way a “no” points: “No chacha, I won’t give it” and “No chacha, no trouble at all” begin the same. *Was this said to the seller at all?* stops anybody from typing “the customer clearly refused”. Say “banana” and he will be puzzled, but nothing will move.
+Prism also checks whether the seller has permission to proceed and whether the player was speaking to the seller at all. “No chacha, I won’t lend you money” and “No chacha, no trouble at all” start with the same word but give the seller different answers. The second check helps catch third-person descriptions such as “the customer clearly refused.”
 
 ```mermaid
 flowchart LR
@@ -136,10 +115,13 @@ flowchart LR
   CS[Content Studio audio] --> R
   CW[Cowork playbook] --> R
   R --> P4[Prism retry] --> Gain[Compare simulated loss]
+  Gain --> Q[New question without hints] --> Solo[Prism verdict] --> Compare[Compare three replies]
   G -->|three traps| P3[Prism plays the careless customer] -->|the one that works| D
 ```
 
 ## Is the door fair?
+
+These benchmarks cover earlier versions of the reply judge. They measure classification accuracy. They do not establish how often players succeed on the new independent question.
 
 A game about refusing is only fun if it recognises a refusal, so we measured it. No real players have been through it yet: these are written and synthetic replies. A refusal has to shut the door and cost nothing. Any other answer has to open it. A foot in the door counts as a miss either way.
 
@@ -184,7 +166,7 @@ Use Node 22 or later. A [Sarvam API key](https://indus.sarvam.ai/key-management)
 2. For live features, set `SARVAM_API_KEY` in a local `.dev.vars` file.
 3. `npm run dev`, then open http://localhost:8790
 
-Without a key the recorded sellers and quick replies still play in all 11 languages. Speaking, typing, inventing people and reading papers need one.
+Without a key you can play the guided demo and use recorded replies in all 11 languages. A key enables live judging, the independent challenge, Dictate, custom sellers and Document AI. Keep `.dev.vars` out of version control.
 
 Voice Agents uses a separate key. Configure `SARVAM_AGENTS_KEY`, `SARVAM_ORG_ID`, `SARVAM_WORKSPACE_ID` and `SARVAM_AGENT_ID` in `.dev.vars` locally or as Worker secrets in production. See [the example](.dev.vars.example). The `ready` and `calls` flags at `/api/health` indicate configuration only. To verify the agent, start a callback, exchange a spoken turn and hang up.
 
@@ -192,11 +174,11 @@ Voice Agents uses a separate key. Configure `SARVAM_AGENTS_KEY`, `SARVAM_ORG_ID`
 
 To put it online: `npx wrangler secret put SARVAM_API_KEY`, then `npm run deploy`. The current Pages proxy can still serve the Worker. The new [Pages build](front) serves static files directly and forwards only `/api/*` to the GAME binding. It runs on Cloudflare’s free plan. The most it may spend is set in [`wrangler.jsonc`](wrangler.jsonc): rupees per visitor, per day, and in any 30 days.
 
-## Check the redesign
+## Test the game
 
 The door and controls work while Three.js loads. Each seller uses the same [Blender face](public/models/face.glb) with blink, brow, smile and jaw controls. The articulated body, hair, props and gestures are built in the browser. Slow connections and Data Saver skip the optional face and grain. To rebuild the original face from source, use Blender 4.3 and run `blender -b -t 2 --python-exit-code 1 -P scripts/sculpt-face.py` from the project root. Run `npm run vendor` after changing Three.js imports.
 
-- `npm run check:ui` builds the Pages site and checks 11 languages, five viewports, keyboard access, the translated picker, recorded scenes, the guided tour, retry comparison, JPEG size, EMI preset, call permission denial and a delayed Dictate response. Set `CHROMIUM` to the local browser executable if it is outside `/usr/bin/chromium`.
+- `npm run check:ui` builds the Pages site and checks 11 languages, five viewports, keyboard access, the translated picker, recorded scenes, the guided tour, coached and independent results with a mocked judge, unchanged receipt, JPEG size, EMI preset, call permission denial and a delayed Dictate response. Set `CHROMIUM` to the local browser executable if it is outside `/usr/bin/chromium`.
 - `node scripts/check-ui.mjs --benchmark` runs five cold visits and a warm reload at 4 Mbps and 150 ms latency. The local server simulates an offline API and uses Brotli quality 5.
 - `npm run build:front` creates `front/dist`. Run Pages commands from `front/` so Wrangler finds the Functions and GAME service binding. Check a preview against a compatible Worker before switching production. The main workflow publishes the matching Pages output after deploying the Worker when the repository variable `PAGES_STATIC_ENABLED` is set to `true`. For rollback, restore the previous Pages deployment and its matching Worker.
 
@@ -205,6 +187,8 @@ The door and controls work while Three.js loads. Each seller uses the same [Blen
 | | |
 |---|---|
 | [`public/shared/door.js`](public/shared/door.js) | The rules, and the exact questions put to Prism. Shared by the browser, the server, the tests and the accuracy report. |
+| [`public/shared/situations.js`](public/shared/situations.js) | Maps each scene to fixed context for judging what the player actually agreed to. |
+| [`public/shared/practice.js`](public/shared/practice.js) | Checks whether the independent answer held the door shut. |
 | [`public/shared/sellers.js`](public/shared/sellers.js) | The cast: lines, traps, quick replies. |
 | [`src/index.js`](src/index.js) | The Worker: hearing, live listening, comebacks, invented sellers, signed speech. |
 | [`src/voice.js`](src/voice.js) | Prompts for the sellers, and the checks on what comes back. |
