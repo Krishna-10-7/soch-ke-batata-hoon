@@ -27,6 +27,9 @@
 <link rel="modulepreload" href="/shared/sellers.js">
 <link rel="modulepreload" href="/shared/door.js">
 <link rel="modulepreload" href="/shared/coach.js">
+<link rel="modulepreload" href="/shared/situations.js">
+<link rel="modulepreload" href="/shared/practice.js">
+<link rel="modulepreload" href="/shared/rights.js">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -62,6 +65,7 @@
       </button>
     </div>
     <button id="more" type="button" aria-haspopup="dialog" aria-controls="modes" data-t="choose" disabled>Choose a scene</button>
+    <p class="arc-strip" aria-label="How it works"><span><b>1</b>Say no at the door</span><i aria-hidden="true">·</i><span><b>2</b>Fix your costly line</span><i aria-hidden="true">·</i><span><b>3</b>Take your real-life shield</span></p>
   </section>
 
   <section class="say" id="say" aria-live="polite" hidden>
@@ -69,6 +73,8 @@
     <p class="who" id="sayWho"><span id="placeName" hidden></span></p>
     <p class="words" id="sayWords"></p>
     <p class="en" id="sayEn"></p>
+    <button type="button" class="offer-pill" id="offerPill" aria-expanded="false" aria-controls="offerStrip" hidden></button>
+    <div class="offer-strip" id="offerStrip" hidden></div>
   </section>
 
   <p class="you" id="you" hidden></p>
@@ -156,6 +162,17 @@
       </svg>
       <span data-t="familyScene">Living room</span>
     </button>
+    <button id="pinkyVisit" type="button" class="scene-choice">
+      <svg viewBox="0 0 200 104" aria-hidden="true">
+        <path fill="#f7b29c" d="M0 0h200v104H0z"/><path fill="#20332e" opacity=".16" d="M0 84h200v20H0z"/>
+        <g><rect x="28" y="42" width="144" height="44" rx="10" fill="#176d72"/>
+        <path fill="#ffd770" d="M22 44l14-20h128l14 20z"/>
+        <circle fill="#ffe89c" cx="148" cy="22" r="10"/>
+        <path fill="#f48155" d="M46 58h36v18H46zm72 0h36v18h-36z"/>
+        <path fill="#fff3cf" d="M90 54h20v32H90z"/></g>
+      </svg>
+      <span>Holiday club · Pinky</span>
+    </button>
     <button id="callBtn" type="button" class="scene-choice" disabled>
       <svg viewBox="0 0 200 104" aria-hidden="true">
         <path fill="#8dcfb7" d="M0 0h200v104H0z"/><path fill="#20332e" opacity=".18" d="M0 86h200v18H0z"/>
@@ -185,6 +202,7 @@
         <path stroke="#99462a" stroke-width="4" d="M145 59l12-12m-12 1v1m12 8v1"/></g>
       </svg>
       <span data-t="shopScene">Phone on EMI</span>
+      <em class="scene-sub">Custom · Gemma 4</em>
       <small data-t="unavailable">Unavailable here</small>
     </button>
     <button id="real" type="button" class="scene-choice" disabled>
