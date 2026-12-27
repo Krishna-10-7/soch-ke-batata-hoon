@@ -70,7 +70,7 @@ Speak, type or tap. The door moves as the seller gets an opening. The **₹50,00
 | Content Studio | Plays exported Hindi, Tamil and Bengali tips. A separate consent-gated API generates a voice note. | [Tips](public/voice/tips) · [Worker](src/index.js) |
 | Indus Cowork | Research informed the refusal playbook. Our MCP server exposes pitch checks, draft scoring and letter preparation. | [Playbook](docs/rights-playbook.md) · [Connector](cowork/README.md) |
 
-**Recorded** marks saved verdicts. Live checks require configured services. A keyword-only result can miss pressure tactics. An MCP response confirms our endpoint answered. Testing a connected Cowork session requires the client.
+**Recorded** marks saved verdicts. Live checks require configured services. See the [live production probe report](docs/live-proof.md) for current endpoint status and latencies. A keyword-only result can miss pressure tactics. An MCP response confirms our endpoint answered. Testing a connected Cowork session requires the client.
 
 ## Run it locally
 
