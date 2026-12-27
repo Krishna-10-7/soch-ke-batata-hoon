@@ -147,10 +147,10 @@ test("estimateTotal computes multi-year totals cleanly and ignores incomplete or
   );
   assert.deepEqual(
     estimateTotal({ price: { text: "₹1 lakh" }, later_costs: { text: "Rises 10% every year, ₹5,000/yr" }, lock_in: { text: "5 yrs" } }),
-    { totalRupees: 125_000, breakdown: "₹1,00,000 + ₹5,000/yr × 5 yrs = ₹1,25,000" },
+    { totalRupees: 130525.5, breakdown: "₹1,00,000 + ₹5,000/yr × 5 yrs (+10%/yr) = ₹1,30,525.5" },
   );
-  assert.equal(estimateTotal({ price: { text: "₹10,000" } }), null);
-  assert.equal(estimateTotal({ price: { text: "₹10,000" }, later_costs: { text: "one-time fee ₹500" }, lock_in: { text: "5 years" } }), null);
+  assert.equal(estimateTotal({ price: { text: "₹10,000" } }).totalRupees, 10000);
+  assert.equal(estimateTotal({ price: { text: "₹10,000" }, later_costs: { text: "one-time fee ₹500" }, lock_in: { text: "5 years" } }).totalRupees, 10500);
 });
 
 test("Sarvam.dictate sends mode=codemix, style JSON, and maps od-IN to or-IN", async () => {
