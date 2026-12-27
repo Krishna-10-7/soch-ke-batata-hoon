@@ -64,7 +64,8 @@ body[data-screen=card] .wordmark { color: #fff; }
   background: transparent; color: var(--cream); border: 0; padding: 0;
   font-size: clamp(17px, 1.45vw, 23px); font-weight: 700; line-height: 1.22;
 }
-body:not([data-screen=title]) .products { display: none; }
+body:not([data-screen=title]):not([data-screen=card]) .products { display: none; }
+body[data-screen=card] .products { background: #071e1ed9; border: 1px solid #fff1d128; border-radius: 24px; padding: 7px 14px; min-height: 44px; font-size: 14px; }
 .products { text-align: left; font-size: 17px; text-shadow: 0 1px 4px #072522; }
 .products svg, .modes svg { width: 27px; flex: none; stroke-width: 2; stroke: currentColor; fill: none; stroke-linecap: round; }
 .products::after { content: ""; width: 7px; height: 7px; border-right: 2px solid; border-top: 2px solid; transform: rotate(45deg); }
@@ -807,3 +808,18 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
 .call-verdict li.soft span { color: var(--red); font-weight: 700; }
 .solo-heard { font-size: 14px; color: var(--soft); border-bottom: 1px dotted #4b615e; padding-bottom: 4px; }
 .solo-done { width: 100%; margin-top: 4px; }
+
+/* Onboarding 3-step arc & receipt progress */
+.arc-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 16px; font-size: 13.5px; color: #dcebe6d9; line-height: 1.3; }
+.arc-strip b { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #ffc13b2e; color: var(--gold); font-size: 11.5px; margin-right: 4px; }
+.arc-strip i { font-style: normal; opacity: .55; }
+.receipt-arc { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.receipt-arc li { text-align: center; padding: 5px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: #e8f1ed; color: var(--soft); border: 1px solid var(--line); }
+.receipt-arc li.done { background: #d6efe2; color: #0f563e; border-color: #9dcbb5; }
+.receipt-arc li.now { background: #fff0c7; color: #6f4200; border-color: #dfc075; }
+@media (max-width: 860px), (max-aspect-ratio: 85/100) {
+  .arc-strip { justify-content: center; margin-top: 10px; font-size: 12.5px; gap: 3px 6px; }
+  body[data-screen=card] .wordmark { display: none; }
+  body[data-screen=card] .products { padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
+}
+@media (max-height: 640px) { .arc-strip { display: none; } }

@@ -45,10 +45,18 @@ const state = {
 };
 const MCP_URL = "https://soch-ke-batata-hoon.pages.dev/api/mcp";
 const tried = new Set();
+const syncProductsPill = () => {
+  const label = $("products")?.querySelector("span");
+  if (!label) return;
+  label.textContent = tried.size > 0 ? `11 Sarvam products · ${tried.size}/11` : t("productLink");
+};
 const markTried = (...names) => {
   let changed = false;
   for (const n of names) if (n && !tried.has(n)) { tried.add(n); changed = true; }
-  if (changed && $("guide")?.open) productGuide();
+  if (changed) {
+    syncProductsPill();
+    if ($("guide")?.open) productGuide();
+  }
 };
 let cloneUrl = null;
 let stopShield = () => {};
@@ -245,6 +253,7 @@ async function chrome() {
   if (lang !== screenLang()) return;
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll("[data-t]")) n.textContent = t(n.dataset.t);
+  syncProductsPill();
   const [first, second = ""] = parts("challenge", "break");
   const [before, after = ""] = second.split("{money}");
   $("lead").replaceChildren(first, el("br"), before, el("strong", { textContent: rupees(START_MONEY) }), after);
@@ -635,12 +644,15 @@ async function ask(n, run) {
   refreshTicket();
   offer(id);
   busy(false);
+  const turnOneHint = n === 0 && state.game.turns.length === 0 && !state.guided && state.ready !== false
+    ? "Speak, type, tap a reply, or press Watch it listen." : "";
+  if (turnOneHint) hint(turnOneHint);
   // give people their place back: the text box to those who type, the first reply to those who tab
   if (state.typed && (innerWidth <= 860 || matchMedia("(pointer: fine)").matches)) $("text").focus({ preventScroll: true });
   else if (byKeyboard && document.activeElement === document.body) $("chips").querySelector("button")?.focus();
   const heard = await say(line);
   if (run !== state.run) return;
-  if (heard !== false && !state.busy && !ear && !state.guided && state.ready !== false) hint(id === "trap" ? t("careful") : n > 0 && state.tapped ? t("own_words") : "");
+  if (heard !== false && !state.busy && !ear && !state.guided && state.ready !== false) hint(id === "trap" ? t("careful") : turnOneHint || (n > 0 && state.tapped ? t("own_words") : ""));
 }
 
 /** Say a line and wait for it to finish; if sound fails, leave time to read it. */
@@ -2115,6 +2127,10 @@ function showCard(sum) {
       el("div", { className: "acts" }, ...primaryActs),
     ),
     el("div", { className: "tale" },
+      el("ol", { className: "receipt-arc", ariaLabel: "Your 3-step journey" },
+        el("li", { className: "done", textContent: "1. Practice" }),
+        el("li", { className: sum.worst ? "now" : "done", textContent: "2. Fix slip" }),
+        el("li", { className: "now", textContent: "3. Shield" })),
       el("div", { className: "tale-block" },
         coaching(game, report, progress),
         turns,
