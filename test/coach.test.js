@@ -86,6 +86,22 @@ test("practice statistics measure only the visit and omit conversation data", ()
   assert.equal(practiceStats(trapped).blocked, false);
 });
 
+test("coaching praises identifying the caller on Mehul's opening pitch without changing other sellers or rounds", () => {
+  const mehul = { ...book("en-IN").mehul, id: "mehul" };
+  const openCurious = (seller, round) => {
+    const verdicts = ROUNDS.map(({ id }) => id === round
+      ? { open: 0.4, kind: "curious" }
+      : { open: 0, kind: "firm" });
+    return verdicts.reduce((game, verdict, i) => play(game, {
+      sellerSaid: seller.lines[ROUNDS[i].id].text, customerSaid: "Who is calling?", verdict,
+    }), newGame());
+  };
+  assert.equal(lesson(openCurious(mehul, "pitch"), mehul).advice, "curious_bank");
+  assert.equal(lesson(openCurious(mehul, "why"), mehul).advice, "curious");
+  const other = { ...mehul, id: "sunita" };
+  assert.equal(lesson(openCurious(other, "pitch"), other).advice, "curious");
+});
+
 test("an ambiguous or deferred answer is not an agreement, including at both thresholds", () => {
   for (const [open, kind, feedback, signed] of [[.349,"firm","firm",false],[.35,"firm","ajar",false],
     [.4,"firm","ajar",false],[.499,"firm","ajar",false],[.5,"later","later",false],[.5,"yes","yes",true]]) {

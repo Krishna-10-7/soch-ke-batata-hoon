@@ -31,11 +31,18 @@ flowchart LR
   G -->|three traps| P3[Prism plays the careless customer] -->|the one that works| D
 ```
 
+## Cost-model caveats
+
+- Paste a short offer, dictate it or scan a redacted image or PDF. Check the original terms before relying on extracted text. A scan highlights fields when coordinates are available. Check lower-confidence amounts against the page and confirm them before the total appears.
+- Automatic calculation recognises a limited set of rupee amounts and English payment periods. Fill in unfamiliar or incomplete schedules by hand. Enter just the down payment upfront when using instalments. Include any known fees. Annual increases compound once per year.
+- The worksheet changes your estimate only. The original offer stays intact for rehearsal. The app does not infer missing taxes, cancellation rights or deadlines.
+- The cancellation request asks for charges, any refund and a reference number. Review and send it yourself. Import the optional calendar file to follow up on your chosen date.
+
 ## Is the door fair?
 
 These benchmarks cover earlier versions of the reply judge. They measure classification accuracy. They do not establish how often players succeed on the new independent question.
 
-A game about refusing is only fun if it recognises a refusal, so we measured it. No real players have been through it yet: these are written and synthetic replies. A refusal has to shut the door and cost nothing. Any other answer has to open it. A foot in the door counts as a miss either way.
+A game about refusing is only fun if it recognises a refusal, so we measured it. These benchmark replies are written and synthetic, kept separate from our live field testing ([`docs/pilot.md`](pilot.md), Field Test #1, n = 1). A refusal has to shut the door and cost nothing. Any other answer has to open it. A foot in the door counts as a miss either way.
 
 | | Replies | Right | Real refusals held |
 |---|---|---|---|

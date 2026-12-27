@@ -75,7 +75,7 @@ await probe("POST /api/hear", "Sarvam Prism", async () => {
   const { res, data } = await reqJson("/api/hear", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ sellerSaid: "Shall I start the policy right now?", customerSaid: "", said: "No, I do not want this policy.", scene: "bank" }),
+    body: JSON.stringify({ sellerSaid: "Shall I start the policy right now?", said: "No, I do not want this policy.", scene: "bank" }),
   });
   if (!data?.kind || !Number.isFinite(data?.open)) throw Object.assign(new Error("invalid verdict"), { status: res.status });
   return { status: res.status, summary: `kind=${data.kind}, open=${Math.round(data.open * 100)}%, model=${data.model}` };
@@ -139,6 +139,18 @@ await probe("POST /api/mcp (test_refusal)", "Indus Cowork MCP + Prism", async ()
   const sc = data?.result?.structuredContent;
   if (!sc?.kind) throw Object.assign(new Error("missing structuredContent"), { status: res.status });
   return { status: res.status, summary: `kind=${sc.kind}, open=${sc.open_pct}%, door=${sc.door}` };
+});
+
+await probe("POST /api/invent", "Token Factory (Gemma 4)", async () => {
+  const { res, data } = await reqJson("/api/invent", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ who: "A gym trainer pushing a ₹24,000 yearly membership today only.", lang: "en-IN" }),
+  });
+  if (data?.id !== "yours" || !data?.card || !data?.name?.text || !data?.lines?.pitch?.text) {
+    throw Object.assign(new Error("invalid seller payload"), { status: res.status });
+  }
+  return { status: res.status, summary: `model=${data.model}, brings=${data.brings}, lines=${Object.keys(data.lines).length}` };
 });
 
 await probe("POST /api/clone-refusal", "Content Studio + Saaras", async () => {

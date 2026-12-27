@@ -96,7 +96,8 @@ body[data-screen=card] .products { background: #071e1ed9; border: 1px solid #fff
 .title .go:active { transform: translateY(3px); box-shadow: 0 2px #be5918; }
 .title .go:hover { background: #ffdc76; }
 #tour svg { width: 1.8em; padding: .34em; border: 2px solid currentColor; border-radius: 50%; flex: none; }
-#more { margin-top: 2.6vh; font-size: clamp(16px, 1.2vw, 20px); font-weight: 600; }
+#more { margin-top: 2.2vh; font-size: clamp(16px, 1.2vw, 19px); font-weight: 700; padding: 10px 18px; border-radius: 999px; background: rgba(7, 30, 30, .72); border: 1.5px solid rgba(255, 241, 209, .55); color: var(--cream); box-shadow: 0 4px 12px rgba(3, 31, 30, .35); }
+#more:hover { border-color: var(--gold); color: var(--gold); background: rgba(7, 30, 30, .9); }
 #more::after, .route:enabled strong::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .route:enabled strong::after { float: right; transform: rotate(-45deg); margin: 7px 3px; }
 #tour:hover, #more:hover, .products:hover { color: var(--gold); }
@@ -137,17 +138,17 @@ body[data-screen=card] .products { background: #071e1ed9; border: 1px solid #fff
   .products::after { display: none; }
 }
 @media (max-width: 610px) {
-  .products { font-size: 14px; }
+  .products { font-size: 15px; }
   .products svg { width: 19px; }
-  .starts { gap: 12px; }
-  .title .go { padding-inline: 13px; }
-  #tour { font-size: 16px; gap: 6px; }
+  .starts { gap: 12px; flex-wrap: wrap; }
+  .title .go { padding: 10px 14px; font-size: 16px; }
+  #tour { font-size: 16px; gap: 6px; padding: 10px 14px; }
 }
 @media (max-height: 640px), (max-width: 355px) {
-  .title .go, #tour { font-size: 15px; padding: 5px 8px; gap: 5px; }
-  #more { margin-top: 5px; font-size: 14px; }
-  .products { font-size: 14px; }
-  .starts { gap: 6px; margin-top: 11px; }
+  .title .go, #tour { font-size: 16px; padding: 10px 14px; gap: 6px; }
+  #more { margin-top: 8px; font-size: 16px; padding: 10px 14px; }
+  .products { font-size: 15px; }
+  .starts { gap: 8px; margin-top: 11px; flex-wrap: wrap; }
   .lead { font-size: 16px; }
 }
 .fine { margin-top: 14px; font-size: 15px; color: #bcd5cc; }
@@ -331,17 +332,18 @@ dialog.has-paper > p { margin-top: 5px; font-size: 15px; }
   .say::after { left: 64%; bottom: -13px; border-width: 14px 9px 0 9px; border-style: solid; border-color: var(--paper) transparent transparent; }
   .say.muffled::after { border-right-color: transparent; border-top-color: #e9f0ec; }
   .words { font-size: 19px; } .en { font-size: 15px; margin-top: 3px; }
-  .say[data-size=m] .words { font-size: 17px; line-height: 1.36; } .say[data-size=s] .words { font-size: 15.5px; line-height: 1.33; }
-  .say[data-size=s] .en, .say[data-size=m] .en { font-size: 13.5px; line-height: 1.3; margin-top: 2px; }
+  .say[data-size=m] .words { font-size: 18px; line-height: 1.38; } .say[data-size=s] .words { font-size: 17px; line-height: 1.35; }
+  .say[data-size=s] .en, .say[data-size=m] .en { font-size: 15px; line-height: 1.32; margin-top: 3px; }
   .dock { padding: 11px 12px 7px; bottom: max(10px, env(safe-area-inset-bottom)); }
   .chips { flex-direction: column; gap: 7px; margin: 8px 0; }
   .chip { flex: auto; min-width: 0; padding: 5px 13px 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
-  .chip b { font-size: 17px; } .chip span { font-size: 13px; }
+  .chip b { font-size: 17px; } .chip span { font-size: 15px; }
   .row input { font-size: 16px; height: 48px; padding: 0 12px; } .mic, .send { height: 48px; } .mic { padding: 0 15px; }
   .mic.on { min-width: 118px; }
-  .meter { font-size: 14px; } .meter b { min-width: 62px; }
+  .meter { font-size: 15px; } .meter b { min-width: 62px; }
+  .read, .hint, .tiny, .turns .why, .foot .link, .offer-strip, .offer-strip b, .consent-row { font-size: 15px; }
   .you { font-size: 18px; left: 12px; transform: none; max-width: 62vw; padding: 8px 15px; }
-  .you small { font-size: 14px; }
+  .you small { font-size: 15px; }
   .price b { font-size: 19px; }
   .card { overflow: auto; grid-template-columns: 1fr; max-height: calc(100dvh - 74px); top: 58px; margin-top: 0; }
   .verdict { padding: 20px 20px 18px; border-radius: 20px 20px 0 0; } .verdict h2 { font-size: 40px; } .kept { padding-top: 12px; } .kept b { font-size: 40px; } .acts { margin-top: 14px; }
@@ -357,16 +359,16 @@ dialog.has-paper > p { margin-top: 5px; font-size: 15px; }
 @media (max-height: 720px) and (max-width: 860px) {
   .say { padding: 7px 13px 8px; top: calc(max(10px, env(safe-area-inset-top)) + 46px); }
   .who { font-size: 13px; line-height: 1.3; } .who i { display: none; }
-  .words { font-size: 16px; line-height: 1.34; } .en { font-size: 13px; line-height: 1.3; margin-top: 2px; }
-  .say[data-size=m] .words { font-size: 15px; } .say[data-size=s] .words { font-size: 14px; }
-  .say[data-size=s] .en, .say[data-size=m] .en { font-size: 12.5px; }
+  .words { font-size: 18px; line-height: 1.36; } .en { font-size: 15px; line-height: 1.32; margin-top: 2px; }
+  .say[data-size=m] .words { font-size: 18px; } .say[data-size=s] .words { font-size: 17px; }
+  .say[data-size=s] .en, .say[data-size=m] .en { font-size: 15px; }
   .dock { padding: 7px 10px 5px; } .chips { gap: 5px; margin: 5px 0; }
-  .chip { padding: 3px 11px 4px; } .chip b { font-size: 15px; } .chip span { font-size: 12px; }
-  .row input, .mic, .send { height: 42px; } .hint { min-height: 0; } .hint:empty { display: none; }
+  .chip { padding: 3px 11px 4px; } .chip b { font-size: 16px; } .chip span { font-size: 15px; }
+  .row input, .mic, .send { height: 42px; } .hint { min-height: 0; font-size: 15px; } .hint:empty { display: none; }
   .link { padding: 2px; }
-  .you { font-size: 16px; padding: 5px 12px; } .you small { font-size: 12px; margin-top: 0; }
+  .you { font-size: 16px; padding: 5px 12px; } .you small { font-size: 15px; margin-top: 0; }
   .price { padding: 3px 9px; } .price b { font-size: 16px; } .price span { font-size: 11px; }
-  .read { font-size: 12.5px; min-height: 0; margin-top: 1px; } .foot .link { font-size: 12.5px; }
+  .read { font-size: 15px; min-height: 0; margin-top: 2px; } .foot .link { font-size: 15px; }
 }
 
 /* very small phones: only what is needed to answer */
@@ -628,6 +630,7 @@ dt { font-weight: 800; max-width: 128px; } dd { margin: 0; color: #2b3d44; overf
 .retry-result strong { font-size: 21px; white-space: nowrap; }
 .rights select { width: 100%; min-height: 44px; border-radius: 8px; padding: 6px; border: 1px solid var(--line); margin-top: 8px; font-size: 16px; }
 @media (max-width: 480px) {
+  #more { max-width: 100%; justify-content: center; }
   .drill-input textarea { flex-basis: 100%; min-height: 84px; }
   .drill-input .ghost { flex: auto; }
 }

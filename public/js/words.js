@@ -134,6 +134,7 @@ export const EN = {
   coach_later: "“Later” invites another pitch. Say whether you want the offer today.",
   coach_excuse: "A reason gives the seller a problem to solve. State your decision instead.",
   coach_curious: "A question keeps the offer open. If you’ve decided, end the conversation.",
+  coach_curious_bank: "Asking who is calling is smart. Now say no clearly too.",
   coach_yes: "That sounded like permission. Say exactly what you want stopped.",
   coach_clear: "Make the refusal explicit and leave out conditions.",
   coach_trap: "A bare “no” can mean “no objection”. Name the action you refuse.",
