@@ -1,28 +1,37 @@
-# Offer and practice pilot
+# Field tests log
 
-Status · Proposed study. No participant results have been collected.
+Real in-person sessions with `soch-ke-batata-hoon`, kept strictly separate from the synthetic benchmarks in [`docs/engineering.md`](engineering.md). Small sample sizes do not measure household savings; we record what real people did, where they struggled, and what we changed because of it.
 
-Recruit 10–15 consenting adults who use more than one of the supported languages. Include a mix of first-time smartphone users and regular users. Ask which language they would normally use with the seller. Use the fictional phone example and sample flyer throughout. Avoid collecting names, voice clips, transcripts, account data or private offers. Let anyone skip a task or stop.
+## Field Test #1 (27 Dec 2026, n = 1)
 
-## Session
+- **Participant:** An uncle met on an evening walk, anonymised with consent. No names, voice clips, transcripts, or account details were stored.
+- **Setup:** Handed the live app on a phone with no upfront explanation.
+- **Scene chosen:** Bank counter (`mehul`), because he frequently receives bank sales calls.
+- **What happened:**
+  - In Round 1, he asked *"Where are you calling from?"* and lost simulated ₹10,000. On a real bank call, asking who is calling is the right anti-fraud instinct, so coaching it generically as a `curious` mistake felt wrong.
+  - In Rounds 2 and 3, he refused firmly and held the door shut.
+- **Observed friction:**
+  1. Small mobile text forced him to take off his glasses to read the screen.
+  2. `Choose a scene` (`#more`) was easy to miss as a plain text link; he needed a gentle nudge to notice it.
+  3. Round 1 `curious` coaching on a bank call did not affirm his instinct to verify who is calling before saying no.
+- **Participant quote (anonymised):** *"To be honest, son, I never knew how to say no. But now I've learned. A lot of people are going to get help from this."*
 
-1. Start on the home screen. Ask “You came for a charger. What would the suggested phone cost over the year, including the fee?” Start timing before the first click. Record the unaided answer before showing a hint.
-2. Ask the participant to change the processing fee to ₹500 and compare a ₹999 alternative. Check for ₹36,500 and a ₹35,501 difference. Ask what might still be missing.
-3. Ask them to prepare a refusal they would feel comfortable using. Stop the timer when they can copy a usable message. Ask whether they would send it as written and which phrase they would change.
-4. Say “Imagine you already agreed.” Observe whether they find the cancellation request. Ask whether anything was cancelled and what the calendar date means. Record any mistaken belief that the app sent a message or confirmed a deadline.
-5. Run the guided practice, retry and an unseen question if configured. Ask them to explain their answer and whether the seller could still proceed. Keep the game’s verdict separate from their own interpretation.
-6. Ask a fluent reviewer to check consent wording, numbers, formality, script and meaning against the original draft. Record the screen and issue type without personal text.
+### Fixes shipped from Field Test #1
 
-## Reporting template
+1. **Larger mobile typography:** Raised text floors in `public/css/style.css` across phone breakpoints (`<=860px` wide, `<=720px` tall, `<=480px` wide) so seller lines, captions, chips, hints, and buttons stay legible without squinting.
+2. **Visible scene picker control:** Styled `#more` (`Choose a scene`) as a clear bordered pill button so first-time visitors spot it immediately.
+3. **Anti-fraud-aware Round 1 bank coaching:** Added `coach_curious_bank` copy in `public/shared/coach.js` and all 11 languages so asking who is calling on a bank call is praised first, then paired with a clear refusal.
+
+## Planned follow-ups (Dec 28-29, not yet run)
+
+Status: **not yet run**. Target: 2 to 4 additional 5-minute sessions across both `Check a real offer` and the 3D doorway after the Field Test #1 fixes are live.
 
 | Measure | Result |
 |---|---|
-| Participants and language coverage | Pending |
-| Correct initial total without a hint / attempts | Pending |
-| Correct revised comparison / attempts | Pending |
-| Median time to a copyable reply, with completion count | Pending |
-| Misunderstood cancellation or date / attempts | Pending |
-| Independent answers attempted and held | Pending |
-| Language issues by severity and locale | Pending |
-
-Report skipped tasks and service failures separately. Treat a misunderstood price, consent statement or cancellation as a release issue. Re-test each correction. This small usability pilot cannot measure changes in household savings.
+| Additional participants and languages | Not yet run (target: 2 to 4) |
+| Phone readability after text floor increase | Not yet run |
+| Unaided discovery of `Choose a scene` | Not yet run |
+| `Check a real offer` sample total (₹36,999) without hint | Not yet run |
+| Revised fee comparison (₹500 fee vs ₹999 alternative) | Not yet run |
+| Time to a copyable reply or cancellation draft | Not yet run |
+| Misunderstood cancellation or follow-up date | Not yet run |

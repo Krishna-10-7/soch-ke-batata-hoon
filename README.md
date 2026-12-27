@@ -16,7 +16,7 @@ The videos show the earlier practice experience. The sample and guided demo work
 2. Open **Check or change the amounts**. Change the fee and watch the total update.
 3. Enter what you would spend instead over the same period. Compare the two amounts.
 4. Choose a polite, firm or family reply. Edit it and copy it. Already agreed? Choose **I already said yes** and set a follow-up date.
-5. Close the report and try **Guided demo**. Rewind the costliest line and answer again. With live services configured, **Rehearse this offer** brings your own seller to the door.
+5. Close the report and try **Guided demo**. Rewind the costliest line and answer again. **Rehearse this offer** brings your own seller to the door.
 
 [![Home screen with the ₹50,000 practice challenge and a separate offer check](docs/v4/home.jpg)](docs/v4/home.jpg)
 
@@ -35,10 +35,7 @@ For the phone, a ₹999 alternative gives a **₹36,000 difference**. Practice u
 
 [See the Hindi mobile report](docs/v4/mobile-report.jpg) · [Read the calculation rules](public/shared/cost.js) · [Check the examples](test/cost.test.js)
 
-- Paste a short offer, dictate it or scan a redacted image or PDF. Check the original terms before relying on extracted text. A scan highlights fields when coordinates are available. Check lower-confidence amounts against the page and confirm them before the total appears.
-- Automatic calculation recognises a limited set of rupee amounts and English payment periods. Fill in unfamiliar or incomplete schedules by hand. Enter just the down payment upfront when using instalments. Include any known fees. Annual increases compound once per year.
-- The worksheet changes your estimate only. The original offer stays intact for rehearsal. The app does not infer missing taxes, cancellation rights or deadlines.
-- The cancellation request asks for charges, any refund and a reference number. Review and send it yourself. Import the optional calendar file to follow up on your chosen date.
+Automatic calculation handles common rupee amounts and English payment periods; confirm extracted scans and unfamiliar schedules by hand before relying on the total or sending a draft. See [engineering, evaluation limits and deployment](docs/engineering.md) for the full list of worksheet assumptions.
 
 ## How replies are written
 
@@ -95,7 +92,11 @@ Set `CHROMIUM` to a local Chromium executable if necessary. The UI suite uses of
 
 Remove personal and account details first. Manual arithmetic and calendar export run in your browser. With live services available, drafting is on by default. Uncheck the Sarvam 105B option before checking an offer to keep a pasted quote local. The writer receives the offer text, selected scan fields or the practice seller’s description. It does not receive your worksheet comparisons, voice recording or original image. Online actions send the relevant text, audio or redrawn page for processing. Use only your own voice with consent. Practice history lasts for the open page. Language preferences can persist.
 
-The characters and sample offers are fictional. Confirm terms with the provider. Some drafts and service responses start in English. See [participant review notes](docs/pilot.md) for planned validation.
+The characters and sample offers are fictional. Confirm terms with the provider. Some drafts and service responses start in English.
+
+## Field-tested with real people
+
+In [Field Test #1](docs/pilot.md) (`n = 1`), an uncle on an evening walk tested the bank-call scene unaided on a phone, said *"I never knew how to say no. But now I've learned,"* and caught three rough edges: small mobile text, a low-visibility **Choose a scene** link, and generic Round 1 coaching when he asked who was calling. All three fixes are shipped in this release.
 
 [Engineering, evaluation limits and deployment](docs/engineering.md) · [Practice walkthrough](submission/practice-update.md) · [MIT licence](LICENSE)
 

@@ -1,8 +1,8 @@
 # What we submitted
 
-Our original answers for the Sarvam Year-End Hackathon.
+What we submitted for the Sarvam Year-End Hackathon.
 
-**Remap v4** · Start with [a phone offer](../docs/v4/offer.jpg), review the cost, compare an alternative and prepare a reply. Paste and manual calculation work without an API key. Online options include Dictate, Document AI, Mayura, pressure checks and a consent-based voice note. The player chooses any follow-up date. See the [walkthrough](practice-update.md) and [MCP connector](../cowork/README.md).
+**What's new** · Start with [a phone offer](../docs/v4/offer.jpg), review the cost, compare an alternative and prepare a reply. Paste and manual calculation work without an API key. Online options include Dictate, Document AI, Mayura, pressure checks and a consent-based voice note. The player chooses any follow-up date. See the [walkthrough](practice-update.md) and [MCP connector](../cowork/README.md).
 
 **Project name:** Soch Ke Batata Hoon (सोच के बताता हूँ)
 
