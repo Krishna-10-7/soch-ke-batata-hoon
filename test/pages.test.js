@@ -4,6 +4,7 @@ import { onRequest } from "../front/functions/api/[[path]].js";
 
 for (const [route, options] of [
   ["health", {}],
+  ["drafts", { method: "POST", body: "offer" }],
   ["hear", { method: "POST", body: "spoken reply" }],
   ["say/sample", {}],
   ["live", { headers: { Upgrade: "websocket", Connection: "Upgrade" } }],

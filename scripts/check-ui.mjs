@@ -1,5 +1,6 @@
 // Run after build:front. Use a local, offline health response so these checks
 // never spend money or call a model. Only the real Pages output is served.
+import { checkOffer } from "./check-offer.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -44,6 +45,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
   console.log("Chromium", browser.version());
+  if (!benchmark) await checkOffer(browser, origin);
   if (benchmark) {
     const results = [];
     for (let i = 0; i < 5; i++) {
@@ -96,7 +98,7 @@ try {
       const values = results.map((r) => r[key]).sort((a, b) => a - b);
       console.log(key, "median", values[2], "worst", values[4]);
     }
-  } else {
+  } else if (!process.argv.includes("--offer")) {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     page.on("pageerror", (e) => failures.push(e.message));
     await page.goto(origin + "/?who=uncle&lang=ta-IN");
@@ -147,7 +149,8 @@ try {
     assert.match(await page.innerText("#sayWho"), /Sharma/);
     await page.click("#home");
     await page.click("#more");
-    assert.equal(await page.locator(".scene-choice").count(), 6);
+    assert.deepEqual(await page.locator(".scene-choice").evaluateAll(nodes => nodes.map(n => n.id)),
+      ["frontDoor", "bankVisit", "familyVisit", "pinkyVisit", "callBtn", "emiVisit", "real"]);
     for (const id of ["real", "callBtn", "emiVisit", "scan"]) assert.ok(await page.isDisabled("#" + id));
     for (const [id, place] of [["bankVisit", "bank"], ["familyVisit", "family"], ["frontDoor", "door"]]) {
       await page.click("#" + id);
@@ -171,6 +174,8 @@ try {
     }
     await page.waitForSelector("#card:visible");
     assert.equal(await page.innerText(".kept b"), "₹40,000");
+    assert.ok((await page.innerText(".practice-next q")).length > 0);
+    assert.match(await page.innerText(".turns"), /Recorded/);
     assert.deepEqual(await page.locator(".debits dd").allTextContents(), ["−₹10,000", "₹0", "₹0"]);
     assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
     await page.selectOption("#lang", "ta-IN");
@@ -200,6 +205,12 @@ try {
     assert.equal(await page.innerText("#money"), "₹50,000");
     // A response arriving after the click task catches accidental zero-timeout fetches.
     await page.route("**/api/health", route => route.fulfill({ json: { ready: true, calls: true } }));
+    await page.route("**/api/drafts", route => {
+      const { offer, lang } = route.request().postDataJSON();
+      assert.match(offer, /Mehul|Chamak/);
+      return route.fulfill({ json: { lang, model: "sarvam-105b-conversations", ms: 150,
+        drafts: { refuse: "I decline the Chamak plan." } } });
+    });
     await page.route("**/api/dictate", async route => {
       assert.match(route.request().headers()["content-type"], /multipart/);
       assert.ok(route.request().postDataBuffer().includes(Buffer.from("RIFF")));
@@ -246,9 +257,11 @@ try {
     await page.click("#more");
     await page.click("#bankVisit");
     await page.click("#ticket");
-    await page.click(".request-detail summary");
-    assert.match(await page.innerText("#requestSlip"),/deposit/);
-    await page.keyboard.press("Escape");
+    await page.waitForSelector("#offerStrip:visible");
+    assert.match(await page.innerText("#offerStrip"), /deposit/i);
+    assert.equal(await page.getAttribute("#ticket", "aria-expanded"), "true");
+    await page.click("#ticket");
+    assert.ok(await page.isHidden("#offerStrip"));
     await page.click("#keyboard");
     await page.fill("#text", "Leave the deposit alone.");
     await page.click("#home");
@@ -257,7 +270,7 @@ try {
     await page.click("#keyboard");
     assert.equal(await page.inputValue("#text"), "");
     await page.click("#home");
-    await page.route("**/api/peek", route => {
+    await page.route("**/api/hear", route => {
       const {sellerSaid, scene} = route.request().postDataJSON();
       assert.equal(scene, "bank");
       return route.fulfill({json:{kind:"firm",open:.01,ms:90}});
@@ -265,6 +278,8 @@ try {
     await page.click("#tour");
     for(let i=0;i<3;i++) await page.locator(".chip:enabled").first().click();
     const balance = await page.innerText(".kept b");
+    await page.waitForSelector("#card .draft-source[data-origin=live]");
+    assert.equal(await page.inputValue("#card #sp-draft textarea"), "I decline the Chamak plan.");
     await page.click(".acts .main");
     await page.locator(".try-line").first().click();
     await page.click(".solo-start");

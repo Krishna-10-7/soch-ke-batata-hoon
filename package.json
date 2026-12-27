@@ -12,7 +12,8 @@
     "eval": "node evals/run.mjs",
     "eval:spoken": "node evals/spoken.mjs",
     "vendor": "node scripts/vendor.mjs",
-    "check:ui": "npm run build:front && node scripts/check-ui.mjs"
+    "check:ui": "npm run build:front && node scripts/check-ui.mjs",
+    "verify:live": "node scripts/verify-live.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

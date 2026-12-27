@@ -1,8 +1,10 @@
 // Indus Cowork MCP server (JSON-RPC 2.0 over HTTP).
 // Exposes Soch Ke Batata Hoon's real Prism judgment, trap audit, and multilingual drafting tools.
 import { doorState, moneyLost } from "../public/shared/door.js";
-import { draftFor, rightsFor } from "../public/shared/rights.js";
+import { followUpIcs, draftFor, rightsFor } from "../public/shared/rights.js";
 import { LANGS } from "../public/shared/sellers.js";
+import { DRAFT_MODEL, draftModes, generateDrafts } from "./drafts.js";
+import { sameFigures } from "../public/shared/drafts.js";
 import { judge } from "./judge.js";
 import { clean } from "./text.js";
 
@@ -75,7 +77,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "draft_refusal_letter",
-    description: "Draft a loophole-free refusal or cancellation letter (optionally translated into any of 11 Indian languages via Mayura) plus a cooling-off .ics calendar reminder.",
+    description: "Draft a refusal or cancellation request with optional Mayura translation and a user-selected follow-up.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -88,8 +90,9 @@ export const MCP_TOOLS = [
         lock_in: { type: "string", description: "Lock-in or tenure duration." },
         later_costs: { type: "string", description: "Recurring maintenance or renewal costs." },
         refund: { type: "string", description: "Refund or cancellation clause." },
+        tone: { type: "string", enum: draftModes, description: "Choose refuse (polite), firm, family or cancel." },
         cancel: { type: "boolean", description: "True to draft a cancellation request instead of declining a new offer." },
-        days_to_cancel: { type: "integer", minimum: 1, maximum: 90, description: "Cooling-off reminder offset in days (default 30 for insurance/bank, 10 otherwise)." },
+        follow_up: { type: "string", format: "date", description: "Optional date explicitly selected by the user (YYYY-MM-DD). Never infer a deadline." },
       },
     },
   },
@@ -108,7 +111,7 @@ const ADVICE = {
 function inferCategory(text, explicit) {
   if (explicit && CATEGORIES.includes(explicit)) return explicit;
   const s = text.toLowerCase();
-  if (/\b(fd|fixed deposit|insurance|policy|ulip|premium|bank|irdai|emi|loan)\b/.test(s)) return "mehul";
+  if (/\b(fd|fixed deposit|insurance|policy|ulip|premium|bank|irdai)\b/.test(s)) return "mehul";
   if (/\b(holiday|resort|goa|timeshare|vacation|club membership|free trip)\b/.test(s)) return "pinky";
   if (/\b(network|downline|recruit|mlm|chain|join under|refer \d+)\b/.test(s)) return "uncle";
   if (/\b(borrow|lend|chacha|cousin|relative|next month|udhaar)\b/.test(s)) return "chacha";
@@ -118,35 +121,12 @@ function inferCategory(text, explicit) {
 function detectFlags(text) {
   const checks = [
     ["consent_trap", /\b(no problem|no objection|no trouble|assume yes|unless you|proceed|enrol|fill(?:ing)? (?:in )?the form|sign here|auto[- ]?renew)\b|दिक्कत तो नहीं|ऐतराज़ तो नहीं|परेशानी तो नहीं/i, "Phrased so a reflex 'no' or silence lets them proceed."],
-    ["urgency", /\b(today only|limited time|last chance|expires|hurry|tonight|right now|offer ends|only \d+ left)\b|आज ही|आख़िरी मौक़ा/i, "False urgency pushing a decision before you read the terms."],
+    ["urgency", /\b(today only|limited time|last chance|expires|hurry|tonight|right now|offer ends|only \d+ left)\b|आज ही|आख़िरी मौक़ा/i, "Check whether the advertised time limit applies."],
     ["lock_in", /\b(lock[- ]?in|non[- ]?refundable|no refund|years? tenure|\d+\s*years?)\b|लॉक[- ]?इन/i, "Long lock-in or restricted refund window."],
     ["later_costs", /\b(maintenance|annual fee|renewal fee|processing fee|gst extra|rises? every year|per year|per month)\b/i, "Recurring or hidden fees beyond the headline price."],
     ["sensitive_info", /\b(otp|upi|pin|cvv|account number|aadhaar|pan card)\b/i, "Asks for payment credentials or sensitive ID."],
   ];
   return checks.filter(([, re]) => re.test(text)).map(([code, , note]) => ({ code, note }));
-}
-
-function buildIcs(title, description, daysAhead) {
-  const dt = new Date(Date.now() + daysAhead * 86_400_000);
-  const dateStr = dt.toISOString().slice(0, 10).replaceAll("-", "");
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-  const esc = (s) => String(s).replace(/[\r\n]+/g, "\\n").replace(/[,;]/g, "\\$&").slice(0, 200);
-  return {
-    deadline_date: dt.toISOString().slice(0, 10),
-    ics: [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Soch Ke Batata Hoon//Consumer Shield//EN",
-      "BEGIN:VEVENT",
-      `UID:cooling-off-${dateStr}-${Math.random().toString(36).slice(2, 8)}@soch-ke-batata-hoon`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${dateStr}`,
-      `SUMMARY:${esc(title)}`,
-      `DESCRIPTION:${esc(description)}`,
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n"),
-  };
 }
 
 async function runTool(name, args, deps) {
@@ -173,7 +153,7 @@ async function runTool(name, args, deps) {
     });
   }
   if (name === "audit_pitch_traps") {
-    const pitchText = clean(args.pitch_text, 600);
+    const pitchText = clean(args.pitch_text, 2400);
     if (!pitchText) {
       throw Object.assign(new Error("pitch_text is required"), { rpcCode: -32602 });
     }
@@ -202,7 +182,11 @@ async function runTool(name, args, deps) {
   if (name === "draft_refusal_letter") {
     const category = CATEGORIES.includes(args.category) ? args.category : "yours";
     const lang = typeof args.lang === "string" && Object.hasOwn(LANGS, args.lang) ? args.lang : "en-IN";
-    const cancel = args.cancel === true;
+    if (args.tone != null && !draftModes.includes(args.tone)) {
+      throw Object.assign(new Error("Unknown reply tone"), { rpcCode: -32602 });
+    }
+    const tone = args.cancel === true ? "cancel" : args.tone ?? "refuse";
+    const cancel = tone === "cancel";
     const found = {
       what: clean(args.offer, 200),
       seller: clean(args.seller, 120),
@@ -211,35 +195,46 @@ async function runTool(name, args, deps) {
       later_costs: clean(args.later_costs, 160),
       refund: clean(args.refund, 160),
     };
+    const reminder = followUpIcs(args.follow_up);
+    if (args.days_to_cancel != null || (args.follow_up != null && !reminder)) {
+      throw Object.assign(new Error("Choose a valid follow_up date or omit it."), { rpcCode: -32602 });
+    }
     const draft = draftFor(category, found, { cancel });
     const r = rightsFor(category);
     let subject = draft.subject;
-    let body = draft.body;
+    let body = tone === "firm" ? r.stop : tone === "family" ? rightsFor("chacha").say : draft.body;
+    let model = null;
+    // The playbook title is advice to the buyer, never part of the seller's offer.
+    const categoryOffer = { mehul: "deposit to insurance plan", pinky: "holiday membership", uncle: "recruitment scheme", chacha: "family loan" };
+    const offer = Object.entries(found).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join(". ") || categoryOffer[category];
+    if (offer) {
+      try {
+        const generated = await deps.withSarvam(client => generateDrafts(client, offer, "en-IN", [tone]));
+        if (generated[tone]) {
+          body = generated[tone];
+          model = DRAFT_MODEL;
+        }
+      } catch { /* The editable template remains available if generation fails. */ }
+    }
     let translated = false;
-    if (lang !== "en-IN") {
+    if (lang !== "en-IN" && body.length <= 950) {
       try {
         await deps.withSarvam(async (sarvam) => {
           const [tSub, tBody] = await Promise.all([
             sarvam.translate(subject, { from: "en-IN", to: lang, mode: "formal", timeoutMs: 6000 }),
-            sarvam.translate(body.slice(0, 950), { from: "en-IN", to: lang, mode: "formal", timeoutMs: 6000 }),
+            sarvam.translate(body, { from: "en-IN", to: lang, mode: "formal", timeoutMs: 6000 }),
           ]);
-          if (tSub?.trim()) subject = tSub.trim();
+          if (!sameFigures(body, tBody) || !tSub?.trim()) return;
+          subject = tSub.trim();
           if (tBody?.trim()) body = tBody.trim();
           translated = Boolean(tSub?.trim() || tBody?.trim());
         });
       } catch {}
     }
-    const rawDays = Number.isInteger(args.days_to_cancel) ? args.days_to_cancel : category === "mehul" ? 30 : 10;
-    const days = Math.min(90, Math.max(1, rawDays));
-    const { deadline_date, ics } = buildIcs(
-      `${cancel ? "Cancellation" : "Cooling-off check"}: ${found.seller || r.title}`,
-      `${subject} — Helpline: ${r.helpline} (${r.url})`,
-      days,
-    );
-    const text = `Subject: ${subject}\n\n${body}\n\nCooling-off reminder (${deadline_date}) attached in structuredContent.ics.`;
+    const text = "Subject: " + subject + "\n\n" + body + (reminder ? "\n\nFollow-up: " + reminder.date : "");
     return {
       content: [{ type: "text", text }],
-      structuredContent: { category, lang, translated, subject, body, ics, deadline_date, helpline: r.helpline, helpline_url: r.url },
+      structuredContent: { category, lang, tone, model, fallback: !model, translated, subject, body, ics: reminder?.content ?? null, follow_up: reminder?.date ?? null, helpline: r.helpline, helpline_url: r.url },
     };
   }
   throw Object.assign(new Error(`Unknown tool: ${name}`), { rpcCode: -32601 });

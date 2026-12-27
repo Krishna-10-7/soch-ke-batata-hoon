@@ -6,6 +6,7 @@ import { issue, open } from "./ticket.js";
 import { hearReply } from "./hear.js";
 import { judge } from "./judge.js";
 import { PAPER_SCHEMA, SMALL_PRINT, describe, estimateTotal, findings, imageType } from "./paper.js";
+import { DRAFT_MODEL, generateDrafts } from "./drafts.js";
 import { handleMcp } from "./mcp.js";
 import { clean } from "./text.js";
 import { loudness, seconds } from "./wav.js";
@@ -75,6 +76,7 @@ async function route(request, env, ctx, path) {
     if (path === "comeback") return comeback(request, env, ctx);
     if (path === "invent") return invent(request, env, ctx);
     if (path === "read") return readPaper(request, env, ctx);
+    if (path === "drafts") return offerDrafts(request, env, ctx);
     if (path === "translate") return translateText(request, env, ctx);
     if (path === "clone-refusal") return cloneRefusal(request, env, ctx);
   }
@@ -243,10 +245,29 @@ async function dictate(request, env, ctx) {
   }
 }
 
+async function offerDrafts(request, env, ctx) {
+  const body = await readJson(request);
+  const offer = clean(body.offer, 1601);
+  const lang = languageOf(body.lang, null);
+  if (!lang || !offer || offer.length > 1600) throw new Refusal("bad_draft", "Check your offer and language.");
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "drafts");
+  const start = Date.now();
+  try {
+    const drafts = await generateDrafts(sarvam, offer, lang);
+    if (Object.keys(drafts).length) return json({ drafts, model: DRAFT_MODEL, lang, ms: Date.now() - start });
+  } catch (error) {
+    if (!(error instanceof SarvamError || error instanceof SyntaxError)) throw error;
+  } finally {
+    settle();
+  }
+  throw new Refusal("drafts_unavailable", "Could not prepare a personalised reply.", 502);
+}
+
 /** Translate refusal or cancellation drafts into any supported Indian language via Mayura. */
 async function translateText(request, env, ctx) {
   const body = await readJson(request);
-  const text = typeof body.text === "string" ? body.text.trim().slice(0, 950) : "";
+  const text = typeof body.text === "string" ? body.text.trim() : "";
+  if (text.length > 950) throw new Refusal("too_long", "Translate up to 950 characters at a time.");
   if (!text) throw new Refusal("empty_text", "Nothing to translate.");
   const from = languageOf(body.from, "en-IN");
   const to = languageOf(body.to, null);

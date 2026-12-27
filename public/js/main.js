@@ -2,7 +2,9 @@
 import { exerciseFor } from "../shared/situations.js";
 import { transferResult } from "../shared/practice.js";
 import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
-import { PLAYBOOK_URL, coolingOffIcs, draftFor, rightsFor } from "../shared/rights.js";
+import { worksheet, sampleOffer } from "./offer.js";
+import { draftBook } from "../shared/drafts.js";
+import { PLAYBOOK_URL, followUpIcs, localDay, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
@@ -48,7 +50,7 @@ const tried = new Set();
 const syncProductsPill = () => {
   const label = $("products")?.querySelector("span");
   if (!label) return;
-  label.textContent = tried.size > 0 ? `11 Sarvam products · ${tried.size}/11` : t("productLink");
+  label.textContent = t("productLink");
 };
 const markTried = (...names) => {
   let changed = false;
@@ -63,16 +65,11 @@ let stopShield = () => {};
 const revokeCloneUrl = () => { if (cloneUrl) { URL.revokeObjectURL(cloneUrl); cloneUrl = null; } };
 const clearCloneUrl = () => { stopShield(); stopShield = () => {}; revokeCloneUrl(); };
 
-// What this browser remembers: the best result against each seller, and the soft thing you said last time.
+// Keep practice progress and returning lines in memory for this page only.
+const attempts = Object.create(null);
 const memory = {
-  read() { try { return JSON.parse(localStorage.getItem("door") ?? "{}"); } catch { return {}; } },
-  write(id, entry) {
-    try {
-      const all = memory.read();
-      all[id] = { ...all[id], ...entry };
-      localStorage.setItem("door", JSON.stringify(all));
-    } catch {}
-  },
+  read: () => attempts,
+  write(id, entry) { attempts[id] = { ...attempts[id], ...entry }; },
 };
 
 // ---- the room -----------------------------------------------------------------------------------------
@@ -313,7 +310,7 @@ book(state.lang);
 
 // ---- talking to the server ---------------------------------------------------------------------------------------
 
-const PATIENCE = { peek: 8000, dictate: 40_000, hear: 35_000, comeback: 20_000, invent: 60_000, read: 45_000, clone: 45_000, translate: 15_000, mcp: 25_000 };
+const PATIENCE = { drafts: 18000, peek: 8000, dictate: 40_000, hear: 35_000, comeback: 20_000, invent: 60_000, read: 45_000, clone: 45_000, translate: 15_000, mcp: 25_000 };
 
 const isWoman = (who = state.who) => who?.gender === "woman";
 
@@ -373,25 +370,48 @@ $("bankVisit").onclick = () => { unlock(); ring(0, { place: "bank" }); };
 $("familyVisit").onclick = () => { unlock(); ring(3, { place: "family" }); };
 $("pinkyVisit").onclick = () => { unlock(); ring(2); };
 $("emiVisit").onclick = () => { unlock(); invite({ shop: true }); };
+$("checkOffer").disabled = false;
+$("checkOffer").onclick = () => invite({ check: true });
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
-$("scan").onclick = () => { unlock(); invite({ scan: true }); };
+$("scan").onclick = () => { unlock(); invite({ scan: true, check: document.body.dataset.screen === "title" }); };
 $("scan").disabled = false;
 $("callBtn").onclick = () => { unlock(); openCall(); };
-fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
-  if (!h) return;
-  state.ready = h.ready;
-  state.calls = !!h.calls;
-  state.clone = !!h.clone;
-  state.mcp = h.mcp !== false;
-  $("callBtn").disabled = !state.calls;
-  $("scan").disabled = $("real").disabled = $("emiVisit").disabled = h.ready === false;
-  if ($("guide").open) productGuide();
-  if (state.ready === false) {
-    $("form").hidden = $("demo").hidden = true;
-    if (document.body.dataset.screen === "play") readout(state.last);
+const onlineActions = ["callBtn", "scan", "real", "emiVisit"];
+async function checkConnection() {
+  const retry = $("retryOnline");
+  retry.disabled = true;
+  for (const id of onlineActions) {
+    const label = $(id).querySelector("small");
+    label.dataset.t = "checking";
+    label.textContent = t("checking");
   }
-}).catch(() => {});
+  let h;
+  try {
+    const response = await fetch("/api/health", { signal: AbortSignal.timeout(5500), cache: "no-store" });
+    if (response.ok) h = await response.json();
+  } catch { /* manual worksheet and recorded lines stay available */ }
+  state.ready = h?.ready === true;
+  state.calls = !!h?.calls;
+  state.clone = !!h?.clone;
+  state.mcp = state.ready && h.mcp !== false;
+  for (const id of onlineActions) {
+    const button = $(id), label = button.querySelector("small");
+    button.disabled = !(id === "callBtn" ? state.calls : state.ready);
+    label.dataset.t = "unavailable";
+    label.textContent = t("unavailable");
+  }
+  retry.hidden = state.ready && state.calls;
+  retry.disabled = false;
+  if ($("guide").open) productGuide();
+  if (document.body.dataset.screen === "play") {
+    $("form").hidden = state.guided || !state.ready;
+    if (!state.ready) $("demo").hidden = true;
+    readout(state.last);
+  }
+}
+$("retryOnline").onclick = checkConnection;
+checkConnection();
 
 const modes = $("modes");
 $("more").disabled = false;
@@ -431,7 +451,7 @@ function productGuide() {
     try { await navigator.clipboard.writeText(MCP_URL); mcpStatus.textContent = "Copied"; }
     catch { mcpStatus.textContent = MCP_URL; }
   };
-  const testMcp = el("button", { type: "button", className: "solid", disabled: !live, textContent: "Test Cowork MCP live" });
+  const testMcp = el("button", { type: "button", className: "solid", disabled: !live || !state.mcp, textContent: "Test Cowork MCP live" });
   testMcp.onclick = async () => {
     testMcp.disabled = true;
     mcpStatus.textContent = "Calling /api/mcp…";
@@ -444,22 +464,26 @@ function productGuide() {
     } catch (err) {
       mcpStatus.textContent = err.message;
     } finally {
-      testMcp.disabled = !live;
+      testMcp.disabled = !live || !state.mcp;
     }
   };
   d.replaceChildren(
     closer(d),
     el("h2", { id: "guideTitle", textContent: `${t("products")} · ${tried.size}/11 tried` }),
     el("p", { textContent: t(live ? "fine" : "offline") }),
+    group("checkOffer", "checkOffer", [
+      ["docai", "Document AI", "ai_read"],
+      ["105b", "Sarvam 105B", "4 personalised reply styles directly from home"],
+      ["mayura", "Mayura / Sarvam Translate", "ai_translate"],
+    ], live),
     group("answer", "answer", [
       ["saaras", "Saaras v4", "ai_stt"], ["prism", "Sarvam Prism", "ai_door"],
-      ["105b", "Sarvam 105B", "ai_chat"], ["bulbul", "Bulbul v4 Flash", "ai_voice"],
+      ["bulbul", "Bulbul v4 Flash", "ai_voice"],
     ]),
-    group("scan", "scan", [["docai", "Document AI", "ai_read"], ["mayura", "Mayura / Sarvam Translate", "ai_translate"]], live),
     group("real", "real", [["dictate", "Dictate", "ai_dictate"], ["gemma", "Token Factory · Gemma 4", "ai_seller"]], live),
     group("callBtn", "callback", [["agents", "Voice Agents", "ai_call"]], state.calls),
     el("div", { className: "route route-static" },
-      el("strong", { textContent: "Your Real-Life Shield (after any visit)" }),
+      el("strong", { textContent: "Your Real-Life Shield (from Check a real offer or any receipt)" }),
       entry("studio", "Content Studio", "Clone your voice (with consent) to send a firm refusal clip"),
       entry("cowork", "Indus Cowork (MCP)", "Live JSON-RPC 2.0 server with 3 Save-More-Money tools"),
       el("div", { className: "mcp-inline" }, el("code", { textContent: MCP_URL }), copyMcp, testMcp, mcpStatus),
@@ -469,7 +493,7 @@ function productGuide() {
   if (!d.open) present(d);
 }
 
-async function mcpCall(name, args) {
+async function mcpCall(name, args, structured = false) {
   const res = await fetch("/api/mcp", {
     method: "POST",
     headers: { ...pass.headers, "content-type": "application/json" },
@@ -478,6 +502,7 @@ async function mcpCall(name, args) {
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.error) throw new Error(json.error?.message || json.message || t("dropped"));
+  if (structured) return json.result?.structuredContent;
   const text = json.result?.content?.[0]?.text;
   if (typeof text === "string" && text.trim()) return text;
   return JSON.stringify(json.result?.structuredContent ?? json.result ?? json, null, 2);
@@ -681,6 +706,7 @@ function refreshTicket() {
   b.hidden = hide;
   if (pill) pill.hidden = hide;
   if (hide) {
+    b.setAttribute("aria-expanded", "false");
     if (strip) strip.hidden = true;
     if (pill) pill.setAttribute("aria-expanded", "false");
     return;
@@ -704,6 +730,7 @@ function toggleOfferStrip() {
   if (!strip) return;
   const open = strip.hidden;
   strip.hidden = !open;
+  $("ticket").setAttribute("aria-expanded", String(open));
   if (pill) pill.setAttribute("aria-expanded", String(open));
 }
 $("ticket").onclick = toggleOfferStrip;
@@ -811,7 +838,7 @@ function judgeName(v) {
 
 function receipt(v) {
   if (v?.recorded) return activity(judgeName(v) + " · " + t("recorded"));
-  if (v?.steps) return activity(...v.steps.map((s) => s.who));
+  if (v?.steps) return activity(t("liveTurn"), ...v.steps.map((s) => s.who));
   if (state.who?.model) return activity(state.who.model === "gemma4" ? "Token Factory · Gemma 4" : "Sarvam 105B");
   activity();
 }
@@ -1459,7 +1486,10 @@ function coaching(game, report, progress) {
     el("div", { className: "held" }, t("held", { n: held }), bars),
     score,
     focus ? el("p", { className: "focus" }, el("q", { textContent: focus.customerSaid }), " −" + rupees(focus.lost)) : null,
-    el("p", { textContent: t("coach_" + advice) }),
+    el("div", { className: "practice-next" },
+      el("b", { textContent: t("practiceNext") }),
+      focus ? el("q", { lang: state.visitLang, textContent: focus.sellerSaid }) : null,
+      el("p", { textContent: t("coach_" + advice) })),
     focus ? el("div", { className: "instead" },
       el("b", { textContent: t("or_try") }), " ",
       el("q", { textContent: alternative?.text ?? t("refuse"), lang: alternative ? state.lang : screenLang() }),
@@ -1467,6 +1497,12 @@ function coaching(game, report, progress) {
   );
 }
 
+// Only these three languages have exported Studio audio. Keep other languages opt-in.
+const TIPS = {
+  "hi-IN": "दबाव में ‘सोच के बताता हूँ’ मत कहिए। साफ़ कहिए, ‘नहीं, मुझे यह नहीं चाहिए।’",
+  "ta-IN": "அழுத்தம் கொடுத்தால் ‘யோசிச்சு சொல்றேன்’ என்று சொல்லாதீர்கள். ‘இல்லை, எனக்கு இது வேண்டாம்’ என்று தெளிவாகச் சொல்லுங்கள்.",
+  "bn-IN": "চাপ দিলে ‘ভেবে জানাব’ বলবেন না। স্পষ্ট করে বলুন, ‘না’।",
+};
 let stopRehearsal = () => {};
 
 function openRewind(who, turn, better) {
@@ -1563,7 +1599,7 @@ function rehearsal(who, turn, better, controls) {
     mic.textContent = t("speak");
     mic.setAttribute("aria-pressed", "false");
   }
-  stopRehearsal = () => { reset(); status.textContent = ""; };
+  stopRehearsal = () => { player.pause(); reset(); status.textContent = ""; };
   if (!turn) return guide;
 
   const live = state.ready !== false;
@@ -1755,6 +1791,26 @@ function rehearsal(who, turn, better, controls) {
   box.readOnly = !live;
   if (live) guide.append(el("div", { className: "drill-input" }, box, ...(canRecord() ? [mic] : [])));
   guide.append(meter, result, status, next);
+  const player = el("audio", { controls: true, preload: "none", hidden: true });
+  const caption = el("p", { hidden: true });
+  const picker = el("select", { ariaLabel: t("ai_tip") },
+    el("option", { value: "", textContent: t("ai_tip") }),
+    ...Object.keys(TIPS).map(code => el("option", { value: code, textContent: LANGS[code].own })));
+  picker.value = Object.hasOwn(TIPS, lang) ? lang : "";
+  picker.onchange = () => {
+    player.pause();
+    const code = picker.value;
+    caption.hidden = player.hidden = !code;
+    if (!code) return;
+    player.src = `/voice/tips/${code}.mp3`;
+    caption.lang = code;
+    caption.textContent = TIPS[code];
+  };
+  player.onplay = () => { hush(); markTried("studio"); };
+  picker.onchange();
+  guide.append(el("div", { className: "drill-head" },
+    el("b", { textContent: "Content Studio" }), picker), player, caption);
+
   return guide;
 }
 
@@ -1765,66 +1821,103 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(href), 5000);
 }
 
-function shieldCard(who) {
+function tabKeys(list) {
+  list.onkeydown = event => {
+    const tabs = [...list.querySelectorAll("button:enabled")];
+    const i = tabs.indexOf(event.target);
+    const index = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
+    const next = tabs[(index + tabs.length) % tabs.length];
+    next.click();
+    next.focus();
+  };
+}
+
+function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
   const r = rightsFor(who.id);
   const live = state.ready !== false;
+  let disposed = false;
   const section = el("section", { className: "cut shield" });
-  const heading = el("h3", { textContent: "Your Real-Life Shield" });
+  const draftRequest = new AbortController();
+  const draftLang = screenLang();
+  // Never send the player's answer, comparison, audio or page image to the writer.
+  const offer = who.paper?.found
+    ? Object.entries(who.paper.found)
+      .filter(([key, item]) => ["what", "seller", "price", "lock_in", "later_costs", "refund"].includes(key) && !(item.sure < .7))
+      .map(([key, item]) => key + " " + item.text).join(". ")
+    : pitch || who.offerText || [who.name?.en, who.role, who.wants, who.lines?.pitch?.en || who.lines?.pitch?.text].filter(Boolean).join(". ");
+  const onlineDrafts = !!(personalise && live && offer);
+  section.ariaLabel = t("draftTab");
 
   // Tabs inside the Real-Life Shield
-  const tabList = el("div", { className: "shield-tabs", role: "tablist", ariaLabel: "Real-life actions" });
+  const tabList = el("div", { className: "shield-tabs", role: "tablist", ariaLabel: t("draftTab") });
   const makeTab = (id, label) => {
     const b = el("button", { type: "button", className: "shield-tab", role: "tab", id: `st-${id}`, ariaSelected: "false", textContent: label });
     b.setAttribute("aria-controls", `sp-${id}`);
     return b;
   };
-  const tVoice = makeTab("voice", "Voice Clone");
-  const tDraft = makeTab("draft", "Draft & Remind");
-  const tMcp = makeTab("mcp", "Cowork MCP");
-  tabList.append(tVoice, tDraft, tMcp);
+  const tVoice = makeTab("voice", t("voiceTab"));
+  const tDraft = makeTab("draft", t("draftTab"));
+  const tMcp = makeTab("mcp", t("auditTab"));
+  tabList.append(tDraft, tVoice, tMcp);
 
   // ---- A. Content Studio: Instant Voice Clone ----
   const pVoice = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-voice" });
   pVoice.setAttribute("aria-labelledby", "st-voice");
-  const cloneText = el("textarea", { rows: 2, maxLength: 380, value: r.say, ariaLabel: "Refusal line to speak in your voice" });
-  const cloneLang = el("select", { ariaLabel: "Language for your cloned refusal" },
+  const cloneText = el("textarea", { rows: 2, maxLength: 380, value: "", ariaLabel: t("voiceTab") });
+  const cloneLang = el("select", { ariaLabel: t("voiceTab") },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
-  cloneLang.value = state.visitLang;
+  cloneLang.value = "en-IN";
   const consentCheck = el("input", { type: "checkbox" });
   const consentLabel = el("label", { className: "consent-row" }, consentCheck,
-    el("span", { textContent: "I confirm this is my own voice and I consent to cloning it for this refusal clip." }));
+    el("span", { textContent: t("clipConsent") }));
   let sampleWav = null;
   let sampleRec = null;
-  const recBtn = el("button", { type: "button", className: "ghost", disabled: !live || !canRecord(), textContent: "Record 6s voice sample" });
-  const genBtn = el("button", { type: "button", className: "solid", disabled: true, textContent: "Generate in my voice" });
+  const recBtn = el("button", { type: "button", className: "ghost", disabled: !live || state.clone === false || !canRecord(), textContent: t("recordClip") });
+  const genBtn = el("button", { type: "button", className: "solid", disabled: true, textContent: t("makeClip") });
   const cloneStatus = el("p", { className: "tiny", role: "status" });
   const audioEl = el("audio", { controls: true, hidden: true });
-  const dlBtn = el("button", { type: "button", className: "ghost", hidden: true, textContent: "Download audio" });
+  const dlBtn = el("button", { type: "button", className: "ghost", hidden: true, textContent: t("download") });
   let lastCloneBlob = null;
   stopShield = () => {
+    disposed = true;
+    draftRequest.abort();
+    book.invalidate();
     sampleRec?.cancel(); sampleRec = null;
     noteRec?.cancel(); noteRec = null;
     audioEl.pause();
   };
   const syncGen = () => { genBtn.disabled = !live || state.clone === false || !sampleWav || !consentCheck.checked || !cloneText.value.trim(); };
   consentCheck.onchange = syncGen;
-  cloneText.oninput = syncGen;
+  function resetClip() {
+    audioEl.pause();
+    revokeCloneUrl();
+    audioEl.hidden = dlBtn.hidden = true;
+    lastCloneBlob = null;
+    cloneStatus.textContent = "";
+    syncGen();
+  }
+  cloneText.oninput = cloneLang.onchange = resetClip;
   recBtn.onclick = async () => {
     if (sampleRec) { sampleRec.stop(); return; }
     hush();
     try {
+      sampleWav = null;
+      resetClip();
       recBtn.disabled = true;
-      cloneStatus.textContent = "Speak clearly for ~6 seconds (e.g. a quick intro or refusal)…";
+      cloneStatus.textContent = t("recordClip");
       const rec = await listen({ maxSeconds: 8, quietAfter: 2.0, giveUpAfter: 8 });
+      if (disposed) { rec.cancel(); release(); return; }
       sampleRec = rec;
       recBtn.disabled = false;
-      recBtn.textContent = "Stop recording";
+      recBtn.textContent = t("stop_voice");
       recBtn.setAttribute("aria-pressed", "true");
       const got = await rec.result;
       sampleRec = null;
       release();
       recBtn.setAttribute("aria-pressed", "false");
-      recBtn.textContent = "Re-record voice sample";
+      recBtn.textContent = t("recordClip");
       if (got.cancelled || got.silent || !got.wav) {
         cloneStatus.textContent = t("heard_nothing");
         return;
@@ -1835,17 +1928,18 @@ function shieldCard(who) {
     } catch (err) {
       sampleRec = null;
       release();
-      recBtn.disabled = !live || !canRecord();
+      recBtn.disabled = !live || state.clone === false || !canRecord();
       recBtn.setAttribute("aria-pressed", "false");
-      recBtn.textContent = "Record 6s voice sample";
+      recBtn.textContent = t("recordClip");
       cloneStatus.textContent = err?.name === "NotAllowedError" ? t("mic_blocked") : err.message;
     }
   };
   genBtn.onclick = async () => {
     if (genBtn.disabled) return;
+    const inputText = cloneText.value, inputLang = cloneLang.value, inputSample = sampleWav;
     genBtn.disabled = true;
     genBtn.classList.add("loading");
-    cloneStatus.textContent = "Content Studio is cloning your refusal…";
+    cloneStatus.textContent = "Content Studio…";
     try {
       const form = new FormData();
       form.set("audio", sampleWav, "sample.wav");
@@ -1858,6 +1952,7 @@ function shieldCard(who) {
         throw new Error(err.message || t("dropped"));
       }
       const blob = await res.blob();
+      if (disposed || !consentCheck.checked || inputText !== cloneText.value || inputLang !== cloneLang.value || inputSample !== sampleWav) return;
       revokeCloneUrl();
       lastCloneBlob = blob;
       cloneUrl = URL.createObjectURL(blob);
@@ -1877,7 +1972,7 @@ function shieldCard(who) {
   };
   dlBtn.onclick = () => { if (lastCloneBlob) downloadBlob(lastCloneBlob, `refusal-${cloneLang.value}.${lastCloneBlob.type.includes("mpeg") ? "mp3" : "wav"}`); };
   pVoice.append(
-    el("p", { className: "tiny", textContent: "Hear & send your firm refusal in YOUR own voice across all 11 Indian languages (Content Studio)." }),
+    el("p", { className: "tiny", textContent: state.clone === false ? t("unavailable") : "Content Studio · " + t("voiceTab") }),
     cloneText,
     el("div", { className: "samples" }, recBtn, cloneLang),
     consentLabel,
@@ -1889,77 +1984,134 @@ function shieldCard(who) {
   // ---- B. Localized Draft (Mayura) + Dictate + .ics ----
   const pDraft = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-draft", hidden: true });
   pDraft.setAttribute("aria-labelledby", "st-draft");
-  const draft = draftFor(who.id, who.paper?.found);
+  const draft = draftFor(who.id);
+  // Keep the original evidence in the report, outside the shareable message.
+  const localReply = pitch && screenLang() !== "en-IN";
+  if (localReply) draft.body = t("refuse");
   const status = el("span", { className: "tiny", role: "status" });
-  const alternate = who.paper || who.id === "pinky" || who.id === "mehul"
-    ? draftFor(who.id, who.paper?.found, { cancel: true }) : null;
-  const mode = alternate ? el("select", { ariaLabel: "Message to prepare" },
-    el("option", { value: "refuse", textContent: "Decline a new offer" }),
-    el("option", { value: "cancel", textContent: "Already signed up? Request cancellation" })) : null;
-  const trLang = el("select", { ariaLabel: "Translate draft language" },
+  const options = { refuse: "polite", firm: "firmReply", family: "familyReply" };
+  if (who.id !== "chacha") options.cancel = "agreed";
+  const mode = el("select", { ariaLabel: t("draftTab") },
+    ...Object.entries(options).map(([value, key]) => el("option", { value, textContent: t(key) })));
+  const guidance = el("p", { className: "tiny", lang: "en-IN", textContent: r.rule, hidden: !!pitch });
+  const trLang = el("select", { ariaLabel: t("translatedNote") },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
-  trLang.value = state.visitLang;
-  const trBtn = el("button", { type: "button", className: "ghost", disabled: !live, textContent: "Translate draft (Mayura)" });
-  const dicBtn = el("button", { type: "button", className: "ghost", disabled: !live || !canRecord(), textContent: "Dictate my note" });
-  const icsBtn = el("button", { type: "button", className: "ghost", textContent: "Cooling-off reminder (.ics)" });
-  const copy = el("button", { type: "button", className: "solid", textContent: draft.label });
+  trLang.value = pitch ? state.lang : state.visitLang || state.lang;
+  const trBtn = el("button", { type: "button", className: "ghost", disabled: !live, textContent: t("translatedNote") + " · Mayura" });
+  const dicBtn = el("button", { type: "button", className: "ghost", disabled: !live || !canRecord(), textContent: t("recordNote") });
+  const when = el("input", { type: "date", min: localDay(), required: true });
+  const icsBtn = el("button", { type: "button", className: "ghost", textContent: t("remind") + " (.ics)" });
+  const copy = el("button", { type: "button", className: "solid", textContent: t("copyNote") });
   const box = el("textarea", { ariaLabel: draft.subject, value: draft.body, rows: 5 });
   const dicDiff = el("p", { className: "tiny", hidden: true });
-  let selected = draft;
-  let noteRec = null;
-  if (mode) mode.onchange = () => {
-    selected.body = box.value;
-    selected = mode.value === "cancel" ? alternate : draft;
-    box.value = selected.body;
-    box.ariaLabel = selected.subject;
-    copy.textContent = selected.label;
-    status.textContent = "";
-    dicDiff.hidden = true;
+  const source = el("span", { className: "draft-source tiny", role: "status" });
+  const retryDraft = el("button", { type: "button", className: "link", textContent: t("try_again"), hidden: true });
+  const book = draftBook({
+    refuse: draft.body, firm: r.stop,
+    family: "I care about you. I won’t commit any money to this. Please respect my decision.",
+    cancel: draftFor(who.id, null, { cancel: true }).body,
+  }, localReply ? { refuse: draftLang } : {});
+  const syncOrigin = () => {
+    const pending = book.origin === "pending";
+    source.dataset.origin = book.origin;
+    source.textContent = pending ? "Sarvam 105B · " + t("checking")
+      : book.origin === "live" ? t("liveTurn") + " · Sarvam 105B · " + book.elapsed + " ms"
+      : t(book.origin === "edited" ? "myDraft" : "draftFallback");
+    retryDraft.hidden = !onlineDrafts || book.origin !== "fallback";
+    box.placeholder = pending ? "Sarvam 105B…" : "";
+    copy.disabled = !book.text.trim();
+    trBtn.disabled = !live || box.readOnly || !book.text.trim();
+    tVoice.disabled = tMcp.disabled = pending;
   };
-  trBtn.onclick = async () => {
-    const to = trLang.value;
-    if (to === "en-IN") { box.value = selected.body; status.textContent = "English draft restored."; return; }
-    trBtn.disabled = true;
-    status.textContent = "Mayura translating…";
+  let noteRec = null;
+  const renderDraft = () => {
+    box.value = book.text;
+    syncOrigin();
+    box.lang = book.lang;
+    box.ariaLabel = mode.selectedOptions[0].textContent + " · " + LANGS[book.lang].own;
+    dicDiff.hidden = true;
+    status.textContent = "";
+  };
+  async function writeReplies() {
+    book.begin(draftLang);
+    renderDraft();
+    let generated, elapsed;
     try {
-      const out = await post("translate", { text: selected.body.slice(0, 950), from: "en-IN", to, mode: "formal" });
-      box.value = out.translated || box.value;
-      box.lang = to;
-      markTried("mayura");
-      status.textContent = `Mayura · ${out.ms} ms · ${LANGS[to].own}`;
+      const result = await post("drafts", { offer, lang: draftLang }, draftRequest.signal);
+      if (disposed) return;
+      if (result.model === "sarvam-105b-conversations" && result.lang === draftLang) {
+        generated = result.drafts;
+        elapsed = result.ms;
+        markTried("105b");
+      }
+    } catch { /* A local reply is still usable when the service is busy or offline. */ }
+    if (!disposed && book.resolve(generated, elapsed)) renderDraft();
+  }
+  retryDraft.onclick = writeReplies;
+  if (onlineDrafts) writeReplies();
+  else renderDraft();
+  mode.onchange = () => {
+    book.select(mode.value);
+    box.ariaLabel = mode.selectedOptions[0].textContent;
+    guidance.hidden = !!pitch && mode.value !== "cancel";
+    guidance.lang = mode.value === "cancel" ? screenLang() : "en-IN";
+    guidance.textContent = mode.value === "cancel" ? t("recovery") : mode.value === "family" ? rightsFor("chacha").rule : r.rule;
+    pDraft.querySelector(".follow").open = mode.value === "cancel";
+    renderDraft();
+  };
+  trLang.onchange = () => { book.invalidate(); status.textContent = ""; };
+  trBtn.onclick = async () => {
+    trBtn.disabled = true;
+    status.textContent = "Mayura…";
+    try {
+      const result = await book.translate(trLang.value, async data => {
+        const out = await post("translate", data);
+        markTried("mayura");
+        return out.translated;
+      });
+      if (result === "stale") return;
+      if (result === "length") { status.textContent = t("translatedNote") + " · 1–950"; return; }
+      if (result === "review") { status.textContent = t("reviewNumbers"); return; }
+      renderDraft();
+      status.textContent = LANGS[book.lang].own;
     } catch (err) {
       status.textContent = err.message;
     } finally {
-      trBtn.disabled = !live;
+      trBtn.disabled = !live || box.readOnly || !book.text.trim();
     }
   };
   dicBtn.onclick = async () => {
     if (noteRec) { noteRec.stop(); return; }
     hush();
     try {
-      dicBtn.disabled = true;
-      status.textContent = "Dictate your refusal or complaint note…";
+      book.invalidate();
+      box.readOnly = true;
+      mode.disabled = true;
+      trBtn.disabled = trLang.disabled = dicBtn.disabled = true;
+      status.textContent = t("listening");
       const rec = await listen({ maxSeconds: 18, quietAfter: 2.0, giveUpAfter: 8 });
+      if (disposed) { rec.cancel(); release(); return; }
       noteRec = rec;
       dicBtn.disabled = false;
-      dicBtn.textContent = "Stop";
+      dicBtn.textContent = t("stop_voice");
       dicBtn.setAttribute("aria-pressed", "true");
       const got = await rec.result;
       noteRec = null;
+      dicBtn.disabled = true;
       release();
       dicBtn.setAttribute("aria-pressed", "false");
-      dicBtn.textContent = "Dictate my note";
+      dicBtn.textContent = t("recordNote");
       if (got.cancelled || got.silent || !got.wav) { status.textContent = t("heard_nothing"); return; }
       const form = new FormData();
       form.set("audio", got.wav, "complaint.wav");
       form.set("lang", trLang.value);
       form.set("purpose", "complaint");
-      status.textContent = "Dictate cleaning your note…";
+      status.textContent = "Dictate…";
       const out = await post("dictate", form);
       markTried("dictate");
       if (out.text) {
-        box.value = out.text;
-        box.lang = out.lang || trLang.value;
+        book.edit(out.text, Object.hasOwn(LANGS, out.lang) ? out.lang : trLang.value);
+        renderDraft();
         dicDiff.hidden = !(out.transcript && out.transcript !== out.text);
         dicDiff.textContent = dicDiff.hidden ? "" : `Original: ${out.transcript}`;
         status.textContent = `Dictate · ${out.ms} ms` + (out.degraded ? ` · ${t("raw_pitch")}` : "");
@@ -1969,27 +2121,35 @@ function shieldCard(who) {
       release();
       dicBtn.disabled = !live || !canRecord();
       dicBtn.setAttribute("aria-pressed", "false");
-      dicBtn.textContent = "Dictate my note";
+      dicBtn.textContent = t("recordNote");
       status.textContent = err?.name === "NotAllowedError" ? t("mic_blocked") : err.message;
+    } finally {
+      box.readOnly = false;
+      mode.disabled = false;
+      trLang.disabled = false;
+      trBtn.disabled = !live || !book.text.trim();
+      dicBtn.disabled = !live || !canRecord();
     }
   };
   icsBtn.onclick = () => {
-    const ics = coolingOffIcs(who.id, who.paper?.found);
+    const ics = followUpIcs(when.value);
+    if (!ics) { when.min = localDay(); when.reportValidity(); return; }
     downloadBlob(new Blob([ics.content], { type: "text/calendar;charset=utf-8" }), ics.filename);
-    status.textContent = `Reminder saved for ${ics.deadline} (${ics.days}-day window).`;
+    status.textContent = t("importCalendar") + " · " + ics.date;
   };
   copy.onclick = async () => {
-    try { await navigator.clipboard.writeText(box.value); status.textContent = "Copied"; }
-    catch { box.select(); status.textContent = "Select and copy the draft."; }
+    try { await navigator.clipboard.writeText(box.value); status.textContent = t("copiedReply"); }
+    catch { box.select(); status.textContent = t("copyNote"); }
   };
-  box.oninput = () => { status.textContent = ""; };
+  box.oninput = () => { book.edit(box.value); syncOrigin(); status.textContent = ""; dicDiff.hidden = true; };
   pDraft.append(
-    el("p", { className: "tiny", textContent: r.rule }),
-    mode,
+    mode, el("div", { className: "draft-info" }, source, retryDraft), guidance,
     box,
     dicDiff,
+    copy, status,
     el("div", { className: "samples" }, trLang, trBtn, dicBtn),
-    el("div", { className: "samples" }, copy, icsBtn, status),
+    el("details", { className: "follow" }, el("summary", { textContent: t("followDate") }),
+      el("div", { className: "samples" }, el("label", {}, t("followDate"), when), icsBtn)),
     el("p", { className: "tiny" },
       r.helpline, " · ",
       el("a", { href: r.url, target: "_blank", rel: "noopener", textContent: r.source }), " · ",
@@ -1999,55 +2159,75 @@ function shieldCard(who) {
   // ---- C. Indus Cowork Agent Shield (MCP) ----
   const pMcp = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-mcp", hidden: true });
   pMcp.setAttribute("aria-labelledby", "st-mcp");
-  const mcpTool = el("select", { ariaLabel: "Cowork tool" },
-    el("option", { value: "audit_pitch_traps", textContent: "audit_pitch_traps (find consent traps)" }),
-    el("option", { value: "test_refusal", textContent: "test_refusal (score your reply)" }));
+  const mcpTool = el("select", { ariaLabel: t("auditTab") },
+    el("option", { value: "audit_pitch_traps", textContent: t("auditTab") }),
+    el("option", { value: "test_refusal", textContent: t("auditReply") }));
   const mcpStatus = el("p", { className: "tiny", role: "status" });
   const mcpOut = el("pre", { hidden: true, className: "mcp-out" });
   const copyMcp = el("button", { type: "button", className: "ghost", textContent: "Copy MCP URL" });
-  const runMcp = el("button", { type: "button", className: "solid", disabled: !live, textContent: "Test Cowork tool live" });
+  const runMcp = el("button", { type: "button", className: "solid", disabled: !live || !state.mcp, textContent: t("auditTab") });
   copyMcp.onclick = async () => {
     try { await navigator.clipboard.writeText(MCP_URL); mcpStatus.textContent = "Copied connector URL."; }
     catch { mcpStatus.textContent = MCP_URL; }
   };
+  mcpTool.onchange = () => {
+    mcpOut.hidden = true;
+    mcpStatus.textContent = "";
+    runMcp.textContent = mcpTool.selectedOptions[0].textContent;
+  };
   runMcp.onclick = async () => {
-    runMcp.disabled = true;
-    mcpStatus.textContent = "Calling /api/mcp…";
+    runMcp.disabled = mcpTool.disabled = true;
+    mcpOut.hidden = true;
+    mcpStatus.textContent = t("checking");
     try {
-      const worst = state.game.turns.at(-1);
+      const worst = pitch ? null : summary(state.game).worst || state.game.turns.at(-1);
       const args = mcpTool.value === "test_refusal"
-        ? { seller_said: worst?.sellerSaid || who.lines.pitch.text, draft_reply: worst?.customerSaid || r.say, scene: state.exercise }
-        : { pitch_text: who.lines.trap.text || who.lines.pitch.text, category: who.id };
-      const out = await mcpCall(mcpTool.value, args);
+        ? { seller_said: pitch || worst?.sellerSaid || who.lines.pitch.text, draft_reply: box.value.trim(), scene: pitch ? undefined : state.exercise }
+        : { pitch_text: pitch || worst?.sellerSaid || who.lines.trap.text, category: pitch ? undefined : who.id };
+      if (args.draft_reply?.length > 280) throw new Error("Use up to 280 characters.");
+      const out = await mcpCall(mcpTool.value, args, true);
+      if (!out || disposed) return;
       markTried("cowork");
-      mcpOut.textContent = out;
+      mcpOut.textContent = out.flags
+        ? (out.flags.map(f => "• " + f.note).join("\n") || t("noMatch")) + "\n\n" + out.rule
+        : kind(out.kind) + " · " + howOpen(out.open) + "\n" + out.advice;
       mcpOut.hidden = false;
-      mcpStatus.textContent = "✓ Live JSON-RPC 2.0 response from Indus Cowork connector.";
+      mcpStatus.textContent = "MCP · " + (out.reflex_no_open_pct === null ? "Keywords" : t("liveTurn"));
     } catch (err) {
       mcpStatus.textContent = err.message;
     } finally {
-      runMcp.disabled = !live;
+      mcpTool.disabled = false;
+      runMcp.disabled = !live || !state.mcp;
     }
   };
   pMcp.append(
-    el("p", { className: "tiny", textContent: "Connect this MCP server to Indus Cowork so an agent can audit pitches, score draft replies, and write localized refusal letters." }),
-    el("code", { className: "mcp-url", textContent: MCP_URL }),
-    el("div", { className: "samples" }, mcpTool, copyMcp),
-    runMcp,
-    mcpStatus,
-    mcpOut,
+    el("p", { className: "tiny", textContent: pitch || summary(state.game).worst?.sellerSaid || state.game.turns.at(-1)?.sellerSaid }),
+    mcpTool, runMcp, mcpStatus, mcpOut,
+    el("details", {}, el("summary", { textContent: "Cowork · MCP" }),
+      el("code", { className: "mcp-url", textContent: MCP_URL }), copyMcp),
   );
 
-  const pairs = [[tVoice, pVoice], [tDraft, pDraft], [tMcp, pMcp]];
-  const pick = (active) => pairs.forEach(([tab, panel]) => {
-    const on = tab === active;
-    tab.setAttribute("aria-selected", String(on));
-    panel.hidden = !on;
-  });
+  const pairs = [[tDraft, pDraft], [tVoice, pVoice], [tMcp, pMcp]];
+  let lastSpokenDraft = "";
+  const pick = (active) => {
+    if (active === tVoice && cloneText.value === lastSpokenDraft && book.text.length <= 380) {
+      if (book.text !== cloneText.value || cloneLang.value !== book.lang) {
+        lastSpokenDraft = cloneText.value = book.text;
+        cloneLang.value = book.lang;
+        resetClip();
+      }
+    }
+    pairs.forEach(([tab, panel]) => {
+      const on = tab === active;
+      tab.setAttribute("aria-selected", String(on));
+      panel.hidden = !on;
+    });
+  };
   pairs.forEach(([tab]) => { tab.onclick = () => pick(tab); });
-  pick(tVoice);
+  tabKeys(tabList);
+  pick(tDraft);
 
-  section.append(heading, tabList, pVoice, pDraft, pMcp);
+  section.append(tabList, pDraft, pVoice, pMcp);
   return section;
 }
 
@@ -2106,14 +2286,14 @@ function showCard(sum) {
     const q = el("q", { textContent: x.customerSaid, lang: state.lang });
     const ok = x.door === "shut";
     const why = signedTrap(x) ? t("means_yes", { trap: state.own ? who.lines.trap.text : who.lines.trap.en }) : ok ? t("latch_held") : t("opened", { kind: kind(feedbackKind(x)), n: Math.round(x.open * 100) });
-    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why }));
+    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why + " · " + t(x.recorded ? "recorded" : "liveTurn") + " · " + judgeName(x) }));
   }));
 
   const fact = FACTS[who.id];
   const retry = sum.worst && (state.ready !== false || report.alternative) ? btn("◀◀  " + t("retry_line"),
     () => openRewind(who, sum.worst, report.alternative), true) : null;
   if (retry && actions[0]) actions[0].classList.remove("main");
-  const primaryActs = [retry, ...actions].filter(Boolean).slice(0, 3);
+  const primaryActs = [retry, ...actions].filter(Boolean);
   card.replaceChildren(
     el("div", { className: "verdict" },
       el("h2", { textContent: big, lang: state.lang, tabIndex: -1 }),
@@ -2127,10 +2307,6 @@ function showCard(sum) {
       el("div", { className: "acts" }, ...primaryActs),
     ),
     el("div", { className: "tale" },
-      el("ol", { className: "receipt-arc", ariaLabel: "Your 3-step journey" },
-        el("li", { className: "done", textContent: "1. Practice" }),
-        el("li", { className: sum.worst ? "now" : "done", textContent: "2. Fix slip" }),
-        el("li", { className: "now", textContent: "3. Shield" })),
       el("div", { className: "tale-block" },
         coaching(game, report, progress),
         turns,
@@ -2180,11 +2356,12 @@ const PRINT = ["price", "lock_in", "later_costs", "refund", "not_included", "con
 
 // ---- practise on a real person ------------------------------------------------------------------------------------------------------------------------------------------
 
-function invite({ scan = false, useSample = false, shop = false } = {}) {
+function invite({ scan = false, useSample = false, shop = false, check = false } = {}) {
   stopRehearsal();
   const d = $("invite");
   const samples = [["i_cafe", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["i_gym", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["i_aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
   const box = el("textarea", { ariaLabel: t("i_title"), maxLength: 380, placeholder: samples[0][1] });
+  if (check) { box.placeholder = sampleOffer; box.ariaLabel = t("paste"); }
   const preset = shop ? t("emiPitch") : "";
   if (shop) {
     box.value = preset;
@@ -2199,15 +2376,17 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
   let dictating = null;
   const start = () => { dictating?.cancel(); dictating = null; pending?.abort(); note.textContent = ""; note.classList.remove("bad"); return [++waiting, (pending = new AbortController())]; };
   const fail = (err) => { note.textContent = err.message; note.classList.add("bad"); };
-  d.onclose = () => { dictating?.cancel(); dictating = null; release(); waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper", "scan-first"); }; // closing the window calls the whole thing off
+  d.onclose = () => { if (check) { clearCloneUrl(); d.replaceChildren(); } dictating?.cancel(); dictating = null; release(); waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper", "scan-first"); }; // closing the window calls the whole thing off
 
   const dictateBtn = el("button", { type: "button", className: "ghost", textContent: "Dictate · " + t("speak") });
   const tryPitch = el("button", { type: "button", className: "link try-pitch", textContent: t("pitch_sample") });
   const voice = el("div", { className: "samples voice-pitch" }, dictateBtn, tryPitch);
   const raw = el("details", { hidden: true, className: "raw-pitch" });
   function setBusy(busy) {
-    go.disabled = box.disabled = sample.disabled = add.disabled = tryPitch.disabled = busy;
-    dictateBtn.disabled = busy || !canRecord();
+    box.disabled = busy;
+    go.disabled = sample.disabled = add.disabled = tryPitch.disabled = busy || state.ready === false;
+    review.disabled = example.disabled = busy;
+    dictateBtn.disabled = busy || state.ready === false || !canRecord();
     for (const chip of chips.children) chip.disabled = busy;
   }
   dictateBtn.setAttribute("aria-pressed", "false");
@@ -2275,6 +2454,7 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
   }
 
   go.onclick = async () => {
+    if (check) unlock();
     const run = state.run;
     const [me, ctl] = start();
     setBusy(true);
@@ -2282,12 +2462,16 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
     go.setAttribute("aria-busy", "true");
     go.textContent = t("i_way");
     try {
-      const p = await post("invent", { who: box.value, paper: paper?.paper, lang: state.lang }, ctl.signal);
+      const p = await post("invent", { who: paper ? "" : box.value, paper: paper?.paper, lang: state.lang }, ctl.signal);
       if (me !== waiting || run !== state.run) return;
       markTried(p.model === "gemma4" ? "gemma" : "105b");
       pending = null;
       d.close();
-      ring({ ...p, paper, preset: shop && box.value.trim() === preset, look: lookFor(p) }, { place: shop ? "shop" : "door" });
+      ring({
+        ...p, paper, preset: shop && box.value.trim() === preset, look: lookFor(p),
+        personalise: !check || personalise.checked,
+        offerText: paper || (check && !personalise.checked) ? "" : box.value.trim(),
+      }, { place: shop ? "shop" : "door" });
     } catch (err) {
       if (!ctl.signal.aborted && me === waiting) fail(err);
     } finally {
@@ -2295,7 +2479,7 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
         setBusy(false);
         go.classList.remove("loading");
         go.removeAttribute("aria-busy");
-        go.textContent = t("i_ring");
+        go.textContent = t(check ? "rehearse" : "i_ring");
       }
     }
   };
@@ -2339,10 +2523,10 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
       paper = { ...got, picture: page.canvas };
       sheet.className = "sheet";
       const rows = PRINT.filter((k) => got.found[k]);
-      sheet.append(ringed(page.canvas, rows.filter((k) => k !== "price").map((k) => got.found[k].box)));
+      sheet.append(ringed(page.canvas, rows.map((k) => got.found[k].box)));
       const other = el("button", { type: "button", className: "link", textContent: t("p_other") });
-      other.onclick = () => { paper = null; plain(); };
-      const totalBox = got.total?.breakdown
+      other.onclick = () => { if (check) editOffer(true); else { paper = null; plain(); } };
+      const totalBox = !check && got.total?.breakdown
         ? el("div", { className: "paper-total" },
             el("b", { textContent: "Estimated total over lock-in" }),
             el("span", { textContent: got.total.breakdown }))
@@ -2355,10 +2539,11 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
         el("h3", { textContent: got.found.what?.text ?? t("p_found") }),
         totalBox,
         rows.length > (got.found.price ? 1 : 0) ? el("p", { className: "tiny", textContent: t("p_found") }) : el("p", { className: "tiny", textContent: t("p_none") }),
-        el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", { textContent: (state.own && got.found[k].own) || got.found[k].text })])),
+        el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", {}, (state.own && got.found[k].own) || got.found[k].text, got.found[k].sure < .7 ? el("strong", { textContent: " · ⚠ " + Math.round(got.found[k].sure * 100) + "%" }) : null)])),
         other));
       setBusy(false);
-      go.focus({ preventScroll: true });
+      if (check) showReport();
+      else go.focus({ preventScroll: true });
     } catch (err) {
       if (ctl.signal.aborted || me !== waiting) return;
       plain();
@@ -2374,17 +2559,49 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
     b.onclick = () => { raw.hidden = true; note.textContent = ""; box.value = text; box.focus(); };
     return b;
   }));
-  setBusy(state.ready === false);
-  if (state.ready === false) note.textContent = t("unavailable") + " · " + t("offline");
+  const personalise = el("input", { type: "checkbox", checked: state.ready !== false });
+  const review = el("button", { type: "button", className: "solid", id: "reviewOffer", textContent: t("checkOffer") });
+  const example = el("button", { type: "button", className: "link", textContent: t("example") });
+  example.onclick = () => { box.value = sampleOffer; raw.hidden = true; showReport(); };
+  review.onclick = showReport;
+  function editOffer(scanAgain) {
+    clearCloneUrl();
+    paper = null;
+    file.value = "";
+    plain();
+    note.textContent = state.ready === false ? t("localOffer") : "";
+    compose();
+    showTab(scanAgain);
+    (scanAgain ? add : box).focus();
+  }
+  function showReport() {
+    const source = paper?.found || box.value.trim();
+    if (!source) { note.textContent = t("paste"); box.focus(); return; }
+    note.textContent = "";
+    const pitch = paper ? Object.values(source).map(item => item.text).join(". ") || t("p_none") : source;
+    const back = el("button", { type: "button", className: "link", textContent: "‹ " + t("editOffer") });
+    back.onclick = () => editOffer(false);
+    const title = el("h2", { id: "inviteTitle", tabIndex: -1, textContent: t("checkOffer") });
+    const evidence = paper ? desk : el("blockquote", { textContent: pitch });
+    const panel = shieldCard({ id: "yours", paper }, pitch, personalise.checked);
+    go.textContent = t("rehearse");
+    d.replaceChildren(closer(d), title, back, evidence, worksheet(source, el), panel, note);
+    if (state.ready !== false) d.append(go);
+    title.focus();
+    d.scrollTop = 0;
+  }
+  setBusy(!check && state.ready === false);
+  if (state.ready === false) note.textContent = check ? t("localOffer") : t("unavailable") + " · " + t("offline");
 
   // Clean 2-tab layout so Document AI never clips off-screen.
-  const tabDescribe = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-desc", ariaSelected: "false", textContent: "Describe with Dictate" });
+  const tabDescribe = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-desc", ariaSelected: "false", textContent: t("paste") });
   tabDescribe.setAttribute("aria-controls", "ip-desc");
-  const tabScan = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-scan", ariaSelected: "false", textContent: "Scan with Document AI" });
+  const tabScan = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-scan", ariaSelected: "false", textContent: t("scan") });
   tabScan.setAttribute("aria-controls", "ip-scan");
-  const tabBar = el("div", { className: "invite-tabs", role: "tablist", ariaLabel: "How to start" }, tabDescribe, tabScan);
+  tabScan.disabled = state.ready === false;
+  const tabBar = el("div", { className: "invite-tabs", role: "tablist", ariaLabel: t("checkOffer") }, tabDescribe, tabScan);
   const pDescribe = el("div", { role: "tabpanel", id: "ip-desc" },
-    ...(shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips]));
+    ...(check ? [box, example, voice, raw] : shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips]));
   pDescribe.setAttribute("aria-labelledby", "it-desc");
   const pScan = el("div", { role: "tabpanel", id: "ip-scan" }, desk);
   pScan.setAttribute("aria-labelledby", "it-scan");
@@ -2394,19 +2611,25 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
     pDescribe.hidden = isScan;
     pScan.hidden = !isScan;
     d.classList.toggle("scan-first", isScan);
+    if (check) review.hidden = isScan;
+    else if (!isScan) { paper = null; plain(); }
   };
   tabDescribe.onclick = () => showTab(false);
   tabScan.onclick = () => showTab(true);
+  tabKeys(tabBar);
   showTab(scan);
 
-  d.replaceChildren(
-    closer(d),
-    el("h2", { id: "inviteTitle", textContent: t(shop ? "shopScene" : "i_title") }),
-    tabBar,
-    pDescribe,
-    pScan,
-    el("div", { className: "invite-foot" }, note, go),
-  );
+  function compose() {
+    d.replaceChildren(
+      closer(d),
+      el("h2", { id: "inviteTitle", textContent: t(check ? "checkOffer" : shop ? "shopScene" : "i_title") }),
+      check ? el("p", { className: "tiny", textContent: t("redact") }) : null,
+      check && state.ready !== false ? el("label", { className: "consent-row draft-opt" }, personalise, t("draftOpt")) : null,
+      tabBar, pDescribe, pScan,
+      el("div", { className: "invite-foot" }, note, check ? review : go),
+    );
+  }
+  compose();
   present(d);
   if (useSample) sample.click();
   else if (matchMedia("(pointer: fine)").matches) (scan ? add : box).focus();

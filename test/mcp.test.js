@@ -107,7 +107,7 @@ test("draft_refusal_letter translates via Mayura and attaches valid .ics reminde
           price: "₹1,49,000",
           lock_in: "25 years",
           cancel: true,
-          days_to_cancel: 30,
+          follow_up: "2099-01-01",
         },
       },
     }),
@@ -147,10 +147,10 @@ test("estimateTotal computes multi-year totals cleanly and ignores incomplete or
   );
   assert.deepEqual(
     estimateTotal({ price: { text: "₹1 lakh" }, later_costs: { text: "Rises 10% every year, ₹5,000/yr" }, lock_in: { text: "5 yrs" } }),
-    { totalRupees: 125_000, breakdown: "₹1,00,000 + ₹5,000/yr × 5 yrs = ₹1,25,000" },
+    { totalRupees: 130525.5, breakdown: "₹1,00,000 + ₹5,000/yr × 5 yrs (+10%/yr) = ₹1,30,525.5" },
   );
-  assert.equal(estimateTotal({ price: { text: "₹10,000" } }), null);
-  assert.equal(estimateTotal({ price: { text: "₹10,000" }, later_costs: { text: "one-time fee ₹500" }, lock_in: { text: "5 years" } }), null);
+  assert.equal(estimateTotal({ price: { text: "₹10,000" } }).totalRupees, 10000);
+  assert.equal(estimateTotal({ price: { text: "₹10,000" }, later_costs: { text: "one-time fee ₹500" }, lock_in: { text: "5 years" } }).totalRupees, 10500);
 });
 
 test("Sarvam.dictate sends mode=codemix, style JSON, and maps od-IN to or-IN", async () => {
@@ -193,4 +193,40 @@ test("Sarvam.cloneVoice posts multipart ref_audio, decodes audio_b64 WAV, and ch
 
   const emptyClient = new Sarvam("k", { fetch: async () => Response.json({ audio_b64: "" }) });
   await assert.rejects(emptyClient.cloneVoice(new Uint8Array(10), { text: "hi" }), (e) => e instanceof SarvamError && e.status === 502);
+});
+
+test("MCP never invents a cancellation date from a category or refund clause", async () => {
+  const call = async extra => (await handleMcp(rpc({ jsonrpc: "2.0", id: 100, method: "tools/call",
+    params: { name: "draft_refusal_letter", arguments: { category: "mehul", refund: "Processed in 30 days", ...extra } } }), {}, {}, makeDeps())).json();
+  assert.equal((await call({})).result.structuredContent.ics, null);
+  assert.equal((await call({ follow_up: "bad" })).error.code, -32602);
+  assert.equal((await call({ days_to_cancel: 30 })).error.code, -32602);
+});
+
+test("formal Mayura drafts retry one transient error while preserving input", async () => {
+  const bodies = [];
+  const client = new Sarvam("test", { fetch: async (_url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return bodies.length === 1 ? new Response(null, { status: 500 }) : Response.json({ translated_text: "नहीं ₹500" });
+  } });
+  assert.equal(await client.translate("No ₹500", { from: "en-IN", to: "hi-IN", mode: "formal" }), "नहीं ₹500");
+  assert.equal(bodies.length, 2);
+  assert.deepEqual(bodies[0], bodies[1]);
+});
+
+test("MCP uses the requested 105B tone and reports a local fallback on provider failure", async () => {
+  const call = async chat => (await (await handleMcp(rpc({ jsonrpc: "2.0", id: 102, method: "tools/call",
+    params: { name: "draft_refusal_letter", arguments: { offer: "Phone", tone: "firm" } } }), {}, {}, makeDeps({ chat }))).json()).result.structuredContent;
+  let sent;
+  const live = await call(async messages => {
+    sent = JSON.parse(messages[1].content);
+    return { firm: "Do not start a phone plan." };
+  });
+  assert.deepEqual(sent, { offer: "what: Phone" });
+  assert.equal(live.body, "Do not start a phone plan.");
+  assert.equal(live.fallback, false);
+  assert.equal(live.model, "sarvam-105b-conversations");
+  const local = await call(async () => { throw new Error("offline"); });
+  assert.equal(local.fallback, true);
+  assert.equal(local.model, null);
 });
