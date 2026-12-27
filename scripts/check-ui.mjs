@@ -249,9 +249,11 @@ try {
     await page.click("#more");
     await page.click("#bankVisit");
     await page.click("#ticket");
-    await page.click(".request-detail summary");
-    assert.match(await page.innerText("#requestSlip"),/deposit/);
-    await page.keyboard.press("Escape");
+    await page.waitForSelector("#offerStrip:visible");
+    assert.match(await page.innerText("#offerStrip"), /deposit/i);
+    assert.equal(await page.getAttribute("#ticket", "aria-expanded"), "true");
+    await page.click("#ticket");
+    assert.ok(await page.isHidden("#offerStrip"));
     await page.click("#keyboard");
     await page.fill("#text", "Leave the deposit alone.");
     await page.click("#home");
@@ -260,7 +262,7 @@ try {
     await page.click("#keyboard");
     assert.equal(await page.inputValue("#text"), "");
     await page.click("#home");
-    await page.route("**/api/peek", route => {
+    await page.route("**/api/hear", route => {
       const {sellerSaid, scene} = route.request().postDataJSON();
       assert.equal(scene, "bank");
       return route.fulfill({json:{kind:"firm",open:.01,ms:90}});

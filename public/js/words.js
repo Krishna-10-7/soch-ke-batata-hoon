@@ -35,6 +35,12 @@ export const EN = {
   recordClip: "Record 6 seconds",
   makeClip: "Make voice note",
   download: "Download",
+  checking: "Checking…",
+  retryOnline: "Retry connection",
+  localOffer: "Offline · Enter amounts and copy a reply here.",
+  liveTurn: "Live",
+  auditReply: "Check my reply",
+  noMatch: "No keyword matched. Check the terms yourself.",
   // title
   quick: "Quick replies",
   type_short: "Type",

@@ -109,7 +109,7 @@ const ADVICE = {
 function inferCategory(text, explicit) {
   if (explicit && CATEGORIES.includes(explicit)) return explicit;
   const s = text.toLowerCase();
-  if (/\b(fd|fixed deposit|insurance|policy|ulip|premium|bank|irdai|emi|loan)\b/.test(s)) return "mehul";
+  if (/\b(fd|fixed deposit|insurance|policy|ulip|premium|bank|irdai)\b/.test(s)) return "mehul";
   if (/\b(holiday|resort|goa|timeshare|vacation|club membership|free trip)\b/.test(s)) return "pinky";
   if (/\b(network|downline|recruit|mlm|chain|join under|refer \d+)\b/.test(s)) return "uncle";
   if (/\b(borrow|lend|chacha|cousin|relative|next month|udhaar)\b/.test(s)) return "chacha";
@@ -119,7 +119,7 @@ function inferCategory(text, explicit) {
 function detectFlags(text) {
   const checks = [
     ["consent_trap", /\b(no problem|no objection|no trouble|assume yes|unless you|proceed|enrol|fill(?:ing)? (?:in )?the form|sign here|auto[- ]?renew)\b|दिक्कत तो नहीं|ऐतराज़ तो नहीं|परेशानी तो नहीं/i, "Phrased so a reflex 'no' or silence lets them proceed."],
-    ["urgency", /\b(today only|limited time|last chance|expires|hurry|tonight|right now|offer ends|only \d+ left)\b|आज ही|आख़िरी मौक़ा/i, "False urgency pushing a decision before you read the terms."],
+    ["urgency", /\b(today only|limited time|last chance|expires|hurry|tonight|right now|offer ends|only \d+ left)\b|आज ही|आख़िरी मौक़ा/i, "Check whether the advertised time limit applies."],
     ["lock_in", /\b(lock[- ]?in|non[- ]?refundable|no refund|years? tenure|\d+\s*years?)\b|लॉक[- ]?इन/i, "Long lock-in or restricted refund window."],
     ["later_costs", /\b(maintenance|annual fee|renewal fee|processing fee|gst extra|rises? every year|per year|per month)\b/i, "Recurring or hidden fees beyond the headline price."],
     ["sensitive_info", /\b(otp|upi|pin|cvv|account number|aadhaar|pan card)\b/i, "Asks for payment credentials or sensitive ID."],
@@ -151,7 +151,7 @@ async function runTool(name, args, deps) {
     });
   }
   if (name === "audit_pitch_traps") {
-    const pitchText = clean(args.pitch_text, 600);
+    const pitchText = clean(args.pitch_text, 2400);
     if (!pitchText) {
       throw Object.assign(new Error("pitch_text is required"), { rpcCode: -32602 });
     }

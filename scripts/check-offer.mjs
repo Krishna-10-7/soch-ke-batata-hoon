@@ -46,7 +46,15 @@ export async function checkOffer(browser, origin) {
   await page.keyboard.press("Escape");
   await page.waitForSelector("#invite:empty", { state: "attached" });
   assert.equal(await page.evaluate(() => document.activeElement.id), "checkOffer");
-  await page.route("**/api/health", r => r.fulfill({ json: { ready: true, clone: true } }));
+  await page.route("**/api/health", r => r.abort("failed"));
+  await page.reload();
+  await page.click("#more");
+  await page.waitForSelector("#retryOnline:visible");
+  assert.ok(await page.isDisabled("#scan"));
+  await page.route("**/api/health", r => r.fulfill({ json: { ready: true, clone: true, calls: true } }));
+  await page.click("#retryOnline");
+  await page.waitForSelector("#scan:enabled");
+  assert.ok(await page.isHidden("#retryOnline"));
   await page.route("**/api/translate", async r => {
     assert.equal(r.request().postDataJSON().text, "Declining ₹500");
     await new Promise(resolve => setTimeout(resolve, 180));
@@ -62,6 +70,15 @@ export async function checkOffer(browser, origin) {
   await draft.fill("Latest edit");
   await page.waitForTimeout(300);
   assert.equal(await draft.inputValue(), "Latest edit");
+  await page.route("**/api/mcp", r => {
+    assert.equal(r.request().postDataJSON().params.arguments.pitch_text, "₹500/month for 12 months");
+    return r.fulfill({ json: { result: { structuredContent: { flags: [{ note: "Check fees" }], rule: "Test", reflex_no_open_pct: null } } } });
+  });
+  await page.click("#st-mcp");
+  await page.click("#sp-mcp > .solid");
+  await page.waitForSelector("#sp-mcp .mcp-out:visible");
+  assert.match(await page.innerText("#sp-mcp .mcp-out"), /Check fees/);
+  assert.match(await page.innerText("#sp-mcp"), /Keywords/);
   await page.click("#invite > .link");
   await page.click("#it-scan");
   await page.route("**/api/read", r => r.fulfill({ json: { paper: "signed-example", found: {

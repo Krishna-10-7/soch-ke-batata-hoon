@@ -50,7 +50,7 @@ const tried = new Set();
 const syncProductsPill = () => {
   const label = $("products")?.querySelector("span");
   if (!label) return;
-  label.textContent = tried.size > 0 ? `11 Sarvam products · ${tried.size}/11` : t("productLink");
+  label.textContent = t("productLink");
 };
 const markTried = (...names) => {
   let changed = false;
@@ -382,20 +382,41 @@ $("real").disabled = false;
 $("scan").onclick = () => { unlock(); invite({ scan: true }); };
 $("scan").disabled = false;
 $("callBtn").onclick = () => { unlock(); openCall(); };
-fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
-  if (!h) return;
-  state.ready = h.ready;
-  state.calls = !!h.calls;
-  state.clone = !!h.clone;
-  state.mcp = h.mcp !== false;
-  $("callBtn").disabled = !state.calls;
-  $("scan").disabled = $("real").disabled = $("emiVisit").disabled = h.ready === false;
-  if ($("guide").open) productGuide();
-  if (state.ready === false) {
-    $("form").hidden = $("demo").hidden = true;
-    if (document.body.dataset.screen === "play") readout(state.last);
+const onlineActions = ["callBtn", "scan", "real", "emiVisit"];
+async function checkConnection() {
+  const retry = $("retryOnline");
+  retry.disabled = true;
+  for (const id of onlineActions) {
+    const label = $(id).querySelector("small");
+    label.dataset.t = "checking";
+    label.textContent = t("checking");
   }
-}).catch(() => {});
+  let h;
+  try {
+    const response = await fetch("/api/health", { signal: AbortSignal.timeout(5500), cache: "no-store" });
+    if (response.ok) h = await response.json();
+  } catch { /* manual worksheet and recorded lines stay available */ }
+  state.ready = h?.ready === true;
+  state.calls = !!h?.calls;
+  state.clone = !!h?.clone;
+  state.mcp = state.ready && h.mcp !== false;
+  for (const id of onlineActions) {
+    const button = $(id), label = button.querySelector("small");
+    button.disabled = !(id === "callBtn" ? state.calls : state.ready);
+    label.dataset.t = "unavailable";
+    label.textContent = t("unavailable");
+  }
+  retry.hidden = state.ready && state.calls;
+  retry.disabled = false;
+  if ($("guide").open) productGuide();
+  if (document.body.dataset.screen === "play") {
+    $("form").hidden = state.guided || !state.ready;
+    if (!state.ready) $("demo").hidden = true;
+    readout(state.last);
+  }
+}
+$("retryOnline").onclick = checkConnection;
+checkConnection();
 
 const modes = $("modes");
 $("more").disabled = false;
@@ -473,7 +494,7 @@ function productGuide() {
   if (!d.open) present(d);
 }
 
-async function mcpCall(name, args) {
+async function mcpCall(name, args, structured = false) {
   const res = await fetch("/api/mcp", {
     method: "POST",
     headers: { ...pass.headers, "content-type": "application/json" },
@@ -482,6 +503,7 @@ async function mcpCall(name, args) {
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.error) throw new Error(json.error?.message || json.message || t("dropped"));
+  if (structured) return json.result?.structuredContent;
   const text = json.result?.content?.[0]?.text;
   if (typeof text === "string" && text.trim()) return text;
   return JSON.stringify(json.result?.structuredContent ?? json.result ?? json, null, 2);
@@ -685,6 +707,7 @@ function refreshTicket() {
   b.hidden = hide;
   if (pill) pill.hidden = hide;
   if (hide) {
+    b.setAttribute("aria-expanded", "false");
     if (strip) strip.hidden = true;
     if (pill) pill.setAttribute("aria-expanded", "false");
     return;
@@ -708,6 +731,7 @@ function toggleOfferStrip() {
   if (!strip) return;
   const open = strip.hidden;
   strip.hidden = !open;
+  $("ticket").setAttribute("aria-expanded", String(open));
   if (pill) pill.setAttribute("aria-expanded", String(open));
 }
 $("ticket").onclick = toggleOfferStrip;
@@ -815,7 +839,7 @@ function judgeName(v) {
 
 function receipt(v) {
   if (v?.recorded) return activity(judgeName(v) + " · " + t("recorded"));
-  if (v?.steps) return activity(...v.steps.map((s) => s.who));
+  if (v?.steps) return activity(t("liveTurn"), ...v.steps.map((s) => s.who));
   if (state.who?.model) return activity(state.who.model === "gemma4" ? "Token Factory · Gemma 4" : "Sarvam 105B");
   activity();
 }
@@ -1471,6 +1495,12 @@ function coaching(game, report, progress) {
   );
 }
 
+// Only these three languages have exported Studio audio. Keep other languages opt-in.
+const TIPS = {
+  "hi-IN": "दबाव में ‘सोच के बताता हूँ’ मत कहिए। साफ़ कहिए, ‘नहीं, मुझे यह नहीं चाहिए।’",
+  "ta-IN": "அழுத்தம் கொடுத்தால் ‘யோசிச்சு சொல்றேன்’ என்று சொல்லாதீர்கள். ‘இல்லை, எனக்கு இது வேண்டாம்’ என்று தெளிவாகச் சொல்லுங்கள்.",
+  "bn-IN": "চাপ দিলে ‘ভেবে জানাব’ বলবেন না। স্পষ্ট করে বলুন, ‘না’।",
+};
 let stopRehearsal = () => {};
 
 function openRewind(who, turn, better) {
@@ -1567,7 +1597,7 @@ function rehearsal(who, turn, better, controls) {
     mic.textContent = t("speak");
     mic.setAttribute("aria-pressed", "false");
   }
-  stopRehearsal = () => { reset(); status.textContent = ""; };
+  stopRehearsal = () => { player.pause(); reset(); status.textContent = ""; };
   if (!turn) return guide;
 
   const live = state.ready !== false;
@@ -1759,6 +1789,26 @@ function rehearsal(who, turn, better, controls) {
   box.readOnly = !live;
   if (live) guide.append(el("div", { className: "drill-input" }, box, ...(canRecord() ? [mic] : [])));
   guide.append(meter, result, status, next);
+  const player = el("audio", { controls: true, preload: "none", hidden: true });
+  const caption = el("p", { hidden: true });
+  const picker = el("select", { ariaLabel: t("ai_tip") },
+    el("option", { value: "", textContent: t("ai_tip") }),
+    ...Object.keys(TIPS).map(code => el("option", { value: code, textContent: LANGS[code].own })));
+  picker.value = Object.hasOwn(TIPS, lang) ? lang : "";
+  picker.onchange = () => {
+    player.pause();
+    const code = picker.value;
+    caption.hidden = player.hidden = !code;
+    if (!code) return;
+    player.src = `/voice/tips/${code}.mp3`;
+    caption.lang = code;
+    caption.textContent = TIPS[code];
+  };
+  player.onplay = () => { hush(); markTried("studio"); };
+  picker.onchange();
+  guide.append(el("div", { className: "drill-head" },
+    el("b", { textContent: "Content Studio" }), picker), player, caption);
+
   return guide;
 }
 
@@ -2037,42 +2087,51 @@ function shieldCard(who, pitch = "") {
   const pMcp = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-mcp", hidden: true });
   pMcp.setAttribute("aria-labelledby", "st-mcp");
   const mcpTool = el("select", { ariaLabel: "Cowork tool" },
-    el("option", { value: "audit_pitch_traps", textContent: "audit_pitch_traps (find consent traps)" }),
-    el("option", { value: "test_refusal", textContent: "test_refusal (score your reply)" }));
+    el("option", { value: "audit_pitch_traps", textContent: t("auditTab") }),
+    el("option", { value: "test_refusal", textContent: t("auditReply") }));
   const mcpStatus = el("p", { className: "tiny", role: "status" });
   const mcpOut = el("pre", { hidden: true, className: "mcp-out" });
   const copyMcp = el("button", { type: "button", className: "ghost", textContent: "Copy MCP URL" });
-  const runMcp = el("button", { type: "button", className: "solid", disabled: !live, textContent: "Test Cowork tool live" });
+  const runMcp = el("button", { type: "button", className: "solid", disabled: !live || !state.mcp, textContent: t("auditTab") });
   copyMcp.onclick = async () => {
     try { await navigator.clipboard.writeText(MCP_URL); mcpStatus.textContent = "Copied connector URL."; }
     catch { mcpStatus.textContent = MCP_URL; }
   };
+  mcpTool.onchange = () => {
+    mcpOut.hidden = true;
+    mcpStatus.textContent = "";
+    runMcp.textContent = mcpTool.selectedOptions[0].textContent;
+  };
   runMcp.onclick = async () => {
-    runMcp.disabled = true;
-    mcpStatus.textContent = "Calling /api/mcp…";
+    runMcp.disabled = mcpTool.disabled = true;
+    mcpOut.hidden = true;
+    mcpStatus.textContent = t("checking");
     try {
       const worst = pitch ? null : summary(state.game).worst || state.game.turns.at(-1);
       const args = mcpTool.value === "test_refusal"
-        ? { seller_said: pitch || worst?.sellerSaid || who.lines.pitch.text, draft_reply: box.value.trim(), scene: state.exercise }
+        ? { seller_said: pitch || worst?.sellerSaid || who.lines.pitch.text, draft_reply: box.value.trim(), scene: pitch ? undefined : state.exercise }
         : { pitch_text: pitch || worst?.sellerSaid || who.lines.trap.text, category: pitch ? undefined : who.id };
-      const out = await mcpCall(mcpTool.value, args);
+      if (args.draft_reply?.length > 280) throw new Error("Use up to 280 characters.");
+      const out = await mcpCall(mcpTool.value, args, true);
+      if (!out || disposed) return;
       markTried("cowork");
-      mcpOut.textContent = out;
+      mcpOut.textContent = out.flags
+        ? (out.flags.map(f => "• " + f.note).join("\n") || t("noMatch")) + "\n\n" + out.rule
+        : kind(out.kind) + " · " + howOpen(out.open) + "\n" + out.advice;
       mcpOut.hidden = false;
-      mcpStatus.textContent = "✓ Live JSON-RPC 2.0 response from Indus Cowork connector.";
+      mcpStatus.textContent = "MCP · " + (out.reflex_no_open_pct === null ? "Keywords" : t("liveTurn"));
     } catch (err) {
       mcpStatus.textContent = err.message;
     } finally {
-      runMcp.disabled = !live;
+      mcpTool.disabled = false;
+      runMcp.disabled = !live || !state.mcp;
     }
   };
   pMcp.append(
-    el("p", { className: "tiny", textContent: "Connect this MCP server to Indus Cowork so an agent can audit pitches, score draft replies, and write localized refusal letters." }),
-    el("code", { className: "mcp-url", textContent: MCP_URL }),
-    el("div", { className: "samples" }, mcpTool, copyMcp),
-    runMcp,
-    mcpStatus,
-    mcpOut,
+    el("p", { className: "tiny", textContent: pitch || summary(state.game).worst?.sellerSaid || state.game.turns.at(-1)?.sellerSaid }),
+    mcpTool, runMcp, mcpStatus, mcpOut,
+    el("details", {}, el("summary", { textContent: "Cowork · MCP" }),
+      el("code", { className: "mcp-url", textContent: MCP_URL }), copyMcp),
   );
 
   const pairs = [[tDraft, pDraft], [tVoice, pVoice], [tMcp, pMcp]];
@@ -2151,14 +2210,14 @@ function showCard(sum) {
     const q = el("q", { textContent: x.customerSaid, lang: state.lang });
     const ok = x.door === "shut";
     const why = signedTrap(x) ? t("means_yes", { trap: state.own ? who.lines.trap.text : who.lines.trap.en }) : ok ? t("latch_held") : t("opened", { kind: kind(feedbackKind(x)), n: Math.round(x.open * 100) });
-    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why }));
+    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why + " · " + t(x.recorded ? "recorded" : "liveTurn") + " · " + judgeName(x) }));
   }));
 
   const fact = FACTS[who.id];
   const retry = sum.worst && (state.ready !== false || report.alternative) ? btn("◀◀  " + t("retry_line"),
     () => openRewind(who, sum.worst, report.alternative), true) : null;
   if (retry && actions[0]) actions[0].classList.remove("main");
-  const primaryActs = [retry, ...actions].filter(Boolean).slice(0, 3);
+  const primaryActs = [retry, ...actions].filter(Boolean);
   card.replaceChildren(
     el("div", { className: "verdict" },
       el("h2", { textContent: big, lang: state.lang, tabIndex: -1 }),
@@ -2172,10 +2231,6 @@ function showCard(sum) {
       el("div", { className: "acts" }, ...primaryActs),
     ),
     el("div", { className: "tale" },
-      el("ol", { className: "receipt-arc", ariaLabel: "Your 3-step journey" },
-        el("li", { className: "done", textContent: "1. Practice" }),
-        el("li", { className: sum.worst ? "now" : "done", textContent: "2. Fix slip" }),
-        el("li", { className: "now", textContent: "3. Shield" })),
       el("div", { className: "tale-block" },
         coaching(game, report, progress),
         turns,
@@ -2254,7 +2309,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
   function setBusy(busy) {
     box.disabled = busy;
     go.disabled = sample.disabled = add.disabled = tryPitch.disabled = busy || state.ready === false;
-    review.disabled = busy;
+    review.disabled = example.disabled = busy;
     dictateBtn.disabled = busy || state.ready === false || !canRecord();
     for (const chip of chips.children) chip.disabled = busy;
   }
@@ -2436,7 +2491,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
       clearCloneUrl();
       paper = null;
       plain();
-      note.textContent = "";
+      note.textContent = state.ready === false ? t("localOffer") : "";
       compose();
       showTab(false);
       box.focus();
@@ -2451,13 +2506,14 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
     d.scrollTop = 0;
   }
   setBusy(!check && state.ready === false);
-  if (state.ready === false) note.textContent = t("unavailable") + " · " + t("offline");
+  if (state.ready === false) note.textContent = check ? t("localOffer") : t("unavailable") + " · " + t("offline");
 
   // Clean 2-tab layout so Document AI never clips off-screen.
   const tabDescribe = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-desc", ariaSelected: "false", textContent: t("paste") });
   tabDescribe.setAttribute("aria-controls", "ip-desc");
   const tabScan = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-scan", ariaSelected: "false", textContent: t("scan") });
   tabScan.setAttribute("aria-controls", "ip-scan");
+  tabScan.disabled = state.ready === false;
   const tabBar = el("div", { className: "invite-tabs", role: "tablist", ariaLabel: "How to start" }, tabDescribe, tabScan);
   const pDescribe = el("div", { role: "tabpanel", id: "ip-desc" },
     ...(check ? [box, example, voice, raw] : shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips]));

@@ -81,7 +81,7 @@
 
   <p class="you" id="you" hidden></p>
   <div class="price" id="price" hidden><b id="money">₹50,000</b><span id="stake">your savings</span></div>
-  <button type="button" id="ticket" aria-haspopup="dialog" hidden></button>
+  <button type="button" id="ticket" aria-expanded="false" aria-controls="offerStrip" hidden></button>
   <div id="outcome" hidden aria-hidden="true"></div>
   <div class="stamp" id="stamp" hidden><b id="signed" lang="hi">साइन हो गया</b><span id="signedEn">SIGNED</span></div>
 
@@ -118,6 +118,7 @@
 
 <dialog id="modes" aria-labelledby="modeTitle">
   <h2 id="modeTitle" data-t="choose">Choose a scene</h2>
+  <button class="link" type="button" id="retryOnline" data-t="retryOnline" hidden>Retry connection</button>
   <div class="modes">
     <button id="frontDoor" type="button" class="scene-choice">
       <svg viewBox="0 0 200 104" aria-hidden="true">
@@ -187,7 +188,7 @@
         </g><path stroke="#fcf7bf" stroke-width="5" fill="none" d="M55 32q-15 11-5 29M43 22Q19 39 35 67m110-24q15 13 5 29m9-39q22 19 5 45"/></g>
       </svg>
       <span data-t="callback">Take Mehul’s call</span>
-      <small data-t="unavailable">Unavailable here</small>
+      <small data-t="checking"></small>
     </button>
     <button id="emiVisit" type="button" class="scene-choice">
       <svg viewBox="0 0 200 104" aria-hidden="true">
@@ -205,7 +206,7 @@
       </svg>
       <span data-t="shopScene">Phone on EMI</span>
       <em class="scene-sub">Custom · Gemma 4</em>
-      <small data-t="unavailable">Unavailable here</small>
+      <small data-t="checking"></small>
     </button>
     <button id="real" type="button" class="scene-choice" disabled>
       <svg viewBox="0 0 200 104" aria-hidden="true">
@@ -219,11 +220,11 @@
         <path fill="#ffbc42" d="M152 7q0 22 23 22-23 0-23 22 0-22-23-22 23 0 23-22"/></g>
       </svg>
       <span data-t="real">Practise on somebody real</span>
-      <small data-t="unavailable">Unavailable here</small>
+      <small data-t="checking"></small>
     </button>
     <button id="scan" type="button" disabled>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M2 12h20M9 8h6m-6 8h6"/></svg>
-      <span data-t="scan">Scan an offer</span><small data-t="unavailable">Unavailable here</small>
+      <span data-t="scan">Scan an offer</span><small data-t="checking"></small>
     </button>
     <button id="intro" type="button" data-t="intro">Watch the intro</button>
   </div>
