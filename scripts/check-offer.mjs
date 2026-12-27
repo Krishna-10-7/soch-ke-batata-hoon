@@ -1,3 +1,4 @@
+import { LANGS } from "../public/shared/sellers.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
@@ -98,6 +99,29 @@ export async function checkOffer(browser, origin) {
   await page.click("#invite > .solid");
   await page.waitForSelector("#invite .hint.bad");
   assert.equal(await page.innerText(".estimate"), "₹6,11,500");
+  assert.deepEqual(errors, []);
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.click("#tongue");
+  for (const lang of Object.keys(LANGS)) {
+    await page.selectOption("#lang", lang);
+    await page.waitForFunction(lang => document.documentElement.lang === lang, lang);
+    await page.click("#checkOffer");
+    await page.click("#ip-desc .link");
+    await page.click(".worksheet summary");
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.innerText(".estimate"), "₹36,999", lang);
+    await noOverflow();
+    await page.focus("#st-draft");
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await page.isVisible("#sp-voice"), lang);
+    await noOverflow();
+    await page.keyboard.press("End");
+    assert.ok(await page.isVisible("#sp-mcp"), lang);
+    await noOverflow();
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !history.state?.doorPanel);
+  }
   assert.deepEqual(errors, []);
   await page.close();
   console.log("Offer worksheet, offline sample, focus, calendar, stale translation, scan and signed rehearsal request passed");

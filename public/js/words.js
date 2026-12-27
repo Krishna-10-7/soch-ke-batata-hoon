@@ -41,6 +41,12 @@ export const EN = {
   liveTurn: "Live",
   auditReply: "Check my reply",
   noMatch: "No keyword matched. Check the terms yourself.",
+  compareOther: "Alternative cost over the same period",
+  difference: "Difference",
+  copiedReply: "Copied",
+  reviewNumbers: "Check the numbers. Your original is unchanged.",
+  importCalendar: "Import the file into your calendar",
+  practiceNext: "Next practice",
   // title
   quick: "Quick replies",
   type_short: "Type",

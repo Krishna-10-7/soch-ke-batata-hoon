@@ -1819,6 +1819,19 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(href), 5000);
 }
 
+function tabKeys(list) {
+  list.onkeydown = event => {
+    const tabs = [...list.querySelectorAll("button:enabled")];
+    const i = tabs.indexOf(event.target);
+    const index = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
+    const next = tabs[(index + tabs.length) % tabs.length];
+    next.click();
+    next.focus();
+  };
+}
+
 function shieldCard(who, pitch = "") {
   const r = rightsFor(who.id);
   const live = state.ready !== false;
@@ -1827,7 +1840,7 @@ function shieldCard(who, pitch = "") {
   const heading = el("h3", { textContent: t("draftTab") });
 
   // Tabs inside the Real-Life Shield
-  const tabList = el("div", { className: "shield-tabs", role: "tablist", ariaLabel: "Real-life actions" });
+  const tabList = el("div", { className: "shield-tabs", role: "tablist", ariaLabel: t("draftTab") });
   const makeTab = (id, label) => {
     const b = el("button", { type: "button", className: "shield-tab", role: "tab", id: `st-${id}`, ariaSelected: "false", textContent: label });
     b.setAttribute("aria-controls", `sp-${id}`);
@@ -1841,8 +1854,8 @@ function shieldCard(who, pitch = "") {
   // ---- A. Content Studio: Instant Voice Clone ----
   const pVoice = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-voice" });
   pVoice.setAttribute("aria-labelledby", "st-voice");
-  const cloneText = el("textarea", { rows: 2, maxLength: 380, value: r.say, ariaLabel: "Refusal line to speak in your voice" });
-  const cloneLang = el("select", { ariaLabel: "Language for your cloned refusal" },
+  const cloneText = el("textarea", { rows: 2, maxLength: 380, value: r.say, ariaLabel: t("voiceTab") });
+  const cloneLang = el("select", { ariaLabel: t("voiceTab") },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
   cloneLang.value = "en-IN";
   const consentCheck = el("input", { type: "checkbox" });
@@ -1871,18 +1884,18 @@ function shieldCard(who, pitch = "") {
     hush();
     try {
       recBtn.disabled = true;
-      cloneStatus.textContent = "Speak clearly for ~6 seconds (e.g. a quick intro or refusal)…";
+      cloneStatus.textContent = t("recordClip");
       const rec = await listen({ maxSeconds: 8, quietAfter: 2.0, giveUpAfter: 8 });
       if (disposed) { rec.cancel(); release(); return; }
       sampleRec = rec;
       recBtn.disabled = false;
-      recBtn.textContent = "Stop recording";
+      recBtn.textContent = t("stop_voice");
       recBtn.setAttribute("aria-pressed", "true");
       const got = await rec.result;
       sampleRec = null;
       release();
       recBtn.setAttribute("aria-pressed", "false");
-      recBtn.textContent = "Re-record voice sample";
+      recBtn.textContent = t("recordClip");
       if (got.cancelled || got.silent || !got.wav) {
         cloneStatus.textContent = t("heard_nothing");
         return;
@@ -1895,7 +1908,7 @@ function shieldCard(who, pitch = "") {
       release();
       recBtn.disabled = !live || state.clone === false || !canRecord();
       recBtn.setAttribute("aria-pressed", "false");
-      recBtn.textContent = "Record 6s voice sample";
+      recBtn.textContent = t("recordClip");
       cloneStatus.textContent = err?.name === "NotAllowedError" ? t("mic_blocked") : err.message;
     }
   };
@@ -1903,7 +1916,7 @@ function shieldCard(who, pitch = "") {
     if (genBtn.disabled) return;
     genBtn.disabled = true;
     genBtn.classList.add("loading");
-    cloneStatus.textContent = "Content Studio is cloning your refusal…";
+    cloneStatus.textContent = "Content Studio…";
     try {
       const form = new FormData();
       form.set("audio", sampleWav, "sample.wav");
@@ -1955,7 +1968,7 @@ function shieldCard(who, pitch = "") {
   const mode = el("select", { ariaLabel: t("draftTab") },
     ...Object.entries(options).map(([value, key]) => el("option", { value, textContent: t(key) })));
   const guidance = el("p", { className: "tiny", lang: "en-IN", textContent: r.rule });
-  const trLang = el("select", { ariaLabel: "Translate draft language" },
+  const trLang = el("select", { ariaLabel: t("translatedNote") },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
   trLang.value = pitch ? state.lang : state.visitLang || state.lang;
   const trBtn = el("button", { type: "button", className: "ghost", disabled: !live, textContent: t("translatedNote") + " · Mayura" });
@@ -1997,8 +2010,8 @@ function shieldCard(who, pitch = "") {
         return out.translated;
       });
       if (result === "stale") return;
-      if (result === "length") { status.textContent = "Use 1–950 characters."; return; }
-      if (result === "review") { status.textContent = "Check the numbers. Your original is unchanged."; return; }
+      if (result === "length") { status.textContent = t("translatedNote") + " · 1–950"; return; }
+      if (result === "review") { status.textContent = t("reviewNumbers"); return; }
       renderDraft();
       status.textContent = LANGS[book.lang].own;
     } catch (err) {
@@ -2015,25 +2028,25 @@ function shieldCard(who, pitch = "") {
       box.readOnly = true;
       if (mode) mode.disabled = true;
       trBtn.disabled = trLang.disabled = dicBtn.disabled = true;
-      status.textContent = "Dictate your refusal or complaint note…";
+      status.textContent = t("listening");
       const rec = await listen({ maxSeconds: 18, quietAfter: 2.0, giveUpAfter: 8 });
       if (disposed) { rec.cancel(); release(); return; }
       noteRec = rec;
       dicBtn.disabled = false;
-      dicBtn.textContent = "Stop";
+      dicBtn.textContent = t("stop_voice");
       dicBtn.setAttribute("aria-pressed", "true");
       const got = await rec.result;
       noteRec = null;
       dicBtn.disabled = true;
       release();
       dicBtn.setAttribute("aria-pressed", "false");
-      dicBtn.textContent = "Dictate my note";
+      dicBtn.textContent = t("recordNote");
       if (got.cancelled || got.silent || !got.wav) { status.textContent = t("heard_nothing"); return; }
       const form = new FormData();
       form.set("audio", got.wav, "complaint.wav");
       form.set("lang", trLang.value);
       form.set("purpose", "complaint");
-      status.textContent = "Dictate cleaning your note…";
+      status.textContent = "Dictate…";
       const out = await post("dictate", form);
       markTried("dictate");
       if (out.text) {
@@ -2048,7 +2061,7 @@ function shieldCard(who, pitch = "") {
       release();
       dicBtn.disabled = !live || !canRecord();
       dicBtn.setAttribute("aria-pressed", "false");
-      dicBtn.textContent = "Dictate my note";
+      dicBtn.textContent = t("recordNote");
       status.textContent = err?.name === "NotAllowedError" ? t("mic_blocked") : err.message;
     } finally {
       box.readOnly = false;
@@ -2062,11 +2075,11 @@ function shieldCard(who, pitch = "") {
     const ics = followUpIcs(when.value);
     if (!ics) { when.min = localDay(); when.reportValidity(); return; }
     downloadBlob(new Blob([ics.content], { type: "text/calendar;charset=utf-8" }), ics.filename);
-    status.textContent = "Import the file into your calendar · " + ics.date;
+    status.textContent = t("importCalendar") + " · " + ics.date;
   };
   copy.onclick = async () => {
-    try { await navigator.clipboard.writeText(box.value); status.textContent = "Copied"; }
-    catch { box.select(); status.textContent = "Select and copy the draft."; }
+    try { await navigator.clipboard.writeText(box.value); status.textContent = t("copiedReply"); }
+    catch { box.select(); status.textContent = t("copyNote"); }
   };
   box.oninput = () => { book.edit(box.value); status.textContent = ""; dicDiff.hidden = true; };
   pDraft.append(
@@ -2086,7 +2099,7 @@ function shieldCard(who, pitch = "") {
   // ---- C. Indus Cowork Agent Shield (MCP) ----
   const pMcp = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-mcp", hidden: true });
   pMcp.setAttribute("aria-labelledby", "st-mcp");
-  const mcpTool = el("select", { ariaLabel: "Cowork tool" },
+  const mcpTool = el("select", { ariaLabel: t("auditTab") },
     el("option", { value: "audit_pitch_traps", textContent: t("auditTab") }),
     el("option", { value: "test_refusal", textContent: t("auditReply") }));
   const mcpStatus = el("p", { className: "tiny", role: "status" });
@@ -2149,6 +2162,7 @@ function shieldCard(who, pitch = "") {
     });
   };
   pairs.forEach(([tab]) => { tab.onclick = () => pick(tab); });
+  tabKeys(tabList);
   pick(tDraft);
 
   section.append(heading, tabList, pVoice, pDraft, pMcp);
@@ -2514,7 +2528,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
   const tabScan = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-scan", ariaSelected: "false", textContent: t("scan") });
   tabScan.setAttribute("aria-controls", "ip-scan");
   tabScan.disabled = state.ready === false;
-  const tabBar = el("div", { className: "invite-tabs", role: "tablist", ariaLabel: "How to start" }, tabDescribe, tabScan);
+  const tabBar = el("div", { className: "invite-tabs", role: "tablist", ariaLabel: t("checkOffer") }, tabDescribe, tabScan);
   const pDescribe = el("div", { role: "tabpanel", id: "ip-desc" },
     ...(check ? [box, example, voice, raw] : shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips]));
   pDescribe.setAttribute("aria-labelledby", "it-desc");
@@ -2531,6 +2545,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
   };
   tabDescribe.onclick = () => showTab(false);
   tabScan.onclick = () => showTab(true);
+  tabKeys(tabBar);
   showTab(scan);
 
   function compose() {
