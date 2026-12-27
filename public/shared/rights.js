@@ -67,3 +67,54 @@ export function draftFor(id, found = null, { cancel = false } = {}) {
   };
   return { label: "Copy my refusal", subject: r.title, body: "Thank you for asking. " + r.say + block };
 }
+
+const icsText = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/[,;]/g, (m) => "\\" + m);
+const icsDate = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
+const isoDate = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+
+/** Build a cooling-off / free-look cancellation reminder (.ics) from seller defaults or scanned terms. */
+export function coolingOffIcs(id, found = null, { now = new Date() } = {}) {
+  const r = rightsFor(id);
+  const refundText = typeof found?.refund === "string" ? found.refund : found?.refund?.text ?? "";
+  const match = /(\d{1,3})\s*(?:day|days|दिन)/i.exec(refundText);
+  const rawDays = match ? Number(match[1]) : id === "mehul" ? 30 : id === "pinky" ? 10 : 14;
+  const days = Math.min(90, Math.max(1, Number.isFinite(rawDays) ? rawDays : 14));
+  const remindDays = Math.max(1, days - 2);
+  const base = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const start = new Date(base.getTime() + remindDays * 86_400_000);
+  const end = new Date(start.getTime() + 86_400_000);
+  const deadline = new Date(base.getTime() + days * 86_400_000);
+  const offer = found?.what?.text ?? found?.what ?? r.title;
+  const seller = found?.seller?.text ?? found?.seller ?? "";
+  const price = found?.price?.text ?? found?.price ?? "";
+  const desc = [
+    `Review and cancel if you do not want: ${offer}${seller ? ` (${seller})` : ""}.`,
+    price ? `Amount noted: ${price}.` : "",
+    refundText ? `Refund / exit clause: ${refundText}.` : `Estimated window: ${days} days from today.`,
+    `Deadline: ${isoDate(deadline)}.`,
+    `Help: ${r.helpline} (${r.url}).`,
+  ].filter(Boolean).join("\n");
+  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const content = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Soch Ke Batata Hoon//Cooling-Off Reminder//EN",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:soch-${id}-${icsDate(deadline)}@soch-ke-batata-hoon.pages.dev`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${icsDate(start)}`,
+    `DTEND;VALUE=DATE:${icsDate(end)}`,
+    `SUMMARY:${icsText(`Cooling-off deadline check: ${offer}`)}`,
+    `DESCRIPTION:${icsText(desc)}`,
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${icsText(`Check cancellation window before ${isoDate(deadline)}`)}`,
+    "TRIGGER:-PT12H",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+  return { filename: "cooling-off-reminder.ics", days, deadline: isoDate(deadline), content };
+}

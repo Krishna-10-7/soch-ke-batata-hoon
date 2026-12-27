@@ -6,7 +6,8 @@ Everything we hand in for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/
 |---|---|
 | **Play it** | https://soch-ke-batata-hoon.pages.dev |
 | **Videos** | [Watch the 90s demo](https://youtu.be/gu-KvbsDer4) · [Watch the 15s Short](https://youtube.com/shorts/jAryH3EYJGY) |
-| [answers.md](answers.md) | The project in a page: the problem, what it does, which Sarvam products it uses and why |
+| [answers.md](answers.md) | The project in a page: the problem, what it does, and all 11 live Sarvam products |
+| [`cowork/README.md`](../cowork/README.md) | Setup guide for connecting our live Indus Cowork MCP server (`POST /api/mcp`) |
 | [social-posts.md](social-posts.md) | What we say about it in public |
 | [feedback.md](feedback.md) | Bugs we found in Sarvam's products, with request IDs, and what we loved |
 

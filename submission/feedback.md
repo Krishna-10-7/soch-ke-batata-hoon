@@ -2,7 +2,7 @@
 
 Written on 25 and 26 December 2026, from building this game. The numbers are from those days.
 
-**What I built:** a voice game about refusing pushy sellers. Prism judges every reply, Saaras v4 (REST and realtime) hears it, 105B Conversations answers, Bulbul v4 Flash speaks in 11 languages, Document AI (Extract) finds and locates small print on flyers, Gemma 4 on Token Factory invents characters, and Sarvam Translate (Mayura) translates small print and fallback captions.
+**What I built:** a voice game and real-life refusal trainer built across all 11 Sarvam products: Prism judges every reply, Saaras v4 (REST and realtime) hears it, 105B Conversations answers, Bulbul v4 Flash speaks in 11 languages, Dictate (`dictate-v1`, `mode=codemix`) cleans spoken pitches and complaint notes, Document AI (Extract) finds and locates small print on flyers, Gemma 4 on Token Factory invents characters, Sarvam Translate (Mayura) translates small print, fallback captions, and consumer refusal drafts, Voice Agents runs Mehul’s live follow-up call, Content Studio clones your winning refusal in your own voice (with explicit consent), and an Indus Cowork MCP server (`POST /api/mcp`) exposes refusal scoring, trap auditing, and localized drafting tools.
 
 **1. Bug: Saaras v4 hears "yes" in silence.**
 A WAV of pure digital silence (16 kHz mono, 3 s or 10 s) to POST /speech-to-text returns `हाँ।` with language_code=hi-IN, and `ஆமாம்.` with language_code=unknown (language_probability about 0.12). Both words mean "yes". In any app that asks for consent, a muted microphone would agree.

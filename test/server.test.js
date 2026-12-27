@@ -13,6 +13,7 @@ const usual = {
   prism: () => Response.json({ answers: { kind: { probabilities: { firm: 0.02, rude: 0.01, later: 0.95, excuse: 0.01, curious: 0.01, yes: 0 } }, polite: { score: 2 } }, usage: { input_tokens: 300 } }),
   stt: () => Response.json({ transcript: "सोच के बताता हूँ", language_code: "hi-IN" }),
   dictate: () => Response.json({ text: "My cousin Rohit wants two lakh for his cafe.", transcript: "uh my cousin Rohit wants two lakh for his cafe", language_code: "en-IN", usage: { audio_duration_s: 3.1 } }),
+  clone: () => Response.json({ audio_b64: Buffer.from("RIFF\x24\x00\x00\x00WAVEfmt ").toString("base64"), audio_duration: 1.2 }),
   chat: () => Response.json({ choices: [{ message: { content: JSON.stringify({ grab: "सोच के", say: "सोचिए ना, तब तक फ़ॉर्म भर देता हूँ।", say_en: "Do think, I'll fill the form." }) } }], usage: { prompt_tokens: 100, completion_tokens: 50 } }),
   tts: () => new Response("mp3", { headers: { "content-type": "audio/mpeg" } }),
   translate: () => Response.json({ translated_text: "Said in English by the translator." }),
@@ -37,7 +38,7 @@ before(async () => {
     durableObjects: { PURSE: { className: "Purse", useSQLite: true } },
     outboundService: async (req) => {
       const url = new URL(req.url);
-      const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/dictate": "dictate", "/v2/chat/completions": "chat", "/text-to-speech/stream": "tts", "/translate": "translate" }[url.pathname] ?? (url.pathname.startsWith("/doc-ai/") ? "doc-ai" : "unknown");
+      const kind = { "/v2/systemone": "prism", "/speech-to-text": "stt", "/v2/dictate": "dictate", "/voices/clone": "clone", "/v2/chat/completions": "chat", "/text-to-speech/stream": "tts", "/translate": "translate" }[url.pathname] ?? (url.pathname.startsWith("/doc-ai/") ? "doc-ai" : "unknown");
       const type = req.headers.get("content-type") ?? "";
       const body = type.includes("json") ? await req.json() : null;
       const form = type.includes("form-data") ? await req.formData() : null;
@@ -414,7 +415,7 @@ test("API responses include nosniff and referrer-policy, and health reports read
   assert.equal(health.status, 200);
   assert.equal(health.headers.get("x-content-type-options"), "nosniff");
   assert.equal(health.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
-  assert.deepEqual(await health.json(), { ok: true, ready: true, calls: false });
+  assert.deepEqual(await health.json(), { ok: true, ready: true, calls: false, clone: true, mcp: true });
 
   const hearRes = await mf.dispatchFetch("http://game.test/api/hear", {
     method: "POST",
@@ -524,6 +525,9 @@ test("Dictate /api/dictate blocks silence and cleans spoken custom-seller pitche
   assert.deepEqual(calls.map((c) => c.kind), ["dictate"]);
   assert.equal(calls[0].form.get("model"), "dictate-v1");
   assert.equal(calls[0].form.get("language_code"), "en-IN");
+  assert.equal(calls[0].form.get("mode"), "codemix");
+  assert.equal(JSON.parse(calls[0].form.get("style")).preset, "clean");
+  assert.match(JSON.parse(calls[0].form.get("style")).rules, /₹/);
 });
 
 test("Dictate maps Odia to or-IN and preserves speech if finishing degrades", async () => {
@@ -536,4 +540,82 @@ test("Dictate maps Odia to or-IN and preserves speech if finishing degrades", as
   assert.equal(got.degraded, true);
   assert.equal(got.text, "ମୋତେ ଟଙ୍କା ଦରକାର");
   assert.equal(got.transcript, got.text);
+});
+
+test("Mayura /api/translate translates drafts and skips API calls when from equals to", async () => {
+  sarvam = { ...usual, translate: () => Response.json({ translated_text: "मुझे यह पॉलिसी नहीं चाहिए।" }) };
+  const same = await post("translate", { text: "No thanks.", from: "en-IN", to: "en-IN" });
+  assert.equal(same.status, 200);
+  assert.equal(same.translated, "No thanks.");
+  assert.equal(calls.length, 0);
+
+  const hi = await post("translate", { text: "No, I do not want this policy.", from: "en-IN", to: "hi-IN", mode: "formal" });
+  assert.equal(hi.status, 200);
+  assert.equal(hi.translated, "मुझे यह पॉलिसी नहीं चाहिए।");
+  assert.equal(calls[0].body.model, "mayura:v1");
+  assert.equal(calls[0].body.mode, "formal");
+});
+
+test("Content Studio /api/clone-refusal enforces consent, blocks URLs, verifies speech, and returns audio", async () => {
+  sarvam = { ...usual };
+  const noConsent = wav(0.3);
+  noConsent.set("text", "नहीं, मुझे यह नहीं चाहिए।");
+  noConsent.set("lang", "hi-IN");
+  assert.equal((await post("clone-refusal", noConsent)).error, "consent_required");
+
+  const withUrl = wav(0.3);
+  withUrl.set("consent", "yes");
+  withUrl.set("text", "Visit www.scam.com now");
+  withUrl.set("lang", "en-IN");
+  assert.equal((await post("clone-refusal", withUrl)).error, "bad_text");
+
+  const good = wav(0.3);
+  good.set("consent", "yes");
+  good.set("text", "नहीं, मुझे यह नहीं चाहिए।");
+  good.set("lang", "hi-IN");
+  const r = new Request("http://x/", { method: "POST", body: good });
+  const body = Buffer.from(await r.arrayBuffer());
+  const res = await mf.dispatchFetch("http://game.test/api/clone-refusal", {
+    method: "POST",
+    headers: { "cf-connecting-ip": "10.15.0.1", "x-guest": "friend", "content-type": r.headers.get("content-type"), "content-length": String(body.length) },
+    body,
+  });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "audio/wav");
+  assert.ok(res.headers.get("x-clone-ms") !== null);
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+  assert.ok((await res.arrayBuffer()).byteLength > 0);
+});
+
+test("Indus Cowork /api/mcp supports CORS, tools/list, and live tools/call", async () => {
+  sarvam = { ...usual };
+  const opt = await mf.dispatchFetch("http://game.test/api/mcp", { method: "OPTIONS", headers: { origin: "https://cowork.sarvam.ai" } });
+  assert.equal(opt.status, 204);
+  assert.equal(opt.headers.get("access-control-allow-origin"), "*");
+
+  const getRes = await mf.dispatchFetch("http://game.test/api/mcp", { method: "GET" });
+  assert.equal(getRes.status, 405);
+
+  const list = await post("mcp", { jsonrpc: "2.0", id: 1, method: "tools/list" }, "10.16.0.1", { origin: "https://cowork.sarvam.ai" });
+  assert.equal(list.status, 200);
+  assert.deepEqual(list.result.tools.map((t) => t.name), ["test_refusal", "audit_pitch_traps", "draft_refusal_letter"]);
+
+  const call = await post("mcp", { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "test_refusal", arguments: { seller_said: "Shall I start?", draft_reply: "Let me think" } } }, "10.16.0.1", { origin: "https://cowork.sarvam.ai" });
+  assert.equal(call.status, 200);
+  assert.equal(call.result.structuredContent.kind, "later");
+});
+
+test("Document AI /api/read returns deterministic multi-year total when prices and tenure exist", async () => {
+  sarvam = {
+    ...usual,
+    "doc-ai": (_, form, path) => (path.endsWith("/extract") ? Response.json({ job_id: "j3" }) : path.endsWith("/status") ? Response.json({ status: "completed" }) : Response.json({
+      result: { what: "Holiday club", price: "₹1,49,000", later_costs: "₹18,500/yr maintenance", lock_in: "25 years" },
+      annotations: { what: { confidence: 0.9, sources: [] }, price: { confidence: 0.9, sources: [] }, later_costs: { confidence: 0.9, sources: [] }, lock_in: { confidence: 0.9, sources: [] } },
+    })),
+  };
+  const r = await read(page(jpeg));
+  assert.equal(r.status, 201);
+  assert.equal(r.total.totalRupees, 611_500);
+  assert.match(r.total.breakdown, /₹6,11,500/);
 });

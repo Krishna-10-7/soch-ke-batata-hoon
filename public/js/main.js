@@ -2,7 +2,7 @@
 import { exerciseFor } from "../shared/situations.js";
 import { transferResult } from "../shared/practice.js";
 import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
-import { PLAYBOOK_URL, draftFor, rightsFor } from "../shared/rights.js";
+import { PLAYBOOK_URL, coolingOffIcs, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
@@ -40,7 +40,20 @@ const state = {
   place: "door",
   ready: null, // an unknown health response should not block live requests
   calls: false, // set true when /api/health reports Sarvam Voice Agents is configured
+  clone: null, // set from /api/health (null until known)
+  mcp: true, // /api/mcp JSON-RPC 2.0 connector
 };
+const MCP_URL = "https://soch-ke-batata-hoon.pages.dev/api/mcp";
+const tried = new Set();
+const markTried = (...names) => {
+  let changed = false;
+  for (const n of names) if (n && !tried.has(n)) { tried.add(n); changed = true; }
+  if (changed && $("guide")?.open) productGuide();
+};
+let cloneUrl = null;
+let stopShield = () => {};
+const revokeCloneUrl = () => { if (cloneUrl) { URL.revokeObjectURL(cloneUrl); cloneUrl = null; } };
+const clearCloneUrl = () => { stopShield(); stopShield = () => {}; revokeCloneUrl(); };
 
 // What this browser remembers: the best result against each seller, and the soft thing you said last time.
 const memory = {
@@ -120,9 +133,9 @@ function layout() {
   const titled = document.body.dataset.screen === "title";
   const narrow = innerWidth <= 860 || innerWidth / innerHeight <= 0.85;
   const sideways = innerHeight <= 500 && innerWidth > innerHeight;
-  const split = rewind.open && (!narrow || sideways);
-  const covered = split || sideways ? 0 : high ? high / innerHeight : titled && narrow ? $("title").offsetHeight / innerHeight : 0;
-  room.resize(innerWidth, innerHeight, { covered, aside: titled, instant: still, side: (split || sideways) && high ? (panel.offsetWidth + 10) / innerWidth : 0 });
+  const split = false;
+  const covered = sideways ? 0 : high ? high / innerHeight : titled && narrow ? $("title").offsetHeight / innerHeight : 0;
+  room.resize(innerWidth, innerHeight, { covered, aside: titled, instant: still, side: sideways && high ? (panel.offsetWidth + 10) / innerWidth : 0 });
   document.documentElement.style.setProperty("--dock", high + "px");
 }
 addEventListener("resize", layout);
@@ -291,15 +304,15 @@ book(state.lang);
 
 // ---- talking to the server ---------------------------------------------------------------------------------------
 
-const PATIENCE = { peek: 8000, dictate: 40_000, hear: 20_000, comeback: 12_000, invent: 60_000, read: 45_000 };
+const PATIENCE = { peek: 8000, dictate: 40_000, hear: 35_000, comeback: 20_000, invent: 60_000, read: 45_000, clone: 45_000, translate: 15_000, mcp: 25_000 };
 
 const isWoman = (who = state.who) => who?.gender === "woman";
 
 async function post(path, body, signal) {
   const form = body instanceof FormData;
   if (path === "peek" || path === "hear") {
-    if (form) body.set("scene", state.exercise);
-    else body = { ...body, scene: state.exercise };
+    if (form) { if (!body.has("scene") && state.exercise) body.set("scene", state.exercise); }
+    else if (body.scene == null && state.exercise) body = { ...body, scene: state.exercise };
   }
   const ctl = new AbortController();
   const onAbort = () => ctl.abort(signal.reason);
@@ -333,7 +346,10 @@ function screen(name) {
   $("card").hidden = name !== "card";
   if (name !== "play") { $("say").hidden = true; $("you").hidden = true; }
   if (name !== "play") $("stamp").hidden = true;
+  if (name !== "card") clearCloneUrl();
   $("ticket").hidden = true;
+  if ($("offerStrip")) $("offerStrip").hidden = true;
+  if ($("offerPill")) { $("offerPill").hidden = true; $("offerPill").setAttribute("aria-expanded", "false"); }
   layout();
 }
 
@@ -346,6 +362,7 @@ $("answer").disabled = false;
 $("frontDoor").onclick = () => { unlock(); ring(1); };
 $("bankVisit").onclick = () => { unlock(); ring(0, { place: "bank" }); };
 $("familyVisit").onclick = () => { unlock(); ring(3, { place: "family" }); };
+$("pinkyVisit").onclick = () => { unlock(); ring(2); };
 $("emiVisit").onclick = () => { unlock(); invite({ shop: true }); };
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
@@ -356,6 +373,8 @@ fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((h) => {
   if (!h) return;
   state.ready = h.ready;
   state.calls = !!h.calls;
+  state.clone = !!h.clone;
+  state.mcp = h.mcp !== false;
   $("callBtn").disabled = !state.calls;
   $("scan").disabled = $("real").disabled = $("emiVisit").disabled = h.ready === false;
   if ($("guide").open) productGuide();
@@ -385,29 +404,74 @@ $("products").onclick = productGuide;
 // never opens a microphone or spends from the purse.
 function productGuide() {
   const d = $("guide");
+  const entry = (id, name, role) => el("span", { className: tried.has(id) ? "is-tried" : "" },
+    el("b", {}, name, tried.has(id) ? el("i", { className: "tried-badge", textContent: "✓ Tried" }) : null),
+    el("span", { textContent: typeof role === "string" && role.includes(" ") ? role : t(role) }));
   const group = (target, label, entries, available = true) => {
     const button = el("button", { type: "button", disabled: !available, className: "route" },
       el("strong", {}, t(label), available ? null : el("span", { textContent: " · " + t("unavailable") })),
-      ...entries.map(([name, role]) => el("span", {}, el("b", { textContent: name }), el("span", { textContent: t(role) }))));
+      ...entries.map(([id, name, role]) => entry(id, name, role)));
     button.onclick = () => { d.close(); $(target).click(); };
     return button;
   };
   const live = state.ready !== false;
+  const mcpStatus = el("span", { className: "tiny", role: "status" });
+  const mcpOut = el("pre", { hidden: true, className: "mcp-out" });
+  const copyMcp = el("button", { type: "button", className: "ghost", textContent: "Copy MCP URL" });
+  copyMcp.onclick = async () => {
+    try { await navigator.clipboard.writeText(MCP_URL); mcpStatus.textContent = "Copied"; }
+    catch { mcpStatus.textContent = MCP_URL; }
+  };
+  const testMcp = el("button", { type: "button", className: "solid", disabled: !live, textContent: "Test Cowork MCP live" });
+  testMcp.onclick = async () => {
+    testMcp.disabled = true;
+    mcpStatus.textContent = "Calling /api/mcp…";
+    try {
+      const r = await mcpCall("audit_pitch_traps", { pitch_text: state.line?.text || SELLERS[0].lines.pitch.en, category: "mehul" });
+      markTried("cowork");
+      mcpOut.textContent = r;
+      mcpOut.hidden = false;
+      mcpStatus.textContent = "✓ Live MCP response";
+    } catch (err) {
+      mcpStatus.textContent = err.message;
+    } finally {
+      testMcp.disabled = !live;
+    }
+  };
   d.replaceChildren(
     closer(d),
-    el("h2", { id: "guideTitle", textContent: t("products") }),
+    el("h2", { id: "guideTitle", textContent: `${t("products")} · ${tried.size}/11 tried` }),
     el("p", { textContent: t(live ? "fine" : "offline") }),
     group("answer", "answer", [
-      ["Saaras v4", "ai_stt"], ["Sarvam Prism", "ai_door"],
-      ["Sarvam 105B", "ai_chat"], ["Bulbul v4 Flash", "ai_voice"],
+      ["saaras", "Saaras v4", "ai_stt"], ["prism", "Sarvam Prism", "ai_door"],
+      ["105b", "Sarvam 105B", "ai_chat"], ["bulbul", "Bulbul v4 Flash", "ai_voice"],
     ]),
-    group("scan", "scan", [["Document AI", "ai_read"], ["Mayura / Sarvam Translate", "ai_translate"]], live),
-    group("real", "real", [["Dictate", "ai_dictate"], ["Token Factory · Gemma 4", "ai_seller"]], live),
-    group("callBtn", "callback", [["Voice Agents", "ai_call"]], state.calls),
-    group("tour", "tour", [["Indus Cowork", "ai_coach"], ["Content Studio", "ai_tip"]]),
+    group("scan", "scan", [["docai", "Document AI", "ai_read"], ["mayura", "Mayura / Sarvam Translate", "ai_translate"]], live),
+    group("real", "real", [["dictate", "Dictate", "ai_dictate"], ["gemma", "Token Factory · Gemma 4", "ai_seller"]], live),
+    group("callBtn", "callback", [["agents", "Voice Agents", "ai_call"]], state.calls),
+    el("div", { className: "route route-static" },
+      el("strong", { textContent: "Your Real-Life Shield (after any visit)" }),
+      entry("studio", "Content Studio", "Clone your voice (with consent) to send a firm refusal clip"),
+      entry("cowork", "Indus Cowork (MCP)", "Live JSON-RPC 2.0 server with 3 Save-More-Money tools"),
+      el("div", { className: "mcp-inline" }, el("code", { textContent: MCP_URL }), copyMcp, testMcp, mcpStatus),
+      mcpOut),
   );
 
   if (!d.open) present(d);
+}
+
+async function mcpCall(name, args) {
+  const res = await fetch("/api/mcp", {
+    method: "POST",
+    headers: { ...pass.headers, "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+    signal: AbortSignal.timeout(PATIENCE.mcp),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.error) throw new Error(json.error?.message || json.message || t("dropped"));
+  const text = json.result?.content?.[0]?.text;
+  if (typeof text === "string" && text.trim()) return text;
+  return JSON.stringify(json.result?.structuredContent ?? json.result ?? json, null, 2);
 }
 
 /** For people who cannot see the door. */
@@ -598,27 +662,40 @@ function progress() {
 
 function refreshTicket() {
   const b = $("ticket");
+  const pill = $("offerPill");
+  const strip = $("offerStrip");
   const key = ({ bank: "bankPaper", family: "familyPaper", shop: "shopScene" })[state.exercise];
-  b.hidden = !key || state.game.over || document.body.dataset.screen !== "play";
-  if (b.hidden) return;
+  const hide = !key || state.game.over || document.body.dataset.screen !== "play";
+  b.hidden = hide;
+  if (pill) pill.hidden = hide;
+  if (hide) {
+    if (strip) strip.hidden = true;
+    if (pill) pill.setAttribute("aria-expanded", "false");
+    return;
+  }
+  const stake = rupees(ROUNDS[state.game.round].stake);
+  const label = state.exercise === "bank" ? SCENERY[state.lang].bank : t(key);
+  const headline = state.exercise === "shop" ? "₹3,000 × 12" : state.exercise === "family" ? "₹50,000" : `FD → ${t("bankPaper")}`;
+  const breakdown = state.exercise === "shop"
+    ? `${t("costPaper")} · ₹36,000 before fees · Optional add-on to charger`
+    : state.exercise === "family"
+      ? `Loan request · No written repayment terms · ${t("stake", { money: stake })}`
+      : `Deposit switch · Check lock-in & fees · ${t("stake", { money: stake })}`;
   b.dataset.scene = state.exercise;
-  b.replaceChildren(el("span", {textContent:t(key)}), el("strong", {
-    textContent:state.exercise === "shop" ? "₹3,000 × 12" : state.exercise === "family" ? "₹50,000" : "FD → "+t("bankPaper")
-  }), el("small", {textContent:t("inspectOffer")+" ↗"}));
-  if (state.exercise === "bank") b.firstChild.textContent = "CHAMAK BANK";
+  b.replaceChildren(el("span", { textContent: label }), el("strong", { textContent: headline }), el("small", { textContent: t("inspectOffer") + " ↓" }));
+  if (pill) pill.textContent = `${headline} · ${t("inspectOffer")}`;
+  if (strip) strip.replaceChildren(el("b", { textContent: label }), el("span", { textContent: breakdown }));
 }
-$("ticket").onclick = () => {
-  const d = $("requestSlip"), scene = state.exercise;
-  const bank = scene === "bank", shop = scene === "shop";
-  const detail = el("details", { className:"request-detail" },
-    el("summary",{textContent:shop ? "₹3,000 × 12" : bank ? "FD → "+t("bankPaper") : "₹50,000"}),
-    el("b",{textContent:shop ? t("costPaper")+" · ₹36,000" : t("stake",{money:rupees(ROUNDS[state.game.round].stake)})}),
-    el("p",{textContent:shop ? t("emiPitch") : t(bank ? "declineBank" : "declineFamily")}));
-  d.replaceChildren(closer(d), el("small",{textContent:t("simulated")}),
-    el("h2",{id:"requestTitle",textContent:t(shop?"shopScene":bank?"bankPaper":"familyPaper")}),
-    el("q",{textContent:state.line.text,lang:state.visitLang}),detail);
-  present(d);
-};
+function toggleOfferStrip() {
+  const strip = $("offerStrip");
+  const pill = $("offerPill");
+  if (!strip) return;
+  const open = strip.hidden;
+  strip.hidden = !open;
+  if (pill) pill.setAttribute("aria-expanded", String(open));
+}
+$("ticket").onclick = toggleOfferStrip;
+$("offerPill").onclick = toggleOfferStrip;
 function caption(line, extra = "") {
   const { who } = state;
   $("say").hidden = false;
@@ -630,13 +707,16 @@ function caption(line, extra = "") {
   const width = line.text.length * (/[\u0B80-\u0D7F]/.test(line.text) ? 1.35 : 1);
   $("say").dataset.size = width > 125 ? "s" : width > 85 ? "m" : "l";
   $("sayEn").textContent = line.en === line.text ? "" : line.en;
-  $("captions").hidden = !$("sayEn").textContent;
+  if ($("offerStrip")) $("offerStrip").hidden = true;
+  if ($("offerPill")) $("offerPill").setAttribute("aria-expanded", "false");
   toggleCaptions();
 }
 
 let englishCaptions;
 function toggleCaptions() {
-  const show = englishCaptions ?? (!state.own && innerWidth > 860);
+  const hasEn = !!$("sayEn").textContent;
+  $("captions").hidden = !hasEn || !state.own;
+  const show = hasEn && (!state.own || (englishCaptions ?? (innerWidth > 860)));
   $("captions").setAttribute("aria-pressed", String(show));
   $("sayEn").hidden = !show;
   $("dock").classList.toggle("no-english", !show);
@@ -781,6 +861,7 @@ async function reply(input) {
       }
       activity(input.wav ? "Saaras…" : "Sarvam…");
       v = await post("hear", body);
+      markTried("prism", input.wav || v.hearMs != null ? "saaras" : "");
       said = v.said;
       if (run !== state.run) return;
       you(said);
@@ -865,10 +946,11 @@ async function answerBack(said, line, v, round) {
     const r = await post("comeback", { seller: w.id, card: w.card, lang: state.lang, sellerSaid: line.text, said, kind: v.kind, next: round === "pitch" && v.open >= 0.5 });
     if (v.open < 0.5) r.grab = "";
     if (!r.text) return null;
+    markTried("105b");
     note("Sarvam 105B", "s_write", r.chatMs);
-    if (r.translateMs != null) note("Mayura", "s_translate", r.translateMs);
+    if (r.translateMs != null) { markTried("mayura"); note("Mayura", "s_translate", r.translateMs); }
     preload(sound(r)).then((audio) => {
-      if (audio && madeIn(sound(r)) > 0) note("Bulbul v4 Flash", "s_say", madeIn(sound(r)));
+      if (audio && madeIn(sound(r)) > 0) { markTried("bulbul"); note("Bulbul v4 Flash", "s_say", madeIn(sound(r))); }
     });
     return r;
   } catch {
@@ -1047,8 +1129,9 @@ function liveLine(run) {
       let m;
       try { m = JSON.parse(data); } catch { return; }
       if (!m || typeof m !== "object" || ended || run !== state.run || state.busy) return;
-      if (typeof m.said === "string") you(m.said);
+      if (typeof m.said === "string") { markTried("saaras"); you(m.said); }
       if (typeof m.open === "number") {
+        markTried("prism");
         activity("Saaras v4", judgeName(m) + " · " + m.ms + " ms");
         tremble(m.open);
       } else if (m.said) activity("Saaras v4");
@@ -1290,7 +1373,7 @@ function closer(d) {
   b.onclick = () => d.close();
   return b;
 }
-for (const id of ["xray", "invite", "guide", "modes"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
+for (const id of ["xray", "invite", "guide", "modes", "requestSlip", "story", "rewind", "call"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
 
 // ---- the end --------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -1372,12 +1455,6 @@ function coaching(game, report, progress) {
   );
 }
 
-// Only these three languages have exported Studio audio. Keep other languages opt-in.
-const TIPS = {
-  "hi-IN": "दबाव में ‘सोच के बताता हूँ’ मत कहिए। साफ़ कहिए, ‘नहीं, मुझे यह नहीं चाहिए।’",
-  "ta-IN": "அழுத்தம் கொடுத்தால் ‘யோசிச்சு சொல்றேன்’ என்று சொல்லாதீர்கள். ‘இல்லை, எனக்கு இது வேண்டாம்’ என்று தெளிவாகச் சொல்லுங்கள்.",
-  "bn-IN": "চাপ দিলে ‘ভেবে জানাব’ বলবেন না। স্পষ্ট করে বলুন, ‘না’।",
-};
 let stopRehearsal = () => {};
 
 function openRewind(who, turn, better) {
@@ -1419,12 +1496,9 @@ function openRewind(who, turn, better) {
     balance.textContent = rupees(frame.before - loss);
     const gain = turn.lost - loss;
     change.textContent = (gain >= 0 ? "+" : "−") + rupees(Math.abs(gain));
-    if (d.scrollHeight > d.clientHeight && document.activeElement?.tagName !== "TEXTAREA") {
-      d.scrollTo({ top: d.scrollHeight, behavior: still ? "instant" : "smooth" });
-    }
     d.dataset.phase = closed ? "held" : "open";
   };
-  const drill = rehearsal(who, turn, better, { replay, resetScene });
+  const drill = rehearsal(who, turn, better, { replay, resetScene, close: () => d.close() });
   d.replaceChildren(head, drill);
   d.dataset.phase = "back";
   present(d);
@@ -1438,7 +1512,7 @@ function openRewind(who, turn, better) {
   const question = state.questions?.[turn.round];
   timer = setTimeout(() => {
     resetScene(true);
-    if (question?.text === turn.sellerSaid && sound(question) && drill.querySelector("audio").paused) say(question);
+    if (question?.text === turn.sellerSaid && sound(question)) say(question);
   }, still ? 0 : 620);
   d.onclose = () => {
     active = false;
@@ -1457,28 +1531,9 @@ function openRewind(who, turn, better) {
 }
 
 function rehearsal(who, turn, better, controls) {
-  const r = state.exercise === "shop" ? {say:"Only the charger. No phone, EMI or insurance.",stop:"Do not start any instalments or insurance."} : rightsFor(who.id);
+  const r = state.exercise === "shop" ? { say: "Only the charger. No phone, EMI or insurance.", stop: "Do not start any instalments or insurance." } : rightsFor(who.id);
   const lang = state.visitLang;
   const guide = el("div", { className: "drill" });
-  const player = el("audio", { controls: true, preload: "none", hidden: true });
-  const caption = el("p", { hidden: true });
-  const picker = el("select", { ariaLabel: t("ai_tip") },
-    el("option", { value: "", textContent: t("ai_tip") }),
-    ...Object.keys(TIPS).map(code => el("option", { value: code, textContent: LANGS[code].own })));
-  picker.value = Object.hasOwn(TIPS, lang) ? lang : "";
-  picker.onchange = () => {
-    player.pause();
-    const code = picker.value;
-    caption.hidden = player.hidden = !code;
-    if (!code) return;
-    player.src = `/voice/tips/${code}.mp3`;
-    caption.lang = code;
-    caption.textContent = TIPS[code];
-  };
-  player.onplay = () => { hush(); };
-  picker.onchange();
-  guide.append(el("div", { className: "drill-head" },
-    el("b", { textContent: "Content Studio" }), picker), player, caption);
   let rec, pending, timer, seq = 0;
   let solo = false;
   const mic = el("button", { type: "button", className: "ghost", textContent: t("speak") });
@@ -1496,7 +1551,7 @@ function rehearsal(who, turn, better, controls) {
     mic.textContent = t("speak");
     mic.setAttribute("aria-pressed", "false");
   }
-  stopRehearsal = () => { reset(); player.pause(); status.textContent = ""; };
+  stopRehearsal = () => { reset(); status.textContent = ""; };
   if (!turn) return guide;
 
   const live = state.ready !== false;
@@ -1507,28 +1562,36 @@ function rehearsal(who, turn, better, controls) {
     el("div", { className: "track" }, fill, el("em")), pct);
   const result = el("output", { className: "retry-result" });
   let question = turn.sellerSaid, assisted;
-  const next = el("button", { type:"button", className:"solo-start solid", textContent:t("solo") + " →", hidden:true });
-  const check = el("button", { type:"button", className:"solo-check solid", textContent:t("judgeReply") });
+  const next = el("button", { type: "button", className: "solo-start solid", textContent: t("solo") + " →", hidden: true });
+  const check = el("button", { type: "button", className: "solo-check solid", textContent: t("judgeReply") });
+  const doneBtn = el("button", { type: "button", className: "ghost solo-done", textContent: t("close"), hidden: true });
+  doneBtn.onclick = () => controls?.close?.();
   next.onclick = async () => {
     const me = begin();
     next.disabled = true;
     const words = await state.visitWords;
     if (seq !== me || !guide.isConnected) { next.disabled = false; return; }
     solo = true;
-    const key = ({bank:"newBank",family:"newFamily",shop:"newShop"})[state.exercise] || "newOffer";
+    const key = ({ bank: "newBank", family: "newFamily", shop: "newShop" })[state.exercise] || "newOffer";
     question = words[key];
     if (lang === "hi-IN" && state.exercise === "pinky") question = "इनाम कल ले लीजिए, आज मेंबरशिप बुक कर दूँ?";
     if (lang === "hi-IN" && state.exercise === "uncle") question = "पैसे बाद में देना, अभी टीम में नाम लिख दूँ?";
     box.value = "";
+    box.hidden = check.hidden = false;
+    mic.hidden = !canRecord();
+    doneBtn.hidden = true;
+    check.textContent = t("judgeReply");
     check.disabled = true;
+    result.replaceChildren();
+    result.className = "retry-result";
     const modal = guide.closest("dialog");
     modal.querySelector(".replay-total").hidden = true;
     modal.querySelector("#rewindTitle").textContent = t("independent");
     modal.querySelector(".replay-head small").textContent = t("practiceOnly");
-    guide.replaceChildren(el("h3", {textContent:t("solo")}), el("q", {textContent:question,lang}),
-      el("div", {className:"drill-input"}, box, ...(canRecord() ? [mic] : [])), check, status, result);
+    guide.replaceChildren(el("h3", { textContent: t("solo") }), el("q", { textContent: question, lang }),
+      el("div", { className: "drill-input" }, box, ...(canRecord() ? [mic] : [])), check, status, result, doneBtn);
     modal.scrollTop = 0;
-    box.focus({preventScroll:true});
+    box.focus({ preventScroll: true });
   };
   check.onclick = () => {
     const said = box.value.trim();
@@ -1536,7 +1599,7 @@ function rehearsal(who, turn, better, controls) {
     const me = begin();
     box.disabled = mic.disabled = check.disabled = true;
     status.textContent = t("starting");
-    score({said,sellerSaid:question},me);
+    score({ said, sellerSaid: question }, me, true);
   };
   function draw(v) {
     meter.dataset.at = doorState(v.open);
@@ -1550,19 +1613,34 @@ function rehearsal(who, turn, better, controls) {
     result.append(el("span", { textContent: `${t("simulated")} · −${rupees(turn.lost)} → ${loss ? "−" : ""}${rupees(loss)}` }),
       el("strong", { textContent: (delta >= 0 ? "+" : "−") + rupees(Math.abs(delta)) }));
   }
-  function show(v) {
+  function show(v, spokenText = "") {
     if (v.skip || v.kind === "unclear") {
       status.textContent = v.why || t(v.skip ? "dropped" : "k_unclear");
       return;
     }
+    if (!v.recorded) markTried("prism", v.hearMs != null ? "saaras" : "");
     if (solo) {
       const final = transferResult(v);
-      const row = (name, reason) => el("div", {}, el("span", {textContent:t(name)}), el("b", {textContent:kind(reason)}));
+      const heard = v.said || spokenText || box.value.trim();
+      const row = (name, reason) => el("div", {}, el("span", { textContent: t(name) }), el("b", { textContent: kind(reason) }));
       result.className = "solo-summary";
       result.dataset.held = String(final.held);
-      result.replaceChildren(row("original",feedbackKind(turn)),row("assisted",assisted),row("independent",final.reason),
-        el("p",{textContent:final.held ? "✓ " + t("latch_held") : t("coach_" + (v.kind==="rude" ? "gentle" : "clear"))}));
-      check.hidden = box.hidden = mic.hidden = true;
+      result.replaceChildren(
+        heard ? el("p", { className: "solo-heard" }, el("strong", { textContent: t("x_said") + " " }), el("q", { textContent: heard, lang })) : null,
+        row("original", feedbackKind(turn)),
+        row("assisted", assisted),
+        row("independent", final.reason),
+        el("p", { textContent: final.held ? "✓ " + t("latch_held") : t("coach_" + (v.kind === "rude" ? "gentle" : "clear")) }),
+      );
+      if (final.held) {
+        check.hidden = box.hidden = mic.hidden = true;
+        doneBtn.hidden = false;
+      } else {
+        check.hidden = box.hidden = false;
+        mic.hidden = !canRecord();
+        check.textContent = t("try_again");
+        doneBtn.hidden = false;
+      }
       room.person.mood(final.held ? "shock" : "sly");
       room.setDoor(final.held ? 0 : v.open);
       if (final.held) fx.bolt();
@@ -1574,13 +1652,14 @@ function rehearsal(who, turn, better, controls) {
     }
     status.textContent = [v.hearMs != null ? "Saaras" : "", judgeName(v), v.recorded ? t("recorded") : v.ms + " ms", kind(feedbackKind(v))].filter(Boolean).join(" · ");
   }
-  async function score(body, me) {
+  async function score(body, me, useHear = false) {
     pending = new AbortController();
     try {
-      const v = await post(body instanceof FormData ? "hear" : "peek", body, pending.signal);
+      const endpoint = body instanceof FormData || useHear ? "hear" : "peek";
+      const v = await post(endpoint, body, pending.signal);
       if (me !== seq) return;
       if (body instanceof FormData && v.said) box.value = v.said;
-      show(v);
+      show(v, v.said || (typeof body?.said === "string" ? body.said : ""));
     } catch (err) {
       if (me === seq) status.textContent = err.message;
     } finally {
@@ -1589,7 +1668,6 @@ function rehearsal(who, turn, better, controls) {
   }
   function begin() {
     hush();
-    player.pause();
     controls?.resetScene();
     reset();
     draw(turn);
@@ -1604,7 +1682,6 @@ function rehearsal(who, turn, better, controls) {
   };
   mic.onclick = async () => {
     if (rec) { rec.stop(); return; }
-    player.pause();
     const me = begin();
     box.disabled = mic.disabled = true;
     if (solo) check.disabled = true;
@@ -1628,7 +1705,7 @@ function rehearsal(who, turn, better, controls) {
       form.set("audio", got.wav, "retry.wav");
       form.set("sellerSaid", question);
       form.set("lang", lang);
-      await score(form, me);
+      await score(form, me, true);
     } catch (err) {
       if (me === seq) { release(); reset(); status.textContent = t(err.name === "NotAllowedError" ? "mic_blocked" : "no_mic"); }
     }
@@ -1637,7 +1714,6 @@ function rehearsal(who, turn, better, controls) {
     const b = el("button", { type: "button", className: "try-line" },
       el("b", { textContent: label }), el("q", { textContent: text, lang: verdict ? lang : "en" }));
     b.onclick = () => {
-      player.pause();
       const me = begin();
       box.value = text;
       if (verdict) show({ ...verdict, recorded: true });
@@ -1647,30 +1723,160 @@ function rehearsal(who, turn, better, controls) {
   };
   draw(turn);
   guide.prepend(el("h3", { textContent: t("retry_line") }), el("q", { textContent: turn.sellerSaid, lang }));
-  // Use the playbook as the coaching source, keeping the original Studio clip separate.
   const advice = lesson(state.game, who, turn).advice;
-  guide.querySelector("h3").after(el("p", { className:"coach-note", textContent:t("coach_" + advice) }));
-  if (live) {
-    const playbook = suggestion("Indus Cowork · " + t("ai_coach"), turn.round === "trap" ? r.stop : r.say);
-    guide.append(playbook);
+  guide.querySelector("h3").after(el("p", { className: "coach-note", textContent: t("coach_" + advice) }));
+  // ONE sharp suggested refusal (no duplicate green box).
+  if (better) {
+    guide.append(suggestion(t("or_try"), better.text, better.verdict));
+  } else if (live) {
+    const one = suggestion(t("or_try"), turn.round === "trap" ? r.stop : r.say);
+    guide.append(one);
     state.visitWords.then(words => {
-      if (!playbook.isConnected || solo || lang === "en-IN") return;
-      const key = ({bank:"declineBank",shop:"declineShop",family:"declineFamily"})[state.exercise];
+      if (!one.isConnected || solo || lang === "en-IN") return;
+      const key = ({ bank: "declineBank", shop: "declineShop", family: "declineFamily" })[state.exercise];
       if (!key) return;
-      const native = suggestion("Indus Cowork · " + t("ai_coach"), words[key]);
+      const native = suggestion(t("or_try"), words[key]);
       native.querySelector("q").lang = lang;
-      playbook.replaceWith(native);
+      one.replaceWith(native);
     });
   }
-  if (better) guide.append(suggestion(t("recorded"), better.text, better.verdict));
   box.readOnly = !live;
   if (live) guide.append(el("div", { className: "drill-input" }, box, ...(canRecord() ? [mic] : [])));
   guide.append(meter, result, status, next);
   return guide;
 }
 
-function rightsCard(who) {
+function downloadBlob(blob, filename) {
+  const href = URL.createObjectURL(blob);
+  const a = el("a", { href, download: filename });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(href), 5000);
+}
+
+function shieldCard(who) {
   const r = rightsFor(who.id);
+  const live = state.ready !== false;
+  const section = el("section", { className: "cut shield" });
+  const heading = el("h3", { textContent: "Your Real-Life Shield" });
+
+  // Tabs inside the Real-Life Shield
+  const tabList = el("div", { className: "shield-tabs", role: "tablist", ariaLabel: "Real-life actions" });
+  const makeTab = (id, label) => {
+    const b = el("button", { type: "button", className: "shield-tab", role: "tab", id: `st-${id}`, ariaSelected: "false", textContent: label });
+    b.setAttribute("aria-controls", `sp-${id}`);
+    return b;
+  };
+  const tVoice = makeTab("voice", "Voice Clone");
+  const tDraft = makeTab("draft", "Draft & Remind");
+  const tMcp = makeTab("mcp", "Cowork MCP");
+  tabList.append(tVoice, tDraft, tMcp);
+
+  // ---- A. Content Studio: Instant Voice Clone ----
+  const pVoice = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-voice" });
+  pVoice.setAttribute("aria-labelledby", "st-voice");
+  const cloneText = el("textarea", { rows: 2, maxLength: 380, value: r.say, ariaLabel: "Refusal line to speak in your voice" });
+  const cloneLang = el("select", { ariaLabel: "Language for your cloned refusal" },
+    ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
+  cloneLang.value = state.visitLang;
+  const consentCheck = el("input", { type: "checkbox" });
+  const consentLabel = el("label", { className: "consent-row" }, consentCheck,
+    el("span", { textContent: "I confirm this is my own voice and I consent to cloning it for this refusal clip." }));
+  let sampleWav = null;
+  let sampleRec = null;
+  const recBtn = el("button", { type: "button", className: "ghost", disabled: !live || !canRecord(), textContent: "Record 6s voice sample" });
+  const genBtn = el("button", { type: "button", className: "solid", disabled: true, textContent: "Generate in my voice" });
+  const cloneStatus = el("p", { className: "tiny", role: "status" });
+  const audioEl = el("audio", { controls: true, hidden: true });
+  const dlBtn = el("button", { type: "button", className: "ghost", hidden: true, textContent: "Download audio" });
+  let lastCloneBlob = null;
+  stopShield = () => {
+    sampleRec?.cancel(); sampleRec = null;
+    noteRec?.cancel(); noteRec = null;
+    audioEl.pause();
+  };
+  const syncGen = () => { genBtn.disabled = !live || state.clone === false || !sampleWav || !consentCheck.checked || !cloneText.value.trim(); };
+  consentCheck.onchange = syncGen;
+  cloneText.oninput = syncGen;
+  recBtn.onclick = async () => {
+    if (sampleRec) { sampleRec.stop(); return; }
+    hush();
+    try {
+      recBtn.disabled = true;
+      cloneStatus.textContent = "Speak clearly for ~6 seconds (e.g. a quick intro or refusal)…";
+      const rec = await listen({ maxSeconds: 8, quietAfter: 2.0, giveUpAfter: 8 });
+      sampleRec = rec;
+      recBtn.disabled = false;
+      recBtn.textContent = "Stop recording";
+      recBtn.setAttribute("aria-pressed", "true");
+      const got = await rec.result;
+      sampleRec = null;
+      release();
+      recBtn.setAttribute("aria-pressed", "false");
+      recBtn.textContent = "Re-record voice sample";
+      if (got.cancelled || got.silent || !got.wav) {
+        cloneStatus.textContent = t("heard_nothing");
+        return;
+      }
+      sampleWav = got.wav;
+      cloneStatus.textContent = `Voice sample ready (${(got.seconds ?? 0).toFixed(1)}s). Tick consent and generate.`;
+      syncGen();
+    } catch (err) {
+      sampleRec = null;
+      release();
+      recBtn.disabled = !live || !canRecord();
+      recBtn.setAttribute("aria-pressed", "false");
+      recBtn.textContent = "Record 6s voice sample";
+      cloneStatus.textContent = err?.name === "NotAllowedError" ? t("mic_blocked") : err.message;
+    }
+  };
+  genBtn.onclick = async () => {
+    if (genBtn.disabled) return;
+    genBtn.disabled = true;
+    genBtn.classList.add("loading");
+    cloneStatus.textContent = "Content Studio is cloning your refusal…";
+    try {
+      const form = new FormData();
+      form.set("audio", sampleWav, "sample.wav");
+      form.set("text", cloneText.value.trim());
+      form.set("lang", cloneLang.value);
+      form.set("consent", "yes");
+      const res = await fetch("/api/clone-refusal", { method: "POST", headers: pass.headers, body: form, signal: AbortSignal.timeout(PATIENCE.clone) });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || t("dropped"));
+      }
+      const blob = await res.blob();
+      revokeCloneUrl();
+      lastCloneBlob = blob;
+      cloneUrl = URL.createObjectURL(blob);
+      audioEl.src = cloneUrl;
+      audioEl.hidden = false;
+      dlBtn.hidden = false;
+      const ms = res.headers.get("X-Clone-Ms");
+      markTried("studio");
+      cloneStatus.textContent = `Content Studio${ms ? " · " + ms + " ms" : ""} · Ready to play or send.`;
+      audioEl.play().catch(() => {});
+    } catch (err) {
+      cloneStatus.textContent = err.message;
+    } finally {
+      genBtn.classList.remove("loading");
+      syncGen();
+    }
+  };
+  dlBtn.onclick = () => { if (lastCloneBlob) downloadBlob(lastCloneBlob, `refusal-${cloneLang.value}.${lastCloneBlob.type.includes("mpeg") ? "mp3" : "wav"}`); };
+  pVoice.append(
+    el("p", { className: "tiny", textContent: "Hear & send your firm refusal in YOUR own voice across all 11 Indian languages (Content Studio)." }),
+    cloneText,
+    el("div", { className: "samples" }, recBtn, cloneLang),
+    consentLabel,
+    el("div", { className: "samples" }, genBtn, dlBtn),
+    cloneStatus,
+    audioEl,
+  );
+
+  // ---- B. Localized Draft (Mayura) + Dictate + .ics ----
+  const pDraft = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-draft", hidden: true });
+  pDraft.setAttribute("aria-labelledby", "st-draft");
   const draft = draftFor(who.id, who.paper?.found);
   const status = el("span", { className: "tiny", role: "status" });
   const alternate = who.paper || who.id === "pinky" || who.id === "mehul"
@@ -1678,9 +1884,17 @@ function rightsCard(who) {
   const mode = alternate ? el("select", { ariaLabel: "Message to prepare" },
     el("option", { value: "refuse", textContent: "Decline a new offer" }),
     el("option", { value: "cancel", textContent: "Already signed up? Request cancellation" })) : null;
-  const copy = el("button", { type: "button", className: "ghost", textContent: draft.label });
+  const trLang = el("select", { ariaLabel: "Translate draft language" },
+    ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
+  trLang.value = state.visitLang;
+  const trBtn = el("button", { type: "button", className: "ghost", disabled: !live, textContent: "Translate draft (Mayura)" });
+  const dicBtn = el("button", { type: "button", className: "ghost", disabled: !live || !canRecord(), textContent: "Dictate my note" });
+  const icsBtn = el("button", { type: "button", className: "ghost", textContent: "Cooling-off reminder (.ics)" });
+  const copy = el("button", { type: "button", className: "solid", textContent: draft.label });
   const box = el("textarea", { ariaLabel: draft.subject, value: draft.body, rows: 5 });
+  const dicDiff = el("p", { className: "tiny", hidden: true });
   let selected = draft;
+  let noteRec = null;
   if (mode) mode.onchange = () => {
     selected.body = box.value;
     selected = mode.value === "cancel" ? alternate : draft;
@@ -1688,25 +1902,141 @@ function rightsCard(who) {
     box.ariaLabel = selected.subject;
     copy.textContent = selected.label;
     status.textContent = "";
+    dicDiff.hidden = true;
   };
-  copy.onclick = async () => {
+  trBtn.onclick = async () => {
+    const to = trLang.value;
+    if (to === "en-IN") { box.value = selected.body; status.textContent = "English draft restored."; return; }
+    trBtn.disabled = true;
+    status.textContent = "Mayura translating…";
     try {
-      await navigator.clipboard.writeText(box.value);
-      status.textContent = "Copied";
-    } catch {
-      box.select();
-      status.textContent = "Select and copy the draft.";
+      const out = await post("translate", { text: selected.body.slice(0, 950), from: "en-IN", to, mode: "formal" });
+      box.value = out.translated || box.value;
+      box.lang = to;
+      markTried("mayura");
+      status.textContent = `Mayura · ${out.ms} ms · ${LANGS[to].own}`;
+    } catch (err) {
+      status.textContent = err.message;
+    } finally {
+      trBtn.disabled = !live;
     }
   };
+  dicBtn.onclick = async () => {
+    if (noteRec) { noteRec.stop(); return; }
+    hush();
+    try {
+      dicBtn.disabled = true;
+      status.textContent = "Dictate your refusal or complaint note…";
+      const rec = await listen({ maxSeconds: 18, quietAfter: 2.0, giveUpAfter: 8 });
+      noteRec = rec;
+      dicBtn.disabled = false;
+      dicBtn.textContent = "Stop";
+      dicBtn.setAttribute("aria-pressed", "true");
+      const got = await rec.result;
+      noteRec = null;
+      release();
+      dicBtn.setAttribute("aria-pressed", "false");
+      dicBtn.textContent = "Dictate my note";
+      if (got.cancelled || got.silent || !got.wav) { status.textContent = t("heard_nothing"); return; }
+      const form = new FormData();
+      form.set("audio", got.wav, "complaint.wav");
+      form.set("lang", trLang.value);
+      form.set("purpose", "complaint");
+      status.textContent = "Dictate cleaning your note…";
+      const out = await post("dictate", form);
+      markTried("dictate");
+      if (out.text) {
+        box.value = out.text;
+        box.lang = out.lang || trLang.value;
+        dicDiff.hidden = !(out.transcript && out.transcript !== out.text);
+        dicDiff.textContent = dicDiff.hidden ? "" : `Original: ${out.transcript}`;
+        status.textContent = `Dictate · ${out.ms} ms` + (out.degraded ? ` · ${t("raw_pitch")}` : "");
+      }
+    } catch (err) {
+      noteRec = null;
+      release();
+      dicBtn.disabled = !live || !canRecord();
+      dicBtn.setAttribute("aria-pressed", "false");
+      dicBtn.textContent = "Dictate my note";
+      status.textContent = err?.name === "NotAllowedError" ? t("mic_blocked") : err.message;
+    }
+  };
+  icsBtn.onclick = () => {
+    const ics = coolingOffIcs(who.id, who.paper?.found);
+    downloadBlob(new Blob([ics.content], { type: "text/calendar;charset=utf-8" }), ics.filename);
+    status.textContent = `Reminder saved for ${ics.deadline} (${ics.days}-day window).`;
+  };
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(box.value); status.textContent = "Copied"; }
+    catch { box.select(); status.textContent = "Select and copy the draft."; }
+  };
   box.oninput = () => { status.textContent = ""; };
-  return el("details", { className: "cut rights" },
-    el("summary", { textContent: "Indus Cowork · " + r.title }),
-    el("p", {}, r.rule), mode, box,
-    el("div", { className: "samples" }, copy, status),
+  pDraft.append(
+    el("p", { className: "tiny", textContent: r.rule }),
+    mode,
+    box,
+    dicDiff,
+    el("div", { className: "samples" }, trLang, trBtn, dicBtn),
+    el("div", { className: "samples" }, copy, icsBtn, status),
     el("p", { className: "tiny" },
       r.helpline, " · ",
       el("a", { href: r.url, target: "_blank", rel: "noopener", textContent: r.source }), " · ",
-      el("a", { href: PLAYBOOK_URL, target: "_blank", rel: "noopener", textContent: "Full playbook" })));
+      el("a", { href: PLAYBOOK_URL, target: "_blank", rel: "noopener", textContent: "Full playbook" })),
+  );
+
+  // ---- C. Indus Cowork Agent Shield (MCP) ----
+  const pMcp = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-mcp", hidden: true });
+  pMcp.setAttribute("aria-labelledby", "st-mcp");
+  const mcpTool = el("select", { ariaLabel: "Cowork tool" },
+    el("option", { value: "audit_pitch_traps", textContent: "audit_pitch_traps (find consent traps)" }),
+    el("option", { value: "test_refusal", textContent: "test_refusal (score your reply)" }));
+  const mcpStatus = el("p", { className: "tiny", role: "status" });
+  const mcpOut = el("pre", { hidden: true, className: "mcp-out" });
+  const copyMcp = el("button", { type: "button", className: "ghost", textContent: "Copy MCP URL" });
+  const runMcp = el("button", { type: "button", className: "solid", disabled: !live, textContent: "Test Cowork tool live" });
+  copyMcp.onclick = async () => {
+    try { await navigator.clipboard.writeText(MCP_URL); mcpStatus.textContent = "Copied connector URL."; }
+    catch { mcpStatus.textContent = MCP_URL; }
+  };
+  runMcp.onclick = async () => {
+    runMcp.disabled = true;
+    mcpStatus.textContent = "Calling /api/mcp…";
+    try {
+      const worst = state.game.turns.at(-1);
+      const args = mcpTool.value === "test_refusal"
+        ? { seller_said: worst?.sellerSaid || who.lines.pitch.text, draft_reply: worst?.customerSaid || r.say, scene: state.exercise }
+        : { pitch_text: who.lines.trap.text || who.lines.pitch.text, category: who.id };
+      const out = await mcpCall(mcpTool.value, args);
+      markTried("cowork");
+      mcpOut.textContent = out;
+      mcpOut.hidden = false;
+      mcpStatus.textContent = "✓ Live JSON-RPC 2.0 response from Indus Cowork connector.";
+    } catch (err) {
+      mcpStatus.textContent = err.message;
+    } finally {
+      runMcp.disabled = !live;
+    }
+  };
+  pMcp.append(
+    el("p", { className: "tiny", textContent: "Connect this MCP server to Indus Cowork so an agent can audit pitches, score draft replies, and write localized refusal letters." }),
+    el("code", { className: "mcp-url", textContent: MCP_URL }),
+    el("div", { className: "samples" }, mcpTool, copyMcp),
+    runMcp,
+    mcpStatus,
+    mcpOut,
+  );
+
+  const pairs = [[tVoice, pVoice], [tDraft, pDraft], [tMcp, pMcp]];
+  const pick = (active) => pairs.forEach(([tab, panel]) => {
+    const on = tab === active;
+    tab.setAttribute("aria-selected", String(on));
+    panel.hidden = !on;
+  });
+  pairs.forEach(([tab]) => { tab.onclick = () => pick(tab); });
+  pick(tVoice);
+
+  section.append(heading, tabList, pVoice, pDraft, pMcp);
+  return section;
 }
 
 // This example is printed on the bundled flyer. Only the explicit scan action calls Document AI.
@@ -1750,13 +2080,15 @@ function showCard(sum) {
   const nextName = (state.own && state.books.ready?.sellers[nextSeller.id]?.name.text) || nextSeller.name.en;
 
   const next = () => ring(state.next);
+  const callAfterMehul = !state.guided && who.id === "mehul" && state.calls;
   const actions = state.guided
     ? [btn(t("answer"), again, true), btn(t("close"), goHome), btn(t("share"), () => share(sum, metrics))]
-    : [
-        perfect ? btn(t("next", { who: nextName }), next, true) : btn(t("try_again"), again, true),
-        perfect ? btn(t("play_again"), again) : btn(t("next", { who: nextName }), next),
-        btn(t("share"), () => share(sum, metrics)),
-      ];
+    : callAfterMehul
+      ? [btn(t("callback"), () => openCall(sum), !sum.worst), btn(t("share"), () => share(sum, metrics))]
+      : [
+          perfect ? btn(t("next", { who: nextName }), next, true) : btn(t("try_again"), again, true),
+          btn(t("share"), () => share(sum, metrics)),
+        ];
 
   const turns = el("ol", { className: "turns" }, ...game.turns.map((x) => {
     const q = el("q", { textContent: x.customerSaid, lang: state.lang });
@@ -1766,10 +2098,10 @@ function showCard(sum) {
   }));
 
   const fact = FACTS[who.id];
-  const drill = sum.worst ? null : rehearsal(who, null, null);
   const retry = sum.worst && (state.ready !== false || report.alternative) ? btn("◀◀  " + t("retry_line"),
     () => openRewind(who, sum.worst, report.alternative), true) : null;
-  if (retry) actions[0].classList.remove("main");
+  if (retry && actions[0]) actions[0].classList.remove("main");
+  const primaryActs = [retry, ...actions].filter(Boolean).slice(0, 3);
   card.replaceChildren(
     el("div", { className: "verdict" },
       el("h2", { textContent: big, lang: state.lang, tabIndex: -1 }),
@@ -1780,21 +2112,23 @@ function showCard(sum) {
           el("dd", { textContent: (turn.lost ? "−" : "") + rupees(turn.lost) })))),
       el("dl", { className: "metrics" }, ...metrics.map(([label, score]) =>
         el("div", {}, el("dt", { textContent: label }), el("dd", { textContent: score })))),
-      el("div", { className: "acts" },
-        retry, ...actions,
-        state.ready === false ? null : btn("Dictate · " + t("real"), () => invite()),
-        state.calls ? btn(t("callback"), () => openCall(sum)) : null,
-      ),
+      el("div", { className: "acts" }, ...primaryActs),
     ),
     el("div", { className: "tale" },
-      coaching(game, report, progress),
-      drill,
-      rightsCard(who),
-      state.guided ? tourOffer() : null,
-      turns,
-      who.paper ? smallPrint(who.paper.found) : null,
-      street(),
-      el("div", { className: "fact" }, el("p", {}, state.own ? t("fact_" + who.id) : fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
+      el("div", { className: "tale-block" },
+        coaching(game, report, progress),
+        turns,
+        who.paper ? smallPrint(who.paper.found) : null,
+      ),
+      shieldCard(who),
+      el("div", { className: "tale-block" },
+        street(),
+        state.guided ? tourOffer() : null,
+        el("div", { className: "cut" },
+          el("p", {},
+            state.ready === false ? null : (() => { const b = el("button", { type: "button", className: "link", textContent: t("real") + " / " + t("scan") }); b.onclick = () => invite(); return b; })())),
+        el("div", { className: "fact" }, el("p", {}, state.own ? t("fact_" + who.id) : fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
+      ),
     ),
   );
   screen("card");
@@ -1872,11 +2206,10 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
     try {
       let wav;
       if (example) {
-        // Use a bundled seller's actual pitch, re-encoded just like a microphone recording.
-        const response = await fetch(`/voice/${state.lang}/chacha-pitch.mp3`, { signal: ctl.signal });
+        // Real 1st-person rambling Hinglish pitch so Dictate visibly cleans filler & formats ₹5,000.
+        const response = await fetch("/voice/listen/dictate-sample.wav", { signal: ctl.signal });
         if (!response.ok) throw new Error(t("demo_lost"));
-        const audio = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await response.arrayBuffer());
-        wav = new Blob([wavBytes(audio.getChannelData(0))], { type: "audio/wav" });
+        wav = await response.blob();
       } else {
         const rec = await listen({ maxSeconds: 18, quietAfter: 2.2, giveUpAfter: 8 });
         if (me !== waiting) { rec.cancel(); release(); return; }
@@ -1899,13 +2232,15 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
       note.textContent = t("ai_dictate") + "…";
       const form = new FormData();
       form.set("audio", wav, "pitch.wav");
-      form.set("lang", state.lang);
+      form.set("lang", example ? "hi-IN" : state.lang);
+      form.set("purpose", "pitch");
       const out = await post("dictate", form, ctl.signal);
       if (me !== waiting) return;
       if (!out.text) throw new Error(t("heard_nothing"));
+      markTried("dictate");
       box.value = out.text.slice(0, 380);
       raw.replaceChildren(el("summary", { textContent: t("raw_pitch") }),
-        el("p", { textContent: out.transcript || out.text, lang: out.lang || state.lang }));
+        el("p", { textContent: out.transcript || out.text, lang: out.lang || (example ? "hi-IN" : state.lang) }));
       raw.hidden = false;
       raw.open = out.transcript !== out.text;
       note.textContent = `Dictate · ${out.ms} ms · ` + t(out.degraded ? "raw_pitch" : "review_pitch");
@@ -1933,6 +2268,7 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
     try {
       const p = await post("invent", { who: box.value, paper: paper?.paper, lang: state.lang }, ctl.signal);
       if (me !== waiting || run !== state.run) return;
+      markTried(p.model === "gemma4" ? "gemma" : "105b");
       pending = null;
       d.close();
       ring({ ...p, paper, preset: shop && box.value.trim() === preset, look: lookFor(p) }, { place: shop ? "shop" : "door" });
@@ -1983,24 +2319,30 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
       form.set("lang", state.lang);
       const got = await post("read", form, ctl.signal);
       if (me !== waiting) return;
+      markTried("docai", Object.values(got.found).some((f) => f.own) ? "mayura" : "");
       paper = { ...got, picture: page.canvas };
       sheet.className = "sheet";
       const rows = PRINT.filter((k) => got.found[k]);
       sheet.append(ringed(page.canvas, rows.filter((k) => k !== "price").map((k) => got.found[k].box)));
       const other = el("button", { type: "button", className: "link", textContent: t("p_other") });
       other.onclick = () => { paper = null; plain(); };
+      const totalBox = got.total?.breakdown
+        ? el("div", { className: "paper-total" },
+            el("b", { textContent: "Estimated total over lock-in" }),
+            el("span", { textContent: got.total.breakdown }))
+        : null;
       desk.replaceChildren(sheet, el("div", { className: "found" },
         el("b", { className: "source", textContent: [
           "Document AI", Number.isFinite(got.ms) ? got.ms + " ms" : null,
           Object.values(got.found).some((f) => f.own) ? "Mayura" : null,
         ].filter(Boolean).join(" · ") }),
         el("h3", { textContent: got.found.what?.text ?? t("p_found") }),
+        totalBox,
         rows.length > (got.found.price ? 1 : 0) ? el("p", { className: "tiny", textContent: t("p_found") }) : el("p", { className: "tiny", textContent: t("p_none") }),
         el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", { textContent: (state.own && got.found[k].own) || got.found[k].text })])),
         other));
       setBusy(false);
       go.focus({ preventScroll: true });
-      go.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } catch (err) {
       if (ctl.signal.aborted || me !== waiting) return;
       plain();
@@ -2018,15 +2360,35 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
   }));
   setBusy(state.ready === false);
   if (state.ready === false) note.textContent = t("unavailable") + " · " + t("offline");
-  d.classList.toggle("scan-first", scan);
-  const body = scan
-    ? [desk, prompt, voice, raw, box, chips]
-    : shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips, desk];
+
+  // Clean 2-tab layout so Document AI never clips off-screen.
+  const tabDescribe = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-desc", ariaSelected: "false", textContent: "Describe with Dictate" });
+  tabDescribe.setAttribute("aria-controls", "ip-desc");
+  const tabScan = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-scan", ariaSelected: "false", textContent: "Scan with Document AI" });
+  tabScan.setAttribute("aria-controls", "ip-scan");
+  const tabBar = el("div", { className: "invite-tabs", role: "tablist", ariaLabel: "How to start" }, tabDescribe, tabScan);
+  const pDescribe = el("div", { role: "tabpanel", id: "ip-desc" },
+    ...(shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips]));
+  pDescribe.setAttribute("aria-labelledby", "it-desc");
+  const pScan = el("div", { role: "tabpanel", id: "ip-scan" }, desk);
+  pScan.setAttribute("aria-labelledby", "it-scan");
+  const showTab = (isScan) => {
+    tabDescribe.setAttribute("aria-selected", String(!isScan));
+    tabScan.setAttribute("aria-selected", String(isScan));
+    pDescribe.hidden = isScan;
+    pScan.hidden = !isScan;
+    d.classList.toggle("scan-first", isScan);
+  };
+  tabDescribe.onclick = () => showTab(false);
+  tabScan.onclick = () => showTab(true);
+  showTab(scan);
 
   d.replaceChildren(
     closer(d),
-    el("h2", { id: "inviteTitle", textContent: t(scan ? "scan" : shop ? "shopScene" : "i_title") }),
-    ...body,
+    el("h2", { id: "inviteTitle", textContent: t(shop ? "shopScene" : "i_title") }),
+    tabBar,
+    pDescribe,
+    pScan,
     el("div", { className: "invite-foot" }, note, go),
   );
   present(d);
@@ -2083,6 +2445,7 @@ async function connectCall(sum) {
   const status = el("p", { className: "call-state", role: "status", textContent: t("starting") + "…" });
   const orb = el("div", { className: "call-orb", ariaHidden: "true" }, el("span", { textContent: "M" }));
   const log = el("div", { className: "call-log" });
+  const verdictBox = el("div", { className: "call-verdict", hidden: true });
   const muteBtn = el("button", { type: "button", disabled: true, className: "ghost", textContent: t("micOff") });
   const hangBtn = el("button", { type: "button", className: "solid call-end", textContent: t("endCall") });
   const note = el("p", { className: "tiny", textContent: t("callSafe") });
@@ -2141,10 +2504,44 @@ async function connectCall(sum) {
       ),
     ),
     log,
+    verdictBox,
     note,
     el("div", { className: "call-acts" }, muteBtn, hangBtn),
   );
   hangBtn.focus();
+
+  async function scoreCall() {
+    const pairs = [];
+    for (let i = 0; i < transcript.length; i++) {
+      if (transcript[i].who !== "you" || !transcript[i].text.trim()) continue;
+      let asked = SELLERS[0].lines.pitch.text;
+      for (let j = i - 1; j >= 0; j--) if (transcript[j].who === "them") { asked = transcript[j].text; break; }
+      pairs.push({ said: transcript[i].text.trim(), sellerSaid: asked });
+    }
+    const sample = pairs.slice(-4);
+    if (!sample.length || state.ready === false || ctl.signal.aborted) return;
+    verdictBox.hidden = false;
+    verdictBox.replaceChildren(el("b", { textContent: "Prism Call Verdict · scoring your replies…" }));
+    const results = await Promise.all(sample.map(async (p) => {
+      try {
+        const v = await post("hear", { said: p.said, sellerSaid: p.sellerSaid, scene: "bank" }, ctl.signal);
+        markTried("prism");
+        return { ...p, v };
+      } catch { return null; }
+    }));
+    if (ctl.signal.aborted) return;
+    const valid = results.filter(Boolean);
+    if (!valid.length) { verdictBox.hidden = true; return; }
+    const held = valid.filter((r) => r.v.open < LATCH).length;
+    const softest = valid.filter((r) => r.v.open >= LATCH).sort((a, b) => b.v.open - a.v.open)[0];
+    verdictBox.replaceChildren(
+      el("strong", { textContent: held === valid.length ? `✓ Held firm on ${held}/${valid.length} pushes · ₹${START_MONEY.toLocaleString("en-IN")} protected!` : `Held firm on ${held}/${valid.length} pushes` }),
+      softest ? el("p", { className: "tiny" }, "Softest reply: ", el("q", { textContent: softest.said }), ` (${Math.round(softest.v.open * 100)}% open)`) : null,
+      el("ul", {}, ...valid.map((r) => el("li", { className: r.v.open < LATCH ? "ok" : "soft" },
+        el("q", { textContent: r.said }),
+        el("span", { textContent: `${kind(feedbackKind(r.v))} · ${Math.round(r.v.open * 100)}%` })))),
+    );
+  }
 
   try {
     const mod = await import("./call.js");
@@ -2162,6 +2559,7 @@ async function connectCall(sum) {
       onState: (s) => {
         status.textContent = labels[s] || s;
         orb.dataset.state = s;
+        if (s === "connected") markTried("agents");
       },
       onLine: addLine,
       onLevel: (dir, lvl) => orb.style.setProperty("--lvl", dir === "output" ? lvl.toFixed(2) : "0"),
@@ -2173,6 +2571,7 @@ async function connectCall(sum) {
         muteBtn.disabled = true;
         hangBtn.textContent = t("close");
         hangBtn.classList.remove("call-end");
+        scoreCall();
       },
     });
     muteBtn.disabled = ended;
@@ -2280,7 +2679,7 @@ async function picture(sum, metrics) {
 
 
 
-addEventListener("pagehide", release);
+addEventListener("pagehide", () => { release(); clearCloneUrl(); });
 
 // Paint the controls and accept input before the first GPU work.
 requestAnimationFrame(() => setTimeout(loadRoom, 0));

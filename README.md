@@ -32,7 +32,7 @@ The three recorded turns need no microphone or API key. On a phone, tap **Quick 
 
 **3. Compare the three replies.** The last attempt counts as a success if the refusal is firm and the door stays shut. Close the exercise and the original receipt still says ₹40,000. Practice never credits the same money twice or changes your high score.
 
-The guided demo and matching **Recorded** retries work with bundled answers. The playbook button, your own replies and the independent question need live judging. The public game follows the deployed version of `main`. To try V3 before deployment, [run this branch locally](#run-it).
+The guided demo and matching **Recorded** retries work with bundled answers. The playbook button, your own replies, the independent question, live voice cloning, live draft translation and MCP tools call Sarvam directly when configured.
 
 ## Choose a scene
 
@@ -79,15 +79,15 @@ Open **11 Sarvam products** on the first screen. Pick a row to try that feature.
 | **Sarvam Prism** | Judges the reply against the scene and the seller’s question. The same distinction matters in the original visit, coached retry and independent challenge. |
 | **Sarvam 105B Conversations** | Uses your own words to write the seller’s comeback and next question. |
 | **Bulbul v4 Flash** | Voices the sellers across 11 languages. The game muffles the voice behind a closed door. |
-| **Dictate** | Cleans and punctuates a spoken custom pitch before you edit it. The recorded sample also goes through live transcription. |
+| **Dictate** | Cleans and punctuates spoken custom pitches (`mode=codemix`, Indian `₹` comma rules) and complaint/cancellation notes on the receipt. **Try a recorded pitch** runs a rambling Hinglish sample through live Dictate. |
 | **Token Factory · Gemma 4** | Builds a seller from a pitch or scanned offer. Prism tests the proposed traps. The app identifies when 105B steps in. |
-| **Document AI** | Locates prices, recurring fees, lock-ins and refund terms on the page so the game can circle them. |
-| **Mayura / Sarvam Translate** | Translates extracted terms and fills in missing English captions. |
-| **Voice Agents** | Runs Mehul’s live browser call after you answer. The Worker requests a one-time signed connection and keeps the key on the server. |
-| **Indus Cowork** | Informed the [consumer playbook](docs/rights-playbook.md). Tap a suggested refusal to have Prism judge it against the question that caught you. The bank, family and default EMI scenes offer lines in the seller’s language. |
-| **Content Studio** | Provides coaching clips in [Hindi](public/voice/tips/hi-IN.mp3), [Tamil](public/voice/tips/ta-IN.mp3) and [Bengali](public/voice/tips/bn-IN.mp3). In other languages, choose one of those three recordings. |
+| **Document AI** | Locates prices, recurring fees, lock-ins and refund terms on the page, circles them, and computes the multi-year total commitment (e.g., upfront + annual fee × lock-in). |
+| **Mayura / Sarvam Translate** | Translates extracted terms, fills in missing English captions, and translates editable refusal/cancellation drafts into any of the 11 Indian languages on demand. |
+| **Voice Agents** | Runs Mehul’s live browser call after you answer, then scores your spoken call turns through Prism for a real Call Verdict when you hang up. |
+| **Indus Cowork (MCP)** | Exposes a live JSON-RPC 2.0 MCP server at [`POST /api/mcp`](cowork/README.md) with three Save-More-Money tools (`test_refusal`, `audit_pitch_traps`, `draft_refusal_letter`), plus downloadable `.ics` cooling-off deadline reminders. |
+| **Content Studio** | Consent-gated instant voice cloning (`POST /api/clone-refusal` → `/voices/clone`) lets you record a short voice sample and generate your firm refusal in your own voice in any of 11 Indian languages. |
 
-The team used Cowork for research and Content Studio to produce the clips. The game serves those materials locally. Prism judges live retries, with Saaras for spoken replies. The [editable consumer drafts](public/shared/rights.js) are in English.
+Every one of the 11 Sarvam products runs in live code paths inside the game. Open **Your Real-Life Shield** on any receipt (or **11 Sarvam products** on the home screen) to try voice cloning, Mayura draft translation, Dictate complaint notes, `.ics` reminders, and the live Indus Cowork MCP connector. The **11 Sarvam products** guide tracks a live `✓ Tried` checklist across your session.
 
 ### Prism decides, the chat model only talks
 

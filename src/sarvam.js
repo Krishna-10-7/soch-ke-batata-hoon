@@ -18,6 +18,7 @@ export const PRICE = {
   translateChar: 20 / 10_000, // per character
   page: 1, // Document AI Extract, basic mode
   call: 2, // conservative per-call estimate for Voice Agents budget guard
+  clone: 1.5, // Content Studio instant voice cloning estimate per clip
 };
 
 const AGENTS_BASE = "https://apps.sarvam.ai/api/app-runtime";
@@ -184,11 +185,13 @@ export class Sarvam {
   }
 
   /** Dictate v1 on a clip of up to 30 seconds: returns clean, punctuated text without fillers. */
-  async dictate(bytes, { mime = "audio/wav", lang = "auto", seconds = 10 } = {}) {
+  async dictate(bytes, { mime = "audio/wav", lang = "auto", mode = "codemix", rules, seconds = 10 } = {}) {
     const form = new FormData();
     form.set("model", "dictate-v1");
     // The game and Saaras use od-IN. Dictate accepts the BCP 47 code or-IN.
     form.set("language_code", lang === "od-IN" ? "or-IN" : lang);
+    form.set("mode", mode);
+    form.set("style", JSON.stringify({ preset: "clean", ...(rules ? { rules } : {}) }));
     form.set("file", new Blob([bytes], { type: mime }), "note." + extension(mime));
     const { res, ms } = await this.request("dictate", "/v2/dictate", { method: "POST", body: form, redirect: "manual" }, { timeoutMs: 25000 });
     const data = await res.json();
@@ -196,6 +199,32 @@ export class Sarvam {
     this.onSpend({ api: "dictate-v1", rupees: usedSeconds * PRICE.dictateSecond, ms });
     const text = data.text?.trim() || "";
     return { text: text || data.transcript?.trim() || "", transcript: data.transcript ?? "", lang: data.language_code ?? lang, ms, degraded: !!data.degraded || !text };
+  }
+
+  /** Content Studio instant voice cloning: speaks `text` in the reference speaker's voice. */
+  async cloneVoice(refBytes, { text, refMime = "audio/wav", lang = "hi-IN" } = {}) {
+    const line = String(text ?? "").trim().slice(0, 400);
+    if (!line) throw new SarvamError("clone", 400, "empty text");
+    const form = new FormData();
+    form.set("text", line);
+    form.set("language_code", lang === "od-IN" ? "or-IN" : lang);
+    form.set("ref_audio", new Blob([refBytes], { type: refMime }), "ref." + extension(refMime));
+    const { res, ms } = await this.request("clone", "/voices/clone", { method: "POST", body: form }, { timeoutMs: 25000, retries: 1, max429: 1 });
+    const ct = res.headers.get("content-type") ?? "";
+    let bytes;
+    let mime = "audio/wav";
+    if (ct.includes("application/json")) {
+      const data = await res.json();
+      const b64 = data.audio_b64 ?? data.audio ?? "";
+      bytes = b64 ? fromBase64(b64) : new Uint8Array(0);
+    } else {
+      bytes = new Uint8Array(await res.arrayBuffer());
+      if (ct.includes("mpeg")) mime = "audio/mpeg";
+    }
+    if (!bytes.length) throw new SarvamError("clone", 502, "empty audio");
+    if (bytes.length >= 4 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) mime = "audio/wav";
+    this.onSpend({ api: "content-studio:clone", rupees: PRICE.clone, ms });
+    return { bytes, mime, ms };
   }
 
   /** Mayura, for one short line. `gender` is the speaker's, which Hindi and Marathi verbs need. */

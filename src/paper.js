@@ -47,3 +47,94 @@ export function describe(found) {
   const say = (key, before) => (found[key] ? ` ${before} ${found[key].text}` : "");
   return clean(`Somebody${say("seller", "from")} is selling${say("what", "")}${say("price", "for")}.${say("pressure", "They hurry people with:")}`, 500);
 }
+
+const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+function parseRupees(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  const s = raw.replace(/,/g, "");
+  const curWord = s.match(/(?:₹|rs\.?|inr)\s*(\d+(?:\.\d+)?)\s*(crore|cr|lakh|lac|thousand|k)\b/i);
+  const mults = { crore: 1e7, cr: 1e7, lakh: 1e5, lac: 1e5, thousand: 1e3, k: 1e3 };
+  if (curWord) {
+    const val = Number(curWord[1]);
+    return Number.isFinite(val) && val > 0 ? Math.round(val * mults[curWord[2].toLowerCase()]) : null;
+  }
+  const cur = s.match(/(?:₹|rs\.?|inr)\s*(\d+(?:\.\d+)?)/i);
+  if (cur) {
+    const val = Number(cur[1]);
+    return Number.isFinite(val) && val > 0 ? Math.round(val) : null;
+  }
+  const word = s.match(/(\d+(?:\.\d+)?)\s*(crore|cr|lakh|lac|thousand|k)\b/i);
+  if (word) {
+    const val = Number(word[1]);
+    return Number.isFinite(val) && val > 0 ? Math.round(val * mults[word[2].toLowerCase()]) : null;
+  }
+  const num = s.match(/(\d+(?:\.\d+)?)(?!\s*%)/);
+  if (!num) return null;
+  const val = Number(num[1]);
+  return Number.isFinite(val) && val > 0 ? Math.round(val) : null;
+}
+
+function parseDuration(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  const yr = raw.match(/(\d+(?:\.\d+)?)\s*(?:years?|yrs?|yr)\b/i);
+  if (yr) {
+    const years = Number(yr[1]);
+    if (Number.isFinite(years) && years > 0 && years <= 100) return { years, months: years * 12 };
+  }
+  const mo = raw.match(/(\d+(?:\.\d+)?)\s*(?:months?|mos?|mo)\b/i);
+  if (mo) {
+    const months = Number(mo[1]);
+    if (Number.isFinite(months) && months > 0 && months <= 1200) return { years: months / 12, months };
+  }
+  return null;
+}
+
+const isMonthly = (s) => /\/\s*(?:mo|month)\b|\b(?:per|every|each)\s+month\b|\bmonthly\b/i.test(s);
+const isYearly = (s) => /\/\s*(?:yr|year)\b|\b(?:per|every|each)\s+year\b|\b(?:yearly|annual|annually)\b/i.test(s);
+
+/** Deterministically estimate multi-period total commitment from Document AI findings, or null. */
+export function estimateTotal(found) {
+  const txt = (k) => (typeof found?.[k] === "string" ? found[k] : found?.[k]?.text ?? "");
+  const priceText = txt("price");
+  const laterText = txt("later_costs");
+  const dur = parseDuration(txt("lock_in"));
+  if (!dur) return null;
+  const priceVal = parseRupees(priceText);
+  const laterVal = parseRupees(laterText);
+  const fmtDur = (preferMonth) => {
+    if (preferMonth || dur.months < 12 || !Number.isInteger(dur.years)) {
+      const m = Math.round(dur.months);
+      return `${m} mo${m === 1 ? "" : "s"}`;
+    }
+    return `${dur.years} yr${dur.years === 1 ? "" : "s"}`;
+  };
+  let base = 0;
+  let recurring = 0;
+  const parts = [];
+  if (priceVal) {
+    if (isMonthly(priceText)) {
+      recurring += priceVal * dur.months;
+      parts.push(`${inr(priceVal)}/mo × ${fmtDur(true)}`);
+    } else if (isYearly(priceText)) {
+      recurring += priceVal * dur.years;
+      parts.push(`${inr(priceVal)}/yr × ${fmtDur(false)}`);
+    } else {
+      base = priceVal;
+      parts.push(inr(priceVal));
+    }
+  }
+  if (laterVal) {
+    if (isMonthly(laterText)) {
+      recurring += laterVal * dur.months;
+      parts.push(`${inr(laterVal)}/mo × ${fmtDur(true)}`);
+    } else if (isYearly(laterText)) {
+      recurring += laterVal * dur.years;
+      parts.push(`${inr(laterVal)}/yr × ${fmtDur(false)}`);
+    }
+  }
+  if (!recurring) return null;
+  const totalRupees = Math.round(base + recurring);
+  if (!Number.isFinite(totalRupees) || totalRupees <= 0) return null;
+  return { totalRupees, breakdown: `${parts.join(" + ")} = ${inr(totalRupees)}` };
+}

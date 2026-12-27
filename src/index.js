@@ -5,7 +5,8 @@ import { CALLBACK_SCHEMA, COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, SPARE_TRAP,
 import { issue, open } from "./ticket.js";
 import { hearReply } from "./hear.js";
 import { judge } from "./judge.js";
-import { PAPER_SCHEMA, SMALL_PRINT, describe, findings, imageType } from "./paper.js";
+import { PAPER_SCHEMA, SMALL_PRINT, describe, estimateTotal, findings, imageType } from "./paper.js";
+import { handleMcp } from "./mcp.js";
 import { clean } from "./text.js";
 import { loudness, seconds } from "./wav.js";
 import { indianDay } from "./purse.js";
@@ -49,6 +50,8 @@ const json = (body, status = 200) => Response.json(body, { status, headers: { "c
 const languageOf = (v, fallback) => (typeof v === "string" && Object.hasOwn(LANGS, v) ? v : fallback);
 
 async function route(request, env, ctx, path) {
+  // Indus Cowork cloud connectors call /api/mcp cross-origin; every other route stays same-origin.
+  if (path === "mcp") return mcpRoute(request, env, ctx);
   // Other websites may link here, but may not spend from here.
   const origin = request.headers.get("origin");
   if (origin) {
@@ -60,7 +63,7 @@ async function route(request, env, ctx, path) {
     }
     if (origin === "null" || host !== new URL(request.url).host) throw new Refusal("elsewhere", "Please play on the game's own page.", 403);
   }
-  if (request.method === "GET" && path === "health") return json({ ok: true, ready: Boolean(env.SARVAM_API_KEY), calls: hasAgent(env) });
+  if (request.method === "GET" && path === "health") return json({ ok: true, ready: Boolean(env.SARVAM_API_KEY), calls: hasAgent(env), clone: Boolean(env.SARVAM_API_KEY), mcp: true });
   if (request.method === "GET" && path === "call") return agentCall(request, env, ctx);
   if (request.method === "GET" && path === "spend") return spend(request, env);
   if (request.method === "GET" && path === "live") return live(request, env, ctx);
@@ -72,8 +75,25 @@ async function route(request, env, ctx, path) {
     if (path === "comeback") return comeback(request, env, ctx);
     if (path === "invent") return invent(request, env, ctx);
     if (path === "read") return readPaper(request, env, ctx);
+    if (path === "translate") return translateText(request, env, ctx);
+    if (path === "clone-refusal") return cloneRefusal(request, env, ctx);
   }
   throw new Refusal("not_found", "Nobody lives at this address.", 404);
+}
+
+/** Indus Cowork MCP endpoint; purse holds are reserved only when a tool actually runs. */
+function mcpRoute(request, env, ctx) {
+  return handleMcp(request, env, ctx, {
+    readJson,
+    withSarvam: async (fn) => {
+      const { sarvam, settle } = await sarvamFor(request, env, ctx, "mcp");
+      try {
+        return await fn(sarvam);
+      } finally {
+        settle();
+      }
+    },
+  });
 }
 
 // ---- money ------------------------------------------------------------------------------
@@ -199,20 +219,71 @@ async function hear(request, env, ctx) {
   }
 }
 
-/** Spoken description for a custom seller, cleaned and punctuated by Sarvam Dictate. */
+/** Spoken custom-seller pitch or complaint note, cleaned and punctuated by Sarvam Dictate. */
 async function dictate(request, env, ctx) {
   const raw = await readCapped(request, MAX_AUDIO + 4096, "Keep it under 20 seconds.");
   const form = await new Response(raw, { headers: { "content-type": request.headers.get("content-type") ?? "" } }).formData();
   const file = form.get("audio");
   const lang = languageOf(form.get("lang"), "auto");
+  const purpose = form.get("purpose") === "complaint" ? "complaint" : "pitch";
   if (!file || typeof file === "string" || file.size < 3000) throw new Refusal("silence", "I could not hear you. Tap Dictate and describe the pitch.");
   if (file.size > MAX_AUDIO) throw new Refusal("too_long", "Keep it under 20 seconds.", 413);
   const bytes = new Uint8Array(await file.arrayBuffer());
   if (loudness(bytes) < 0.006) throw new Refusal("silence", "I could not hear you. Tap Dictate and describe the pitch.");
+  const rules = purpose === "complaint"
+    ? "Use ₹ and Indian commas for rupee amounts. Keep durations, fees, dates, and who is asking exact. Format as a crisp, polite complaint or cancellation note."
+    : "Use ₹ and Indian commas for rupee amounts. Keep durations, fees, and who is asking exact.";
+  const maxLen = purpose === "complaint" ? 800 : 380;
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "dictate");
   try {
-    const out = await sarvam.dictate(bytes, { mime: file.type || "audio/wav", lang, seconds: seconds(bytes) });
-    return json({ text: clean(out.text, 380), transcript: clean(out.transcript, 380), lang: out.lang, ms: out.ms, degraded: out.degraded });
+    const out = await sarvam.dictate(bytes, { mime: file.type || "audio/wav", lang, mode: "codemix", rules, seconds: seconds(bytes) });
+    return json({ text: clean(out.text, maxLen), transcript: clean(out.transcript, maxLen), lang: out.lang, ms: out.ms, degraded: out.degraded });
+  } finally {
+    settle();
+  }
+}
+
+/** Translate refusal or cancellation drafts into any supported Indian language via Mayura. */
+async function translateText(request, env, ctx) {
+  const body = await readJson(request);
+  const text = typeof body.text === "string" ? body.text.trim().slice(0, 950) : "";
+  if (!text) throw new Refusal("empty_text", "Nothing to translate.");
+  const from = languageOf(body.from, "en-IN");
+  const to = languageOf(body.to, null);
+  if (!to) throw new Refusal("bad_lang", "Choose a supported language.");
+  const mode = body.mode === "modern-colloquial" || body.mode === "formal" ? body.mode : "formal";
+  const gender = body.gender === "woman" || body.gender === "man" ? body.gender : undefined;
+  if (from === to) return json({ translated: text, from, to, ms: 0 });
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "translate");
+  try {
+    const started = Date.now();
+    const translated = await sarvam.translate(text, { from, to, gender, mode, timeoutMs: 8000 });
+    return json({ translated: String(translated ?? "").trim(), from, to, ms: Date.now() - started });
+  } finally {
+    settle();
+  }
+}
+
+/** Speak a firm refusal in the player's own voice via Content Studio (consent-gated + Saaras verified). */
+async function cloneRefusal(request, env, ctx) {
+  const raw = await readCapped(request, MAX_AUDIO + 4096, "Keep your voice sample under 15 seconds.");
+  const form = await new Response(raw, { headers: { "content-type": request.headers.get("content-type") ?? "" } }).formData().catch(() => null);
+  if (!form) throw new Refusal("bad_request", "That upload was not readable.");
+  if (form.get("consent") !== "yes") throw new Refusal("consent_required", "Please confirm this is your own voice before cloning.");
+  const text = speakable(clean(form.get("text"), 400));
+  if (!text || !fitToSay(text, 400)) throw new Refusal("bad_text", "Keep the refusal short and free of links or phone numbers.");
+  const lang = languageOf(form.get("lang"), "hi-IN");
+  const file = form.get("audio");
+  if (!file || typeof file === "string" || file.size < 3000) throw new Refusal("silence", "Record a short voice sample first.");
+  if (file.size > MAX_AUDIO) throw new Refusal("too_long", "Keep your voice sample under 15 seconds.", 413);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (loudness(bytes) < 0.006) throw new Refusal("silence", "Could not hear your voice. Try speaking closer to the mic.");
+  const { sarvam, settle } = await sarvamFor(request, env, ctx, "clone");
+  try {
+    const heard = await sarvam.listen(bytes, { mime: file.type || "audio/wav", lang: "unknown", mode: "codemix", seconds: seconds(bytes) });
+    if (!clean(heard.text, 200)) throw new Refusal("no_speech", "Could not hear clear speech in your sample. Try speaking a short sentence closer to the mic.");
+    const out = await sarvam.cloneVoice(bytes, { text, refMime: file.type || "audio/wav", lang });
+    return new Response(out.bytes, { headers: { "content-type": out.mime, "x-clone-ms": String(out.ms), "cache-control": "no-store", ...SEC_HEADERS } });
   } finally {
     settle();
   }
@@ -479,7 +550,7 @@ async function readPaper(request, env, ctx) {
         if (LANGS[lang].script.test(own)) found[k].own = clean(own, 300);
       }));
     }
-    return json({ found, paper: await issue(env, "paper", { terms }), ms: reply.ms }, 201);
+    return json({ found, total: estimateTotal(found), paper: await issue(env, "paper", { terms }), ms: reply.ms }, 201);
   } catch (err) {
     if (err instanceof SarvamError && (err.status === 422 || err.status === 0)) throw new Refusal("unreadable", "That page could not be read. Try a sharper, straighter photo.", 422);
     throw err;
@@ -543,8 +614,8 @@ async function readCapped(request, max, message) {
   return out;
 }
 
-async function readJson(request) {
-  const raw = await readCapped(request, 8192, "That is too much text.");
+async function readJson(request, max = 8192) {
+  const raw = await readCapped(request, max, "That is too much text.");
   let body = null;
   try { body = JSON.parse(new TextDecoder().decode(raw)); } catch {}
   if (!body || typeof body !== "object") throw new Refusal("bad_request", "That was not readable.");

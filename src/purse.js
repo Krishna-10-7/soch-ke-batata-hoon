@@ -22,6 +22,9 @@ export const FARES = {
   read: { hold: 3, often: 5, atOnce: 1 }, // one page through Document AI, and its small print into one language
   live: { hold: 0.15, often: 45, atOnce: 2 },
   call: { hold: 2, often: 3, perMinute: 12 }, // live Sarvam Voice Agents callback drill
+  clone: { hold: 2, often: 4, perMinute: 12 }, // Content Studio instant voice cloning
+  translate: { hold: 0.3, often: 30, perMinute: 60 }, // Mayura translation of refusal/cancellation drafts
+  mcp: { hold: 0.5, often: 30, perMinute: 60 }, // Indus Cowork MCP tool calls
 };
 
 export const indianDay = (now = Date.now()) => new Date(now + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
