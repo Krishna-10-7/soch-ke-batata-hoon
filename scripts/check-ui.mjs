@@ -174,6 +174,8 @@ try {
     }
     await page.waitForSelector("#card:visible");
     assert.equal(await page.innerText(".kept b"), "₹40,000");
+    assert.ok((await page.innerText(".practice-next q")).length > 0);
+    assert.match(await page.innerText(".turns"), /Recorded/);
     assert.deepEqual(await page.locator(".debits dd").allTextContents(), ["−₹10,000", "₹0", "₹0"]);
     assert.equal(await page.evaluate(() => localStorage.getItem("door")), null);
     await page.selectOption("#lang", "ta-IN");

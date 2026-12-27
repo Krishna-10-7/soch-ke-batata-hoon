@@ -65,16 +65,11 @@ let stopShield = () => {};
 const revokeCloneUrl = () => { if (cloneUrl) { URL.revokeObjectURL(cloneUrl); cloneUrl = null; } };
 const clearCloneUrl = () => { stopShield(); stopShield = () => {}; revokeCloneUrl(); };
 
-// What this browser remembers: the best result against each seller, and the soft thing you said last time.
+// Keep practice progress and returning lines in memory for this page only.
+const attempts = Object.create(null);
 const memory = {
-  read() { try { return JSON.parse(localStorage.getItem("door") ?? "{}"); } catch { return {}; } },
-  write(id, entry) {
-    try {
-      const all = memory.read();
-      all[id] = { ...all[id], ...entry };
-      localStorage.setItem("door", JSON.stringify(all));
-    } catch {}
-  },
+  read: () => attempts,
+  write(id, entry) { attempts[id] = { ...attempts[id], ...entry }; },
 };
 
 // ---- the room -----------------------------------------------------------------------------------------
@@ -1487,7 +1482,10 @@ function coaching(game, report, progress) {
     el("div", { className: "held" }, t("held", { n: held }), bars),
     score,
     focus ? el("p", { className: "focus" }, el("q", { textContent: focus.customerSaid }), " −" + rupees(focus.lost)) : null,
-    el("p", { textContent: t("coach_" + advice) }),
+    el("div", { className: "practice-next" },
+      el("b", { textContent: t("practiceNext") }),
+      focus ? el("q", { lang: state.visitLang, textContent: focus.sellerSaid }) : null,
+      el("p", { textContent: t("coach_" + advice) })),
     focus ? el("div", { className: "instead" },
       el("b", { textContent: t("or_try") }), " ",
       el("q", { textContent: alternative?.text ?? t("refuse"), lang: alternative ? state.lang : screenLang() }),

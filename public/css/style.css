@@ -851,3 +851,9 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
   .shield { padding: 10px; }
   .shield-tabs button { padding: 6px 3px; }
 }
+.alternative input { display: block; padding: 8px 10px; background: white; border: 1px solid var(--line); border-radius: 8px; width: 100%; min-height: 44px; font: inherit; }
+.alternative label, .practice-next b { font-size: 14px; }
+.cost-gap { display: block; font-weight: 700; color: var(--blue-deep); padding-top: 6px; }
+.practice-next { margin: 10px 0; border-left: 3px solid var(--gold); padding-left: 12px; }
+.practice-next q { display: block; font-weight: 600; }
+.practice-next p { margin-top: 3px; }

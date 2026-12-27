@@ -21,7 +21,15 @@ export async function checkOffer(browser, origin) {
   await page.click(".worksheet summary");
   await page.fill("[name=fee]", "500");
   assert.equal(await page.innerText(".estimate"), "₹36,500");
+  await page.click(".alternative summary");
+  await page.fill("[name=alternative]", "999");
+  assert.match(await page.innerText(".cost-gap"), /₹35,501$/);
+  await page.fill("[name=alternative]", "37000");
+  assert.match(await page.innerText(".cost-gap"), /−₹500$/);
+  await page.fill("[name=alternative]", "0");
+  assert.match(await page.innerText(".cost-gap"), /₹36,500$/);
   await page.fill("[name=months]", "");
+  assert.equal(await page.innerText(".cost-gap"), "");
   assert.doesNotMatch(await page.innerText(".estimate"), /₹/);
   assert.ok(await page.isVisible("#sp-draft textarea"));
   const modes = page.locator("#sp-draft > select");
