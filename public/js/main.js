@@ -2,6 +2,7 @@
 import { exerciseFor } from "../shared/situations.js";
 import { transferResult } from "../shared/practice.js";
 import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
+import { draftBook } from "../shared/drafts.js";
 import { PLAYBOOK_URL, followUpIcs, localDay, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
@@ -1768,6 +1769,7 @@ function downloadBlob(blob, filename) {
 function shieldCard(who) {
   const r = rightsFor(who.id);
   const live = state.ready !== false;
+  let disposed = false;
   const section = el("section", { className: "cut shield" });
   const heading = el("h3", { textContent: "Your Real-Life Shield" });
 
@@ -1781,7 +1783,7 @@ function shieldCard(who) {
   const tVoice = makeTab("voice", "Voice Clone");
   const tDraft = makeTab("draft", "Draft & Remind");
   const tMcp = makeTab("mcp", "Cowork MCP");
-  tabList.append(tVoice, tDraft, tMcp);
+  tabList.append(tDraft, tVoice, tMcp);
 
   // ---- A. Content Studio: Instant Voice Clone ----
   const pVoice = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-voice" });
@@ -1789,7 +1791,7 @@ function shieldCard(who) {
   const cloneText = el("textarea", { rows: 2, maxLength: 380, value: r.say, ariaLabel: "Refusal line to speak in your voice" });
   const cloneLang = el("select", { ariaLabel: "Language for your cloned refusal" },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
-  cloneLang.value = state.visitLang;
+  cloneLang.value = "en-IN";
   const consentCheck = el("input", { type: "checkbox" });
   const consentLabel = el("label", { className: "consent-row" }, consentCheck,
     el("span", { textContent: "I confirm this is my own voice and I consent to cloning it for this refusal clip." }));
@@ -1802,6 +1804,8 @@ function shieldCard(who) {
   const dlBtn = el("button", { type: "button", className: "ghost", hidden: true, textContent: "Download audio" });
   let lastCloneBlob = null;
   stopShield = () => {
+    disposed = true;
+    book.invalidate();
     sampleRec?.cancel(); sampleRec = null;
     noteRec?.cancel(); noteRec = null;
     audioEl.pause();
@@ -1816,6 +1820,7 @@ function shieldCard(who) {
       recBtn.disabled = true;
       cloneStatus.textContent = "Speak clearly for ~6 seconds (e.g. a quick intro or refusal)…";
       const rec = await listen({ maxSeconds: 8, quietAfter: 2.0, giveUpAfter: 8 });
+      if (disposed) { rec.cancel(); release(); return; }
       sampleRec = rec;
       recBtn.disabled = false;
       recBtn.textContent = "Stop recording";
@@ -1858,6 +1863,7 @@ function shieldCard(who) {
         throw new Error(err.message || t("dropped"));
       }
       const blob = await res.blob();
+      if (disposed || !consentCheck.checked) return;
       revokeCloneUrl();
       lastCloneBlob = blob;
       cloneUrl = URL.createObjectURL(blob);
@@ -1898,7 +1904,7 @@ function shieldCard(who) {
     el("option", { value: "cancel", textContent: "Already signed up? Request cancellation" })) : null;
   const trLang = el("select", { ariaLabel: "Translate draft language" },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
-  trLang.value = state.visitLang;
+  trLang.value = state.visitLang || state.lang;
   const trBtn = el("button", { type: "button", className: "ghost", disabled: !live, textContent: "Translate draft (Mayura)" });
   const dicBtn = el("button", { type: "button", className: "ghost", disabled: !live || !canRecord(), textContent: "Dictate my note" });
   const when = el("input", { type: "date", min: localDay(), required: true });
@@ -1906,28 +1912,37 @@ function shieldCard(who) {
   const copy = el("button", { type: "button", className: "solid", textContent: draft.label });
   const box = el("textarea", { ariaLabel: draft.subject, value: draft.body, rows: 5 });
   const dicDiff = el("p", { className: "tiny", hidden: true });
-  let selected = draft;
+  const book = draftBook({ refuse: draft.body, cancel: alternate?.body ?? "" });
   let noteRec = null;
+  const renderDraft = () => {
+    box.value = book.text;
+    box.lang = book.lang;
+    dicDiff.hidden = true;
+    status.textContent = "";
+  };
+  renderDraft();
   if (mode) mode.onchange = () => {
-    selected.body = box.value;
-    selected = mode.value === "cancel" ? alternate : draft;
-    box.value = selected.body;
+    book.select(mode.value);
+    const selected = mode.value === "cancel" ? alternate : draft;
     box.ariaLabel = selected.subject;
     copy.textContent = selected.label;
-    status.textContent = "";
-    dicDiff.hidden = true;
+    renderDraft();
   };
+  trLang.onchange = () => { book.invalidate(); status.textContent = ""; };
   trBtn.onclick = async () => {
-    const to = trLang.value;
-    if (to === "en-IN") { box.value = selected.body; status.textContent = "English draft restored."; return; }
     trBtn.disabled = true;
-    status.textContent = "Mayura translating…";
+    status.textContent = "Mayura…";
     try {
-      const out = await post("translate", { text: selected.body.slice(0, 950), from: "en-IN", to, mode: "formal" });
-      box.value = out.translated || box.value;
-      box.lang = to;
-      markTried("mayura");
-      status.textContent = `Mayura · ${out.ms} ms · ${LANGS[to].own}`;
+      const result = await book.translate(trLang.value, async data => {
+        const out = await post("translate", data);
+        markTried("mayura");
+        return out.translated;
+      });
+      if (result === "stale") return;
+      if (result === "length") { status.textContent = "Use 1–950 characters."; return; }
+      if (result === "review") { status.textContent = "Check the numbers. Your original is unchanged."; return; }
+      renderDraft();
+      status.textContent = LANGS[book.lang].own;
     } catch (err) {
       status.textContent = err.message;
     } finally {
@@ -1938,15 +1953,20 @@ function shieldCard(who) {
     if (noteRec) { noteRec.stop(); return; }
     hush();
     try {
-      dicBtn.disabled = true;
+      book.invalidate();
+      box.readOnly = true;
+      if (mode) mode.disabled = true;
+      trBtn.disabled = trLang.disabled = dicBtn.disabled = true;
       status.textContent = "Dictate your refusal or complaint note…";
       const rec = await listen({ maxSeconds: 18, quietAfter: 2.0, giveUpAfter: 8 });
+      if (disposed) { rec.cancel(); release(); return; }
       noteRec = rec;
       dicBtn.disabled = false;
       dicBtn.textContent = "Stop";
       dicBtn.setAttribute("aria-pressed", "true");
       const got = await rec.result;
       noteRec = null;
+      dicBtn.disabled = true;
       release();
       dicBtn.setAttribute("aria-pressed", "false");
       dicBtn.textContent = "Dictate my note";
@@ -1959,8 +1979,8 @@ function shieldCard(who) {
       const out = await post("dictate", form);
       markTried("dictate");
       if (out.text) {
-        box.value = out.text;
-        box.lang = out.lang || trLang.value;
+        book.edit(out.text, Object.hasOwn(LANGS, out.lang) ? out.lang : trLang.value);
+        renderDraft();
         dicDiff.hidden = !(out.transcript && out.transcript !== out.text);
         dicDiff.textContent = dicDiff.hidden ? "" : `Original: ${out.transcript}`;
         status.textContent = `Dictate · ${out.ms} ms` + (out.degraded ? ` · ${t("raw_pitch")}` : "");
@@ -1972,6 +1992,12 @@ function shieldCard(who) {
       dicBtn.setAttribute("aria-pressed", "false");
       dicBtn.textContent = "Dictate my note";
       status.textContent = err?.name === "NotAllowedError" ? t("mic_blocked") : err.message;
+    } finally {
+      box.readOnly = false;
+      if (mode) mode.disabled = false;
+      trLang.disabled = false;
+      trBtn.disabled = !live;
+      dicBtn.disabled = !live || !canRecord();
     }
   };
   icsBtn.onclick = () => {
@@ -1984,7 +2010,7 @@ function shieldCard(who) {
     try { await navigator.clipboard.writeText(box.value); status.textContent = "Copied"; }
     catch { box.select(); status.textContent = "Select and copy the draft."; }
   };
-  box.oninput = () => { status.textContent = ""; };
+  box.oninput = () => { book.edit(box.value); status.textContent = ""; dicDiff.hidden = true; };
   pDraft.append(
     el("p", { className: "tiny", textContent: r.rule }),
     mode,
@@ -2048,7 +2074,7 @@ function shieldCard(who) {
     panel.hidden = !on;
   });
   pairs.forEach(([tab]) => { tab.onclick = () => pick(tab); });
-  pick(tVoice);
+  pick(tDraft);
 
   section.append(heading, tabList, pVoice, pDraft, pMcp);
   return section;

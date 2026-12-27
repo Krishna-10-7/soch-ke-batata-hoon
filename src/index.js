@@ -246,7 +246,8 @@ async function dictate(request, env, ctx) {
 /** Translate refusal or cancellation drafts into any supported Indian language via Mayura. */
 async function translateText(request, env, ctx) {
   const body = await readJson(request);
-  const text = typeof body.text === "string" ? body.text.trim().slice(0, 950) : "";
+  const text = typeof body.text === "string" ? body.text.trim() : "";
+  if (text.length > 950) throw new Refusal("too_long", "Translate up to 950 characters at a time.");
   if (!text) throw new Refusal("empty_text", "Nothing to translate.");
   const from = languageOf(body.from, "en-IN");
   const to = languageOf(body.to, null);

@@ -3,6 +3,7 @@
 import { doorState, moneyLost } from "../public/shared/door.js";
 import { followUpIcs, draftFor, rightsFor } from "../public/shared/rights.js";
 import { LANGS } from "../public/shared/sellers.js";
+import { sameFigures } from "../public/shared/drafts.js";
 import { judge } from "./judge.js";
 import { clean } from "./text.js";
 
@@ -197,14 +198,15 @@ async function runTool(name, args, deps) {
     let subject = draft.subject;
     let body = draft.body;
     let translated = false;
-    if (lang !== "en-IN") {
+    if (lang !== "en-IN" && body.length <= 950) {
       try {
         await deps.withSarvam(async (sarvam) => {
           const [tSub, tBody] = await Promise.all([
             sarvam.translate(subject, { from: "en-IN", to: lang, mode: "formal", timeoutMs: 6000 }),
-            sarvam.translate(body.slice(0, 950), { from: "en-IN", to: lang, mode: "formal", timeoutMs: 6000 }),
+            sarvam.translate(body, { from: "en-IN", to: lang, mode: "formal", timeoutMs: 6000 }),
           ]);
-          if (tSub?.trim()) subject = tSub.trim();
+          if (!sameFigures(body, tBody) || !tSub?.trim()) return;
+          subject = tSub.trim();
           if (tBody?.trim()) body = tBody.trim();
           translated = Boolean(tSub?.trim() || tBody?.trim());
         });
