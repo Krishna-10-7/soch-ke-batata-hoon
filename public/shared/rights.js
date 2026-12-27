@@ -68,53 +68,25 @@ export function draftFor(id, found = null, { cancel = false } = {}) {
   return { label: "Copy my refusal", subject: r.title, body: "Thank you for asking. " + r.say + block };
 }
 
-const icsText = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/[,;]/g, (m) => "\\" + m);
-const icsDate = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
-const isoDate = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+export function localDay(now = new Date()) {
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
 
-/** Build a cooling-off / free-look cancellation reminder (.ics) from seller defaults or scanned terms. */
-export function coolingOffIcs(id, found = null, { now = new Date() } = {}) {
-  const r = rightsFor(id);
-  const refundText = typeof found?.refund === "string" ? found.refund : found?.refund?.text ?? "";
-  const match = /(\d{1,3})\s*(?:day|days|दिन)/i.exec(refundText);
-  const rawDays = match ? Number(match[1]) : id === "mehul" ? 30 : id === "pinky" ? 10 : 14;
-  const days = Math.min(90, Math.max(1, Number.isFinite(rawDays) ? rawDays : 14));
-  const remindDays = Math.max(1, days - 2);
-  const base = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  const start = new Date(base.getTime() + remindDays * 86_400_000);
-  const end = new Date(start.getTime() + 86_400_000);
-  const deadline = new Date(base.getTime() + days * 86_400_000);
-  const offer = found?.what?.text ?? found?.what ?? r.title;
-  const seller = found?.seller?.text ?? found?.seller ?? "";
-  const price = found?.price?.text ?? found?.price ?? "";
-  const desc = [
-    `Review and cancel if you do not want: ${offer}${seller ? ` (${seller})` : ""}.`,
-    price ? `Amount noted: ${price}.` : "",
-    refundText ? `Refund / exit clause: ${refundText}.` : `Estimated window: ${days} days from today.`,
-    `Deadline: ${isoDate(deadline)}.`,
-    `Help: ${r.helpline} (${r.url}).`,
-  ].filter(Boolean).join("\n");
-  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+// The calendar can sync outside this device. Do not include offer details.
+export function followUpIcs(date, now = new Date()) {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < localDay(now)) return null;
+  const start = new Date(date + "T00:00:00Z");
+  if (!Number.isFinite(start.getTime()) || start.toISOString().slice(0, 10) !== date || date >= "9999-12-31") return null;
+  const end = new Date(start.getTime() + 86400000);
+  const stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const content = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Soch Ke Batata Hoon//Cooling-Off Reminder//EN",
-    "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    `UID:soch-${id}-${icsDate(deadline)}@soch-ke-batata-hoon.pages.dev`,
-    `DTSTAMP:${stamp}`,
-    `DTSTART;VALUE=DATE:${icsDate(start)}`,
-    `DTEND;VALUE=DATE:${icsDate(end)}`,
-    `SUMMARY:${icsText(`Cooling-off deadline check: ${offer}`)}`,
-    `DESCRIPTION:${icsText(desc)}`,
-    "BEGIN:VALARM",
-    "ACTION:DISPLAY",
-    `DESCRIPTION:${icsText(`Check cancellation window before ${isoDate(deadline)}`)}`,
-    "TRIGGER:-PT12H",
-    "END:VALARM",
-    "END:VEVENT",
-    "END:VCALENDAR",
-    "",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Soch Ke Batata Hoon//Follow up//EN",
+    "BEGIN:VEVENT", "UID:" + crypto.randomUUID() + "@soch-ke-batata-hoon.pages.dev",
+    "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + date.replaceAll("-", ""),
+    "DTEND;VALUE=DATE:" + end.toISOString().slice(0, 10).replaceAll("-", ""),
+    "SUMMARY:Follow up on my offer", "DESCRIPTION:Review written terms and any reply from the seller.",
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Follow up on my offer",
+    "TRIGGER:PT9H", "END:VALARM", "END:VEVENT", "END:VCALENDAR", "",
   ].join("\r\n");
-  return { filename: "cooling-off-reminder.ics", days, deadline: isoDate(deadline), content };
+  return { filename: "follow-up.ics", date, content };
 }

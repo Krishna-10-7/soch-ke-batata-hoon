@@ -1,7 +1,7 @@
 // Indus Cowork MCP server (JSON-RPC 2.0 over HTTP).
 // Exposes Soch Ke Batata Hoon's real Prism judgment, trap audit, and multilingual drafting tools.
 import { doorState, moneyLost } from "../public/shared/door.js";
-import { draftFor, rightsFor } from "../public/shared/rights.js";
+import { followUpIcs, draftFor, rightsFor } from "../public/shared/rights.js";
 import { LANGS } from "../public/shared/sellers.js";
 import { judge } from "./judge.js";
 import { clean } from "./text.js";
@@ -75,7 +75,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "draft_refusal_letter",
-    description: "Draft a loophole-free refusal or cancellation letter (optionally translated into any of 11 Indian languages via Mayura) plus a cooling-off .ics calendar reminder.",
+    description: "Draft a refusal or cancellation request with optional Mayura translation and a user-selected follow-up.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -89,7 +89,7 @@ export const MCP_TOOLS = [
         later_costs: { type: "string", description: "Recurring maintenance or renewal costs." },
         refund: { type: "string", description: "Refund or cancellation clause." },
         cancel: { type: "boolean", description: "True to draft a cancellation request instead of declining a new offer." },
-        days_to_cancel: { type: "integer", minimum: 1, maximum: 90, description: "Cooling-off reminder offset in days (default 30 for insurance/bank, 10 otherwise)." },
+        follow_up: { type: "string", format: "date", description: "Optional date explicitly selected by the user (YYYY-MM-DD). Never infer a deadline." },
       },
     },
   },
@@ -124,29 +124,6 @@ function detectFlags(text) {
     ["sensitive_info", /\b(otp|upi|pin|cvv|account number|aadhaar|pan card)\b/i, "Asks for payment credentials or sensitive ID."],
   ];
   return checks.filter(([, re]) => re.test(text)).map(([code, , note]) => ({ code, note }));
-}
-
-function buildIcs(title, description, daysAhead) {
-  const dt = new Date(Date.now() + daysAhead * 86_400_000);
-  const dateStr = dt.toISOString().slice(0, 10).replaceAll("-", "");
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-  const esc = (s) => String(s).replace(/[\r\n]+/g, "\\n").replace(/[,;]/g, "\\$&").slice(0, 200);
-  return {
-    deadline_date: dt.toISOString().slice(0, 10),
-    ics: [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Soch Ke Batata Hoon//Consumer Shield//EN",
-      "BEGIN:VEVENT",
-      `UID:cooling-off-${dateStr}-${Math.random().toString(36).slice(2, 8)}@soch-ke-batata-hoon`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${dateStr}`,
-      `SUMMARY:${esc(title)}`,
-      `DESCRIPTION:${esc(description)}`,
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n"),
-  };
 }
 
 async function runTool(name, args, deps) {
@@ -211,6 +188,10 @@ async function runTool(name, args, deps) {
       later_costs: clean(args.later_costs, 160),
       refund: clean(args.refund, 160),
     };
+    const reminder = followUpIcs(args.follow_up);
+    if (args.days_to_cancel != null || (args.follow_up != null && !reminder)) {
+      throw Object.assign(new Error("Choose a valid follow_up date or omit it."), { rpcCode: -32602 });
+    }
     const draft = draftFor(category, found, { cancel });
     const r = rightsFor(category);
     let subject = draft.subject;
@@ -229,17 +210,10 @@ async function runTool(name, args, deps) {
         });
       } catch {}
     }
-    const rawDays = Number.isInteger(args.days_to_cancel) ? args.days_to_cancel : category === "mehul" ? 30 : 10;
-    const days = Math.min(90, Math.max(1, rawDays));
-    const { deadline_date, ics } = buildIcs(
-      `${cancel ? "Cancellation" : "Cooling-off check"}: ${found.seller || r.title}`,
-      `${subject} — Helpline: ${r.helpline} (${r.url})`,
-      days,
-    );
-    const text = `Subject: ${subject}\n\n${body}\n\nCooling-off reminder (${deadline_date}) attached in structuredContent.ics.`;
+    const text = "Subject: " + subject + "\n\n" + body + (reminder ? "\n\nFollow-up: " + reminder.date : "");
     return {
       content: [{ type: "text", text }],
-      structuredContent: { category, lang, translated, subject, body, ics, deadline_date, helpline: r.helpline, helpline_url: r.url },
+      structuredContent: { category, lang, translated, subject, body, ics: reminder?.content ?? null, follow_up: reminder?.date ?? null, helpline: r.helpline, helpline_url: r.url },
     };
   }
   throw Object.assign(new Error(`Unknown tool: ${name}`), { rpcCode: -32601 });

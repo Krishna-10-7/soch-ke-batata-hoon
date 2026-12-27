@@ -2,7 +2,7 @@
 import { exerciseFor } from "../shared/situations.js";
 import { transferResult } from "../shared/practice.js";
 import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
-import { PLAYBOOK_URL, coolingOffIcs, draftFor, rightsFor } from "../shared/rights.js";
+import { PLAYBOOK_URL, followUpIcs, localDay, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
 import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
@@ -1901,7 +1901,8 @@ function shieldCard(who) {
   trLang.value = state.visitLang;
   const trBtn = el("button", { type: "button", className: "ghost", disabled: !live, textContent: "Translate draft (Mayura)" });
   const dicBtn = el("button", { type: "button", className: "ghost", disabled: !live || !canRecord(), textContent: "Dictate my note" });
-  const icsBtn = el("button", { type: "button", className: "ghost", textContent: "Cooling-off reminder (.ics)" });
+  const when = el("input", { type: "date", min: localDay(), required: true });
+  const icsBtn = el("button", { type: "button", className: "ghost", textContent: "Download reminder (.ics)" });
   const copy = el("button", { type: "button", className: "solid", textContent: draft.label });
   const box = el("textarea", { ariaLabel: draft.subject, value: draft.body, rows: 5 });
   const dicDiff = el("p", { className: "tiny", hidden: true });
@@ -1974,9 +1975,10 @@ function shieldCard(who) {
     }
   };
   icsBtn.onclick = () => {
-    const ics = coolingOffIcs(who.id, who.paper?.found);
+    const ics = followUpIcs(when.value);
+    if (!ics) { when.min = localDay(); when.reportValidity(); return; }
     downloadBlob(new Blob([ics.content], { type: "text/calendar;charset=utf-8" }), ics.filename);
-    status.textContent = `Reminder saved for ${ics.deadline} (${ics.days}-day window).`;
+    status.textContent = "Import the file into your calendar · " + ics.date;
   };
   copy.onclick = async () => {
     try { await navigator.clipboard.writeText(box.value); status.textContent = "Copied"; }
@@ -1989,7 +1991,8 @@ function shieldCard(who) {
     box,
     dicDiff,
     el("div", { className: "samples" }, trLang, trBtn, dicBtn),
-    el("div", { className: "samples" }, copy, icsBtn, status),
+    copy, status,
+    el("div", { className: "samples" }, el("label", {}, "My follow-up date ", when), icsBtn),
     el("p", { className: "tiny" },
       r.helpline, " · ",
       el("a", { href: r.url, target: "_blank", rel: "noopener", textContent: r.source }), " · ",

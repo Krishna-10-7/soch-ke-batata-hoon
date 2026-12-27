@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { coolingOffIcs, draftFor, rightsFor } from "../public/shared/rights.js";
+import { followUpIcs, draftFor, rightsFor } from "../public/shared/rights.js";
 
 test("every seller maps to cited consumer rights and a ready-to-copy draft", () => {
   for (const id of ["mehul", "pinky", "uncle", "chacha", "yours", "unknown"]) {
@@ -37,21 +37,13 @@ test("refusals match sellers and do not assume the player purchased or used anyt
   }
 });
 
-test("coolingOffIcs builds a valid RFC 5545 reminder from scanned refund terms", () => {
+test("personal follow-ups use an explicit date, never guessed deadlines or private terms", () => {
   const now = new Date("2026-12-27T08:00:00Z");
-  const ics = coolingOffIcs("pinky", {
-    what: { text: "Holiday Club Gold" },
-    seller: { text: "Goa Forever Club" },
-    price: { text: "₹1,49,000" },
-    refund: { text: "Cancel within 10 days" },
-  }, { now });
-  assert.equal(ics.days, 10);
-  assert.equal(ics.deadline, "2027-01-06");
-  assert.match(ics.content, /BEGIN:VCALENDAR/);
-  assert.match(ics.content, /BEGIN:VEVENT/);
-  assert.match(ics.content, /DTSTART;VALUE=DATE:20270104/);
-  assert.match(ics.content, /Holiday Club Gold/);
-  assert.match(ics.content, /Cancel within 10 days/);
-  assert.match(ics.content, /END:VCALENDAR/);
-  assert.equal(coolingOffIcs("mehul", null, { now }).days, 30);
+  for (const bad of [null, "", "2027-02-29", "2026-12-25", "2027-12-01\nX:bad", "2027-13-01"]) {
+    assert.equal(followUpIcs(bad, now), null);
+  }
+  const { content } = followUpIcs("2028-02-29", now);
+  assert.match(content, /DTSTART;VALUE=DATE:20280229\r\nDTEND;VALUE=DATE:20280301/);
+  assert.match(content, /END:VCALENDAR\r\n$/);
+  assert.doesNotMatch(content, /deadline|refund|insurance/i);
 });

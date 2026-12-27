@@ -107,7 +107,7 @@ test("draft_refusal_letter translates via Mayura and attaches valid .ics reminde
           price: "₹1,49,000",
           lock_in: "25 years",
           cancel: true,
-          days_to_cancel: 30,
+          follow_up: "2099-01-01",
         },
       },
     }),
@@ -193,4 +193,12 @@ test("Sarvam.cloneVoice posts multipart ref_audio, decodes audio_b64 WAV, and ch
 
   const emptyClient = new Sarvam("k", { fetch: async () => Response.json({ audio_b64: "" }) });
   await assert.rejects(emptyClient.cloneVoice(new Uint8Array(10), { text: "hi" }), (e) => e instanceof SarvamError && e.status === 502);
+});
+
+test("MCP never invents a cancellation date from a category or refund clause", async () => {
+  const call = async extra => (await handleMcp(rpc({ jsonrpc: "2.0", id: 100, method: "tools/call",
+    params: { name: "draft_refusal_letter", arguments: { category: "mehul", refund: "Processed in 30 days", ...extra } } }), {}, {}, makeDeps())).json();
+  assert.equal((await call({})).result.structuredContent.ics, null);
+  assert.equal((await call({ follow_up: "bad" })).error.code, -32602);
+  assert.equal((await call({ days_to_cancel: 30 })).error.code, -32602);
 });
