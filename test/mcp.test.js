@@ -202,3 +202,14 @@ test("MCP never invents a cancellation date from a category or refund clause", a
   assert.equal((await call({ follow_up: "bad" })).error.code, -32602);
   assert.equal((await call({ days_to_cancel: 30 })).error.code, -32602);
 });
+
+test("formal Mayura drafts retry one transient error while preserving input", async () => {
+  const bodies = [];
+  const client = new Sarvam("test", { fetch: async (_url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return bodies.length === 1 ? new Response(null, { status: 500 }) : Response.json({ translated_text: "नहीं ₹500" });
+  } });
+  assert.equal(await client.translate("No ₹500", { from: "en-IN", to: "hi-IN", mode: "formal" }), "नहीं ₹500");
+  assert.equal(bodies.length, 2);
+  assert.deepEqual(bodies[0], bodies[1]);
+});

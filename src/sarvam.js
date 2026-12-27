@@ -231,7 +231,11 @@ export class Sarvam {
   async translate(input, { from, to, gender, mode = "modern-colloquial", timeoutMs = 4000 } = {}) {
     const text = input.slice(0, 950);
     const body = { input: text, source_language_code: from, target_language_code: to, model: "mayura:v1", mode, ...(gender ? { speaker_gender: gender === "woman" ? "Female" : "Male" } : {}) };
-    const { res, ms } = await this.json("translate", "/translate", body, { timeoutMs, retries: 0, max429: 0 });
+    // Formal drafts and extracted terms occasionally get a transient 5xx.
+    // Keep one retry inside the existing time budget. Captions stay single-shot.
+    const { res, ms } = await this.json("translate", "/translate", body, {
+      timeoutMs, retries: mode === "formal" ? 1 : 0, max429: 0, budgetMs: timeoutMs,
+    });
     const out = (await res.json()).translated_text ?? "";
     this.onSpend({ api: "mayura:v1", rupees: text.length * PRICE.translateChar, ms });
     return out;
