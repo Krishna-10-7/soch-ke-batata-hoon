@@ -17,7 +17,7 @@ export function lesson(game, seller, focus = summary(game).worst) {
     : focus.round === "pitch" && focus.kind === "curious" && seller?.id === "mehul" ? "curious_bank"
     : ["later", "excuse", "curious", "yes"].includes(focus.kind) ? focus.kind : "clear";
   // A generated follow-up can change the meaning of a recorded answer.
-  const alternative = seller.lines[focus.round].text === focus.sellerSaid
+  const alternative = seller?.lines?.[focus.round]?.text === focus.sellerSaid
     ? seller.chips?.[focus.round]?.find((c) => c.verdict.kind === "firm" && c.verdict.open < LATCH)
     : null;
   return { held, advice, focus, alternative };
