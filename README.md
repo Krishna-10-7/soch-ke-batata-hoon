@@ -18,38 +18,39 @@ Choose **Hindi → Guided demo** on the home screen. Tap the hesitant reply, the
 
 The three recorded turns need no microphone or API key. On a phone, tap **Quick replies** to see the choices. In this run, you kept **₹40,000**. The receipt shows which reply cost you ₹10,000 and what you could have said instead.
 
-[![Guided demo receipt showing a ₹10,000 loss in round one, two clear refusals and the button to retry the costliest reply.](docs/v3/receipt.jpg)](docs/v3/receipt.jpg)
+[![Guided demo receipt showing the live 11 Sarvam products · 1/11 pill, ₹40,000 kept with three clean actions, the three turn outcomes, and Your Real-Life Shield tabs (Voice Clone, Draft & Remind, Cowork MCP).](docs/v3/receipt.jpg)](docs/v3/receipt.jpg)
 
 ## Remap v3 · Can you say no without the hint?
 
-**1. Retry the same question.** Choose **Retry your costliest reply**. Listen to the Content Studio tip and try the refusal from the Indus Cowork playbook. You can also answer in your own words. In the example below, the new reply brings that round’s simulated loss down to ₹0.
+**1. Retry the same question.** Choose **Retry your costliest reply**. A bottom-docked tray opens over the room so you can watch the 3D door slam and ₹10,000 return to the stool. Try the single sharp suggested refusal or answer in your own words.
 
-**2. Face a different question.** Choose **Try a new question without hints**. Mehul now asks if he can submit the insurance form “just for verification.” The suggested replies disappear. Speak your answer or type it and select **Check my answer**.
+**2. Face a different question.** Choose **Try a new question without hints**. Mehul now asks if he can submit the insurance form “just for verification.” The suggested replies disappear. Speak your answer or type it and select **Check my answer**. Your spoken transcript stays visible, and a failed attempt keeps **Try again** right inside the tray.
 
 | With coaching | On your own |
 |---|---|
-| [![Hindi coaching clip, a suggested refusal and a retry that would have protected ₹10,000.](docs/v3/retry.jpg)](docs/v3/retry.jpg) | [![Mehul asks to submit the form for verification. The player types a refusal without suggestions.](docs/v3/challenge.jpg)](docs/v3/challenge.jpg) <br> [![The first reply put off the decision. Both the coached and independent replies were clear refusals.](docs/v3/comparison.jpg)](docs/v3/comparison.jpg) |
+| [![Bottom-docked rewind tray leaving the upper 3D doorway clearly visible above it, with a single suggested refusal.](docs/v3/retry.jpg)](docs/v3/retry.jpg) | [![Mehul asks to submit the form for verification. The player types a refusal without suggestions.](docs/v3/challenge.jpg)](docs/v3/challenge.jpg) <br> [![The first reply put off the decision. Both the coached and independent replies were clear refusals.](docs/v3/comparison.jpg)](docs/v3/comparison.jpg) |
 
-**3. Compare the three replies.** The last attempt counts as a success if the refusal is firm and the door stays shut. Close the exercise and the original receipt still says ₹40,000. Practice never credits the same money twice or changes your high score.
+**3. Take Your Real-Life Shield.** Close the rewind tray and the original receipt still says ₹40,000 (practice never credits the same money twice or changes your high score). Right on the receipt, **Your Real-Life Shield** gives you three live tools: **Voice Clone** (`Content Studio` — consent-gated cloning in 11 languages), **Draft & Remind** (`Mayura` 11-language translation + `Dictate` complaint notes + `.ics` cooling-off reminder), and **Cowork MCP** (live JSON-RPC 2.0 `POST /api/mcp` connector).
 
 The guided demo and matching **Recorded** retries work with bundled answers. The playbook button, your own replies, the independent question, live voice cloning, live draft translation and MCP tools call Sarvam directly when configured.
 
 ## Choose a scene
 
-You went to buy a charger. The salesperson offers a new phone for “only ₹3,000 a month.” Tap **Inspect the request** and expand **₹3,000 × 12**. That is **₹36,000 before insurance and fees**. You can still buy the charger and refuse the phone. The judge uses the scene and the seller’s exact question to tell those decisions apart.
+You went to buy a charger. The salesperson offers a new phone for “only ₹3,000 a month.” Tap the inline **₹3,000 × 12 · Inspect the request** pill inside the speech bubble to expand the breakdown right under the seller’s line without blocking their face: **₹36,000 before insurance and fees**. You can still buy the charger and refuse the phone. The judge uses the scene and the seller’s exact question to tell those decisions apart.
 
 | Choose the pressure you want to practise | Inspect the default EMI offer |
 |---|---|
-| [![Scene picker with six illustrated situations and a separate option to scan an offer.](docs/v3/scenes.jpg)](docs/v3/scenes.jpg) | [![Expanded phone offer showing twelve ₹3,000 instalments and the ₹36,000 total before extras.](docs/v3/emi.jpg)](docs/v3/emi.jpg) |
+| [![Scene picker showing all four built-in sellers including Pinky · Holiday club, Phone on EMI (Custom · Gemma 4), Take Mehul’s call, and Scan an offer.](docs/v3/scenes.jpg)](docs/v3/scenes.jpg) | [![Expanded phone offer showing twelve ₹3,000 instalments and the ₹36,000 total before extras.](docs/v3/emi.jpg)](docs/v3/emi.jpg) |
 
 | Choose a scene | What to try |
 |---|---|
 | **At the door** | Turn down Sharma Uncle’s business opportunity. |
-| **Bank counter** | Inspect the policy form and tell Mehul exactly what he may do with your deposit. |
+| **Bank counter** | Expand the inline offer pill and tell Mehul exactly what he may do with your deposit. |
 | **Living room** | A relative wants ₹50,000. Offer help without agreeing to a transfer. |
-| **Phone on EMI** | Keep the preset to see the instalment calculation, or edit the pitch and ring the bell to generate a different offer. |
-| **Take Mehul’s call** | Preview the fictional bank call. Answer to start a live microphone session, or close the preview to decline. You can mute or end the call at any time. It stops after three minutes. |
-| **Practise on somebody real** | Describe a situation by voice or text, or start from a written offer. |
+| **Holiday club · Pinky** | Decline the “free Goa” trip and annual-fee membership trap in one tap. |
+| **Phone on EMI** *(Custom · Gemma 4)* | Keep the preset to see the instalment calculation, or edit the pitch and ring the bell to generate a different offer. |
+| **Take Mehul’s call** | Preview the fictional bank call. Answer to start a live microphone session (scored by Prism into a Call Verdict when you hang up), or close to decline. You can mute or end the call at any time; it stops after three minutes. |
+| **Practise on somebody real** | Describe a situation with **Dictate** (Tab 1) or scan a flyer with **Document AI** (Tab 2). |
 
 **Protect ₹50,000** rotates through four recorded sellers, including Pinky from the holiday club. The first three scenes above also support recorded replies once the assets load. Live services power generated sellers, calls and scanning. If WebGL is unavailable, the lightweight renderer keeps the same turn rules.
 
@@ -63,9 +64,9 @@ After a full visit outside the guided demo, replay the same seller in the same l
 
 **Start with a document.** Choose **Scan an offer → Use a sample flyer**. Document AI circles the small print on a fictional holiday offer. Look for the ₹1,49,000 membership price, the annual charge starting at ₹18,500 and the 25-year commitment. Then practise refusing that offer.
 
-| Dictate · Review the ₹50,000 request | Document AI · Check the recurring fee |
+| Dictate · Clean the rambling Hinglish pitch | Document AI · Check the recurring fee |
 |---|---|
-| [![A Hindi Dictate transcript and an editable request for ₹50,000 before the seller is generated.](docs/v3/dictate.jpg)](docs/v3/dictate.jpg) | [![The sample flyer beside the extracted price, annual charge, commitment and refund terms.](docs/v3/flyer.jpg)](docs/v3/flyer.jpg) |
+| [![Two-tab custom-seller modal after live Dictate runs on a rambling Hinglish sample, removing the filler word and formatting ₹5000 as ₹5,000.](docs/v3/dictate.jpg)](docs/v3/dictate.jpg) | [![The sample flyer beside the extracted price, annual charge, commitment and refund terms.](docs/v3/flyer.jpg)](docs/v3/flyer.jpg) |
 
 See the [practice walkthrough and test notes](submission/practice-update.md) for the recorded and live paths.
 
@@ -109,13 +110,14 @@ flowchart LR
   W -->|stream| S1[Saaras v4 realtime] -->|half sentences| P1[Prism] -->|the door trembles| D[[Door]]
   you -->|whole clip| S2[Saaras v4] --> P2[Prism] -->|the verdict| D
   P2 --> C[105B Conversations] -->|his comeback, and his next question| B[Bulbul v4 Flash] --> D
-  paper([Their flyer]) --> A[Document AI] -->|price and small print| G[Gemma 4]
-  pitch([Spoken pitch]) --> D1[Dictate] --> words([Review or edit]) --> G
-  D --> R[Costliest turn]
-  CS[Content Studio audio] --> R
-  CW[Cowork playbook] --> R
-  R --> P4[Prism retry] --> Gain[Compare simulated loss]
-  Gain --> Q[New question without hints] --> Solo[Prism verdict] --> Compare[Compare three replies]
+  paper([Their flyer]) --> A[Document AI] -->|small print + total cost| G[Gemma 4]
+  pitch([Spoken pitch]) --> D1[Dictate codemix] --> words([Review or edit]) --> G
+  D --> R[Costliest turn · docked rewind] --> P4[Prism retry] --> Q[New question without hints] --> Solo[Prism verdict]
+  D --> Sh[Your Real-Life Shield]
+  Sh --> CS[Content Studio /voices/clone] -->|refusal in your voice| Out([Play or share])
+  Sh --> M[Mayura /translate] -->|11-lang draft + .ics| Out
+  Sh --> CW[Cowork MCP /api/mcp] -->|test_refusal · audit_pitch_traps · draft_refusal_letter| Out
+  VA[Voice Agents live call] -->|transcript| P5[Prism Call Verdict] --> Sh
   G -->|three traps| P3[Prism plays the careless customer] -->|the one that works| D
 ```
 
