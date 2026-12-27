@@ -64,6 +64,42 @@ export async function checkOffer(browser, origin) {
   await page.click("#retryOnline");
   await page.waitForSelector("#scan:enabled");
   assert.ok(await page.isHidden("#retryOnline"));
+  let draftCalls = 0;
+  let failDrafts = false;
+  const generated = {
+    refuse: "No, thank you for the phone offer.",
+    firm: "Do not register me for the phone offer.",
+    family: "I appreciate it but I cannot buy the phone.",
+    cancel: "Cancel my phone plan. Please send a reference number and any refund details.",
+  };
+  await page.route("**/api/drafts", async r => {
+    draftCalls++;
+    const { lang, offer } = r.request().postDataJSON();
+    assert.ok(offer);
+    if (offer.startsWith("what Club")) assert.doesNotMatch(offer, /18,500|signed-example/);
+    if (failDrafts) return r.fulfill({ status: 502, json: { error: "drafts_unavailable" } });
+    if (offer.startsWith("₹500/")) await new Promise(resolve => setTimeout(resolve, 140));
+    return r.fulfill({ json: { drafts: generated, model: "sarvam-105b-conversations", ms: 310, lang } });
+  });
+  await open();
+  await page.uncheck(".draft-opt input");
+  await page.click("#ip-desc .link");
+  assert.equal(await page.getAttribute(".draft-source", "data-origin"), "fallback");
+  assert.equal(draftCalls, 0);
+  await open();
+  failDrafts = true;
+  await page.click("#ip-desc .link");
+  await page.waitForSelector(".draft-source[data-origin=fallback]");
+  assert.ok(await message.inputValue());
+  failDrafts = false;
+  await page.click(".draft-info .link");
+  await page.waitForSelector(".draft-source[data-origin=live]");
+  for (const [tone, text] of Object.entries(generated)) {
+    await modes.selectOption(tone);
+    assert.equal(await message.inputValue(), text);
+    assert.match(await page.innerText(".draft-source"), /Sarvam 105B/);
+  }
+  assert.equal(draftCalls, 2, "one failed call and one successful batch, no calls on switch");
   await page.route("**/api/translate", async r => {
     assert.equal(r.request().postDataJSON().text, "Declining ₹500");
     await new Promise(resolve => setTimeout(resolve, 180));
@@ -75,6 +111,9 @@ export async function checkOffer(browser, origin) {
   assert.equal(await page.innerText(".estimate"), "₹6,000");
   const draft = page.locator("#sp-draft textarea");
   await draft.fill("Declining ₹500");
+  await page.waitForTimeout(190);
+  assert.equal(await draft.inputValue(), "Declining ₹500");
+  assert.equal(await page.getAttribute(".draft-source", "data-origin"), "edited");
   await page.locator("#sp-draft button").filter({ hasText: "Mayura" }).click();
   await draft.fill("Latest edit");
   await page.waitForTimeout(300);
@@ -123,6 +162,7 @@ export async function checkOffer(browser, origin) {
     await page.waitForFunction(lang => document.documentElement.lang === lang, lang);
     await page.click("#checkOffer");
     await page.click("#ip-desc .link");
+    await page.waitForSelector(".draft-source[data-origin=live]");
     await page.click(".worksheet summary");
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.innerText(".estimate"), "₹36,999", lang);

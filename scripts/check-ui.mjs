@@ -205,6 +205,12 @@ try {
     assert.equal(await page.innerText("#money"), "₹50,000");
     // A response arriving after the click task catches accidental zero-timeout fetches.
     await page.route("**/api/health", route => route.fulfill({ json: { ready: true, calls: true } }));
+    await page.route("**/api/drafts", route => {
+      const { offer, lang } = route.request().postDataJSON();
+      assert.match(offer, /Mehul|Chamak/);
+      return route.fulfill({ json: { lang, model: "sarvam-105b-conversations", ms: 150,
+        drafts: { refuse: "I decline the Chamak plan." } } });
+    });
     await page.route("**/api/dictate", async route => {
       assert.match(route.request().headers()["content-type"], /multipart/);
       assert.ok(route.request().postDataBuffer().includes(Buffer.from("RIFF")));
@@ -272,6 +278,8 @@ try {
     await page.click("#tour");
     for(let i=0;i<3;i++) await page.locator(".chip:enabled").first().click();
     const balance = await page.innerText(".kept b");
+    await page.waitForSelector("#card .draft-source[data-origin=live]");
+    assert.equal(await page.inputValue("#card #sp-draft textarea"), "I decline the Chamak plan.");
     await page.click(".acts .main");
     await page.locator(".try-line").first().click();
     await page.click(".solo-start");

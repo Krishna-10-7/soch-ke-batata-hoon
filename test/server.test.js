@@ -619,3 +619,45 @@ test("Document AI /api/read returns deterministic multi-year total when prices a
   assert.equal(r.total.totalRupees, 611_500);
   assert.match(r.total.breakdown, /₹6,11,500/);
 });
+
+const generatedReplies = {
+  refuse: "Thanks, but I decline the ₹36,000 phone.",
+  firm: "No. Do not put the phone on EMI.",
+  family: "I care about you, but I cannot buy the phone.",
+  cancel: "Please cancel the phone order and confirm charges, date, refund and reference number in writing.",
+};
+const draftChat = data => Response.json({ choices: [{ message: { content: JSON.stringify(data) } }],
+  usage: { prompt_tokens: 250, completion_tokens: 125 } });
+
+test("a single paid 105B call writes four offer-specific replies and uses only offer text", async () => {
+  sarvam = { ...usual, chat: () => draftChat(generatedReplies) };
+  const offer = "Phone ₹36,000. ₹3,000/month for 12 months.";
+  const r = await post("drafts", { offer, lang: "en-IN", answer: "private answer", model: "other" });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.drafts, generatedReplies);
+  assert.equal(r.model, "sarvam-105b-conversations");
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].body.model, r.model);
+  assert.deepEqual(JSON.parse(calls[0].body.messages[1].content), { offer });
+  assert.deepEqual(calls[0].body.response_format.json_schema.schema.required, Object.keys(generatedReplies));
+});
+
+test("bad numbers, generic messages, invalid language or unsafe links never count as live drafts", async () => {
+  const request = { offer: "Phone ₹36,000", lang: "en-IN" };
+  sarvam = { ...usual, chat: () => draftChat({ ...generatedReplies,
+    firm: "Do not charge ₹12,000 for that phone.",
+    family: "I cannot agree to this offer.",
+    cancel: "Cancel my phone order. Refund and reference at https://example.com",
+  }) };
+  const r = await post("drafts", request);
+  assert.deepEqual(r.drafts, { refuse: generatedReplies.refuse });
+  assert.equal((await post("drafts", { ...request, lang: "hi-IN" })).status, 502);
+  for (const body of [{}, { ...request, lang: "bad" }, { ...request, offer: "x".repeat(1601) }]) {
+    assert.equal((await post("drafts", body)).status, 400);
+    assert.equal(calls.length, 0);
+  }
+  sarvam = { ...usual, chat: () => new Response(null, { status: 500 }) };
+  assert.equal((await post("drafts", request)).status, 502);
+  assert.equal((await post("drafts", request, "10.0.1.6", { origin: "https://other.example" })).status, 403);
+  assert.equal(calls.length, 0);
+});

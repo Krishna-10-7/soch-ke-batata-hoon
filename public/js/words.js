@@ -2,6 +2,9 @@
 // /words/<lang>.json, made by scripts/words.mjs. {curly} parts are filled in by t().
 
 export const EN = {
+  draftOpt: "Send offer text to Sarvam 105B for personalised replies",
+  draftFallback: "Local template",
+  myDraft: "Your edit",
   checkOffer: "Check a real offer",
   paste: "Paste or dictate",
   redact: "Remove private details. Calculations stay here. Voice, scans, translation, pressure checks and rehearsal use online services.",

@@ -3,6 +3,7 @@
 import { doorState, moneyLost } from "../public/shared/door.js";
 import { followUpIcs, draftFor, rightsFor } from "../public/shared/rights.js";
 import { LANGS } from "../public/shared/sellers.js";
+import { DRAFT_MODEL, draftModes, generateDrafts } from "./drafts.js";
 import { sameFigures } from "../public/shared/drafts.js";
 import { judge } from "./judge.js";
 import { clean } from "./text.js";
@@ -89,6 +90,7 @@ export const MCP_TOOLS = [
         lock_in: { type: "string", description: "Lock-in or tenure duration." },
         later_costs: { type: "string", description: "Recurring maintenance or renewal costs." },
         refund: { type: "string", description: "Refund or cancellation clause." },
+        tone: { type: "string", enum: draftModes, description: "Choose refuse (polite), firm, family or cancel." },
         cancel: { type: "boolean", description: "True to draft a cancellation request instead of declining a new offer." },
         follow_up: { type: "string", format: "date", description: "Optional date explicitly selected by the user (YYYY-MM-DD). Never infer a deadline." },
       },
@@ -180,7 +182,11 @@ async function runTool(name, args, deps) {
   if (name === "draft_refusal_letter") {
     const category = CATEGORIES.includes(args.category) ? args.category : "yours";
     const lang = typeof args.lang === "string" && Object.hasOwn(LANGS, args.lang) ? args.lang : "en-IN";
-    const cancel = args.cancel === true;
+    if (args.tone != null && !draftModes.includes(args.tone)) {
+      throw Object.assign(new Error("Unknown reply tone"), { rpcCode: -32602 });
+    }
+    const tone = args.cancel === true ? "cancel" : args.tone ?? "refuse";
+    const cancel = tone === "cancel";
     const found = {
       what: clean(args.offer, 200),
       seller: clean(args.seller, 120),
@@ -196,7 +202,20 @@ async function runTool(name, args, deps) {
     const draft = draftFor(category, found, { cancel });
     const r = rightsFor(category);
     let subject = draft.subject;
-    let body = draft.body;
+    let body = tone === "firm" ? r.stop : tone === "family" ? rightsFor("chacha").say : draft.body;
+    let model = null;
+    // The playbook title is advice to the buyer, never part of the seller's offer.
+    const categoryOffer = { mehul: "deposit to insurance plan", pinky: "holiday membership", uncle: "recruitment scheme", chacha: "family loan" };
+    const offer = Object.entries(found).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join(". ") || categoryOffer[category];
+    if (offer) {
+      try {
+        const generated = await deps.withSarvam(client => generateDrafts(client, offer, "en-IN", [tone]));
+        if (generated[tone]) {
+          body = generated[tone];
+          model = DRAFT_MODEL;
+        }
+      } catch { /* The editable template remains available if generation fails. */ }
+    }
     let translated = false;
     if (lang !== "en-IN" && body.length <= 950) {
       try {
@@ -215,7 +234,7 @@ async function runTool(name, args, deps) {
     const text = "Subject: " + subject + "\n\n" + body + (reminder ? "\n\nFollow-up: " + reminder.date : "");
     return {
       content: [{ type: "text", text }],
-      structuredContent: { category, lang, translated, subject, body, ics: reminder?.content ?? null, follow_up: reminder?.date ?? null, helpline: r.helpline, helpline_url: r.url },
+      structuredContent: { category, lang, tone, model, fallback: !model, translated, subject, body, ics: reminder?.content ?? null, follow_up: reminder?.date ?? null, helpline: r.helpline, helpline_url: r.url },
     };
   }
   throw Object.assign(new Error(`Unknown tool: ${name}`), { rpcCode: -32601 });

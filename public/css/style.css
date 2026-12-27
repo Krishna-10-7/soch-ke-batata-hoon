@@ -857,3 +857,10 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
 .practice-next { margin: 10px 0; border-left: 3px solid var(--gold); padding-left: 12px; }
 .practice-next q { display: block; font-weight: 600; }
 .practice-next p { margin-top: 3px; }
+
+.draft-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.draft-source { color: var(--soft); font-weight: 700; }
+.draft-source[data-origin=live] { color: var(--good); }
+.draft-opt { margin: 10px 0; }
+.draft-opt input { cursor: pointer; }
+.shield-tab:disabled { opacity: .55; cursor: wait; }

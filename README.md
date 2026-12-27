@@ -40,6 +40,12 @@ For the phone, a ₹999 alternative gives a **₹36,000 difference**. The compar
 - The worksheet changes your estimate only. The original offer stays intact for rehearsal. The app does not infer missing taxes, cancellation rights or deadlines.
 - The cancellation request asks for charges, any refund and a reference number. Review and send it yourself. Import the optional calendar file to follow up on your chosen date.
 
+## How replies are written
+
+With online drafting enabled, Sarvam 105B writes **polite**, **firm**, **family** and **cancellation** messages together from the offer. Switch between them without another call. The draft starts in the interface language. Edit it, translate it with Mayura or use the text for a voice note.
+
+**Live · Sarvam 105B** identifies a generated reply. **Local template** appears when online drafting is off, a request fails or that individual reply fails validation. Retry fills missing drafts and preserves your edits. **Your edit** marks a message you typed or dictated. Check the wording and figures before sending.
+
 ## Can I hold my ground?
 
 A seller asks “No objection if I fill in the form?” A quick “no” can sound like permission. Try “Leave my deposit where it is. Do not start a policy.”
@@ -54,7 +60,7 @@ Speak, type or tap. The door moves as the seller gets an opening. The **₹50,00
 |---|---|---|
 | Saaras v4 | Transcribes a spoken answer as the door moves. | [Hearing](src/hear.js) |
 | Sarvam Prism | Judges the reply in context. **Why?** identifies the judge, including Clef fallback. | [Judge](src/judge.js) |
-| Sarvam 105B | Writes the seller’s comeback and follow-up. | [Dialogue](src/voice.js) |
+| Sarvam 105B | Personalises four replies and writes seller dialogue. | [Draft generation](src/drafts.js) · [Dialogue](src/voice.js) |
 | Bulbul v4 Flash | Gives sellers their voices. The door muffles sound. | [Audio](public/js/sound.js) |
 | Dictate | Cleans spoken pitches and notes. Review the transcript before using it. | [Client](src/sarvam.js) |
 | Token Factory · Gemma 4 | Builds a seller from a description or signed scan. 105B can step in. | [Worker](src/index.js) |
@@ -87,7 +93,7 @@ Set `CHROMIUM` to a local Chromium executable if necessary. The UI suite uses of
 
 ## Privacy and limits
 
-Remove personal and account details first. The sample, manual arithmetic and calendar export run in your browser. Online actions send the relevant text, audio or redrawn page for processing. Use only your own voice with consent. Practice history lasts for the open page. Language preferences can persist.
+Remove personal and account details first. Manual arithmetic and calendar export run in your browser. With live services available, drafting is on by default. Uncheck the Sarvam 105B option before checking an offer to keep a pasted quote local. The writer receives the offer text, selected scan fields or the practice seller’s description. It does not receive your worksheet comparisons, voice recording or original image. Online actions send the relevant text, audio or redrawn page for processing. Use only your own voice with consent. Practice history lasts for the open page. Language preferences can persist.
 
 The characters and sample offers are fictional. The tool provides practice and estimates. Confirm terms with the provider. Some drafts and service responses start in English. Earlier synthetic evaluations measured classification accuracy. Real-world usefulness and native-language quality still need [participant review](docs/pilot.md).
 

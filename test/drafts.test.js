@@ -31,3 +31,26 @@ test("concurrent typing, amount changes and long messages fail closed", async ()
   book.edit("x".repeat(951));
   assert.equal(await book.translate("hi-IN"), "length");
 });
+
+test("a pending batch respects edits and mode changes, retry fills only missing drafts", async () => {
+  const book = draftBook({ refuse: "Polite", firm: "Firm", family: "Family", cancel: "Cancel" });
+  book.begin("hi-IN");
+  assert.equal(book.text, "");
+  book.edit("My own reply");
+  book.select("firm");
+  assert.ok(book.resolve({ refuse: "नहीं", firm: "इंकार", cancel: "रद्द करें" }));
+  assert.equal(book.text, "इंकार");
+  assert.equal(book.origin, "live");
+  assert.equal(book.lang, "hi-IN");
+  book.select("family");
+  assert.equal(book.origin, "fallback");
+  assert.equal(book.lang, "en-IN");
+  book.begin("hi-IN");
+  book.resolve({ family: "परिवार", firm: "Wrong", refuse: "Wrong" });
+  assert.equal(book.text, "परिवार");
+  book.select("firm");
+  assert.equal(book.text, "इंकार");
+  book.select("refuse");
+  assert.equal(book.text, "My own reply");
+  assert.equal(book.origin, "edited");
+});

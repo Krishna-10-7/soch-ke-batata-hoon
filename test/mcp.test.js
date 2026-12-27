@@ -213,3 +213,20 @@ test("formal Mayura drafts retry one transient error while preserving input", as
   assert.equal(bodies.length, 2);
   assert.deepEqual(bodies[0], bodies[1]);
 });
+
+test("MCP uses the requested 105B tone and reports a local fallback on provider failure", async () => {
+  const call = async chat => (await (await handleMcp(rpc({ jsonrpc: "2.0", id: 102, method: "tools/call",
+    params: { name: "draft_refusal_letter", arguments: { offer: "Phone", tone: "firm" } } }), {}, {}, makeDeps({ chat }))).json()).result.structuredContent;
+  let sent;
+  const live = await call(async messages => {
+    sent = JSON.parse(messages[1].content);
+    return { firm: "Do not start a phone plan." };
+  });
+  assert.deepEqual(sent, { offer: "what: Phone" });
+  assert.equal(live.body, "Do not start a phone plan.");
+  assert.equal(live.fallback, false);
+  assert.equal(live.model, "sarvam-105b-conversations");
+  const local = await call(async () => { throw new Error("offline"); });
+  assert.equal(local.fallback, true);
+  assert.equal(local.model, null);
+});

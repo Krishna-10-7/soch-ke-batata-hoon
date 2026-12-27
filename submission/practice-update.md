@@ -8,7 +8,7 @@ A player says “सोच के बताता हूँ” and the seller ge
 
 Choose **Check a real offer** and **Try a phone offer**. Review the ₹36,999 total, edit the fee and compare an alternative over the same period. Under **Reply**, choose **I already said yes** to request cancellation details in writing. Choose a follow-up date yourself. A calendar event only reminds you to follow up.
 
-The [local screenshots](../docs/v4/offer.jpg) use a fictional quote. With online services configured, you can also scan a redacted page, dictate an offer, translate the reply or rehearse with the seller. The cost worksheet runs locally and leaves the original pitch or scan intact.
+The [local screenshots](../docs/v4/offer.jpg) use a fictional quote. With online services configured, you can also scan a redacted page, dictate an offer, translate the reply or rehearse with the seller. The cost worksheet runs locally and leaves the original pitch or scan intact. With online drafting enabled, one [105B request](../src/drafts.js) writes the four message options. Turn it off before checking an offer to use local templates.
 
 ## Try the practice flow
 

@@ -310,7 +310,7 @@ book(state.lang);
 
 // ---- talking to the server ---------------------------------------------------------------------------------------
 
-const PATIENCE = { peek: 8000, dictate: 40_000, hear: 35_000, comeback: 20_000, invent: 60_000, read: 45_000, clone: 45_000, translate: 15_000, mcp: 25_000 };
+const PATIENCE = { drafts: 18000, peek: 8000, dictate: 40_000, hear: 35_000, comeback: 20_000, invent: 60_000, read: 45_000, clone: 45_000, translate: 15_000, mcp: 25_000 };
 
 const isWoman = (who = state.who) => who?.gender === "woman";
 
@@ -1830,11 +1830,20 @@ function tabKeys(list) {
   };
 }
 
-function shieldCard(who, pitch = "") {
+function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
   const r = rightsFor(who.id);
   const live = state.ready !== false;
   let disposed = false;
   const section = el("section", { className: "cut shield" });
+  const draftRequest = new AbortController();
+  const draftLang = screenLang();
+  // Never send the player's answer, comparison, audio or page image to the writer.
+  const offer = who.paper?.found
+    ? Object.entries(who.paper.found)
+      .filter(([key, item]) => ["what", "seller", "price", "lock_in", "later_costs", "refund"].includes(key) && !(item.sure < .7))
+      .map(([key, item]) => key + " " + item.text).join(". ")
+    : pitch || who.offerText || [who.name?.en, who.role, who.wants, who.lines?.pitch?.en || who.lines?.pitch?.text].filter(Boolean).join(". ");
+  const onlineDrafts = !!(personalise && live && offer);
   section.ariaLabel = t("draftTab");
 
   // Tabs inside the Real-Life Shield
@@ -1852,7 +1861,7 @@ function shieldCard(who, pitch = "") {
   // ---- A. Content Studio: Instant Voice Clone ----
   const pVoice = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-voice" });
   pVoice.setAttribute("aria-labelledby", "st-voice");
-  const cloneText = el("textarea", { rows: 2, maxLength: 380, value: r.say, ariaLabel: t("voiceTab") });
+  const cloneText = el("textarea", { rows: 2, maxLength: 380, value: "", ariaLabel: t("voiceTab") });
   const cloneLang = el("select", { ariaLabel: t("voiceTab") },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
   cloneLang.value = "en-IN";
@@ -1869,6 +1878,7 @@ function shieldCard(who, pitch = "") {
   let lastCloneBlob = null;
   stopShield = () => {
     disposed = true;
+    draftRequest.abort();
     book.invalidate();
     sampleRec?.cancel(); sampleRec = null;
     noteRec?.cancel(); noteRec = null;
@@ -1970,10 +1980,10 @@ function shieldCard(who, pitch = "") {
   // ---- B. Localized Draft (Mayura) + Dictate + .ics ----
   const pDraft = el("div", { className: "shield-panel", role: "tabpanel", id: "sp-draft", hidden: true });
   pDraft.setAttribute("aria-labelledby", "st-draft");
-  const draft = draftFor(who.id, who.paper?.found);
+  const draft = draftFor(who.id);
   // Keep the original evidence in the report, outside the shareable message.
   const localReply = pitch && screenLang() !== "en-IN";
-  if (pitch) draft.body = localReply ? t("refuse") : draftFor(who.id).body;
+  if (localReply) draft.body = t("refuse");
   const status = el("span", { className: "tiny", role: "status" });
   const options = { refuse: "polite", firm: "firmReply", family: "familyReply" };
   if (who.id !== "chacha") options.cancel = "agreed";
@@ -1990,21 +2000,52 @@ function shieldCard(who, pitch = "") {
   const copy = el("button", { type: "button", className: "solid", textContent: t("copyNote") });
   const box = el("textarea", { ariaLabel: draft.subject, value: draft.body, rows: 5 });
   const dicDiff = el("p", { className: "tiny", hidden: true });
+  const source = el("span", { className: "draft-source tiny", role: "status" });
+  const retryDraft = el("button", { type: "button", className: "link", textContent: t("try_again"), hidden: true });
   const book = draftBook({
     refuse: draft.body, firm: r.stop,
     family: "I care about you. I won’t commit any money to this. Please respect my decision.",
-    cancel: draftFor(who.id, pitch ? null : who.paper?.found, { cancel: true }).body,
-  });
-  if (localReply) book.edit(draft.body, screenLang());
+    cancel: draftFor(who.id, null, { cancel: true }).body,
+  }, localReply ? { refuse: draftLang } : {});
+  const syncOrigin = () => {
+    const pending = book.origin === "pending";
+    source.dataset.origin = book.origin;
+    source.textContent = pending ? "Sarvam 105B · " + t("checking")
+      : book.origin === "live" ? t("liveTurn") + " · Sarvam 105B · " + book.elapsed + " ms"
+      : t(book.origin === "edited" ? "myDraft" : "draftFallback");
+    retryDraft.hidden = !onlineDrafts || book.origin !== "fallback";
+    box.placeholder = pending ? "Sarvam 105B…" : "";
+    copy.disabled = !book.text.trim();
+    trBtn.disabled = !live || box.readOnly || !book.text.trim();
+    tVoice.disabled = tMcp.disabled = pending;
+  };
   let noteRec = null;
   const renderDraft = () => {
     box.value = book.text;
+    syncOrigin();
     box.lang = book.lang;
     box.ariaLabel = mode.selectedOptions[0].textContent + " · " + LANGS[book.lang].own;
     dicDiff.hidden = true;
     status.textContent = "";
   };
-  renderDraft();
+  async function writeReplies() {
+    book.begin(draftLang);
+    renderDraft();
+    let generated, elapsed;
+    try {
+      const result = await post("drafts", { offer, lang: draftLang }, draftRequest.signal);
+      if (disposed) return;
+      if (result.model === "sarvam-105b-conversations" && result.lang === draftLang) {
+        generated = result.drafts;
+        elapsed = result.ms;
+        markTried("105b");
+      }
+    } catch { /* A local reply is still usable when the service is busy or offline. */ }
+    if (!disposed && book.resolve(generated, elapsed)) renderDraft();
+  }
+  retryDraft.onclick = writeReplies;
+  if (onlineDrafts) writeReplies();
+  else renderDraft();
   mode.onchange = () => {
     book.select(mode.value);
     box.ariaLabel = mode.selectedOptions[0].textContent;
@@ -2032,7 +2073,7 @@ function shieldCard(who, pitch = "") {
     } catch (err) {
       status.textContent = err.message;
     } finally {
-      trBtn.disabled = !live || box.readOnly;
+      trBtn.disabled = !live || box.readOnly || !book.text.trim();
     }
   };
   dicBtn.onclick = async () => {
@@ -2082,7 +2123,7 @@ function shieldCard(who, pitch = "") {
       box.readOnly = false;
       mode.disabled = false;
       trLang.disabled = false;
-      trBtn.disabled = !live;
+      trBtn.disabled = !live || !book.text.trim();
       dicBtn.disabled = !live || !canRecord();
     }
   };
@@ -2096,9 +2137,9 @@ function shieldCard(who, pitch = "") {
     try { await navigator.clipboard.writeText(box.value); status.textContent = t("copiedReply"); }
     catch { box.select(); status.textContent = t("copyNote"); }
   };
-  box.oninput = () => { book.edit(box.value); status.textContent = ""; dicDiff.hidden = true; };
+  box.oninput = () => { book.edit(box.value); syncOrigin(); status.textContent = ""; dicDiff.hidden = true; };
   pDraft.append(
-    mode, guidance,
+    mode, el("div", { className: "draft-info" }, source, retryDraft), guidance,
     box,
     dicDiff,
     copy, status,
@@ -2163,7 +2204,7 @@ function shieldCard(who, pitch = "") {
   );
 
   const pairs = [[tDraft, pDraft], [tVoice, pVoice], [tMcp, pMcp]];
-  let lastSpokenDraft = r.say;
+  let lastSpokenDraft = "";
   const pick = (active) => {
     if (active === tVoice && cloneText.value === lastSpokenDraft && book.text.length <= 380) {
       if (book.text !== cloneText.value || cloneLang.value !== book.lang) {
@@ -2422,7 +2463,11 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
       markTried(p.model === "gemma4" ? "gemma" : "105b");
       pending = null;
       d.close();
-      ring({ ...p, paper, preset: shop && box.value.trim() === preset, look: lookFor(p) }, { place: shop ? "shop" : "door" });
+      ring({
+        ...p, paper, preset: shop && box.value.trim() === preset, look: lookFor(p),
+        personalise: !check || personalise.checked,
+        offerText: paper || (check && !personalise.checked) ? "" : box.value.trim(),
+      }, { place: shop ? "shop" : "door" });
     } catch (err) {
       if (!ctl.signal.aborted && me === waiting) fail(err);
     } finally {
@@ -2510,6 +2555,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
     b.onclick = () => { raw.hidden = true; note.textContent = ""; box.value = text; box.focus(); };
     return b;
   }));
+  const personalise = el("input", { type: "checkbox", checked: state.ready !== false });
   const review = el("button", { type: "button", className: "solid", id: "reviewOffer", textContent: t("checkOffer") });
   const example = el("button", { type: "button", className: "link", textContent: t("example") });
   example.onclick = () => { box.value = sampleOffer; raw.hidden = true; showReport(); };
@@ -2533,7 +2579,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
     back.onclick = () => editOffer(false);
     const title = el("h2", { id: "inviteTitle", tabIndex: -1, textContent: t("checkOffer") });
     const evidence = paper ? desk : el("blockquote", { textContent: pitch });
-    const panel = shieldCard({ id: "yours", paper }, pitch);
+    const panel = shieldCard({ id: "yours", paper }, pitch, personalise.checked);
     go.textContent = t("rehearse");
     d.replaceChildren(closer(d), title, back, evidence, worksheet(source, el), panel, note);
     if (state.ready !== false) d.append(go);
@@ -2574,6 +2620,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
       closer(d),
       el("h2", { id: "inviteTitle", textContent: t(check ? "checkOffer" : shop ? "shopScene" : "i_title") }),
       check ? el("p", { className: "tiny", textContent: t("redact") }) : null,
+      check && state.ready !== false ? el("label", { className: "consent-row draft-opt" }, personalise, t("draftOpt")) : null,
       tabBar, pDescribe, pScan,
       el("div", { className: "invite-foot" }, note, check ? review : go),
     );

@@ -16,7 +16,7 @@ Connect **Soch Ke Batata Hoon** as a live **Custom Connector (HTTP MCP)** in **I
 3. Save and verify that these **3 tools** appear:
    - `test_refusal` — scores your draft reply against a sales pitch via **Sarvam Prism** and returns door-open %, verdict kind, risk on ₹10,000, and sharper wording.
    - `audit_pitch_traps` — checks forwarded pitches/renewal notices for consent traps (testing a bare reflex `"No."` through Prism), urgency, lock-in, hidden fees, and maps them to Indian regulator helplines (IRDAI Bima Bharosa `155255`, RBI CMS `14448`, NCH `1915`, Cyber Crime `1930`).
-   - **draft_refusal_letter** prepares a refusal or cancellation request with optional Mayura translation. Supply a user-chosen **follow_up** date in YYYY-MM-DD format to get an all-day calendar file in **structuredContent.ics**. Omit the date to skip the file. The old **days_to_cancel** parameter returns an invalid-parameters error. The tool never infers a cancellation deadline.
+   - **draft_refusal_letter** asks Sarvam 105B to draft a reply from the supplied offer fields, with optional Mayura translation. Set **tone** to **refuse**, **firm**, **family** or **cancel**. The existing **cancel** flag takes precedence when true. Check **structuredContent.model** and **structuredContent.fallback** to distinguish the generated message from a local template. Supply a user-chosen **follow_up** date in YYYY-MM-DD format to get an all-day calendar file in **structuredContent.ics**. Omit the date to skip the file. The old **days_to_cancel** parameter returns an invalid-parameters error. The tool never infers a cancellation deadline.
 
 ## Example Prompts
 
