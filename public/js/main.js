@@ -2,6 +2,7 @@
 import { exerciseFor } from "../shared/situations.js";
 import { transferResult } from "../shared/practice.js";
 import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
+import { worksheet, sampleOffer } from "./offer.js";
 import { draftBook } from "../shared/drafts.js";
 import { PLAYBOOK_URL, followUpIcs, localDay, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
@@ -374,6 +375,8 @@ $("bankVisit").onclick = () => { unlock(); ring(0, { place: "bank" }); };
 $("familyVisit").onclick = () => { unlock(); ring(3, { place: "family" }); };
 $("pinkyVisit").onclick = () => { unlock(); ring(2); };
 $("emiVisit").onclick = () => { unlock(); invite({ shop: true }); };
+$("checkOffer").disabled = false;
+$("checkOffer").onclick = () => invite({ check: true });
 $("real").onclick = () => { unlock(); invite(); };
 $("real").disabled = false;
 $("scan").onclick = () => { unlock(); invite({ scan: true }); };
@@ -1766,12 +1769,12 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(href), 5000);
 }
 
-function shieldCard(who) {
+function shieldCard(who, pitch = "") {
   const r = rightsFor(who.id);
   const live = state.ready !== false;
   let disposed = false;
   const section = el("section", { className: "cut shield" });
-  const heading = el("h3", { textContent: "Your Real-Life Shield" });
+  const heading = el("h3", { textContent: t("draftTab") });
 
   // Tabs inside the Real-Life Shield
   const tabList = el("div", { className: "shield-tabs", role: "tablist", ariaLabel: "Real-life actions" });
@@ -1780,9 +1783,9 @@ function shieldCard(who) {
     b.setAttribute("aria-controls", `sp-${id}`);
     return b;
   };
-  const tVoice = makeTab("voice", "Voice Clone");
-  const tDraft = makeTab("draft", "Draft & Remind");
-  const tMcp = makeTab("mcp", "Cowork MCP");
+  const tVoice = makeTab("voice", t("voiceTab"));
+  const tDraft = makeTab("draft", t("draftTab"));
+  const tMcp = makeTab("mcp", t("auditTab"));
   tabList.append(tDraft, tVoice, tMcp);
 
   // ---- A. Content Studio: Instant Voice Clone ----
@@ -1897,14 +1900,14 @@ function shieldCard(who) {
   pDraft.setAttribute("aria-labelledby", "st-draft");
   const draft = draftFor(who.id, who.paper?.found);
   const status = el("span", { className: "tiny", role: "status" });
-  const alternate = who.paper || who.id === "pinky" || who.id === "mehul"
+  const alternate = pitch || who.paper || who.id === "pinky" || who.id === "mehul"
     ? draftFor(who.id, who.paper?.found, { cancel: true }) : null;
   const mode = alternate ? el("select", { ariaLabel: "Message to prepare" },
     el("option", { value: "refuse", textContent: "Decline a new offer" }),
     el("option", { value: "cancel", textContent: "Already signed up? Request cancellation" })) : null;
   const trLang = el("select", { ariaLabel: "Translate draft language" },
     ...Object.entries(LANGS).map(([code, l]) => el("option", { value: code, textContent: l.own })));
-  trLang.value = state.visitLang || state.lang;
+  trLang.value = pitch ? state.lang : state.visitLang || state.lang;
   const trBtn = el("button", { type: "button", className: "ghost", disabled: !live, textContent: "Translate draft (Mayura)" });
   const dicBtn = el("button", { type: "button", className: "ghost", disabled: !live || !canRecord(), textContent: "Dictate my note" });
   const when = el("input", { type: "date", min: localDay(), required: true });
@@ -2043,10 +2046,10 @@ function shieldCard(who) {
     runMcp.disabled = true;
     mcpStatus.textContent = "Calling /api/mcp…";
     try {
-      const worst = state.game.turns.at(-1);
+      const worst = pitch ? null : summary(state.game).worst || state.game.turns.at(-1);
       const args = mcpTool.value === "test_refusal"
-        ? { seller_said: worst?.sellerSaid || who.lines.pitch.text, draft_reply: worst?.customerSaid || r.say, scene: state.exercise }
-        : { pitch_text: who.lines.trap.text || who.lines.pitch.text, category: who.id };
+        ? { seller_said: pitch || worst?.sellerSaid || who.lines.pitch.text, draft_reply: box.value.trim(), scene: state.exercise }
+        : { pitch_text: pitch || worst?.sellerSaid || who.lines.trap.text, category: pitch ? undefined : who.id };
       const out = await mcpCall(mcpTool.value, args);
       markTried("cowork");
       mcpOut.textContent = out;
@@ -2067,7 +2070,7 @@ function shieldCard(who) {
     mcpOut,
   );
 
-  const pairs = [[tVoice, pVoice], [tDraft, pDraft], [tMcp, pMcp]];
+  const pairs = [[tDraft, pDraft], [tVoice, pVoice], [tMcp, pMcp]];
   const pick = (active) => pairs.forEach(([tab, panel]) => {
     const on = tab === active;
     tab.setAttribute("aria-selected", String(on));
@@ -2209,11 +2212,12 @@ const PRINT = ["price", "lock_in", "later_costs", "refund", "not_included", "con
 
 // ---- practise on a real person ------------------------------------------------------------------------------------------------------------------------------------------
 
-function invite({ scan = false, useSample = false, shop = false } = {}) {
+function invite({ scan = false, useSample = false, shop = false, check = false } = {}) {
   stopRehearsal();
   const d = $("invite");
   const samples = [["i_cafe", "My cousin Rohit wants two lakh for his café. He says I am like his real brother."], ["i_gym", "My gym trainer wants me to buy a one-year premium membership today, because the offer ends tonight."], ["i_aunt", "My favourite aunt has started selling insurance and needs me to take a policy to complete her target."]];
   const box = el("textarea", { ariaLabel: t("i_title"), maxLength: 380, placeholder: samples[0][1] });
+  if (check) { box.placeholder = sampleOffer; box.ariaLabel = t("paste"); }
   const preset = shop ? t("emiPitch") : "";
   if (shop) {
     box.value = preset;
@@ -2228,15 +2232,17 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
   let dictating = null;
   const start = () => { dictating?.cancel(); dictating = null; pending?.abort(); note.textContent = ""; note.classList.remove("bad"); return [++waiting, (pending = new AbortController())]; };
   const fail = (err) => { note.textContent = err.message; note.classList.add("bad"); };
-  d.onclose = () => { dictating?.cancel(); dictating = null; release(); waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper", "scan-first"); }; // closing the window calls the whole thing off
+  d.onclose = () => { if (check) { clearCloneUrl(); d.replaceChildren(); } dictating?.cancel(); dictating = null; release(); waiting++; pending?.abort(); pending = null; d.classList.remove("has-paper", "scan-first"); }; // closing the window calls the whole thing off
 
   const dictateBtn = el("button", { type: "button", className: "ghost", textContent: "Dictate · " + t("speak") });
   const tryPitch = el("button", { type: "button", className: "link try-pitch", textContent: t("pitch_sample") });
   const voice = el("div", { className: "samples voice-pitch" }, dictateBtn, tryPitch);
   const raw = el("details", { hidden: true, className: "raw-pitch" });
   function setBusy(busy) {
-    go.disabled = box.disabled = sample.disabled = add.disabled = tryPitch.disabled = busy;
-    dictateBtn.disabled = busy || !canRecord();
+    box.disabled = busy;
+    go.disabled = sample.disabled = add.disabled = tryPitch.disabled = busy || state.ready === false;
+    review.disabled = busy;
+    dictateBtn.disabled = busy || state.ready === false || !canRecord();
     for (const chip of chips.children) chip.disabled = busy;
   }
   dictateBtn.setAttribute("aria-pressed", "false");
@@ -2311,7 +2317,7 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
     go.setAttribute("aria-busy", "true");
     go.textContent = t("i_way");
     try {
-      const p = await post("invent", { who: box.value, paper: paper?.paper, lang: state.lang }, ctl.signal);
+      const p = await post("invent", { who: paper ? "" : box.value, paper: paper?.paper, lang: state.lang }, ctl.signal);
       if (me !== waiting || run !== state.run) return;
       markTried(p.model === "gemma4" ? "gemma" : "105b");
       pending = null;
@@ -2324,7 +2330,7 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
         setBusy(false);
         go.classList.remove("loading");
         go.removeAttribute("aria-busy");
-        go.textContent = t("i_ring");
+        go.textContent = t(check ? "rehearse" : "i_ring");
       }
     }
   };
@@ -2368,10 +2374,10 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
       paper = { ...got, picture: page.canvas };
       sheet.className = "sheet";
       const rows = PRINT.filter((k) => got.found[k]);
-      sheet.append(ringed(page.canvas, rows.filter((k) => k !== "price").map((k) => got.found[k].box)));
+      sheet.append(ringed(page.canvas, rows.map((k) => got.found[k].box)));
       const other = el("button", { type: "button", className: "link", textContent: t("p_other") });
-      other.onclick = () => { paper = null; plain(); };
-      const totalBox = got.total?.breakdown
+      other.onclick = () => { if (check) { d.querySelector(".link").click(); showTab(true); } else { paper = null; plain(); } };
+      const totalBox = !check && got.total?.breakdown
         ? el("div", { className: "paper-total" },
             el("b", { textContent: "Estimated total over lock-in" }),
             el("span", { textContent: got.total.breakdown }))
@@ -2387,7 +2393,8 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
         el("dl", {}, ...rows.flatMap((k) => [el("dt", { textContent: t("f_" + k) }), el("dd", { textContent: (state.own && got.found[k].own) || got.found[k].text })])),
         other));
       setBusy(false);
-      go.focus({ preventScroll: true });
+      if (check) showReport();
+      else go.focus({ preventScroll: true });
     } catch (err) {
       if (ctl.signal.aborted || me !== waiting) return;
       plain();
@@ -2403,17 +2410,44 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
     b.onclick = () => { raw.hidden = true; note.textContent = ""; box.value = text; box.focus(); };
     return b;
   }));
-  setBusy(state.ready === false);
+  const review = el("button", { type: "button", className: "solid", id: "reviewOffer", textContent: t("checkOffer") });
+  const example = el("button", { type: "button", className: "link", textContent: t("example") });
+  example.onclick = () => { box.value = sampleOffer; raw.hidden = true; showReport(); };
+  review.onclick = showReport;
+  function showReport() {
+    const source = paper?.found || box.value.trim();
+    if (!source) { box.focus(); return; }
+    const pitch = paper ? Object.values(source).map(item => item.text).join(". ") : source;
+    const back = el("button", { type: "button", className: "link", textContent: "‹ " + t("editOffer") });
+    back.onclick = () => {
+      clearCloneUrl();
+      paper = null;
+      plain();
+      note.textContent = "";
+      compose();
+      showTab(false);
+      box.focus();
+    };
+    const title = el("h2", { id: "inviteTitle", tabIndex: -1, textContent: t("checkOffer") });
+    const evidence = paper ? desk : el("blockquote", { textContent: pitch });
+    const panel = shieldCard({ id: "yours", paper }, pitch);
+    go.textContent = t("rehearse");
+    d.replaceChildren(closer(d), title, back, evidence, worksheet(source, el), panel, note);
+    if (state.ready !== false) d.append(go);
+    title.focus();
+    d.scrollTop = 0;
+  }
+  setBusy(!check && state.ready === false);
   if (state.ready === false) note.textContent = t("unavailable") + " · " + t("offline");
 
   // Clean 2-tab layout so Document AI never clips off-screen.
-  const tabDescribe = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-desc", ariaSelected: "false", textContent: "Describe with Dictate" });
+  const tabDescribe = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-desc", ariaSelected: "false", textContent: t("paste") });
   tabDescribe.setAttribute("aria-controls", "ip-desc");
-  const tabScan = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-scan", ariaSelected: "false", textContent: "Scan with Document AI" });
+  const tabScan = el("button", { type: "button", className: "invite-tab", role: "tab", id: "it-scan", ariaSelected: "false", textContent: t("scan") });
   tabScan.setAttribute("aria-controls", "ip-scan");
   const tabBar = el("div", { className: "invite-tabs", role: "tablist", ariaLabel: "How to start" }, tabDescribe, tabScan);
   const pDescribe = el("div", { role: "tabpanel", id: "ip-desc" },
-    ...(shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips]));
+    ...(check ? [box, example, voice, raw] : shop ? [prompt, box, voice, raw] : [prompt, voice, raw, box, chips]));
   pDescribe.setAttribute("aria-labelledby", "it-desc");
   const pScan = el("div", { role: "tabpanel", id: "ip-scan" }, desk);
   pScan.setAttribute("aria-labelledby", "it-scan");
@@ -2423,19 +2457,23 @@ function invite({ scan = false, useSample = false, shop = false } = {}) {
     pDescribe.hidden = isScan;
     pScan.hidden = !isScan;
     d.classList.toggle("scan-first", isScan);
+    if (check) review.hidden = isScan;
+    else if (!isScan) { paper = null; plain(); }
   };
   tabDescribe.onclick = () => showTab(false);
   tabScan.onclick = () => showTab(true);
   showTab(scan);
 
-  d.replaceChildren(
-    closer(d),
-    el("h2", { id: "inviteTitle", textContent: t(shop ? "shopScene" : "i_title") }),
-    tabBar,
-    pDescribe,
-    pScan,
-    el("div", { className: "invite-foot" }, note, go),
-  );
+  function compose() {
+    d.replaceChildren(
+      closer(d),
+      el("h2", { id: "inviteTitle", textContent: t(check ? "checkOffer" : shop ? "shopScene" : "i_title") }),
+      check ? el("p", { className: "tiny", textContent: t("redact") }) : null,
+      tabBar, pDescribe, pScan,
+      el("div", { className: "invite-foot" }, note, check ? review : go),
+    );
+  }
+  compose();
   present(d);
   if (useSample) sample.click();
   else if (matchMedia("(pointer: fine)").matches) (scan ? add : box).focus();

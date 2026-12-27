@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+export async function checkOffer(browser, origin) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  page.setDefaultTimeout(5500);
+  const errors = [], sent = [];
+  page.on("pageerror", err => errors.push(err.message));
+  page.on("request", r => { if (r.method() === "POST") sent.push(r.url()); });
+  const noOverflow = async () => assert.ok(await page.locator("#invite").evaluate(d => d.scrollWidth <= d.clientWidth + 1));
+  const open = async () => {
+    await page.goto(origin + "/?lang=hi-IN");
+    await page.waitForSelector("#answer:enabled");
+    await page.click("#checkOffer");
+  };
+  await open();
+  await page.click("#ip-desc .link");
+  await noOverflow();
+  assert.equal(await page.innerText(".estimate"), "₹36,999");
+  await page.click(".worksheet summary");
+  await page.fill("[name=fee]", "500");
+  assert.equal(await page.innerText(".estimate"), "₹36,500");
+  await page.fill("[name=months]", "");
+  assert.doesNotMatch(await page.innerText(".estimate"), /₹/);
+  assert.ok(await page.isVisible("#sp-draft textarea"));
+  await page.fill("#sp-draft input[type=date]", "2099-01-02");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#sp-draft button").filter({ hasText: ".ics" }).click()]);
+  assert.match(readFileSync(await file.path(), "utf8"), /DTSTART;VALUE=DATE:20990102/);
+  assert.deepEqual(sent, []);
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("#invite:empty", { state: "attached" });
+  assert.equal(await page.evaluate(() => document.activeElement.id), "checkOffer");
+  await page.route("**/api/health", r => r.fulfill({ json: { ready: true, clone: true } }));
+  await page.route("**/api/translate", async r => {
+    assert.equal(r.request().postDataJSON().text, "Declining ₹500");
+    await new Promise(resolve => setTimeout(resolve, 180));
+    await r.fulfill({ json: { translated: "₹500 नहीं" } });
+  });
+  await open();
+  await page.fill("#ip-desc textarea", "₹500/month for 12 months");
+  await page.click("#reviewOffer");
+  assert.equal(await page.innerText(".estimate"), "₹6,000");
+  const draft = page.locator("#sp-draft textarea");
+  await draft.fill("Declining ₹500");
+  await page.locator("#sp-draft button").filter({ hasText: "Mayura" }).click();
+  await draft.fill("Latest edit");
+  await page.waitForTimeout(300);
+  assert.equal(await draft.inputValue(), "Latest edit");
+  await page.click("#invite > .link");
+  await page.click("#it-scan");
+  await page.route("**/api/read", r => r.fulfill({ json: { paper: "signed-example", found: {
+    what: { text: "Club" }, price: { text: "₹1,49,000", box: [.1,.1,.5,.3] },
+    later_costs: { text: "₹18,500/year" }, lock_in: { text: "25 years" },
+  } } }));
+  await page.click("#invite .sample");
+  await page.waitForSelector(".estimate");
+  assert.equal(await page.innerText(".estimate"), "₹6,11,500");
+  await noOverflow();
+  await page.route("**/api/invent", r => {
+    const data = r.request().postDataJSON();
+    assert.equal(data.who, "");
+    assert.equal(data.paper, "signed-example");
+    return r.fulfill({ status: 503, json: { message: "Try again" } });
+  });
+  await page.click("#invite > .solid");
+  await page.waitForSelector("#invite .hint.bad");
+  assert.equal(await page.innerText(".estimate"), "₹6,11,500");
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log("Offer worksheet, offline sample, focus, calendar, stale translation, scan and signed rehearsal request passed");
+}

@@ -2,6 +2,25 @@
 // /words/<lang>.json, made by scripts/words.mjs. {curly} parts are filled in by t().
 
 export const EN = {
+  checkOffer: "Check a real offer",
+  paste: "Paste or dictate",
+  redact: "Remove private details. Calculations stay here. Voice, scans, translation, pressure checks and rehearsal use online services.",
+  example: "Try a phone offer",
+  estimate: "Estimated cost",
+  editCosts: "Check or change the amounts",
+  upfront: "Paid upfront (₹)",
+  fee: "One-time fees (₹)",
+  monthly: "Monthly EMI (₹)",
+  months: "Months",
+  annual: "Annual fee (₹)",
+  growth: "Yearly rise (%)",
+  costNote: "Only entered costs count. With EMI, enter just the down payment upfront. Check taxes and fees separately.",
+  checkTerms: "Enter the terms below",
+  rehearse: "Rehearse this offer",
+  editOffer: "Change offer",
+  draftTab: "Reply",
+  voiceTab: "Voice note",
+  auditTab: "Pressure check",
   // title
   quick: "Quick replies",
   type_short: "Type",

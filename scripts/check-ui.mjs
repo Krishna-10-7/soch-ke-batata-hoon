@@ -1,5 +1,6 @@
 // Run after build:front. Use a local, offline health response so these checks
 // never spend money or call a model. Only the real Pages output is served.
+import { checkOffer } from "./check-offer.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -44,6 +45,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
   console.log("Chromium", browser.version());
+  if (!benchmark) await checkOffer(browser, origin);
   if (benchmark) {
     const results = [];
     for (let i = 0; i < 5; i++) {
@@ -96,7 +98,7 @@ try {
       const values = results.map((r) => r[key]).sort((a, b) => a - b);
       console.log(key, "median", values[2], "worst", values[4]);
     }
-  } else {
+  } else if (!process.argv.includes("--offer")) {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     page.on("pageerror", (e) => failures.push(e.message));
     await page.goto(origin + "/?who=uncle&lang=ta-IN");
@@ -147,7 +149,8 @@ try {
     assert.match(await page.innerText("#sayWho"), /Sharma/);
     await page.click("#home");
     await page.click("#more");
-    assert.equal(await page.locator(".scene-choice").count(), 6);
+    assert.deepEqual(await page.locator(".scene-choice").evaluateAll(nodes => nodes.map(n => n.id)),
+      ["frontDoor", "bankVisit", "familyVisit", "pinkyVisit", "callBtn", "emiVisit", "real"]);
     for (const id of ["real", "callBtn", "emiVisit", "scan"]) assert.ok(await page.isDisabled("#" + id));
     for (const [id, place] of [["bankVisit", "bank"], ["familyVisit", "family"], ["frontDoor", "door"]]) {
       await page.click("#" + id);
