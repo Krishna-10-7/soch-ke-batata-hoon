@@ -8,11 +8,11 @@ Our original answers for the Sarvam Year-End Hackathon.
 
 **Track:** Save More Money
 
-**One line:** A pushy seller is at your door, and every polite "let me think about it" opens it a little further.
+**One line:** Know what a yes really costs, then practise saying no to pushy sellers in 11 Indian languages.
 
 **Problem:** Indians lose money in small politenesses. We say "dekhte hain" to the relationship manager, the uncle with a business plan and the free Goa trip, when we mean no. Budget apps help after the money has gone.
 
-**What it does:** You refuse four sellers by voice, typing or tapping, in 11 languages. How clearly you refuse decides how far a 3D door opens and how much of ₹50,000 you keep. The last question is always a trap, where a reflex "nahi" means yes. Describe a real person who is coming to ask you for money, or show the game the flyer they left, and you can practise on them first.
+**What it does:** Check a real ULIP, EMI or holiday-club offer directly from the home screen: paste, dictate or scan a flyer with Document AI, inspect the compounding plain-code cost worksheet, compare a same-period alternative, and generate four personalised replies with live Sarvam 105B (polite, firm, family, or "I already said yes" cancellation) with Mayura translation, an `.ics` follow-up reminder, a consent-gated Content Studio voice note, and live Indus Cowork MCP tools at `/api/mcp`. Then rehearse refusing the offer at a 3D doorway by voice, typing or tapping in 11 languages, where every hesitation moves the door and the final question is a trap where a reflex "nahi" means yes.
 
 **Sarvam products used:** Sarvam 105B Conversations, Token Factory (Gemma 4), Sarvam Prism, Saaras v4 (REST and realtime), Bulbul v4 Flash, Dictate (`dictate-v1`), Sarvam Translate (Mayura), Document AI (Extract), Voice Agents, Content Studio (instant voice cloning), Indus Cowork (research and our MCP connector at `/api/mcp`).
 

@@ -2,7 +2,7 @@
 
 **Know what a yes costs. Practise saying no.**
 
-[Play the published game](https://soch-ke-batata-hoon.pages.dev) · [90s practice demo](https://youtu.be/gu-KvbsDer4) · [15s Short](https://youtube.com/shorts/jAryH3EYJGY) · [Hackathon submission](submission/README.md)
+[Try it live](https://soch-ke-batata-hoon.pages.dev) · [90s practice demo](https://youtu.be/gu-KvbsDer4) · [15s Short](https://youtube.com/shorts/jAryH3EYJGY) · [Hackathon submission](submission/README.md)
 
 A shopkeeper offers you a ₹36,000 phone for “only ₹3,000 a month.” You walked in for a charger. Check the numbers, write a reply, then try saying it to a seller who pushes back.
 
@@ -10,7 +10,7 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 ## Try it in a minute
 
-The videos show the earlier practice experience. To try this branch before release, [run it locally](#run-it-locally). The sample and guided demo work without an API key or microphone.
+The videos show the earlier practice experience. The sample and guided demo work without an API key or microphone.
 
 1. Choose **Check a real offer → Try a phone offer**. The sample includes a ₹999 processing fee.
 2. Open **Check or change the amounts**. Change the fee and watch the total update.
@@ -29,7 +29,7 @@ The videos show the earlier practice experience. To try this branch before relea
 | Hypothetical membership with a flat annual fee | ₹1,49,000 upfront + ₹18,500 × 25 years | ₹6,11,500 |
 | Three annual payments rising 10% each year | ₹1,000 + ₹1,100 + ₹1,210 | ₹3,310 |
 
-For the phone, a ₹999 alternative gives a **₹36,000 difference**. The comparison shows two possible costs. It cannot measure actual savings.
+For the phone, a ₹999 alternative gives a **₹36,000 difference**. Practice uses simulated money; cost breakdowns and draft replies are estimates for your review, not financial or legal advice.
 
 [![Local sample showing the instalments, fee, alternative cost and editable refusal](docs/v4/offer.jpg)](docs/v4/offer.jpg)
 
@@ -95,7 +95,7 @@ Set `CHROMIUM` to a local Chromium executable if necessary. The UI suite uses of
 
 Remove personal and account details first. Manual arithmetic and calendar export run in your browser. With live services available, drafting is on by default. Uncheck the Sarvam 105B option before checking an offer to keep a pasted quote local. The writer receives the offer text, selected scan fields or the practice seller’s description. It does not receive your worksheet comparisons, voice recording or original image. Online actions send the relevant text, audio or redrawn page for processing. Use only your own voice with consent. Practice history lasts for the open page. Language preferences can persist.
 
-The characters and sample offers are fictional. The tool provides practice and estimates. Confirm terms with the provider. Some drafts and service responses start in English. Earlier synthetic evaluations measured classification accuracy. Real-world usefulness and native-language quality still need [participant review](docs/pilot.md).
+The characters and sample offers are fictional. Confirm terms with the provider. Some drafts and service responses start in English. See [participant review notes](docs/pilot.md) for planned validation.
 
 [Engineering, evaluation limits and deployment](docs/engineering.md) · [Practice walkthrough](submission/practice-update.md) · [MIT licence](LICENSE)
 

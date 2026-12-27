@@ -451,7 +451,7 @@ function productGuide() {
     try { await navigator.clipboard.writeText(MCP_URL); mcpStatus.textContent = "Copied"; }
     catch { mcpStatus.textContent = MCP_URL; }
   };
-  const testMcp = el("button", { type: "button", className: "solid", disabled: !live, textContent: "Test Cowork MCP live" });
+  const testMcp = el("button", { type: "button", className: "solid", disabled: !live || !state.mcp, textContent: "Test Cowork MCP live" });
   testMcp.onclick = async () => {
     testMcp.disabled = true;
     mcpStatus.textContent = "Calling /api/mcp…";
@@ -464,22 +464,26 @@ function productGuide() {
     } catch (err) {
       mcpStatus.textContent = err.message;
     } finally {
-      testMcp.disabled = !live;
+      testMcp.disabled = !live || !state.mcp;
     }
   };
   d.replaceChildren(
     closer(d),
     el("h2", { id: "guideTitle", textContent: `${t("products")} · ${tried.size}/11 tried` }),
     el("p", { textContent: t(live ? "fine" : "offline") }),
+    group("checkOffer", "checkOffer", [
+      ["docai", "Document AI", "ai_read"],
+      ["105b", "Sarvam 105B", "4 personalised reply styles directly from home"],
+      ["mayura", "Mayura / Sarvam Translate", "ai_translate"],
+    ], live),
     group("answer", "answer", [
       ["saaras", "Saaras v4", "ai_stt"], ["prism", "Sarvam Prism", "ai_door"],
-      ["105b", "Sarvam 105B", "ai_chat"], ["bulbul", "Bulbul v4 Flash", "ai_voice"],
+      ["bulbul", "Bulbul v4 Flash", "ai_voice"],
     ]),
-    group("scan", "scan", [["docai", "Document AI", "ai_read"], ["mayura", "Mayura / Sarvam Translate", "ai_translate"]], live),
     group("real", "real", [["dictate", "Dictate", "ai_dictate"], ["gemma", "Token Factory · Gemma 4", "ai_seller"]], live),
     group("callBtn", "callback", [["agents", "Voice Agents", "ai_call"]], state.calls),
     el("div", { className: "route route-static" },
-      el("strong", { textContent: "Your Real-Life Shield (after any visit)" }),
+      el("strong", { textContent: "Your Real-Life Shield (from Check a real offer or any receipt)" }),
       entry("studio", "Content Studio", "Clone your voice (with consent) to send a firm refusal clip"),
       entry("cowork", "Indus Cowork (MCP)", "Live JSON-RPC 2.0 server with 3 Save-More-Money tools"),
       el("div", { className: "mcp-inline" }, el("code", { textContent: MCP_URL }), copyMcp, testMcp, mcpStatus),
