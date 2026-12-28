@@ -567,6 +567,7 @@ let byKeyboard = false;
 addEventListener("keydown", (e) => { if (e.key === "Tab" || e.key === "Enter" || e.key === " ") byKeyboard = true; }, true);
 addEventListener("pointerdown", () => (byKeyboard = false), true);
 $("home").onclick = goHome;
+$("exitScene").onclick = () => { goHome(); $("more").click(); };
 function setPlace(place) {
   state.place = document.body.dataset.place = place;
   room.setting?.(place);
@@ -2539,13 +2540,15 @@ function showCard(sum) {
   const nextName = (state.own && state.books.ready?.sellers[nextSeller.id]?.name.text) || nextSeller.name.en;
 
   const next = () => ring(state.next);
+  const pickScene = () => { goHome(); $("more").click(); };
   const callAfterMehul = !state.guided && who.id === "mehul" && state.calls;
   const actions = state.guided
     ? [btn(t("answer"), again, true), btn(t("close"), goHome), btn(t("share"), () => share(sum, metrics))]
     : callAfterMehul
-      ? [btn(t("callback"), () => openCall(sum), !sum.worst), btn(t("share"), () => share(sum, metrics))]
+      ? [btn(t("callback"), () => openCall(sum), !sum.worst), btn(t("choose"), pickScene), btn(t("share"), () => share(sum, metrics))]
       : [
           perfect ? btn(t("next", { who: nextName }), next, true) : btn(t("try_again"), again, true),
+          btn(t("choose"), pickScene),
           btn(t("share"), () => share(sum, metrics)),
         ];
 
@@ -2568,8 +2571,11 @@ function showCard(sum) {
   const retry = sum.worst && (state.ready !== false || report.alternative) ? btn("◀◀  " + t("retry_line"),
     () => openRewind(who, sum.worst, report.alternative), true) : null;
   if (retry && actions[0]) actions[0].classList.remove("main");
+  const closeCard = el("button", { type: "button", className: "close card-close", ariaLabel: t("close"), title: t("close"), textContent: "×" });
+  closeCard.onclick = goHome;
   const primaryActs = [retry, ...actions].filter(Boolean);
   card.replaceChildren(
+    closeCard,
     el("div", { className: "verdict" },
       el("div", { className: "receipt-label", textContent: t("simulated") }),
       el("h2", { textContent: big, lang: state.lang, tabIndex: -1 }),
@@ -2587,20 +2593,20 @@ function showCard(sum) {
         decisions(game.turns.at(-1)),
         el("h3", { className: "improve-label", textContent: t("resultImprove") }),
         coaching(game, report, progress),
+        el("details", { className: "real-life-drawer" },
+          el("summary", { textContent: t("resultRealLife") }),
+          shieldCard(who),
+          el("div", { className: "tale-block" },
+            street(),
+            state.guided ? tourOffer() : null,
+            el("div", { className: "cut" },
+              el("p", {},
+                state.ready === false ? null : (() => { const b = el("button", { type: "button", className: "link", textContent: t("real") + " / " + t("scan") }); b.onclick = () => invite(); return b; })())),
+            el("div", { className: "fact" }, el("p", {}, state.own ? t("fact_" + who.id) : fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
+          ),
+        ),
         el("details", { className: "turn-history", open: true }, el("summary", { textContent: t("resultDetails") }), turns),
         who.paper ? smallPrint(who.paper.found) : null,
-      ),
-      el("details", { className: "real-life-drawer" },
-        el("summary", { textContent: t("resultRealLife") }),
-        shieldCard(who),
-        el("div", { className: "tale-block" },
-          street(),
-          state.guided ? tourOffer() : null,
-          el("div", { className: "cut" },
-            el("p", {},
-              state.ready === false ? null : (() => { const b = el("button", { type: "button", className: "link", textContent: t("real") + " / " + t("scan") }); b.onclick = () => invite(); return b; })())),
-          el("div", { className: "fact" }, el("p", {}, state.own ? t("fact_" + who.id) : fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
-        ),
       ),
     ),
   );

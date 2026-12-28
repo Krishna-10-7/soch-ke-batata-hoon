@@ -1021,20 +1021,48 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
   .shield-tabs button { font-size: 13px; padding: 6px 4px; line-height: 1.2; }
 }
 .improve-label { font-size: 16px; font-weight: 800; color: var(--blue-deep); margin-top: 6px; }
-.real-life-drawer { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
-.real-life-drawer > summary { color: var(--night); cursor: pointer; font-weight: 800; font-size: 18px; padding: 10px 0; min-height: 44px; }
+/* Clear navigation: visible exit-to-scenes button during play & unmistakable close button on receipt */
+#home::before { content: "‹ "; font-family: system-ui, sans-serif; font-weight: 800; color: var(--gold); }
+body:not([data-screen=play]) #exitScene { display: none; }
+.exit-scene { font-family: var(--body); font-size: 15px; font-weight: 700; color: var(--gold); border-color: rgba(255, 193, 59, .55); padding: 8px 14px; flex: none; }
+.exit-scene::before { content: "← "; font-weight: 800; }
+.exit-scene:hover { background: #103d39; border-color: var(--gold); }
+@media (max-width: 540px) {
+  body[data-screen=play] #home { font-size: 0; width: 44px; padding: 0; display: grid; place-items: center; }
+  body[data-screen=play] #home::before { font-size: 22px; line-height: 1; }
+  .exit-scene { font-size: 13.5px; padding: 8px 10px; max-width: 34vw; }
+}
+.card-close { position: absolute; right: 14px; top: 14px; z-index: 4; background: var(--mint); color: var(--night); border: 1.5px solid #9dbdb2; font-weight: 800; box-shadow: 0 2px 8px rgba(8, 30, 28, .18); }
+.card-close:hover { background: #c7e2d4; }
+.card .tale { padding-top: 22px; }
+.card .tale .improve-label, .card .tale .decisions { padding-right: 44px; }
+.real-life-drawer { margin: 10px 0 4px; border: 1.5px solid #b5d5c6; border-radius: 12px; background: #eef7f3; padding: 2px 12px 6px; }
+.real-life-drawer > summary { color: var(--blue-deep); cursor: pointer; font-weight: 800; font-size: 17px; padding: 10px 0; min-height: 44px; }
 @media (prefers-reduced-motion: no-preference) {
   .mic.on { animation: mic-pulse 1.2s ease-in-out infinite; }
   @keyframes mic-pulse { 50% { box-shadow: 0 0 0 8px rgba(185, 44, 38, .28); } }
 }
 
-/* Easy Read (A+) placed last so specificity cleanly overrides smaller mobile/data-size rules */
-body.easy-read { font-size: 19px; line-height: 1.58; }
-body.easy-read .lead { font-size: clamp(20px, 5vw, 31px); }
-body.easy-read .say .words, body.easy-read .say[data-size=m] .words, body.easy-read .say[data-size=s] .words { font-size: clamp(21px, 2vw, 26px); line-height: 1.44; }
+/* Easy Read (A+) placed last with unmistakable +30% jump on desktop and mobile */
+body.easy-read { font-size: 22px; line-height: 1.6; }
+body.easy-read .lead { font-size: clamp(23px, 3vw, 38px); }
+body.easy-read .starts button, body.easy-read .secondary-starts button, body.easy-read #checkOffer, body.easy-read .starts .go { font-size: clamp(19px, 2.2vw, 28px); padding: 13px 18px; }
+@media (min-width: 861px) {
+  body.easy-read .say { width: min(540px, 42vw); }
+  body.easy-read .dock { width: min(960px, calc(100vw - 24px)); }
+}
+@media (max-width: 860px) {
+  body.easy-read .say { max-height: 36dvh; }
+}
+body.easy-read .say .words, body.easy-read .say[data-size=m] .words, body.easy-read .say[data-size=s] .words { font-size: clamp(24px, 2.5vw, 32px); line-height: 1.42; }
 body.easy-read .say .en, body.easy-read .say[data-size=m] .en, body.easy-read .say[data-size=s] .en,
-body.easy-read .read, body.easy-read .hint, body.easy-read .tiny, body.easy-read #invite .tiny, body.easy-read .shield .tiny { font-size: 17px; line-height: 1.44; }
-body.easy-read .chip b { font-size: 19px; }
-body.easy-read .chip span { font-size: 16px; }
+body.easy-read .who, body.easy-read .read, body.easy-read .hint, body.easy-read .tiny, body.easy-read #invite .tiny, body.easy-read .shield .tiny,
+body.easy-read .offer-strip, body.easy-read .consent-row, body.easy-read .exchange span, body.easy-read .exchange q,
+body.easy-read #instruction, body.easy-read .mic-guide, body.easy-read .tour-pause p { font-size: 20px; line-height: 1.45; }
+body.easy-read .chip b { font-size: 23px; }
+body.easy-read .chip span { font-size: 19px; }
+body.easy-read .verdict .sub, body.easy-read .tale, body.easy-read .coach-note, body.easy-read .practice-next, body.easy-read .btn { font-size: 20px; }
+body.easy-read .modes button { font-size: 21px; }
+body.easy-read .scene-desc { font-size: 16px; }
 body.easy-read button, body.easy-read input, body.easy-read select { border-width: 2px; }
 body.easy-read *, body.easy-read *::before, body.easy-read *::after { animation: none !important; transition: none !important; }
