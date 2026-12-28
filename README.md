@@ -1,63 +1,76 @@
 # सोच के बताता हूँ · Soch Ke Batata Hoon
 
-**Know what a yes costs. Practise saying no.**
+**Practise saying no to a sales pitch in your own language. Check what saying yes would cost.**
 
-[Try it live](https://soch-ke-batata-hoon.pages.dev) · [90s practice demo](https://youtu.be/gu-KvbsDer4) · [15s Short](https://youtube.com/shorts/jAryH3EYJGY) · [Hackathon submission](submission/README.md)
+[**Try the live app**](https://soch-ke-batata-hoon.pages.dev) · [90-second demo](https://youtu.be/gu-KvbsDer4) · [15-second Short](https://youtube.com/shorts/jAryH3EYJGY) · [Hackathon submission](submission/README.md)
 
-A shopkeeper offers you a ₹36,000 phone for “only ₹3,000 a month.” You walked in for a charger. Check the numbers, write a reply, then try saying it to a seller who pushes back.
+[![Live app status](https://img.shields.io/website?url=https%3A%2F%2Fsoch-ke-batata-hoon.pages.dev&label=Live%20app)](https://soch-ke-batata-hoon.pages.dev)
+[![Tests on main](https://github.com/Krishna-10-7/soch-ke-batata-hoon/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Krishna-10-7/soch-ke-batata-hoon/actions/workflows/test.yml?query=branch%3Amain)
+[**Check API health now**](https://soch-ke-batata-hoon.pages.dev/api/health)
 
-Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) · Save More Money · 11 languages
+You went in for a charger. Now someone is offering you a phone for “just ₹3,000 a month.” You already know you don't want it. You say *“Soch ke batata hoon”* (“I'll think about it”) because saying no feels awkward. The seller asks when to call back.
+
+This app lets you **rehearse that moment**. Speak, type or tap a reply, hear the seller push back, then try again. If you're still deciding, check the instalments and fees first. You can leave with a reply in your own words, ready to use.
+
+## Why ₹50,000?
+
+**₹50,000 is a virtual token balance that makes the weight of your words visible.** Each practice visit starts fresh. A reply that leaves room for another pitch opens a 3D door and can cost you tokens. A clear refusal can shut it. No money changes hands, and your score doesn't predict how much you will save.
+
+> **Bank seller** — “Shall I start the policy right now?”
+
+| Your reply | How the door reacted | Virtual balance after round one |
+|---|---|---:|
+| “Let me think and tell you later.” | Opened 98%. The seller came in. | ₹40,000 |
+| “No, I do not want this policy.” | Opened 3%. The latch held. | ₹50,000 |
+
+We tried both replies against the same live Sarvam Prism question on 28 December 2026. These are two separate first attempts. The [scoring rules](public/shared/door.js) put ₹10,000 at stake in round one. Below 35% the latch holds. A reply the judge can't understand gets a free retry. [See an example receipt](docs/v5/receipt.jpg)
+
+## Live checks
+
+| What we checked | Result | Evidence |
+|---|---|---|
+| Production endpoints · 28 Dec 2026, 9:19 pm IST | **10/10 passed** | [Responses and timings](docs/live-proof.md) |
+| Automated tests on main · 28 Dec 2026 | **144/144 passed** | [GitHub Actions run](https://github.com/Krishna-10-7/soch-ke-batata-hoon/actions/runs/52322927343) |
+| Language support | **11 languages** · 10 Indian languages and English | [Languages and seller voices](public/shared/sellers.js) |
+| Mobile field test | **1 participant** · 3 changes shipped | [Field notes](docs/pilot.md) |
+
+The badges above update automatically. The table records individual checks. Dictate returned a transcript without fallback in 15.1 seconds in this run. The health endpoint reports configuration. The [full report](docs/live-proof.md) shows which services actually answered.
 
 ## Try it in a minute
 
-[Walk through the V5 adaptive practice flow](docs/v5-demo.md) to try live coaching, separate decisions and a fresh pitch. The linked videos show the earlier practice experience. The sample and guided demo work without an API key or microphone.
+Choose English to follow these button labels. **Show me how** runs a guided example without a microphone or API key. **A+** enlarges text, and the headphones button reads the screen aloud.
 
-1. Choose **Check a real offer → Try a phone offer**. The sample includes a ₹999 processing fee.
-2. Open **Check or change the amounts**. Change the fee and watch the total update.
-3. Enter what you would spend instead over the same period. Compare the two amounts.
-4. Choose a polite, firm or family reply. Edit it and copy it. Already agreed? Choose **I already said yes** and set a follow-up date.
-5. Close the report and try **Guided demo**. Rewind the costliest line and answer again. **Rehearse this offer** brings your own seller to the door.
+| If you want to… | Start here | What to look for |
+|---|---|---|
+| Practise a difficult conversation | **Protect ₹50,000** or **Choose a scene → Bank counter** | Try “Maybe next month.” Then say “Leave my deposit where it is. Do not start a policy.” Check the receipt for the effect of each line. |
+| Agree to one thing and decline another | **Choose a scene → Phone on EMI** | Say “Only the charger, please. No phone EMI or insurance.” Check the [separate decisions](docs/v5/shop.jpg). |
+| See what an offer costs | **Check a real offer → Try a phone offer** | ₹3,000 × 12 + ₹999 processing = **₹36,999**. Change the fee to ₹500 and the total becomes **₹36,500**. These are worksheet estimates, separate from the game tokens. |
+| Find the right words | **Retry your costliest reply → Help me say it better** | See the [phrase the coach picked](docs/v5/coach.jpg). Try your revision, then [answer a new question without hints](docs/v5/transfer.jpg). |
 
-[![Home screen with the ₹50,000 practice challenge and a separate offer check](docs/v4/home.jpg)](docs/v4/home.jpg)
+[![Practice report showing how a reply can be made clearer](docs/v5/coach.jpg)](docs/v5/coach.jpg)
 
-## What would I pay?
+## Bring your own offer
 
-| Illustrative offer | Calculation | Estimated cost |
-|---|---|---:|
-| Phone on instalments | ₹3,000 × 12 months + ₹999 processing | ₹36,999 |
-| [Sample flyer](public/img/flyer.jpg), paying upfront | ₹1,49,000 + 25 annual payments starting at ₹18,500 and rising 10% each year | ₹19,68,420.60 |
-| Hypothetical membership with a flat annual fee | ₹1,49,000 upfront + ₹18,500 × 25 years | ₹6,11,500 |
-| Three annual payments rising 10% each year | ₹1,000 + ₹1,100 + ₹1,210 | ₹3,310 |
+Paste a pitch, dictate it or scan a redacted flyer. Review the amounts and payment schedule. The worksheet adds up the payments in your browser and compares the total with what you would otherwise spend.
 
-For the phone, a ₹999 alternative gives a **₹36,000 difference**. Practice uses simulated money; cost breakdowns and draft replies are estimates for your review, not financial or legal advice.
+- **Still deciding?** Ask for three questions before agreeing. Check the [quoted terms](docs/v5/terms.jpg) and rehearse the offer with a seller.
+- **Ready to decline?** Edit a polite, firm or family reply. Translate it or prepare a voice note.
+- **Already agreed?** Choose **I already said yes** to draft a cancellation request and set a follow-up date. You review and send the message yourself.
 
-[![Local sample showing the instalments, fee, alternative cost and editable refusal](docs/v4/offer.jpg)](docs/v4/offer.jpg)
+**Live · Sarvam 105B**, **Local template** and **Your edit** show where a draft came from. Retry fills missing drafts and preserves your edits.
 
-[See the Hindi mobile report](docs/v4/mobile-report.jpg) · [Read the calculation rules](public/shared/cost.js) · [Check the examples](test/cost.test.js)
+[Phone worksheet](docs/v4/offer.jpg) · [Hindi mobile report](docs/v4/mobile-report.jpg) · [Calculation rules](public/shared/cost.js) · [Worked examples](test/cost.test.js)
 
-Automatic calculation handles common rupee amounts and English payment periods; confirm extracted scans and unfamiliar schedules by hand before relying on the total or sending a draft. See [engineering, evaluation limits and deployment](docs/engineering.md) for the full list of worksheet assumptions.
+## What changed after someone tried it?
 
-After reviewing the numbers, choose **Three questions to ask before you agree**. Sarvam 105B can highlight a phrase such as “Today only”, explain how it creates pressure and draft a request for better terms. Changing the amount clears the old suggestions. Your alternative cost stays in the browser.
-
-## How replies are written
-
-With online drafting enabled, Sarvam 105B writes **polite**, **firm**, **family** and **cancellation** messages together from the offer. Switch between them without another call. The draft starts in the interface language. Edit it, translate it with Mayura or use the text for a voice note.
-
-**Live · Sarvam 105B** identifies a generated reply. **Local template** appears when online drafting is off, a request fails or that individual reply fails validation. Retry fills missing drafts and preserves your edits. **Your edit** marks a message you typed or dictated. Check the wording and figures before sending.
-
-## Can I hold my ground?
-
-A seller asks “No objection if I fill in the form?” A quick “no” can sound like permission. Try “Leave my deposit where it is. Do not start a policy.”
-
-Speak, type or tap. The door moves as the seller gets an opening. The **₹50,000 game balance is simulated**. A live seller can follow up on what you just said. A firm refusal that shuts the door ends the live visit early. The receipt shows each turn. In the phone shop, you can agree to the charger and decline the EMI separately.
-
-Select **Retry your costliest reply → Coach my reply**. The coach highlights a phrase from your answer and suggests a clearer line. Try it, then face a different pitch without hints. Compare all three answers while the original receipt stays unchanged.
-
-[![A coaching example highlighting “I need to ask my sister” in a test reply](docs/v5/coach.jpg)](docs/v5/coach.jpg)
-
-[Two-turn receipt](docs/v5/receipt.jpg) · [Independent question](docs/v5/transfer.jpg) · [How to test it](docs/v5-demo.md)
+In our [first phone session](docs/pilot.md), a participant asked a bank caller, “Where are you calling from?” The game deducted ₹10,000 in virtual tokens and gave generic advice. The revised coaching recognises why checking the caller matters, then helps the player state a decision. We also enlarged mobile text and made **Choose a scene** easier to find. One session gave us usability feedback. Real-world savings remain unmeasured.
 
 ## Where Sarvam helps
+
+Saaras transcribes your words. Prism judges the reply in the context of the seller's question. The [game rules](public/shared/door.js) turn that judgement into door movement and tokens. Sarvam 105B writes the seller's response and coaching. Bulbul gives the seller a voice.
+
+<details>
+<summary><strong>Explore all 11 Sarvam products and their implementation</strong></summary>
 
 | Product | Player experience | Code or evidence |
 |---|---|---|
@@ -73,7 +86,11 @@ Select **Retry your costliest reply → Coach my reply**. The coach highlights a
 | Content Studio | Plays exported Hindi, Tamil and Bengali tips. A separate consent-gated API generates a voice note. | [Tips](public/voice/tips) · [Worker](src/index.js) |
 | Indus Cowork | Research informed the refusal playbook. Our MCP server exposes pitch checks, draft scoring and letter preparation. | [Playbook](docs/rights-playbook.md) · [Connector](cowork/README.md) |
 
-**Recorded** marks saved verdicts. Live checks require configured services. See the [live production probe report](docs/live-proof.md) for current endpoint status and latencies. A keyword-only result can miss pressure tactics. An MCP response confirms our endpoint answered. Testing a connected Cowork session requires the client.
+**Recorded** marks saved verdicts. **Why?** identifies the judge and any fallback. The live checks exercise our MCP endpoint. Testing the full Cowork experience requires a connected client.
+
+</details>
+
+[Architecture and evaluation limits](docs/engineering.md) · [Practice walkthrough](docs/v5-demo.md) · [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) · Save More Money
 
 ## Run it locally
 
@@ -94,15 +111,13 @@ npm run check:ui
 
 Set `CHROMIUM` to a local Chromium executable if necessary. The UI suite uses offline or mocked services. Run `node scripts/check-ui.mjs --offer` after building for the focused offer checks.
 
+To repeat the production checks, run `npm run verify:live`. This uses fictional offers and bundled samples, calls live services, consumes deployment quota and rewrites [the report](docs/live-proof.md).
+
 ## Privacy and limits
 
-Remove personal and account details first. Manual arithmetic and calendar export run in your browser. With live services available, drafting is on by default. For a local worksheet, uncheck the Sarvam 105B drafting option and skip online actions such as offer questions and rehearsal. Requesting coaching sends the selected question and reply. Fresh pitch generation uses a scenario and tactic without your earlier wording. The writer receives the offer text, selected scan fields or the practice seller’s description. It does not receive your worksheet comparisons, voice recording or original image. Online actions send the relevant text, audio or redrawn page for processing. Use only your own voice with consent. Practice history lasts for the open page. Language preferences can persist.
+Remove personal and account details before sharing a pitch or document. Online features send the relevant text, audio or redrawn page for processing. Live drafting is on by default when available. For a local worksheet, disable online drafting and skip online actions. Alternative costs and calendar export stay in your browser. Use only your own voice with consent. Practice history lasts for the open page. Language preferences can persist.
 
-The characters and sample offers are fictional. Confirm terms with the provider. Some drafts and service responses start in English.
-
-## Field-tested with real people
-
-In [Field Test #1](docs/pilot.md) (`n = 1`), an uncle on an evening walk tested the bank-call scene unaided on a phone, said *"I never knew how to say no. But now I've learned,"* and caught three rough edges: small mobile text, a low-visibility **Choose a scene** link, and generic Round 1 coaching when he asked who was calling. All three fixes are shipped in this release.
+The characters and sample offers are fictional. The calculator recognises common rupee amounts and English payment periods. Check scans, unusual schedules, fees and deadlines with the provider. Review every draft before sending. Some responses start in English. This is a practice tool. It provides no financial or legal advice.
 
 [Engineering, evaluation limits and deployment](docs/engineering.md) · [Practice walkthrough](submission/practice-update.md) · [MIT licence](LICENSE)
 
