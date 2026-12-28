@@ -7,7 +7,7 @@ import { worksheet, sampleOffer, offerQuestions, reviewedOfferText } from "./off
 import { draftBook } from "../shared/drafts.js";
 import { PLAYBOOK_URL, followUpIcs, localDay, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
-import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow } from "./sound.js";
+import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow, speechProgress } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
 import { wavBytes, wavData } from "./ear.js";
 import { FACTS } from "./facts.js";
@@ -159,7 +159,9 @@ function onFrame() {
     const p = room.stoolPoint();
     const tag = $("price");
     const x = Math.min(innerWidth - tag.offsetWidth - 8, Math.max(8, p.x * innerWidth - tag.offsetWidth / 2));
-    tag.style.transform = `translate(${x.toFixed(1)}px, ${(p.y * innerHeight - tag.offsetHeight - 8).toFixed(1)}px)`;
+    const y = Math.min(p.y * innerHeight - tag.offsetHeight - 8,
+      innerHeight - $("dock").offsetHeight - tag.offsetHeight - 22);
+    tag.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   }
 }
 room.start();
@@ -682,9 +684,23 @@ async function ask(n, run) {
 }
 
 /** Say a line and wait for it to finish; if sound fails, leave time to read it. */
+let speechSequence = 0;
 async function say(line) {
   const url = sound(line);
-  const played = url ? await speak(url) : null;
+  const bubble = $("say");
+  const active = ++speechSequence;
+  const update = () => {
+    if (active !== speechSequence || bubble.hidden) return;
+    const pct = speechProgress(url);
+    if (pct === null) return;
+    bubble.style.setProperty("--spoken", String(pct));
+    bubble.classList.add("voicing");
+  };
+  const clock = !still && url ? setInterval(update, 70) : null;
+  const played = await (url ? speak(url) : Promise.resolve(null)).finally(() => {
+    clearInterval(clock);
+    if (active === speechSequence) bubble.classList.remove("voicing");
+  });
   if (played === null) await wait(900 + line.text.length * 45);
   return played;
 }
@@ -743,6 +759,8 @@ function caption(line, extra = "") {
   $("sayWho").replaceChildren($("placeName"), `${who.name.text}${who.name.text === who.name.en ? "" : " · " + who.name.en} `, el("i", { textContent: extra || (state.open < 0.02 ? t("through") : state.own ? "" : who.role) }));
   $("sayWords").textContent = line.text;
   $("sayWords").lang = state.lang;
+  $("sayWords").scrollTop = $("sayEn").scrollTop = 0;
+  $("say").classList.remove("voicing");
   // southern scripts run wide and tall, so long lines get smaller type and his face stays in view
   const width = line.text.length * (/[\u0B80-\u0D7F]/.test(line.text) ? 1.35 : 1);
   $("say").dataset.size = width > 125 ? "s" : width > 85 ? "m" : "l";
@@ -782,6 +800,7 @@ function showLevel(v) {
   if (v && now - lastLevel < 42) return;
   lastLevel = now;
   $("mic").style.setProperty("--level", v.toFixed(2));
+  if (still) return;
   for (let i = 0; i < levels.length; i++) {
     const bar = levels[i];
     bar.style.height = i === levels.length - 1 ? (4 + 22 * Math.min(1, v * 1.6)) + "px" : levels[i + 1].style.height || "4px";
@@ -921,7 +940,7 @@ async function reply(input) {
       ["curious", "unclear"].includes(v.kind) && v.consent?.extra !== "accepted") {
     // Identity checks pause the exercise. Ask again without charging a turn.
     state.last = { ...v, sellerSaid: line.text, customerSaid: said, steps: steps(v) };
-    settleDoor(0);
+    settleDoor();
     readout(state.last);
     $("you").hidden = true;
     busy(false);
@@ -1060,6 +1079,7 @@ function moveDoor(t, round) {
   } else {
     state.open = t.open;
     room.setDoor(t.open);
+    if (!still) room.shot("lean", 1.15);
     room.place(round === "pitch" ? 1.45 : 2);
     p.mood("greedy");
     p.stance("inside");
@@ -1265,6 +1285,10 @@ $("mic").onpointerdown = async (e) => {
     return;
   }
   if (me.dead) { me.session.cancel(); release(); return; } // they changed their mind while the browser was asking
+  if (!still) {
+    room.shot("listen", 1.3);
+    room.person.mood("sly");
+  }
   me.line = liveLine(state.run);
   micFace(t("listening"));
   hint(t("say_it"));
@@ -1295,7 +1319,12 @@ addEventListener("pointercancel", (e) => {
 });
 $("mic").onclick = (e) => { if (e.detail === 0) $("mic").onpointerdown(e); }; // keyboard
 function micFace(text) {
-  if (!text) receipt(state.last);
+  $("mic").setAttribute("aria-pressed", String(!!text));
+  if (!text) {
+    receipt(state.last);
+    $("mic").style.removeProperty("--level");
+    levels.forEach(bar => bar.style.height = "4px");
+  }
   $("mic").classList.toggle("on", !!text);
   $("micText").textContent = text ?? t("speak");
 }

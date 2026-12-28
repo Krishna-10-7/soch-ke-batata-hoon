@@ -945,3 +945,27 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
 .source-phrase { margin-top: 8px; }
 .source-phrase mark { color: #5d2f19; background: #ffde8f; }
 .counteroffer { display: grid; gap: 6px; justify-items: start; padding: 12px; background: #e1f3e8; border-radius: 10px; }
+
+/* Playback timing is tied to the current audio buffer. */
+.say.voicing::before { content:""; position:absolute; inset:auto 16px 1px; height:3px; border-radius:6px; transform-origin:left; transform:scaleX(var(--spoken,0)); background:#23876c; transition:transform 80ms linear; }
+.mic.on:focus-visible { outline: 3px solid #ffe190; outline-offset: 2px; }
+#sayWords, #sayEn, #you { overflow-wrap: anywhere; scrollbar-width: thin; }
+#sayEn:not(:empty) { padding-top: 4px; border-top: 1px solid #6a553d35; }
+#say .words { font-kerning: normal; }
+#rewind .replay-head .close { margin-inline-start: auto; }
+#rewind:has(.solo-summary) { max-height: min(76dvh, 620px); }
+.challenge-source { color: #3f604e; font-weight: 700; }
+#invite .analyse-terms:disabled { opacity: 1; color: #153b35; background: #eef7ec; }
+@media (prefers-reduced-motion: no-preference) {
+  .mic.on #wave i { transition: height 55ms linear; }
+  .term-result:not(:empty), .line-coach:has(mark), .solo-summary { animation: settle .22s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic.on #wave { display:none; }
+  .say.voicing::before { display:none; }
+}
+@media (max-width: 860px) and (max-height: 720px) and (orientation: portrait) {
+  #say:has(#sayEn:not([hidden]):not(:empty)) { max-height: 30dvh; }
+  #say .words { min-height: 2.6em; }
+  #sayEn:not([hidden]):not(:empty) { max-height: 5.5dvh; }
+}

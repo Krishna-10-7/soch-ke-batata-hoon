@@ -461,10 +461,13 @@ export function createPerson(look) {
     actT = 0;
   }
 
-  let jaw = 0, vowel = .5;
-  function update(dt, t) {
+  let jaw = 0, vowel = .5, emphasis = 0;
+  function update(dt, t, calm = false) {
     // Quick attack, softer release between syllables. Brightness shapes the lips.
-    jaw += (Math.min(1, level * 1.55) - jaw) * (1 - Math.exp(-dt * (level > jaw ? 35 : 16)));
+    // Reject room noise. Open on vowels and close quickly enough for the next consonant.
+    const aperture = Math.min(1, Math.max(0, (level - .025) * 1.75));
+    jaw += (aperture - jaw) * (1 - Math.exp(-dt * (aperture > jaw ? 43 : 22)));
+    emphasis *= Math.exp(-dt * 8);
     vowel += (bright - vowel) * (1 - Math.exp(-dt * 18));
     const k = 1 - Math.exp(-dt * 9);
     if (act) {
@@ -476,7 +479,8 @@ export function createPerson(look) {
     const talking = level > 0.05;
     silence = talking ? 0 : silence + dt;
     beatWait -= dt;
-    if (talking && level > 0.3 && sound <= 0.3 && beatWait <= 0) {
+    if (!calm && talking && level > 0.3 && sound <= 0.3 && beatWait <= 0) {
+      emphasis = Math.min(1, level * 1.4);
       const i = BEATS.indexOf(beat);
       beat = BEATS[(i + 1 + ((Math.random() * (BEATS.length - 1)) | 0)) % BEATS.length];
       beatWait = (.42 + Math.random() * .5) / tempo;
@@ -493,7 +497,7 @@ export function createPerson(look) {
     glance -= dt;
     if (glance < 0) { glance = 0.5 + Math.random() * 1.9; dart = Math.random() < 0.55 ? [0, 0] : [(Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 0.4]; }
     if (talking) {
-      now.brow += Math.min(.24, level * .25) * k;
+      now.brow += Math.min(.25, level * .17 + emphasis * .14) * k;
       dart[0] *= Math.exp(-dt * 6);
       dart[1] *= Math.exp(-dt * 6);
     }
@@ -531,7 +535,7 @@ export function createPerson(look) {
     twist.to(Math.sin(phase * Math.PI * 2) * -0.13 * stepping + p.swing * 0.8 + (hand.p.z - 0.2) * -0.28, dt);
     spine.rotation.set(lean.p + p.slump * 0.13 + breathe, twist.p, -pelvis.rotation.z * 0.8 + shift);
     drape?.();
-    const nod = talking ? Math.sin(t * 7.3 * tempo) * .03 + level * -0.07 : 0;
+    const nod = calm ? 0 : .055 * emphasis - .075 * jaw;
     head.rotation.set(
       heading[1].to(p.head[1] - lean.p * 0.55 + p.slump * 0.12 + nod, dt),
       heading[0].to(p.head[0] + now.look * 0.17 + Math.sin(t * 0.9) * 0.04 - twist.p * 0.7, dt),
@@ -637,7 +641,7 @@ export function createPerson(look) {
     /** Ground speed in metres a second, negative when he is being pushed backwards. */
     walk: (v) => (speed = v),
     /** Loudness of his voice, and how sharp it sounds: "ee" is bright, "oo" is dark. */
-    talk: (v, sharp = 0.5) => { level += (v - level) * 0.55; bright += (sharp - bright) * 0.35; },
+    talk: (v, sharp = 0.5) => { level = v; bright = sharp; },
     /** A jolt: positive stretches him, negative squashes him. */
     jolt: (v) => (jelly.v += v),
     prop,
