@@ -1066,3 +1066,133 @@ body.easy-read .modes button { font-size: 21px; }
 body.easy-read .scene-desc { font-size: 16px; }
 body.easy-read button, body.easy-read input, body.easy-read select { border-width: 2px; }
 body.easy-read *, body.easy-read *::before, body.easy-read *::after { animation: none !important; transition: none !important; }
+
+/* First visit. Keep the title screen and game controls inert behind a native dialog. */
+#hearStory { background: #082d2be6; color: var(--cream); border: 1px solid #f8dea86b; border-radius: 24px; padding: 6px 15px; min-height: 44px; font-weight: 700; line-height: 1.2; }
+#hearStory::before { content: "▶"; color: var(--gold); font-size: .78em; margin-right: 8px; }
+body:not([data-screen=title]) #hearStory { display: none; }
+#hearStory:hover { color: var(--gold); }
+#welcome::backdrop { background: radial-gradient(ellipse at 30% 40%, #15594f, #042826 87%); }
+#welcome {
+  width: min(1090px, 95vw); padding: 0; background: #fff7e5; color: var(--night);
+  border-radius: 30px; max-height: 94dvh; overscroll-behavior: contain;
+  box-shadow: 0 30px 80px #021f1f8f;
+}
+#welcome[open] { display: grid; grid-template-columns: 48% minmax(0,1fr); }
+.story-art {
+  position: relative; overflow: hidden; border-radius: 30px 0 0 30px;
+  background: linear-gradient(#fd9a66 45%, #ffcf91 55%);
+}
+#bikeStage { position: absolute; inset: 0; }
+#bikeStage svg { display: block; width: 100%; height: 100%; }
+#bikeStage :is(.bike-thought,.bike-stat) { opacity: 0; transform-origin: center; transform-box: fill-box; }
+#bikeStage[data-beat="3"] .bike-thought, #bikeStage[data-beat="4"] .bike-stat { opacity: 1; }
+#bikeStage[data-beat="4"] { background: #073f3c; }
+#bikeStage[data-beat="6"] {
+  background: url(/img/story-door.svg) center / contain no-repeat, radial-gradient(#357e65, #0b4640 75%);
+}
+#bikeStage[data-beat="6"] svg { opacity: 0; }
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.easy-read) #bikeStage :is(svg,.bike-stat,.bike-thought,.actors) { transition: opacity .35s, transform .7s; }
+  body:not(.easy-read) #bikeStage:not([data-beat="3"]) .bike-thought { transform: scale(.65); }
+  body:not(.easy-read) #bikeStage[data-beat="3"] .actors { transform: translate(-34px,5px) scale(1.1); }
+}
+#studyLink { align-self: start; display: inline-block; padding: 10px 0; color: #17564d; font: 600 16px/1.5 system-ui,sans-serif; }
+.story-body { padding: 14px clamp(22px,3vw,42px) 34px; min-width: 0; }
+.story-nav, .story-steps { display: flex; align-items: center; gap: 12px; }
+#welcome button { min-height: 46px; font-weight: 700; border: none; line-height: 1.25; }
+#welcome .story-nav button { background: none; color: #285c53; padding: 4px 10px; min-width: 54px; text-decoration: underline; text-underline-offset: 4px; }
+#storySkip { margin-left: auto; }
+#welcome h2 { font: 800 clamp(28px,3.1vw,42px)/1.1 var(--body); letter-spacing: -.025em; padding: 0; }
+#welcome h2:focus { outline: none; box-shadow: none; }
+#welcome p.story-hindi { color: #98511d; font-size: 23px; font-weight: 600; margin: 6px 0 0; }
+.story-option { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600; cursor: pointer; margin: 8px 0 12px; }
+.story-option input { width: 22px; height: 22px; accent-color: var(--blue); flex: none; }
+#languageGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+#welcome #languageGrid button {
+  background: #fffdf7; border: 1.5px solid #b9cabc; border-radius: 14px; min-height: 78px;
+  padding: 10px 4px; font-size: 21px; box-shadow: 0 3px #233e3210; overflow-wrap: anywhere;
+}
+#languageGrid small { display: block; font: 500 14px/1.3 system-ui,sans-serif; margin-top: 5px; color: #456057; }
+#welcome #languageGrid button:is(:hover,:focus-visible) { background: #ffe8ab; border-color: #90541f; }
+#dialoguePage { display: grid; gap: 16px; }
+#storyBars { display: flex; gap: 6px; }
+#storyBars i { height: 5px; border-radius: 10px; flex: 1; background: #dcdccd; }
+#storyBars .filled { background: var(--blue); }
+#welcome #storyKicker { font: 700 18px/1.4 var(--body); letter-spacing: 0; color: #385e56; }
+#storyText { display: flex; flex-direction: column; justify-content: center; min-height: 245px; background: #fff; border-radius: 4px 22px 22px; padding: 20px 22px; border: 1px solid #d4daca; overflow-wrap: anywhere; }
+#storySpeaker { font-size: 20px; color: #84431c; }
+#storyLine { font-size: clamp(20px,2.05vw,26px); font-weight: 600; line-height: 1.4; margin-top: 6px; white-space: pre-line; }
+#dialoguePage:is([data-turn="1"],[data-turn="5"]) #storyText { background: #d5efe2; border-radius: 22px 4px 22px 22px; }
+#dialoguePage[data-turn="3"] #storyText { background: #ffedbf; }
+#dialoguePage:is([data-turn="4"],[data-turn="6"]) #storyLine { font-size: 21px; }
+#storyPlayer { min-height: 54px; }
+#storyPlayer audio { width: 100%; display: block; }
+#welcome .story-steps button { border-radius: 14px; font-size: 20px; min-height: 54px; padding: 10px 16px; }
+#storyNext { flex: 1; background: var(--gold); color: var(--night); box-shadow: 0 3px #b9681d; }
+#storyPrev { min-width: 58px; color: var(--cream); background: var(--night); }
+#storyPrev:disabled { opacity: .4; }
+body.easy-read #welcome :is(#languageGrid button,#storyLine,#storySpeaker,.story-steps button) { font-size: 25px; }
+@media(max-width:860px) {
+  #hearStory { font-size: 15px; padding: 6px 11px; max-width: 42vw; }
+  body[data-screen=title] .top { flex-wrap: wrap; gap: 5px; }
+}
+@media(max-width:700px) {
+  #welcome { width: min(96vw,490px); border-radius: 20px; max-height: 97dvh; }
+  #welcome[open] { grid-template-columns: minmax(0,1fr); }
+  .story-art { height: clamp(155px,26dvh,245px); border-radius: 20px 20px 0 0; }
+  #welcome:has(#dialoguePage:not([hidden])) .story-art { height: clamp(168px,33dvh,310px); }
+  #bikeStage svg { overflow: visible; }
+  .story-body { padding: 9px 16px 22px; }
+  .story-nav { position: absolute; z-index: 1; left: 10px; right: 10px; top: 10px; }
+  #welcome .story-nav button { color: #fff6d7; background: #082f2eec; border-radius: 20px; font-size: 16px; text-decoration: none; }
+  #languagePage { text-align: center; }
+  #welcome p.story-hindi { font-size: 20px; }
+  .story-option { justify-content: center; margin: 0 0 6px; }
+  #languageGrid { gap: 8px; }
+  #welcome #languageGrid button { font-size: 18px; min-height: 66px; }
+  #dialoguePage { gap: 12px; }
+  #storyText { min-height: 230px; padding: 14px 15px; }
+  #storyLine { font-size: 21px; }
+  body.easy-read #languageGrid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:420px) {
+  body[data-screen=title] .top .products { max-width: 47%; overflow-wrap: anywhere; }
+  #hearStory { max-width: 48%; }
+}
+@media(max-height:650px) and (max-width:700px) {
+  .story-art { height: 94px; }
+  #welcome #languageGrid button { min-height: 56px; padding: 6px 2px; }
+  #languageGrid small { font-size: 13px; margin-top: 3px; }
+  #storyText { min-height: 0; }
+  #dialoguePage { gap: 8px; }
+  #storyLine, #dialoguePage[data-turn] #storyLine { font-size: 18px; }
+  .story-body { padding-inline: 11px; }
+}
+@media(max-height:500px) and (min-width:701px) {
+  #welcome[open] { grid-template-columns: 27% minmax(0,1fr); }
+  #storyText { min-height: 0; }
+  #storyLine { font-size: 18px; }
+  #dialoguePage { gap: 8px; }
+}
+
+#welcome #languageGrid #storyEasy { background: #e3eee6; color: #13564d; font: 800 21px/1.4 system-ui,sans-serif; }
+#welcome #languageGrid #storyEasy[aria-pressed=true] { background: var(--night); color: var(--cream); }
+#storyPlayer button { display: block; width: 100%; background: var(--mint); border-radius: 20px; }
+#tagline[data-t=purpose] { text-wrap: balance; max-width: 100%; rotate: none; font-style: normal; }
+@media (min-width:861px) {
+  #tagline[data-t=purpose] { margin-top: 4px; }
+  #tagline[data-t=purpose] + .lead { margin-top: 1vh; }
+}
+@media(max-width:375px) {
+  #welcome #languageGrid button:lang(ml) { font-size: 16px; }
+}
+@media(min-height:500px) {
+  #welcome:has(#dialoguePage:not([hidden])) { min-height: min(93dvh,610px); }
+  .story-body:has(#dialoguePage:not([hidden])) { display: flex; flex-direction: column; }
+  #dialoguePage { flex: 1; grid-template-rows: auto auto 1fr auto auto; }
+  #storyText { min-height: 0; }
+}
+@media(max-width:700px) and (min-height:500px) {
+  #welcome:has(#dialoguePage:not([hidden])) { min-height: min(95dvh,700px); grid-template-rows: auto 1fr; }
+}

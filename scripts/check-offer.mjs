@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 export async function checkOffer(browser, origin) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   page.setDefaultTimeout(5500);
+  await page.addInitScript(() => localStorage.setItem("door.story.v1", "seen"));
   const errors = [], sent = [];
   page.on("pageerror", err => errors.push(err.message));
   page.on("request", r => { if (r.method() === "POST") sent.push(r.url()); });
