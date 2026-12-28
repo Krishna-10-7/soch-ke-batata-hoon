@@ -310,7 +310,7 @@ book(state.lang);
 
 // ---- talking to the server ---------------------------------------------------------------------------------------
 
-const PATIENCE = { drafts: 18000, peek: 8000, dictate: 40_000, hear: 35_000, comeback: 20_000, invent: 60_000, read: 45_000, clone: 45_000, translate: 15_000, mcp: 25_000 };
+const PATIENCE = { practice: 20000, drafts: 18000, peek: 8000, dictate: 40_000, hear: 35_000, comeback: 20_000, invent: 60_000, read: 45_000, clone: 45_000, translate: 15_000, mcp: 25_000 };
 
 const isWoman = (who = state.who) => who?.gender === "woman";
 
@@ -1496,7 +1496,7 @@ function coaching(game, report, progress) {
     el("div", { className: "practice-next" },
       el("b", { textContent: t("practiceNext") }),
       focus ? el("q", { lang: state.visitLang, textContent: focus.sellerSaid }) : null,
-      el("p", { textContent: t("coach_" + advice) })),
+      el("p", { textContent: t(game.turns.length < 3 && !focus ? "k_firm" : "coach_" + advice) })),
     focus ? el("div", { className: "instead" },
       el("b", { textContent: t("or_try") }), " ",
       el("q", { textContent: alternative?.text ?? t("refuse"), lang: alternative ? state.lang : screenLang() }),
@@ -1590,7 +1590,7 @@ function rehearsal(who, turn, better, controls) {
   const lang = state.visitLang;
   const guide = el("div", { className: "drill" });
   let rec, pending, timer, seq = 0;
-  let solo = false;
+  let solo = false, coachRequest;
   const mic = el("button", { type: "button", className: "ghost", textContent: t("speak") });
   mic.setAttribute("aria-pressed", "false");
   const box = el("textarea", { rows: 2, maxLength: 280, ariaLabel: t("type"), value: turn?.customerSaid ?? "" });
@@ -1606,7 +1606,7 @@ function rehearsal(who, turn, better, controls) {
     mic.textContent = t("speak");
     mic.setAttribute("aria-pressed", "false");
   }
-  stopRehearsal = () => { player.pause(); reset(); status.textContent = ""; };
+  stopRehearsal = () => { coachRequest?.abort(); player.pause(); reset(); status.textContent = ""; };
   if (!turn) return guide;
 
   const live = state.ready !== false;
@@ -1626,6 +1626,7 @@ function rehearsal(who, turn, better, controls) {
     next.disabled = true;
     const words = await state.visitWords;
     if (seq !== me || !guide.isConnected) { next.disabled = false; return; }
+    coachRequest?.abort();
     solo = true;
     const key = ({ bank: "newBank", family: "newFamily", shop: "newShop" })[state.exercise] || "newOffer";
     question = words[key];
@@ -1794,6 +1795,32 @@ function rehearsal(who, turn, better, controls) {
       native.querySelector("q").lang = lang;
       one.replaceWith(native);
     });
+  }
+  if (live) {
+    const askCoach = el("button", { type: "button", className: "ghost ask-coach", textContent: t("coachMe") + " · 105B" });
+    const feedback = el("section", { className: "line-coach", ariaLive: "polite" }, askCoach);
+    guide.append(feedback);
+    askCoach.onclick = async () => {
+      askCoach.disabled = true;
+      askCoach.textContent = t("checking");
+      coachRequest = new AbortController();
+      try {
+        const result = await post("practice", { task: "coach", lang, scene: state.exercise, question: turn.sellerSaid, reply: turn.customerSaid }, coachRequest.signal);
+        if (!feedback.isConnected || solo || coachRequest.signal.aborted) return;
+        const at = turn.customerSaid.indexOf(result.phrase);
+        if (at < 0 || !result.alternative) throw new Error();
+        markTried("105b");
+        const quote = el("q", { lang }, turn.customerSaid.slice(0, at), el("mark", { textContent: result.phrase }),
+          turn.customerSaid.slice(at + result.phrase.length));
+        const use = suggestion(t("or_try"), result.alternative);
+        use.querySelector("q").lang = lang;
+        feedback.replaceChildren(el("small", { textContent: t("liveTurn") + " · Sarvam 105B" }), quote,
+          el("p", { lang, textContent: result.effect }), use);
+      } catch {
+        askCoach.disabled = false;
+        askCoach.textContent = t("dropped") + " · " + t("try_again");
+      }
+    };
   }
   box.readOnly = !live;
   if (live) guide.append(el("div", { className: "drill-input" }, box, ...(canRecord() ? [mic] : [])));

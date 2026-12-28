@@ -11,3 +11,15 @@ test("a seller remembers only the supplied attempt and keeps instructions separa
   assert.match(system.content, /final, different push/);
   assert.deepEqual(JSON.parse(comebackMessages(turn)[1].content).previous, []);
 });
+
+import { generatePractice, practiceRequest } from "../src/practice.js";
+const simulate = (body, response) => generatePractice({ chat: async () => response }, practiceRequest({ lang: "en-IN", ...body }));
+test("coach only highlights a real phrase and rejects wrong-language, numerical or linked suggestions", async () => {
+  const body = { task: "coach", question: "May I enrol you?", reply: "Ask me on Friday." };
+  const good = { phrase: "on Friday", effect: "A date invites a callback.", alternative: "No, do not enrol me." };
+  assert.deepEqual(await simulate(body, good), good);
+  for (const entry of [{phrase:"tomorrow"}, {effect:"कल"}, {alternative:"Go to https://example.org"}, {effect:"I lost ₹900"}])
+    assert.equal(await simulate(body, { ...good, ...entry }), null);
+  assert.equal(practiceRequest({ ...body, lang: "constructor" }), null);
+  assert.equal(practiceRequest({ ...body, lang: "en-IN", task: "__proto__" }), null);
+});
