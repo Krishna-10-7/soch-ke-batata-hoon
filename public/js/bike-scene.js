@@ -24,7 +24,7 @@ function friend(left) {
       <path d="M-13 172v25l17 16 14-15v-28" fill="${skin}"/>
       <path d="M-16 187L4 212-12 220-30 193ZM21 185L5 212 24 220 32 194Z" fill="#ffefa9"/>
       <g class="${name}-head">
-        <path d="M-46 130Q-49 78 10 80Q64 83 56 145L63 154 54 158Q53 191 14 191Q-22 192-37 163Z" fill="${skin}" stroke="#753e2f" stroke-width="3"/>
+        <path d="M-46 130Q-49 78 10 80Q64 83 56 145C53 169 49 191 14 191Q-22 192-37 163Z" fill="${skin}" stroke="#753e2f" stroke-width="3"/>
         <path d="${left ? "M-45 154Q-74 127-51 101Q-58 80-28 76Q-14 51 20 68Q39 77 59 57Q75 85 52 101Q39 115 1 110Q-21 106-28 128L-29 158Z" : "M-42 157Q-78 134-53 103C-69 80-37 66-24 72Q-10 46 16 65Q42 50 49 74Q81 80 55 111Q28 97 15 111Q0 129-17 109L-28 151Z"}" fill="#242935"/>
         <path d="M-38 99Q-12 78 20 89" fill="none" stroke="#48424a" stroke-width="8" stroke-linecap="round"/>
         <ellipse cx="-36" cy="149" rx="11" ry="14" fill="${skin}"/>
