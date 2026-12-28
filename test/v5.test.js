@@ -33,3 +33,12 @@ test("a mixed reply separates the requested item from permission to buy an upsel
   assert.deepEqual(readConsent({ basic, extra: { probabilities: { declined: .92 } } }), { basic:"accepted", extra:"declined" });
   assert.equal(readConsent({ basic, extra: { probabilities: { accepted: .53 } } }).extra, "unknown");
 });
+
+test("transfer generation excludes transcript data and rejects a hint or a missing question", async () => {
+  const b = { task: "challenge", setting: "gym", reason: "excuse", lang: "en-IN", reply: "Private text" };
+  assert.ok(!JSON.stringify(practiceRequest(b)).includes(b.reply));
+  assert.equal(practiceRequest({ ...b, setting: "bad" }), null);
+  assert.equal(await simulate(b, { question:"Use this line." }), null);
+  const question = "Shall I activate your gym membership?";
+  assert.deepEqual(await simulate(b, { question }), { question, scene: "custom" });
+});

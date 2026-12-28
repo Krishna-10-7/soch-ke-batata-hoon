@@ -1609,6 +1609,9 @@ function openRewind(who, turn, better) {
   };
 }
 
+// Rotate settings and avoid repeating a generated question on this page.
+const recentChallenges = new Set();
+let challengeNumber = 0;
 function rehearsal(who, turn, better, controls) {
   const r = state.exercise === "shop" ? { say: "Only the charger. No phone, EMI or insurance.", stop: "Do not start any instalments or insurance." } : rightsFor(who.id);
   const lang = state.visitLang;
@@ -1627,6 +1630,7 @@ function rehearsal(who, turn, better, controls) {
     if (rec) { rec.cancel(); release(); rec = null; }
     mic.disabled = box.disabled = false;
     if (solo) check.disabled = !box.value.trim();
+    else if (turn) next.disabled = false;
     mic.textContent = t("speak");
     mic.setAttribute("aria-pressed", "false");
   }
@@ -1640,7 +1644,7 @@ function rehearsal(who, turn, better, controls) {
   const meter = el("div", { className: "meter" }, el("span", { textContent: t("door") }),
     el("div", { className: "track" }, fill, el("em")), pct);
   const result = el("output", { className: "retry-result" });
-  let question = turn.sellerSaid, assisted;
+  let question = turn.sellerSaid, assisted, challengeScene, challengeSource;
   const next = el("button", { type: "button", className: "solo-start solid", textContent: t("solo") + " →", hidden: true });
   const check = el("button", { type: "button", className: "solo-check solid", textContent: t("judgeReply") });
   const doneBtn = el("button", { type: "button", className: "ghost solo-done", textContent: t("close"), hidden: true });
@@ -1651,11 +1655,33 @@ function rehearsal(who, turn, better, controls) {
     const words = await state.visitWords;
     if (seq !== me || !guide.isConnected) { next.disabled = false; return; }
     coachRequest?.abort();
-    solo = true;
     const key = ({ bank: "newBank", family: "newFamily", shop: "newShop" })[state.exercise] || "newOffer";
     question = words[key];
     if (lang === "hi-IN" && state.exercise === "pinky") question = "इनाम कल ले लीजिए, आज मेंबरशिप बुक कर दूँ?";
     if (lang === "hi-IN" && state.exercise === "uncle") question = "पैसे बाद में देना, अभी टीम में नाम लिख दूँ?";
+    challengeSource = t("draftFallback");
+    challengeScene = state.exercise;
+    if (!state.guided && live) {
+      pending = new AbortController();
+      status.textContent = "105B · " + t("checking");
+      const setting = ["gym", "course", "repair", "club"][challengeNumber++ % 4];
+      try {
+        const generated = await post("practice", { task: "challenge", setting, lang,
+          reason: signedTrap(turn) ? "trap" : feedbackKind(turn) }, pending.signal);
+        if (me !== seq || !guide.isConnected) return;
+        if (generated.question && generated.question !== turn.sellerSaid && !recentChallenges.has(generated.question)) {
+          question = generated.question;
+          challengeScene = generated.scene;
+          if (recentChallenges.size >= 24) recentChallenges.delete(recentChallenges.values().next().value);
+          recentChallenges.add(question);
+          challengeSource = t("liveTurn") + " · Sarvam 105B";
+          markTried("105b");
+        }
+      } catch { /* keep the local prompt and original scene */ }
+      if (me !== seq || !guide.isConnected) return;
+      status.textContent = "";
+    }
+    solo = true;
     box.value = "";
     box.hidden = check.hidden = false;
     mic.hidden = !canRecord();
@@ -1668,7 +1694,7 @@ function rehearsal(who, turn, better, controls) {
     modal.querySelector(".replay-total").hidden = true;
     modal.querySelector("#rewindTitle").textContent = t("independent");
     modal.querySelector(".replay-head small").textContent = t("practiceOnly");
-    guide.replaceChildren(el("h3", { textContent: t("solo") }), el("q", { textContent: question, lang }),
+    guide.replaceChildren(el("h3", { textContent: t("solo") }), el("small", { className: "challenge-source", textContent: challengeSource }), el("q", { textContent: question, lang }),
       el("div", { className: "drill-input" }, box, ...(canRecord() ? [mic] : [])), check, status, result, doneBtn);
     modal.scrollTop = 0;
     box.focus({ preventScroll: true });
@@ -1736,6 +1762,10 @@ function rehearsal(who, turn, better, controls) {
     pending = new AbortController();
     try {
       const endpoint = body instanceof FormData || useHear ? "hear" : "peek";
+      if (solo) {
+        if (body instanceof FormData) body.set("scene", challengeScene);
+        else body.scene = challengeScene;
+      }
       const v = await post(endpoint, body, pending.signal);
       if (me !== seq) return;
       if (body instanceof FormData && v.said) box.value = v.said;
