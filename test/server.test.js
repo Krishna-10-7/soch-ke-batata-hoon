@@ -661,3 +661,38 @@ test("bad numbers, generic messages, invalid language or unsafe links never coun
   assert.equal((await post("drafts", request, "10.0.1.6", { origin: "https://other.example" })).status, 403);
   assert.equal(calls.length, 0);
 });
+
+test("practice validates the task and language before spending and checks each coach line with the judge", async () => {
+  const answer = { phrase: "Maybe later", effect: "The seller may call again.", alternative: "No, please do not enrol me." };
+  sarvam = { ...usual, chat: () => Response.json({ choices: [{ message: { content: JSON.stringify(answer) } }] }) };
+  const body = { task: "coach", lang: "en-IN", reply: "Maybe later.", question: "May I enrol you?" };
+  for (const field of ["task", "lang"]) {
+    const malformed = await post("practice", { ...body, [field]: [body[field]] });
+    assert.equal(malformed.status, 400);
+    assert.equal(calls.length, 0);
+  }
+  const rejected = await post("practice", body);
+  assert.equal(rejected.status, 502);
+  assert.equal(rejected.alternative, undefined);
+  assert.deepEqual(calls.map(c => c.kind), ["chat", "prism"]);
+  sarvam.prism = () => Response.json({ answers: { kind: { probabilities: { firm: 1 } }, polite: { score: 2 } } });
+  const accepted = await post("practice", body);
+  assert.equal(accepted.status, 200);
+  assert.equal(accepted.alternative, answer.alternative);
+  assert.equal(calls[1].body.state.seller_said, body.question);
+});
+
+test("the fresh pitch gets a setting and tactic without the earlier transcript", async () => {
+  const question = "Can I sign you up for the gym today?";
+  sarvam = { ...usual, chat: () => Response.json({ choices: [{ message: { content: JSON.stringify({ question }) } }] }) };
+  const body = { task: "challenge", lang: "en-IN", setting: "gym", reason: "later", reply: "Private earlier reply" };
+  const result = await post("practice", body);
+  assert.equal(result.status, 200);
+  assert.equal(result.scene, "custom");
+  assert.equal(result.question, question);
+  assert.equal(calls.length, 1);
+  const payload = JSON.parse(calls[0].body.messages.at(-1).content);
+  assert.deepEqual(Object.keys(payload).sort(), ["setting", "tactic"]);
+  assert.match(payload.setting, /gym/);
+  assert.doesNotMatch(JSON.stringify(calls[0].body), /Private earlier reply/);
+});

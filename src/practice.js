@@ -21,6 +21,11 @@ const tactics = {
   trap: "ask to proceed under the guise of a routine step",
   clear: "press for agreement through social pressure",
 };
+// Some completions echo the same sentence. Keep one copy before judging it.
+function removeEcho(value) {
+  return value.trim().replace(/^(.+[.!?।])(?:\s+\1)+$/u, "$1");
+}
+
 function coachSchema({ reply }) {
   const candidates = reply.split(/[,;.!?।]+/u).map(s => s.trim()).filter(Boolean).slice(0, 8);
   return schemaFor({ phrase: { ...text, enum: candidates.length ? candidates : [reply] }, effect: text, alternative: text });
@@ -51,8 +56,8 @@ const tasks = {
     schema: schemaFor({ question: text }),
     prompt: `Write a fresh sales pitch matching setting and tactic. Speak as the seller. Mention the concrete purchase. End in a direct question asking for permission to go ahead. No hints, prices, advice, character names or stage directions. Use at most 24 words.`,
     input: b => ({
-      setting: Object.hasOwn(scenarios, b.setting) ? scenarios[b.setting] : "",
-      tactic: Object.hasOwn(tactics, b.reason) ? tactics[b.reason] : tactics.clear,
+      setting: typeof b.setting === "string" && Object.hasOwn(scenarios, b.setting) ? scenarios[b.setting] : "",
+      tactic: typeof b.reason === "string" && Object.hasOwn(tactics, b.reason) ? tactics[b.reason] : tactics.clear,
     }),
     parse(r, input, valid) {
       if (!valid(r.question, 210) || !/[?？]$/.test(r.question.trim())) return null;
@@ -66,13 +71,14 @@ const tasks = {
     parse(r, input, valid) {
       const phrase = clean(r.phrase, 280);
       if (!phrase || !input.reply.includes(phrase) || !valid(r.effect) || !valid(r.alternative, 200)) return null;
-      return { phrase, effect: r.effect.trim(), alternative: r.alternative.trim() };
+      return { phrase, effect: removeEcho(r.effect), alternative: removeEcho(r.alternative) };
     },
   },
 };
 
 export function practiceRequest(body) {
-  if (!Object.hasOwn(tasks, body?.task) || !Object.hasOwn(LANGS, body.lang)) return null;
+  if (typeof body?.task !== "string" || !Object.hasOwn(tasks, body.task) ||
+      typeof body.lang !== "string" || !Object.hasOwn(LANGS, body.lang)) return null;
   const task = tasks[body.task];
   const input = task.input(body);
   if (Object.values(input).some(value => !value)) return null;

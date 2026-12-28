@@ -281,6 +281,16 @@ try {
     await page.waitForSelector("#card .draft-source[data-origin=live]");
     assert.equal(await page.inputValue("#card #sp-draft textarea"), "I decline the Chamak plan.");
     await page.click(".acts .main");
+    // A rejected suggestion must leave the local rehearsal usable.
+    await page.route("**/api/practice", route => route.fulfill({ status: 502, json: { error: "uncertain_reply" } }));
+    const button = page.locator(".ask-coach");
+    const label = await button.innerText();
+    await button.click();
+    await page.waitForFunction(old => {
+      const b = document.querySelector(".ask-coach");
+      return b && !b.disabled && b.innerText !== old;
+    }, label);
+    assert.equal(await page.locator(".line-coach mark").count(), 0);
     await page.locator(".try-line").first().click();
     await page.click(".solo-start");
     assert.match(await page.innerText(".drill > q"), /verification/);

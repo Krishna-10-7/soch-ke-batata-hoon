@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { comebackMessages } from "../src/voice.js";
+import { generatePractice, practiceRequest } from "../src/practice.js";
+import { readConsent, questionsFor } from "../public/shared/consent.js";
+import { reviewedOfferText } from "../public/js/offer.js";
 
 test("a seller remembers only the supplied attempt and keeps instructions separate", () => {
   const turn = { persona: "seller", kind: "later", lang: "en-IN", said: "After I ask family", sellerSaid: "Today?" };
@@ -12,19 +15,18 @@ test("a seller remembers only the supplied attempt and keeps instructions separa
   assert.deepEqual(JSON.parse(comebackMessages(turn)[1].content).previous, []);
 });
 
-import { generatePractice, practiceRequest } from "../src/practice.js";
 const simulate = (body, response) => generatePractice({ chat: async () => response }, practiceRequest({ lang: "en-IN", ...body }));
 test("coach only highlights a real phrase and rejects wrong-language, numerical or linked suggestions", async () => {
   const body = { task: "coach", question: "May I enrol you?", reply: "Ask me on Friday." };
   const good = { phrase: "on Friday", effect: "A date invites a callback.", alternative: "No, do not enrol me." };
   assert.deepEqual(await simulate(body, good), good);
+  assert.deepEqual(await simulate(body, { ...good, alternative: good.alternative + " " + good.alternative }), good);
   for (const entry of [{phrase:"tomorrow"}, {effect:"कल"}, {alternative:"Go to https://example.org"}, {effect:"I lost ₹900"}])
     assert.equal(await simulate(body, { ...good, ...entry }), null);
   assert.equal(practiceRequest({ ...body, lang: "constructor" }), null);
   assert.equal(practiceRequest({ ...body, lang: "en-IN", task: "__proto__" }), null);
 });
 
-import { readConsent, questionsFor } from "../public/shared/consent.js";
 test("a mixed reply separates the requested item from permission to buy an upsell", () => {
   assert.ok(questionsFor("bank").extra);
   assert.equal(questionsFor("custom").extra, undefined);
@@ -43,7 +45,6 @@ test("transfer generation excludes transcript data and rejects a hint or a missi
   assert.deepEqual(await simulate(b, { question }), { question, scene: "custom" });
 });
 
-import { reviewedOfferText } from "../public/js/offer.js";
 test("request uses the corrected estimate and omits both stale figures and the private comparison", () => {
   const original = "Phone at ₹3,000/mo. ₹999 fee. Today only!";
   const revised = reviewedOfferText(original, { edited:true, result:{ breakdown:"₹3,000 × 12 + ₹500 = ₹36,500" }, alternative:"799" });

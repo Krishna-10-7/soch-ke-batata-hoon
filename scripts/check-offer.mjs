@@ -100,6 +100,26 @@ export async function checkOffer(browser, origin) {
     assert.match(await page.innerText(".draft-source"), /Sarvam 105B/);
   }
   assert.equal(draftCalls, 2, "one failed call and one successful batch, no calls on switch");
+  let analysis;
+  await page.route("**/api/practice", route => {
+    analysis = route.request().postDataJSON();
+    return route.fulfill({ json: { questions: ["Is there a fee?", "Can I cancel?", "What is included?"],
+      negotiate: "Send the terms in writing." } });
+  });
+  await page.click(".worksheet summary");
+  await page.fill("[name=fee]", "500");
+  await page.click(".alternative summary");
+  await page.fill("[name=alternative]", "799");
+  assert.equal(analysis, undefined);
+  await page.click(".analyse-terms");
+  await page.waitForSelector(".offer-questions li");
+  assert.equal(analysis.task, "offer");
+  assert.match(analysis.offer, /500/);
+  assert.doesNotMatch(JSON.stringify(analysis), /799|999/);
+  assert.equal(await page.locator(".offer-questions li").count(), 3);
+  await page.fill("[name=fee]", "250");
+  assert.equal(await page.locator(".offer-questions li").count(), 0);
+  assert.ok(await page.isEnabled(".analyse-terms"));
   await page.route("**/api/translate", async r => {
     assert.equal(r.request().postDataJSON().text, "Declining ₹500");
     await new Promise(resolve => setTimeout(resolve, 180));

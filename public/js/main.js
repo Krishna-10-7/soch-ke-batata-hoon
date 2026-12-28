@@ -1565,6 +1565,10 @@ const TIPS = {
 };
 let stopRehearsal = () => {};
 
+function receiptRound(game, index) {
+  return game.turns.length < ROUNDS.length ? `${index + 1} / ${game.turns.length}` : t("round", { n: index + 1 });
+}
+
 function openRewind(who, turn, better) {
   const frame = rewindFrame(state.game, turn);
   if (!frame) return;
@@ -1573,7 +1577,7 @@ function openRewind(who, turn, better) {
   const balance = el("b", { className: "replay-cash", textContent: rupees(frame.after) });
   const change = el("small", { className: "replay-change" });
   const head = el("div", { className: "replay-head" },
-    el("div", {}, el("strong", { id: "rewindTitle", textContent: "◀◀  " + t("round", { n: frame.index + 1 }) }),
+    el("div", {}, el("strong", { id: "rewindTitle", textContent: "◀◀  " + receiptRound(state.game, frame.index) }),
       el("small", { textContent: t("simulated") + " · " + t("stake", { money: rupees(frame.stake) }) })),
     el("div", { className: "replay-total" }, balance, change), closer(d));
   let active = true;
@@ -2425,7 +2429,7 @@ function showCard(sum) {
   const metrics = reportMetrics(game);
   const big = scenery().ends[ENDS.indexOf(sum.title)];
   const short = game.turns.length < ROUNDS.length;
-  const roundLabel = i => short ? `${i + 1} / ${game.turns.length}` : t("round", { n: i + 1 });
+  const roundLabel = i => receiptRound(game, i);
   const small = short ? t("k_firm") + " · " + t("latch_held") : t("e_" + sum.title);
   const card = $("card");
   card.className = "card " + (sum.kept === START_MONEY ? "won" : sum.trapped || sum.kept < START_MONEY / 2 ? "lost" : "part");
