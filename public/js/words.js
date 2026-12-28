@@ -2,6 +2,10 @@
 // /words/<lang>.json, made by scripts/words.mjs. {curly} parts are filled in by t().
 
 export const EN = {
+  savedResult: "Saved this session",
+  saverWait: "Try again in {n} min. You can still practise with quick replies.",
+  quietWarning: "Still there? Speak now to keep the call going.",
+  shortCall: "One {n}-second call every 15 minutes.",
   purpose: "Practise saying no. Check what an offer costs.",
   offerQuestions: "3 questions to ask before saying yes",
   decisions: "How your reply sounded",

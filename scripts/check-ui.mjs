@@ -220,7 +220,8 @@ try {
     await page.waitForSelector(".chip:enabled");
     assert.equal(await page.innerText("#money"), "₹50,000");
     // A response arriving after the click task catches accidental zero-timeout fetches.
-    await page.route("**/api/health", route => route.fulfill({ json: { ready: true, calls: true } }));
+    await page.route("**/api/health", route => route.fulfill({ json: { ready: true, calls: true,
+      saver: { now: Date.now(), until: Date.now()+3600000, expires: Date.now()+1800000, callMs: 50000 } } }));
     await page.route("**/api/drafts", route => {
       const { offer, lang } = route.request().postDataJSON();
       assert.match(offer, /Mehul|Chamak/);
@@ -253,6 +254,7 @@ try {
     });
     await page.click("#more");
     await page.click("#callBtn");
+    assert.match(await page.innerText(".incoming"), /50/);
     await page.click(".incoming .ghost");
     assert.equal(await page.evaluate(() => window.micRequests), 0);
     await page.click("#more");
