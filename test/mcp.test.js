@@ -92,6 +92,26 @@ test("audit_pitch_traps catches consent traps, urgency, and maps Indian helpline
   assert.ok(sc.helplines.some((h) => h.number === "1915"));
 });
 
+test("audit_pitch_traps flags non-English pitches with zero English hits as uncertain", async () => {
+  const res = await handleMcp(
+    rpc({
+      jsonrpc: "2.0",
+      id: 50,
+      method: "tools/call",
+      params: { name: "audit_pitch_traps", arguments: { pitch_text: "नमस्ते सर, यह नया बैंक प्लान बहुत अच्छा है।" } },
+    }),
+    {},
+    {},
+    makeDeps(mockPrism({ firm: 0.9, rude: 0, later: 0.04, excuse: 0.03, curious: 0.02, yes: 0.01, unclear: 0 })),
+  );
+  const data = await res.json();
+  const sc = data.result.structuredContent;
+  assert.equal(sc.trap_risk, "uncertain");
+  assert.equal(sc.uncertain, true);
+  assert.equal(sc.pattern_coverage, "en-patterns-only");
+  assert.match(data.result.content[0].text, /Keyword checks only match English phrases/);
+});
+
 test("draft_refusal_letter translates via Mayura and attaches valid .ics reminder", async () => {
   const res = await handleMcp(
     rpc({

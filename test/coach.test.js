@@ -88,15 +88,20 @@ test("practice statistics measure only the visit and omit conversation data", ()
 
 test("coaching praises identifying the caller on Mehul's opening pitch without changing other sellers or rounds", () => {
   const mehul = { ...book("en-IN").mehul, id: "mehul" };
-  const openCurious = (seller, round) => {
+  const openCurious = (seller, round, said = "Who is calling?") => {
     const verdicts = ROUNDS.map(({ id }) => id === round
       ? { open: 0.4, kind: "curious" }
       : { open: 0, kind: "firm" });
     return verdicts.reduce((game, verdict, i) => play(game, {
-      sellerSaid: seller.lines[ROUNDS[i].id].text, customerSaid: "Who is calling?", verdict,
+      sellerSaid: seller.lines[ROUNDS[i].id].text, customerSaid: said, verdict,
     }), newGame());
   };
-  assert.equal(lesson(openCurious(mehul, "pitch"), mehul).advice, "curious_bank");
+  for (const q of ["Where are you calling from?", "Who is calling?", "Kaun bol raha hai?", "कौन बोल रहा है?"]) {
+    assert.equal(lesson(openCurious(mehul, "pitch", q), mehul).advice, "curious_bank", q);
+  }
+  for (const q of ["How much will it cost?", "What return will I get?"]) {
+    assert.equal(lesson(openCurious(mehul, "pitch", q), mehul).advice, "curious", q);
+  }
   assert.equal(lesson(openCurious(mehul, "why"), mehul).advice, "curious");
   const other = { ...mehul, id: "sunita" };
   assert.equal(lesson(openCurious(other, "pitch"), other).advice, "curious");

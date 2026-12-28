@@ -8,13 +8,17 @@ export function guidedChoices(round, choices) {
   return choice ? [choice] : choices;
 }
 
+const CALLER_CHECK = /\bwho(?:'s|\s+is|\s+are)?\s+(?:calling|speaking|this|you)\b|\bwhere\s+(?:are\s+you\s+)?call(?:ing)?\s+from\b|\bwhich\s+(?:bank|branch|office|company|department)\b|\b(?:employee\s+id|verify|caller)\b|\b(?:kaun|kahan\s+se|kis\s+bank|kis\s+branch)\b|कौन|कहाँ\s*से|कहा\s*से|किस\s*(?:बैंक|ब्रांच|ऑफ़िस|ऑफिस)|யார்|কে|कोण|કોણ|ಯಾರು|ആരാണ്|କିଏ|ਕੌਣ|ఎవరు/i;
+
+export const isCallerCheck = (said) => CALLER_CHECK.test(String(said ?? ""));
+
 export function lesson(game, seller, focus = summary(game).worst) {
   const held = game.turns.filter((turn) => turn.door === "shut").length;
   if (!focus) {
     return { held, advice: game.turns.some((turn) => turn.kind === "rude") ? "gentle" : "steady" };
   }
   const advice = signedTrap(focus) ? "trap"
-    : focus.round === "pitch" && focus.kind === "curious" && seller?.id === "mehul" ? "curious_bank"
+    : focus.round === "pitch" && focus.kind === "curious" && seller?.id === "mehul" && isCallerCheck(focus.customerSaid) ? "curious_bank"
     : ["later", "excuse", "curious", "yes"].includes(focus.kind) ? focus.kind : "clear";
   // A generated follow-up can change the meaning of a recorded answer.
   const alternative = seller?.lines?.[focus.round]?.text === focus.sellerSaid

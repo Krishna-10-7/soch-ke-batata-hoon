@@ -160,6 +160,7 @@ async function runTool(name, args, deps) {
     const category = inferCategory(pitchText, args.category);
     const r = rightsFor(category);
     const flags = detectFlags(pitchText);
+    const nonEnglish = /[\u0900-\u0DFF]/.test(pitchText);
     return deps.withSarvam(async (sarvam) => {
       let reflexOpen = null;
       let trapRisk = flags.some((f) => f.code === "consent_trap") ? "high" : flags.length >= 2 ? "medium" : "low";
@@ -169,13 +170,20 @@ async function runTool(name, args, deps) {
         if (v.open >= 0.5) trapRisk = "high";
         else if (v.open >= 0.35 && trapRisk === "low") trapRisk = "medium";
       } catch {}
+      if (flags.length === 0 && nonEnglish && trapRisk === "low") trapRisk = "uncertain";
+      const patternCoverage = nonEnglish ? "en-patterns-only" : "en";
+      const uncertain = trapRisk === "uncertain";
       const helplines = HELPLINES[category] ?? HELPLINES.yours;
-      const flagLines = flags.length ? flags.map((f) => `- ${f.code}: ${f.note}`).join("\n") : "- No obvious keyword trap matched.";
+      const flagLines = flags.length
+        ? flags.map((f) => `- ${f.code}: ${f.note}`).join("\n")
+        : nonEnglish
+          ? "- Keyword checks only match English phrases; review non-English terms manually."
+          : "- No English keyword pattern matched; still review terms before agreeing.";
       const helpLine = helplines.length ? "\nHelplines: " + helplines.map((h) => `${h.name} (${h.number})`).join(", ") : "";
-      const summary = `Trap risk: ${trapRisk.toUpperCase()}${reflexOpen !== null ? ` (bare "No." leaves door ${reflexOpen}% open)` : ""}\nCategory: ${category} — ${r.title}\n${flagLines}\nRule: ${r.rule}\nSay: "${r.say}"${helpLine}`;
+      const summary = `Trap risk: ${trapRisk.toUpperCase()}${reflexOpen !== null ? ` (bare "No." leaves door ${reflexOpen}% open)` : ""}\nCategory: ${category}: ${r.title}\n${flagLines}\nRule: ${r.rule}\nSay: "${r.say}"${helpLine}`;
       return {
         content: [{ type: "text", text: summary }],
-        structuredContent: { category, trap_risk: trapRisk, reflex_no_open_pct: reflexOpen, flags, rule: r.rule, recommended_reply: r.say, firm_objection: r.stop, helplines },
+        structuredContent: { category, trap_risk: trapRisk, uncertain, pattern_coverage: patternCoverage, reflex_no_open_pct: reflexOpen, flags, rule: r.rule, recommended_reply: r.say, firm_objection: r.stop, helplines },
       };
     });
   }

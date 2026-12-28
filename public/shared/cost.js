@@ -28,13 +28,22 @@ export function calculateCost(fields) {
   return { totalRupees: paise / 100, breakdown: parts.join(" + ") + " = " + money(paise / 100) };
 }
 
-const amount = /(?:₹|\brs\.?|\binr)\s*([\d,]+(?:\.\d{1,2})?)\s*(crore|cr|lakh|lac|thousand|k)?\b/gi;
+const amount = /(?:₹|\brs\.?|\binr)\s*([\d,]+(?:\.\d{1,2})?)\s*(?:(crore|cr|lakh|lac|thousand|k)\b|(करोड़|लाख|हज़ार|हजार)(?=[\s.,;:+!?)]|$))?/gi;
 const amounts = s => [...s.matchAll(amount)];
-const monthly = /\/\s*(mo|month)\b|\b(per|every|each|a)\s+month\b|\bmonthly\b/i;
-const annual = /\/\s*(yr|year)\b|\b(per|every|each|a)\s+year\b|\b(yearly|annual|annually)\b/i;
-const scale = { crore: 1e7, cr: 1e7, lakh: 1e5, lac: 1e5, thousand: 1e3, k: 1e3 };
-const periods = s => [...s.matchAll(/\b(\d+)\s*[- ]?(years?|yrs?|months?|mos?)\b/gi)]
-  .map(m => Number(m[1]) * (/^y/i.test(m[2]) ? 12 : 1));
+const monthly = /\/\s*(?:mo|month|mahin[ae])\b|\b(?:per|every|each|a)\s+month\b|\bmonthly\b|\bhar\s+mahin[ae]\b|\bprati\s*maa?h\b|\bmahina\s+emi\b|हर\s+महीने|प्रति\s*माह|प्रति\s*महीने|मासिक/i;
+const annual = /\/\s*(?:yr|year|saa?l)\b|\b(?:per|every|each|a)\s+year\b|\b(?:yearly|annual|annually|salana|varshik)\b|\bhar\s+saa?l\b|\bprati\s*varsh\b|हर\s+साल|प्रति\s*वर्ष|सालाना|वार्षिक/i;
+const alternative = s => {
+  const cleaned = s.replace(/\bwhether\s+or\s+not\b/gi, " ");
+  return /\b(?:or|versus|vs\.?)\b/i.test(cleaned) || /(?:^|[\s,;()])(?:या|अथवा)(?:$|[\s,;()])/.test(cleaned);
+};
+const scale = {
+  crore: 1e7, cr: 1e7, "करोड़": 1e7,
+  lakh: 1e5, lac: 1e5, "लाख": 1e5,
+  thousand: 1e3, k: 1e3, "हज़ार": 1e3, "हजार": 1e3,
+};
+const periodRe = /(?<!\d)(\d+)\s*[- ]?(years?|yrs?|saa?l|varsh|months?|mos?|mahin[aeo]|mahino|साल|वर्षों?|महीनों?|महीने|माह)(?![A-Za-z\u0900-\u097F\d])/gi;
+const periods = s => [...s.matchAll(periodRe)]
+  .map(m => Number(m[1]) * (/^(?:y|s|v|सा|व)/i.test(m[2]) ? 12 : 1));
 
 export function needsReview(source) {
   return ["price", "later_costs", "lock_in"].some(k => source?.[k]?.sure < .7);
@@ -43,13 +52,15 @@ export function needsReview(source) {
 export function costFields(source, { preview = false } = {}) {
   const text = key => source?.[key]?.text ?? source?.[key] ?? "";
   const pasted = typeof source === "string";
+  const rawAll = pasted ? source : [text("price"), text("later_costs"), text("lock_in")].filter(Boolean).join(" ");
+  if (alternative(rawAll)) return null;
   const lines = pasted ? source.split(/[\n;+]|,\s+|[.!?]\s+/).filter(s => s.trim()) :
     [text("price"), text("later_costs")].filter(Boolean);
   const all = lines.join(" ") + " " + text("lock_in");
   const durations = new Set(periods(all));
-  if (durations.has(0) || /\d+\s*(?:years?|yrs?)\s*(?:and\s*)?\d+\s*months?/i.test(all)) return null;
+  if (durations.has(0) || /\d+\s*(?:years?|yrs?|saa?l|साल)\s*(?:and\s*|और\s*)?\d+\s*(?:months?|mos?|mahin[aeo]|महीनों?|महीने)/i.test(all)) return null;
   if (durations.size > 1 || !lines.length ||
-      /(?:\d\.\d+\s*(?:yr|year|mo)|\d\s*(?:-|to)\s*\d|\d+\s*[-–]\s*₹|-\s*₹|up to|starting (?:at|from)|quarterly|weekly|fortnight|daily|per (?:day|week|quarter)|\/(?:day|week|wk|qtr)|waived|variable|(?:can|may|might) (?:rise|increase)|\bextra\b|plus tax|gst|interest|discount|cashback)/i.test(all)) return null;
+      /(?:\d\.\d+\s*(?:yr|year|mo|saa?l|साल|महीन)|\d\s*(?:-|to)\s*\d|\d+\s*[-–]\s*₹|-\s*₹|up to|starting (?:at|from)|quarterly|weekly|fortnight|daily|per (?:day|week|quarter)|\/(?:day|week|wk|qtr)|waived|variable|(?:can|may|might) (?:rise|increase)|\bextra\b|plus tax|gst|interest|discount|cashback)/i.test(all)) return null;
   if (!pasted && (!text("price") || (!preview && needsReview(source)))) return null;
   const result = { months: [...durations][0] };
   let sticker;
@@ -57,7 +68,8 @@ export function costFields(source, { preview = false } = {}) {
     const hits = amounts(line);
     if (!hits.length && pasted && !/[\d%]|fees?|charges?|increase|escalat/i.test(line)) continue;
     if (hits.length !== 1) return null;
-    const [, raw, unit] = hits[0];
+    const [, raw, enUnit, hiUnit] = hits[0];
+    const unit = enUnit || hiUnit;
     if (!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d+)?$/.test(raw)) return null;
     const value = Number(raw.replaceAll(",", "")) * (scale[unit?.toLowerCase()] ?? 1);
     if (!value || /\d+\.\d{3,}|\d+\s*(?:-|–|to)\s*₹|\d+\s*%\s*off/i.test(line)) return null;
@@ -68,10 +80,10 @@ export function costFields(source, { preview = false } = {}) {
       if (!yr || !rise || line.split("%").length !== 2) return null;
       result.growth = Number(rise[1]);
     }
-    const key = mo ? "monthly" : yr ? "annual" : /down payment|upfront/i.test(line) ? "upfront" :
+    const key = mo ? "monthly" : yr ? "annual" : /down payment|upfront|एकमुश्त/i.test(line) ? "upfront" :
       /one[- ]time|processing|joining fee/i.test(line) ? "fee" : null;
     if (!key) {
-      if (sticker || /emi|charge|fee|instal+ment/i.test(line)) return null;
+      if (sticker || /emi|charge|fee|instal+ment|किस्त|kist/i.test(line)) return null;
       sticker = value;
     } else {
       if (result[key]) return null;
