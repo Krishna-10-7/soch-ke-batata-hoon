@@ -10,7 +10,7 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 ## Try it in a minute
 
-The videos show the earlier practice experience. The sample and guided demo work without an API key or microphone.
+[Walk through Remap V5 locally](docs/v5-demo.md) to try live coaching, separate decisions and a fresh pitch. The linked videos show the earlier practice experience. The sample and guided demo work without an API key or microphone.
 
 1. Choose **Check a real offer → Try a phone offer**. The sample includes a ₹999 processing fee.
 2. Open **Check or change the amounts**. Change the fee and watch the total update.
@@ -37,6 +37,8 @@ For the phone, a ₹999 alternative gives a **₹36,000 difference**. Practice u
 
 Automatic calculation handles common rupee amounts and English payment periods; confirm extracted scans and unfamiliar schedules by hand before relying on the total or sending a draft. See [engineering, evaluation limits and deployment](docs/engineering.md) for the full list of worksheet assumptions.
 
+After reviewing the numbers, choose **Three questions to ask before you agree**. Sarvam 105B can highlight a phrase such as “Today only”, explain how it creates pressure and draft a request for better terms. Changing the amount clears the old suggestions. Your alternative cost stays in the browser.
+
 ## How replies are written
 
 With online drafting enabled, Sarvam 105B writes **polite**, **firm**, **family** and **cancellation** messages together from the offer. Switch between them without another call. The draft starts in the interface language. Edit it, translate it with Mayura or use the text for a voice note.
@@ -47,9 +49,13 @@ With online drafting enabled, Sarvam 105B writes **polite**, **firm**, **family*
 
 A seller asks “No objection if I fill in the form?” A quick “no” can sound like permission. Try “Leave my deposit where it is. Do not start a policy.”
 
-Speak, type or tap. The door moves as the seller gets an opening. The **₹50,000 game balance is simulated**. The report shows your exact exchange, clear refusals and the final trap. A retry leaves the receipt unchanged. Try the next question without hints to see whether the wording holds up.
+Speak, type or tap. The door moves as the seller gets an opening. The **₹50,000 game balance is simulated**. A live seller can follow up on what you just said. A firm refusal that shuts the door ends the live visit early. The receipt shows each turn. In the phone shop, you can agree to the charger and decline the EMI separately.
 
-[Doorway](docs/v3/door.jpg) · [Retry](docs/v3/retry.jpg) · [Independent question](docs/v3/challenge.jpg) · [Earlier comparison](docs/v3/comparison.jpg)
+Select **Retry your costliest reply → Coach my reply**. The coach highlights a phrase from your answer and suggests a clearer line. Try it, then face a different pitch without hints. Compare all three answers while the original receipt stays unchanged.
+
+[![A coaching example highlighting “I need to ask my sister” in a test reply](docs/v5/coach.jpg)](docs/v5/coach.jpg)
+
+[Two-turn receipt](docs/v5/receipt.jpg) · [Independent question](docs/v5/transfer.jpg) · [How to test it](docs/v5-demo.md)
 
 ## Where Sarvam helps
 
@@ -57,7 +63,7 @@ Speak, type or tap. The door moves as the seller gets an opening. The **₹50,00
 |---|---|---|
 | Saaras v4 | Transcribes a spoken answer as the door moves. | [Hearing](src/hear.js) |
 | Sarvam Prism | Judges the reply in context. **Why?** identifies the judge, including Clef fallback. | [Judge](src/judge.js) |
-| Sarvam 105B | Personalises four replies and writes seller dialogue. | [Draft generation](src/drafts.js) · [Dialogue](src/voice.js) |
+| Sarvam 105B | Writes four replies, seller dialogue, coaching, fresh pitches and questions about an offer. | [Drafts](src/drafts.js) · [Dialogue](src/voice.js) · [Practice](src/practice.js) |
 | Bulbul v4 Flash | Gives sellers their voices. The door muffles sound. | [Audio](public/js/sound.js) |
 | Dictate | Cleans spoken pitches and notes. Review the transcript before using it. | [Client](src/sarvam.js) |
 | Token Factory · Gemma 4 | Builds a seller from a description or signed scan. 105B can step in. | [Worker](src/index.js) |
@@ -90,7 +96,7 @@ Set `CHROMIUM` to a local Chromium executable if necessary. The UI suite uses of
 
 ## Privacy and limits
 
-Remove personal and account details first. Manual arithmetic and calendar export run in your browser. With live services available, drafting is on by default. Uncheck the Sarvam 105B option before checking an offer to keep a pasted quote local. The writer receives the offer text, selected scan fields or the practice seller’s description. It does not receive your worksheet comparisons, voice recording or original image. Online actions send the relevant text, audio or redrawn page for processing. Use only your own voice with consent. Practice history lasts for the open page. Language preferences can persist.
+Remove personal and account details first. Manual arithmetic and calendar export run in your browser. With live services available, drafting is on by default. For a local worksheet, uncheck the Sarvam 105B drafting option and skip online actions such as offer questions and rehearsal. Requesting coaching sends the selected question and reply. Fresh pitch generation uses a scenario and tactic without your earlier wording. The writer receives the offer text, selected scan fields or the practice seller’s description. It does not receive your worksheet comparisons, voice recording or original image. Online actions send the relevant text, audio or redrawn page for processing. Use only your own voice with consent. Practice history lasts for the open page. Language preferences can persist.
 
 The characters and sample offers are fictional. Confirm terms with the provider. Some drafts and service responses start in English.
 

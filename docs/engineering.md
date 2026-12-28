@@ -8,7 +8,7 @@ below 35% open          =  the latch holds and you lose ₹0
 otherwise               =  stake × opening fraction, rounded to the nearest ₹500
 ```
 
-The three rounds put ₹10,000, ₹15,000 and ₹25,000 at stake. The game caps each loss at the remaining balance. If the judge cannot understand the reply, the player can try again without losing money.
+A full visit puts ₹10,000, ₹15,000 and ₹25,000 at stake across three rounds. In live play a firm refusal with a shut door ends the visit. Short visits show the actual turn count and do not set three-round records. The game caps each loss at the remaining balance. If the judge cannot understand the reply, the player can try again without losing money.
 
 Prism also checks whether the seller has permission to proceed and whether the player was speaking to the seller at all. “No chacha, I won’t lend you money” and “No chacha, no trouble at all” start with the same word but give the seller different answers. The second check helps catch third-person descriptions such as “the customer clearly refused.”
 
@@ -31,11 +31,17 @@ flowchart LR
   G -->|three traps| P3[Prism plays the careless customer] -->|the one that works| D
 ```
 
+## Rehearsal and consent
+
+The live seller gets up to two recent exchanges from the same visit. The [scene questions](../public/shared/consent.js) separate the base request and the extra commitment in bank, family and shop scenes. The labels are model estimates. They can disagree with what a player intended.
+
+The [practice route](../src/practice.js) limits the input for each task. A coach request includes the chosen exchange. A highlighted phrase must occur in the player's answer, and a suggestion must pass the reply judge before display. A new pitch uses a setting and tactic. A repeated or unavailable generated question falls back to a local prompt. The guided demo uses a local pitch. Scoring an independent answer requires a live judge.
+
 ## Cost-model caveats
 
 - Paste a short offer, dictate it or scan a redacted image or PDF. Check the original terms before relying on extracted text. A scan highlights fields when coordinates are available. Check lower-confidence amounts against the page and confirm them before the total appears.
 - Automatic calculation recognises a limited set of rupee amounts and English payment periods. Fill in unfamiliar or incomplete schedules by hand. Enter just the down payment upfront when using instalments. Include any known fees. Annual increases compound once per year.
-- The worksheet changes your estimate only. The original offer stays intact for rehearsal. The app does not infer missing taxes, cancellation rights or deadlines.
+- An unchanged scan uses its signed document for rehearsal. Editing the worksheet switches rehearsal to reviewed text. The draft and offer-question requests use the revised amounts with superseded numbers masked. The alternative cost is local. The app does not infer missing taxes, cancellation rights or deadlines.
 - The cancellation request asks for charges, any refund and a reference number. Review and send it yourself. Import the optional calendar file to follow up on your chosen date.
 
 ## Is the door fair?
@@ -107,6 +113,7 @@ The door and controls work while Three.js loads. Each seller uses the same [Blen
 |---|---|
 | [`public/shared/door.js`](../public/shared/door.js) | The rules, and the exact questions put to Prism. Shared by the browser, the server, the tests and the accuracy report. |
 | [`public/shared/situations.js`](../public/shared/situations.js) | Maps each scene to fixed context for judging what the player actually agreed to. |
+| [`src/practice.js`](../src/practice.js) | Validates the coach, unseen pitch and offer questions. |
 | [`public/shared/practice.js`](../public/shared/practice.js) | Checks whether the independent answer held the door shut. |
 | [`public/shared/sellers.js`](../public/shared/sellers.js) | The cast: lines, traps, quick replies. |
 | [`src/index.js`](../src/index.js) | The Worker: hearing, live listening, comebacks, invented sellers, signed speech. |
