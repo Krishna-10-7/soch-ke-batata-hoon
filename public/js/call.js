@@ -31,9 +31,10 @@ export function mergeLine(list, words) {
 }
 
 /** Connect a browser Web Call to our server-proxied Sarvam Voice Agent. */
-export async function startCall({ lang, context, signal, onState, onLine, onLevel, onEnd }) {
+export async function startCall({ lang, context, signal, onState, onLine, onLevel, onEnd, callMs, onTick }) {
   const { ConversationAgent, BrowserAudioInterface, InteractionType } = await import("../vendor/sarvam-voice-agents.js");
   let over = false, timer = 0, watch = 0, lastVoice = 0, shown = "";
+  let lastSound = 0;
   const finish = (why) => {
     if (over) return;
     over = true;
@@ -68,7 +69,10 @@ export async function startCall({ lang, context, signal, onState, onLine, onLeve
       if (!over && m?.content?.trim()) onLine?.(m.role === "user" ? "you" : "them", m.content.trim());
     },
     audioLevelCallback: ({ direction, rms }) => {
-      if (direction === "output" && rms > VOICE_RMS) lastVoice = Date.now();
+      if (rms > VOICE_RMS) {
+        lastSound = Date.now();
+        if (direction === "output") lastVoice = lastSound;
+      }
       onLevel?.(direction, Math.min(1, rms * 5));
     },
     endCallback: () => finish("done"),
@@ -90,6 +94,8 @@ export async function startCall({ lang, context, signal, onState, onLine, onLeve
     over = true;
     clearInterval(watch);
     agent.stop().catch(() => {});
+    const retry = /"retryAfter"\s*:\s*(\d+)/.exec(String(err?.message ?? err));
+    if (retry) throw Object.assign(new Error("session_limit"), { retryAfter: Number(retry[1]) });
     const msg = /\{\s*"(?:error|message)"\s*:\s*"([^"]+)"/.exec(String(err?.message ?? err));
     throw msg ? new Error(msg[1]) : err;
   } finally {
@@ -98,8 +104,14 @@ export async function startCall({ lang, context, signal, onState, onLine, onLeve
 
   if (over) return { hangUp: () => {}, mute: () => {} };
   agent.waitForDisconnect().then(() => finish("done"), () => finish("lost"));
-  timer = setTimeout(() => finish("long"), MAX_CALL_MS);
+  const started = lastSound = Date.now();
+  timer = setTimeout(() => finish("long"), callMs || MAX_CALL_MS);
   watch = setInterval(() => {
+    if (callMs) {
+      const idle = Date.now() - lastSound;
+      if (idle >= 18_000) return finish("quiet");
+      onTick?.(Math.max(0, Math.ceil((started + callMs - Date.now()) / 1000)), idle >= 12_000);
+    }
     if (!lastVoice) return;
     const now = Date.now() - lastVoice < 900 ? "speaking" : "listening";
     if (now !== shown) onState?.((shown = now));

@@ -11,6 +11,7 @@ import { DRAFT_MODEL, generateDrafts } from "./drafts.js";
 import { handleMcp } from "./mcp.js";
 import { clean } from "./text.js";
 import { loudness, seconds } from "./wav.js";
+import { saverHealth, saverQuota, relayAgent, CALL_HOLD } from "./saver.js";
 import { indianDay } from "./purse.js";
 
 export { Purse } from "./purse.js";
@@ -26,7 +27,14 @@ export default {
     try {
       return await route(request, env, ctx, url.pathname.slice(5));
     } catch (err) {
-      if (err instanceof Refusal) return json({ error: err.code, message: err.message }, err.status);
+      if (err instanceof Refusal) {
+        const res = json({ message: err.message, error: err.code, retryAfter: err.retryAfter }, err.status);
+        if (err.retryAfter) {
+          res.headers.set("retry-after", String(err.retryAfter));
+          res.headers.set("x-retry-after", String(err.retryAfter));
+        }
+        return res;
+      }
       const upstream = err instanceof SarvamError;
       console.error(JSON.stringify({ at: url.pathname, api: err?.api, status: err?.status, message: String(err?.message ?? err).slice(0, 300) }));
       return json({ error: upstream ? "sarvam_unavailable" : "broken", message: "The doorbell wire is loose. Please try that again." }, upstream ? 502 : 500);
@@ -65,7 +73,8 @@ async function route(request, env, ctx, path) {
     }
     if (origin === "null" || host !== new URL(request.url).host) throw new Refusal("elsewhere", "Please play on the game's own page.", 403);
   }
-  if (request.method === "GET" && path === "health") return json({ ok: true, ready: Boolean(env.SARVAM_API_KEY), calls: hasAgent(env), clone: Boolean(env.SARVAM_API_KEY), mcp: true });
+  if (request.method === "GET" && path === "health") return saverHealth(request, env, { ok: true, ready: Boolean(env.SARVAM_API_KEY), calls: hasAgent(env), clone: Boolean(env.SARVAM_API_KEY), mcp: true }, json);
+  if (request.method === "GET" && path === "agent-stream") return agentStream(request, env, ctx);
   if (request.method === "GET" && path === "call") return agentCall(request, env, ctx);
   if (request.method === "GET" && path === "spend") return spend(request, env);
   if (request.method === "GET" && path === "live") return live(request, env, ctx);
@@ -81,7 +90,7 @@ async function route(request, env, ctx, path) {
       const body = await readJson(request);
       const job = practiceRequest(body);
       if (!job) throw new Refusal("bad_practice", "Check the practice input.");
-      const { sarvam, settle } = await sarvamFor(request, env, ctx, "practice");
+      const { sarvam, settle } = await sarvamFor(request, env, ctx, "practice", body.task === "coach" ? "coach" : "practice");
       try {
         const result = await generatePractice(sarvam, job);
         if (!result) throw new Refusal("bad_output", "Try the practice example instead.", 502);
@@ -119,19 +128,25 @@ function mcpRoute(request, env, ctx) {
 // ---- money ------------------------------------------------------------------------------
 
 /** Reserve a purse hold for any paid API call. Call settle() exactly once. */
-async function reserve(request, env, ctx, fare) {
+async function reserve(request, env, ctx, fare, feature = fare) {
   const guest = !!env.GUEST_PASS && passOf(request) === env.GUEST_PASS;
   const pool = guest ? "guest" : "public";
   const who = `${pool}|${await visitor(request)}`;
   const purse = env.PURSE.getByName("purse");
   const go = await purse.ask({
-    who, pool, fare,
+    who, pool, fare, quota: await saverQuota(request, env, who, feature),
     limits: { total: Number(env.TOTAL_RUPEES), pool: Number(guest ? env.GUEST_RUPEES : env.DAILY_RUPEES), visitor: Number(guest ? env.GUEST_RUPEES : env.VISITOR_RUPEES) },
   });
+  if (go.reason === "session_limit") {
+    const error = new Refusal(go.reason, "Try again in " + Math.ceil(go.retryAfter / 60) + " min. Quick replies are still available.", 429);
+    error.retryAfter = go.retryAfter;
+    throw error;
+  }
   if (!go.ok) throw new Refusal(go.reason, REFUSED[go.reason], 429);
   const entries = [];
   let done = false;
   return {
+    token: go.token,
     charge: (entry) => entries.push(entry),
     settle: () => {
       if (done) return;
@@ -142,12 +157,12 @@ async function reserve(request, env, ctx, fare) {
 }
 
 /** A Sarvam client with an estimate already put down for it. Call settle() exactly once. */
-async function sarvamFor(request, env, ctx, fare) {
+async function sarvamFor(request, env, ctx, fare, feature) {
   if (!env.SARVAM_API_KEY) {
     console.error(JSON.stringify({ at: "sarvamFor", error: "missing_key", message: "SARVAM_API_KEY is missing; copy .dev.vars.example to .dev.vars or set the Worker secret." }));
     throw new Refusal("missing_key", "Live AI is not configured on this server (missing SARVAM_API_KEY).", 503);
   }
-  const { charge, settle } = await reserve(request, env, ctx, fare);
+  const { charge, settle } = await reserve(request, env, ctx, fare, feature);
   return {
     sarvam: new Sarvam(env.SARVAM_API_KEY, { onSpend: (e) => charge({ api: e.api, rupees: e.rupees }) }),
     charge,
@@ -158,11 +173,51 @@ async function sarvamFor(request, env, ctx, fare) {
 /** One-time signed WebSocket URL for a live Mehul callback drill via Sarvam Voice Agents. */
 async function agentCall(request, env, ctx) {
   if (!hasAgent(env)) throw new Refusal("no_calls", "Voice calls are not configured on this server.", 503);
-  const { charge, settle } = await reserve(request, env, ctx, "call");
+  const { token, charge, settle } = await reserve(request, env, ctx, "call");
+  if (token) {
+    // The hold transfers to agentStream. An unused ticket expires in 30s.
+    const url = new URL("/api/agent-stream", request.url);
+    url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+    url.searchParams.set("ticket", token);
+    return json({ url: url.href, reference_id: crypto.randomUUID() });
+  }
   try {
     return json(await callAddress(env, { onSpend: (e) => charge({ api: e.api, rupees: e.rupees }) }));
   } finally {
     settle();
+  }
+}
+
+async function agentStream(request, env, ctx) {
+  if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") throw new Refusal("bad_request", "WebSocket required.", 426);
+  const token = new URL(request.url).searchParams.get("ticket");
+  if (token?.length !== 36) throw new Refusal("no_ticket", "Call expired.", 403);
+  const purse = env.PURSE.getByName("purse");
+  const claim = await purse.takeCall(token);
+  if (!claim) throw new Refusal("no_ticket", "Call expired.", 403);
+  const entries = [];
+  try {
+    const { url } = await callAddress(env);
+    // Mirror the browser SDK parameters, never forward arbitrary client input.
+    const query = new URLSearchParams({
+      user_identifier: "door-" + crypto.randomUUID(), user_identifier_type: "custom",
+      input_sample_rate: "16000", output_sample_rate: "22050", interaction_type: "call",
+    });
+    const target = url.replace(/^wss:/, "https:") + (url.includes("?") ? "&" : "?") + query;
+    const ctl = new AbortController();
+    const timeout = setTimeout(() => ctl.abort(), 8000);
+    const res = await fetch(target, { headers: { Upgrade: "websocket" }, redirect: "manual", signal: ctl.signal })
+      .finally(() => clearTimeout(timeout));
+    if (!res.webSocket) throw new Refusal("no_calls", "The call did not connect. Try again.", 502);
+    entries.push({ api: "voice-agents call", rupees: CALL_HOLD });
+    const [browser, server] = Object.values(new WebSocketPair());
+    relayAgent(res.webSocket, server);
+    return new Response(null, { status: 101, webSocket: browser });
+  } catch {
+    // Never log a signed upstream URL.
+    throw new Refusal("no_calls", "The call did not connect. Try again.", 502);
+  } finally {
+    ctx.waitUntil(purse.settle({ ...claim, entries }));
   }
 }
 

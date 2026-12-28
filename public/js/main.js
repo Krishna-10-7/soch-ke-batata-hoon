@@ -1,4 +1,5 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
+import { makeSaver } from "./saver.js";
 import { welcome } from "./welcome.js";
 import { exerciseFor } from "../shared/situations.js";
 import { questionsFor } from "../shared/consent.js";
@@ -330,7 +331,12 @@ const PATIENCE = { practice: 20000, drafts: 18000, peek: 8000, dictate: 40_000, 
 
 const isWoman = (who = state.who) => who?.gender === "woman";
 
-async function post(path, body, signal) {
+const saver = makeSaver();
+const waitHint = seconds => t("saverWait", { n: Math.ceil(seconds / 60) });
+function post(path, body, signal) {
+  return saver.request(path, body, signal, shared => sendPost(path, body, shared));
+}
+async function sendPost(path, body, signal) {
   const form = body instanceof FormData;
   if (path === "peek" || path === "hear") {
     if (form) { if (!body.has("scene") && state.exercise) body.set("scene", state.exercise); }
@@ -353,6 +359,7 @@ async function post(path, body, signal) {
     clearTimeout(timer);
     signal?.removeEventListener("abort", onAbort);
   }
+  if (data.retryAfter) throw Object.assign(new Error(waitHint(data.retryAfter)), { code: data.error });
   if (!res.ok) throw Object.assign(new Error(data.error === "silence" ? t("heard_nothing") : data.message ?? t("dropped")), { code: data.error });
   return data;
 }
@@ -407,6 +414,7 @@ async function checkConnection() {
     const response = await fetch("/api/health", { signal: AbortSignal.timeout(5500), cache: "no-store" });
     if (response.ok) h = await response.json();
   } catch { /* manual worksheet and recorded lines stay available */ }
+  if (h) saver.configure(h.saver);
   state.ready = h?.ready === true;
   state.calls = !!h?.calls;
   state.clone = !!h?.clone;
@@ -1993,12 +2001,12 @@ function rehearsal(who, turn, better, controls) {
           said.slice(at + result.phrase.length));
         const use = suggestion(t("or_try"), result.alternative);
         use.querySelector("q").lang = lang;
-        feedback.replaceChildren(el("small", { textContent: t("liveTurn") + " · Sarvam 105B" }), quote,
+        feedback.replaceChildren(el("small", { textContent: t(result.cached ? "savedResult" : "liveTurn") + " · Sarvam 105B" }), quote,
           el("p", { lang, textContent: result.effect }), use);
         feedback.scrollIntoView({ block: "nearest" });
-      } catch {
+      } catch (error) {
         askCoach.disabled = false;
-        askCoach.textContent = t("dropped") + " · " + t("try_again");
+        askCoach.textContent = error.code === "session_limit" ? error.message : t("dropped") + " · " + t("try_again");
       }
     };
   }
@@ -2165,10 +2173,12 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
       form.set("text", cloneText.value.trim());
       form.set("lang", cloneLang.value);
       form.set("consent", "yes");
+      await saver.renew();
+      if (disposed || !consentCheck.checked || inputSample !== sampleWav || inputText !== cloneText.value || inputLang !== cloneLang.value) return;
       const res = await fetch("/api/clone-refusal", { method: "POST", headers: pass.headers, body: form, signal: AbortSignal.timeout(PATIENCE.clone) });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || t("dropped"));
+        throw new Error(err.retryAfter ? waitHint(err.retryAfter) : err.message || t("dropped"));
       }
       const blob = await res.blob();
       if (disposed || !consentCheck.checked || inputText !== cloneText.value || inputLang !== cloneLang.value || inputSample !== sampleWav) return;
@@ -2240,11 +2250,12 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
     };
   };
   let book = draftBook(buildLocalDrafts(), localReply ? { refuse: draftLang } : {});
+  let cachedDraft = false;
   const syncOrigin = () => {
     const pending = book.origin === "pending";
     source.dataset.origin = book.origin;
     source.textContent = pending ? "Sarvam 105B · " + t("checking")
-      : book.origin === "live" ? t("liveTurn") + " · Sarvam 105B · " + book.elapsed + " ms"
+      : book.origin === "live" ? t(cachedDraft ? "savedResult" : "liveTurn") + " · Sarvam 105B" + (cachedDraft ? "" : " · " + book.elapsed + " ms")
       : t(book.origin === "edited" ? "myDraft" : "draftFallback");
     retryDraft.hidden = !onlineDrafts || book.origin !== "fallback";
     box.placeholder = pending ? "Sarvam 105B…" : "";
@@ -2268,18 +2279,24 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
     const signal = draftCtl.signal;
     book.begin(draftLang);
     renderDraft();
-    let generated, elapsed;
+    let generated, elapsed, limitHint;
     try {
       const result = await post("drafts", { offer, lang: draftLang }, signal);
       if (disposed || ver !== draftVer) return;
       if (result.model === "sarvam-105b-conversations" && result.lang === draftLang) {
+        cachedDraft = result.cached;
         generated = result.drafts;
         elapsed = result.ms;
         markTried("105b");
         setLatency("105b", result.ms);
       }
-    } catch { /* A local reply is still usable when the service is busy or offline. */ }
-    if (!disposed && ver === draftVer && book.resolve(generated, elapsed)) renderDraft();
+    } catch (error) {
+      if (error.code === "session_limit") limitHint = error.message;
+    }
+    if (!disposed && ver === draftVer && book.resolve(generated, elapsed)) {
+      renderDraft();
+      if (limitHint) status.textContent = limitHint;
+    }
   }
   const rebuildBookForOffer = (summary) => {
     const active = mode.value;
@@ -2840,7 +2857,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
         : null;
       desk.replaceChildren(sheet, el("div", { className: "found" },
         el("b", { className: "source", textContent: [
-          "Document AI", Number.isFinite(got.ms) ? got.ms + " ms" : null,
+          "Document AI", got.cached ? t("savedResult") : Number.isFinite(got.ms) ? got.ms + " ms" : null,
           Object.values(got.found).some((f) => f.own) ? "Mayura" : null,
         ].filter(Boolean).join(" · ") }),
         el("h3", { textContent: got.found.what?.text ?? t("p_found") }),
@@ -2989,6 +3006,7 @@ function openCall(sum = null) {
       el("div", { className: "call-orb", ariaHidden: "true", textContent: "M" }),
       el("h2", { id: "callTitle", textContent: "Mehul · Chamak Bank" }),
       el("p", { textContent: t("callSafe") }),
+      saver.callMs ? el("p", { className: "tiny", textContent: t("shortCall", { n: saver.callMs / 1000 }) }) : null,
       el("div", { className: "call-acts" }, decline, answer),
     ),
   );
@@ -3033,7 +3051,8 @@ async function connectCall(sum) {
     listening: t("speak"),
     you: t("callDone"),
     done: t("callDone"),
-    long: t("callDone") + " · 3:00",
+    long: t("callDone"),
+    quiet: t("callDone"),
     lost: t("callLost"),
   };
 
@@ -3110,6 +3129,7 @@ async function connectCall(sum) {
   }
 
   try {
+    await saver.renew();
     const mod = await import("./call.js");
     if (ctl.signal.aborted) return;
     mergeFn = mod.mergeLine;
@@ -3118,7 +3138,15 @@ async function connectCall(sum) {
       previous_seller: state.who?.name?.en ?? "Mehul",
       ...(state.who?.paper?.found?.what?.text ? { flyer_offer: state.who.paper.found.what.text.slice(0, 120) } : {}),
     } : undefined;
+    let previousTick;
+    const callMs = saver.callMs;
+    labels.long += callMs ? " · 0:50" : " · 3:00";
     active = await mod.startCall({
+      callMs,
+      onTick: (seconds, quiet) => {
+        const text = "0:" + String(seconds).padStart(2, "0") + " · " + t(quiet ? "quietWarning" : "callSafe");
+        if (text !== previousTick) note.textContent = previousTick = text;
+      },
       signal: ctl.signal,
       lang: state.lang,
       context,
@@ -3133,6 +3161,7 @@ async function connectCall(sum) {
         ended = true;
         orb.dataset.state = "ended";
         orb.style.setProperty("--lvl", "0");
+        note.textContent = t("callSafe");
         status.textContent = labels[why] || "Call ended.";
         muteBtn.disabled = true;
         hangBtn.textContent = t("close");
@@ -3144,7 +3173,7 @@ async function connectCall(sum) {
   } catch (err) {
     ended = true;
     orb.dataset.state = "ended";
-    status.textContent = err?.name === "NotAllowedError" ? t("callDenied") : err?.message || t("callLost");
+    status.textContent = err?.retryAfter ? waitHint(err.retryAfter) : err?.name === "NotAllowedError" ? t("callDenied") : err?.message || t("callLost");
     status.classList.add("bad");
     muteBtn.disabled = true;
     hangBtn.textContent = t("close");
@@ -3245,7 +3274,7 @@ async function picture(sum, metrics) {
 
 
 
-addEventListener("pagehide", () => { release(); clearCloneUrl(); });
+addEventListener("pagehide", () => { saver.clear(); release(); clearCloneUrl(); });
 
 updateStoryLabel = welcome({
   present, stopGuide, screenLang, challenge: named >= 0,

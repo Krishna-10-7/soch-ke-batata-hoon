@@ -1,3 +1,4 @@
+import { QUOTAS, CALL_HOLD } from "./saver.js";
 import { DurableObject } from "cloudflare:workers";
 
 // The purse: one small object that counts rupees, so a public demo cannot empty the Sarvam
@@ -38,6 +39,9 @@ export class Purse extends DurableObject {
       ctx.storage.sql.exec(`
         CREATE TABLE IF NOT EXISTS spend (day TEXT, who TEXT, rupees REAL NOT NULL, PRIMARY KEY (day, who));
         CREATE TABLE IF NOT EXISTS apis (day TEXT, api TEXT, calls INTEGER NOT NULL, rupees REAL NOT NULL, PRIMARY KEY (day, api));
+        CREATE TABLE IF NOT EXISTS quota (hold INTEGER PRIMARY KEY, session TEXT, feature TEXT, expires INTEGER);
+        CREATE INDEX IF NOT EXISTS quota_session ON quota (session, feature, expires);
+        CREATE TABLE IF NOT EXISTS handoffs (token TEXT PRIMARY KEY, hold INTEGER, expires INTEGER);
         CREATE TABLE IF NOT EXISTS requests (who TEXT, fare TEXT, at INTEGER);
         CREATE INDEX IF NOT EXISTS requests_at ON requests (at);
         CREATE TABLE IF NOT EXISTS holds (id INTEGER PRIMARY KEY AUTOINCREMENT, pool TEXT, who TEXT, fare TEXT, rupees REAL, at INTEGER);
@@ -49,13 +53,22 @@ export class Purse extends DurableObject {
    * May this visitor make this request? Returns a hold to hand back to settle().
    * @param {{who: string, pool: string, fare: keyof FARES, limits: {pool: number, visitor: number, total: number}}} q
    */
-  ask({ who, pool, fare, limits, now = Date.now() }) {
+  ask({ who, pool, fare, limits, quota, now = Date.now() }) {
     const sql = this.ctx.storage.sql;
     const day = indianDay(now);
-    const f = FARES[fare];
+    const limited = quota?.expires > now && quota.until > now;
+    const shortCall = limited && fare === "call";
+    const f = shortCall ? { ...FARES.call, hold: CALL_HOLD } : FARES[fare];
     const one = (q, ...a) => sql.exec(q, ...a).one().n ?? 0;
     sql.exec("DELETE FROM requests WHERE at < ?", now - WINDOW);
     this.#forgotten(now);
+    sql.exec("DELETE FROM quota WHERE expires <= ?", now);
+    if (limited) {
+      const used = sql.exec("SELECT expires FROM quota WHERE session = ? AND feature = ? ORDER BY expires", quota.id, quota.feature).toArray();
+      if (used.length >= QUOTAS[quota.feature]) {
+        return { ok: false, reason: "session_limit", retryAfter: Math.ceil((Math.min(used[0].expires, quota.until) - now) / 1000) };
+      }
+    }
     if (one("SELECT COUNT(*) AS n FROM requests WHERE who = ? AND fare = ?", who, fare) >= f.often) return { ok: false, reason: "too_fast" };
     if (f.perVisitorMinute && one("SELECT COUNT(*) AS n FROM requests WHERE who = ? AND fare = ? AND at > ?", who, fare, now - MINUTE) >= f.perVisitorMinute) return { ok: false, reason: "too_fast" };
     if (f.perMinute && one("SELECT COUNT(*) AS n FROM requests WHERE fare = ? AND at > ?", fare, now - MINUTE) >= f.perMinute) return { ok: false, reason: "busy" };
@@ -68,7 +81,21 @@ export class Purse extends DurableObject {
     if (spent(who) + held("who", who) + f.hold > limits.visitor) return { ok: false, reason: "visitor_over" };
     sql.exec("INSERT INTO requests (who, fare, at) VALUES (?, ?, ?)", who, fare, now);
     const hold = one("INSERT INTO holds (pool, who, fare, rupees, at) VALUES (?, ?, ?, ?, ?) RETURNING id AS n", pool, who, fare, f.hold, now);
+    if (limited) sql.exec("INSERT INTO quota VALUES (?, ?, ?, ?)", hold, quota.id, quota.feature, quota.expires);
+    if (shortCall) {
+      const token = crypto.randomUUID();
+      sql.exec("INSERT INTO handoffs VALUES (?, ?, ?)", token, hold, now + 30_000);
+      return { ok: true, hold, token };
+    }
     return { ok: true, hold };
+  }
+
+  takeCall(token, now = Date.now()) {
+    const sql = this.ctx.storage.sql;
+    this.#forgotten(now);
+    const claim = sql.exec("DELETE FROM handoffs WHERE token = ? RETURNING hold", token).toArray()[0];
+    if (!claim) return null;
+    return sql.exec("SELECT id AS hold, who, pool FROM holds WHERE id = ?", claim.hold).toArray()[0] ?? null;
   }
 
   /**
@@ -78,6 +105,11 @@ export class Purse extends DurableObject {
    */
   #forgotten(now) {
     const sql = this.ctx.storage.sql;
+    // Unclaimed tickets never reached Sarvam and can safely be released.
+    for (const { hold } of sql.exec("DELETE FROM handoffs WHERE expires <= ? RETURNING hold", now).toArray()) {
+      sql.exec("DELETE FROM holds WHERE id = ?", hold);
+      sql.exec("DELETE FROM quota WHERE hold = ?", hold);
+    }
     for (const h of sql.exec("DELETE FROM holds WHERE at < ? RETURNING pool, who, rupees, at", now - HOLD_FOR).toArray()) {
       this.#count(indianDay(h.at), h.pool, h.who, [{ api: "unfinished", rupees: h.rupees }]);
     }
@@ -87,6 +119,7 @@ export class Purse extends DurableObject {
   settle({ hold, who, pool, entries }) {
     // A hold that is gone has already been counted in full.
     if (!this.ctx.storage.sql.exec("DELETE FROM holds WHERE id = ? RETURNING id", hold).toArray().length) return;
+    if (!entries.length) this.ctx.storage.sql.exec("DELETE FROM quota WHERE hold = ?", hold);
     this.#count(indianDay(), pool, who, entries);
   }
 

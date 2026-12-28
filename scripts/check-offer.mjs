@@ -61,7 +61,8 @@ export async function checkOffer(browser, origin) {
   await page.click("#more");
   await page.waitForSelector("#retryOnline:visible");
   assert.ok(await page.isDisabled("#scan"));
-  await page.route("**/api/health", r => r.fulfill({ json: { ready: true, clone: true, calls: true } }));
+  await page.route("**/api/health", r => r.fulfill({ json: { ready: true, clone: true, calls: true,
+    saver: { now: Date.now(), until: Date.now() + 3600000, expires: Date.now() + 1800000, callMs: 50000 } } }));
   await page.click("#retryOnline");
   await page.waitForSelector("#scan:enabled");
   assert.ok(await page.isHidden("#retryOnline"));
@@ -101,6 +102,14 @@ export async function checkOffer(browser, origin) {
     assert.match(await page.innerText(".draft-source"), /Sarvam 105B/);
   }
   assert.equal(draftCalls, 2, "one failed call and one successful batch, no calls on switch");
+  // Close and reopen the same sample without leaving the page.
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !history.state?.doorPanel);
+  await page.click("#checkOffer");
+  await page.click("#ip-desc .link");
+  await page.waitForSelector(".draft-source[data-origin=live]");
+  assert.match(await page.innerText(".draft-source"), /Saved this session/);
+  assert.equal(draftCalls, 2);
   let analysis;
   await page.route("**/api/practice", route => {
     analysis = route.request().postDataJSON();

@@ -93,6 +93,24 @@ Use Node 22 or later. A [Sarvam API key](https://indus.sarvam.ai/key-management)
 
 Without a key you can play the guided demo and use recorded replies in all 11 languages. A key enables live judging, the independent challenge, Dictate, custom sellers and Document AI. Keep `.dev.vars` out of version control.
 
+### Temporary credit saver
+
+On the Worker, `CREDIT_SAVER_MODE=true` applies only before `CREDIT_SAVER_UNTIL` (29 December 2026 at 21:00 IST). Set the mode to `false` to end it sooner. No deployment is needed at the scheduled cutoff. A call already in progress keeps the timer it started with.
+
+During this period the health response issues a signed, HttpOnly, 30-minute browser cookie. The Purse reserves quotas atomically before calling Sarvam. Clients without cookies share a network-based quota. The original IP, daily and rolling budgets stay in force. Recorded scenarios, the story and regular gameplay keep their existing limits.
+
+| Feature | Temporary allowance per session |
+|---|---|
+| Live callback | 1 per 15 minutes, 50 seconds maximum |
+| Voice cloning | 1 |
+| Page extraction and custom seller generation | 2 each |
+| Draft batches and coaching | 3 each |
+| Translation | 5 |
+
+The browser reuses successful identical scans, drafts, translations, seller descriptions and coaching results in page memory until the session ends or the page closes. Reloading clears the results while the server keeps counting. The server stores quota metadata only. A 429 response carries a retry time and local practice remains available.
+
+During saver mode, the call SDK gets a single-use 30-second local connection ticket. The Worker connects to Sarvam on redemption, relays the stream and enforces the timeout. The browser gives a warning after 12 quiet seconds and hangs up after 18. The temporary call reserve is ₹3.50, an estimate for a single pay-as-you-go minute. The ledger estimates app spend independently of provider billing. [Sarvam pricing](https://docs.sarvam.ai/voice-agents/pricing)
+
 Voice Agents uses a separate key. Configure `SARVAM_AGENTS_KEY`, `SARVAM_ORG_ID`, `SARVAM_WORKSPACE_ID` and `SARVAM_AGENT_ID` in `.dev.vars` locally or as Worker secrets in production. See [the example](../.dev.vars.example). The `ready` and `calls` flags at `/api/health` indicate configuration only. To verify the agent, start a callback, exchange a spoken turn and hang up.
 
 `npm test` checks the rules, the microphone arithmetic, the server, and that no language is missing a line. It is offline and free.
