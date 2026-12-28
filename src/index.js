@@ -431,14 +431,17 @@ async function comeback(request, env, ctx) {
   if (!said || !persona) throw new Refusal("bad_request", "Something is missing from that reply.");
   const role = known ? known.id : voiceRoleFor(guest.gender, guest.age);
   const speaker = LANGS[lang].voices[role];
-  // After a soft answer to his first question, his second one is made out of it.
+  // Only bounded dialogue from this attempt belongs in the seller prompt.
+  const history = Array.isArray(body.history) ? body.history.slice(-2)
+    .map(pair => ({ seller: clean(pair?.seller, 220), reply: clean(pair?.reply, MAX_SAID) }))
+    .filter(pair => pair.seller && pair.reply) : [];
   const next = body.next === true && ["later", "excuse", "curious", "yes"].includes(kind);
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "comeback");
   try {
     for (let i = 0; i < 2; i++) {
       try {
         const started = Date.now();
-        const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind, next }), { schema: next ? CALLBACK_SCHEMA : COMEBACK_SCHEMA, temperature: 0.8, maxTokens: next ? 420 : 260, timeoutMs: 8000, retries: 0 });
+        const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind, next, history, closing: body.closing === true }), { schema: next ? CALLBACK_SCHEMA : COMEBACK_SCHEMA, temperature: 0.8, maxTokens: next ? 420 : 260, timeoutMs: 8000, retries: 0 });
         const chatMs = Date.now() - started;
         const text = speakable(r.say ?? "");
         if (!text || !LANGS[lang].script.test(text) || !fitToSay(text)) continue;

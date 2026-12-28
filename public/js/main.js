@@ -649,8 +649,8 @@ const sound = (line) => (line.audio ? line.audio : line.sound ? "/api/say/" + li
 async function ask(n, run) {
   const { who } = state;
   const { id } = ROUNDS[n];
-  // After a soft first answer his second question is a new one, made out of your own words.
-  const line = (state.line = (n === 1 && state.callback) || who.lines[id]);
+  // Live follow-ups replace only the next question in this attempt.
+  const line = (state.line = (n > 0 && state.callback) || who.lines[id]);
   (state.questions ??= {})[id] = line;
   state.callback = null;
   progress();
@@ -922,10 +922,11 @@ async function reply(input) {
   $("ticket").hidden = true;
   state.game = play(state.game, { sellerSaid: line.text, customerSaid: said, verdict: v });
   const now = state.game.turns.at(-1);
+  if (!state.guided && !v.recorded && v.kind === "firm" && now.door === "shut") state.game.over = true;
   state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: now.door, steps: steps(v) };
   readout(state.last);
   if (back) preload(back.audio);
-  else if (!state.guided) back = answerBack(said, line, v, round);
+  else if (!state.guided && !(v.kind === "firm" && now.door === "shut")) back = answerBack(said, line, v, round);
   setMeter(v.open);
   moveDoor(now, round);
   consequence(now);
@@ -944,7 +945,7 @@ async function reply(input) {
     await wait(now.door === "shut" ? 420 : 640);
     if (run !== state.run) return;
     caption(back);
-    if (back.ask && round === "pitch") { state.callback = back.ask; preload(sound(back.ask)); }
+    if (back.ask && !state.game.over) { state.callback = back.ask; preload(sound(back.ask)); }
     await say(back);
   } else await wait(900);
   if (run !== state.run) return;
@@ -982,7 +983,12 @@ async function answerBack(said, line, v, round) {
   const turn = state.last;
   const mine = state.run;
   try {
-    const r = await post("comeback", { seller: w.id, card: w.card, lang: state.lang, sellerSaid: line.text, said, kind: v.kind, next: round === "pitch" && v.open >= 0.5 });
+    const history = state.game.turns.slice(0, round ? -1 : undefined).slice(-2)
+      .map(x => ({ seller: x.sellerSaid, reply: x.customerSaid }));
+    const r = await post("comeback", {
+      seller: w.id, card: w.card, lang: state.lang, sellerSaid: line.text, said, kind: v.kind,
+      history, next: ["pitch", "why"].includes(round) && v.open >= 0.5, closing: round === "why",
+    });
     if (v.open < 0.5) r.grab = "";
     if (!r.text) return null;
     markTried("105b");
@@ -1458,6 +1464,7 @@ function recordAttempt(who, game, sum) {
   const entry = custom ? who : memory.read()[who.id];
   const scores = entry?.scores ?? {};
   const progress = progressFor(game, scores[state.lang]);
+  if (!progress) return null; // A short conversation is not a three-round high score.
   const updated = { ...scores, [state.lang]: { kept: progress.kept, best: progress.best } };
   if (custom) {
     // Only repeat attempts with this exact custom seller are comparable.
@@ -1483,7 +1490,7 @@ function coaching(game, report, progress) {
     el("br"), t("best", { a: rupees(progress.best), b: rupees(START_MONEY) }));
   return el("section", { className: "coaching" },
     el("h3", { textContent: (state.guided ? t("tour") : t("coach")) + " · " + t("simulated") }),
-    el("div", { className: "held" }, t("held", { n: held }), bars),
+    el("div", { className: "held" }, game.turns.length === 3 ? t("held", { n: held }) : `${t("latch_held")} · ${held}/${game.turns.length}`, bars),
     score,
     focus ? el("p", { className: "focus" }, el("q", { textContent: focus.customerSaid }), " −" + rupees(focus.lost)) : null,
     el("div", { className: "practice-next" },
@@ -2302,7 +2309,7 @@ function tourOffer() {
 function reportMetrics(game) {
   const stats = practiceStats(game);
   return [[t("direct"), stats.direct + "/" + stats.total], [t("pressure"), stats.protectedPct + "%"],
-    [t("trapCheck"), stats.blocked ? "1/1" : "0/1"]];
+    [t("trapCheck"), stats.blocked === null ? "—" : stats.blocked ? "1/1" : "0/1"]];
 }
 function showCard(sum) {
   const { who, game } = state;
@@ -2342,7 +2349,7 @@ function showCard(sum) {
   const turns = el("ol", { className: "turns" }, ...game.turns.map((x) => {
     const q = el("q", { textContent: x.customerSaid, lang: state.lang });
     const ok = x.door === "shut";
-    const why = signedTrap(x) ? t("means_yes", { trap: state.own ? who.lines.trap.text : who.lines.trap.en }) : ok ? t("latch_held") : t("opened", { kind: kind(feedbackKind(x)), n: Math.round(x.open * 100) });
+    const why = signedTrap(x) ? t("means_yes", { trap: state.own ? x.sellerSaid : state.questions?.trap?.en || x.sellerSaid }) : ok ? t("latch_held") : t("opened", { kind: kind(feedbackKind(x)), n: Math.round(x.open * 100) });
     return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why + " · " + t(x.recorded ? "recorded" : "liveTurn") + " · " + judgeName(x) }));
   }));
 
