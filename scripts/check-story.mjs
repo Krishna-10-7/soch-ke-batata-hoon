@@ -4,7 +4,8 @@ import { LANGS } from "../public/shared/sellers.js";
 
 export async function checkStory(browser, origin) {
   const page = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: "reduce" });
-  const errors = [], writes = [];
+  const errors = [], writes = [], doorRequests = [];
+  page.on("request", r => { if (r.url().endsWith("/img/story-door.svg")) doorRequests.push(r.url()); });
   page.on("pageerror", e => errors.push(e.message));
   page.on("request", r => { if (r.method() === "POST") writes.push(r.url()); });
   page.setDefaultTimeout(9000);
@@ -31,6 +32,7 @@ export async function checkStory(browser, origin) {
       assert.ok(await audio.evaluate((a, last) => a.duration * 1000 > last, track.cues.at(-1).at));
       assert.equal(await page.innerText("#storyLine"), track.cues[0].text);
       await noOverflow(code);
+      assert.ok(await page.isHidden("#storyDoor"));
       await audio.evaluate(a => a.pause());
       for (let n = 1; n < track.cues.length; n++) {
         await page.click("#storyNext");
@@ -41,6 +43,8 @@ export async function checkStory(browser, origin) {
         if (n === 4) assert.equal(await page.getAttribute(".stat-ring", "stroke-dasharray"), "161 200");
         await noOverflow(code + " " + n);
       }
+      assert.ok(await page.isVisible("#storyDoor"), code + " final illustration");
+      assert.deepEqual(doorRequests, [], "final scene must not depend on a late image request");
       await page.click("#storyLanguage");
       assert.equal(await page.locator("#storyPlayer audio").count(), 0);
     }

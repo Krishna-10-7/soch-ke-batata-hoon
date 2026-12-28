@@ -1088,9 +1088,11 @@ body:not([data-screen=title]) #hearStory { display: none; }
 #bikeStage :is(.bike-thought,.bike-stat) { opacity: 0; transform-origin: center; transform-box: fill-box; }
 #bikeStage[data-beat="3"] .bike-thought, #bikeStage[data-beat="4"] .bike-stat { opacity: 1; }
 #bikeStage[data-beat="4"] { background: #073f3c; }
-#bikeStage[data-beat="6"] {
-  background: url(/img/story-door.svg) center / contain no-repeat, radial-gradient(#357e65, #0b4640 75%);
+#storyDoor { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+#bikeStage[data-beat="6"] + #storyDoor {
+  display: block; background: radial-gradient(#357e65, #0b4640 75%);
 }
+#bikeStage[data-beat="6"] { z-index: 1; }
 #bikeStage[data-beat="6"] svg { opacity: 0; }
 @media (prefers-reduced-motion:no-preference) {
   body:not(.easy-read) #bikeStage :is(svg,.bike-stat,.bike-thought,.actors) { transition: opacity .35s, transform .7s; }
