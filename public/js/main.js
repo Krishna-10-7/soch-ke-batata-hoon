@@ -1517,7 +1517,7 @@ function coaching(game, report, progress) {
     el("div", { className: "held" }, game.turns.length === 3 ? t("held", { n: held }) : `${t("latch_held")} · ${held}/${game.turns.length}`, bars),
     score,
     focus ? el("p", { className: "focus" }, el("q", { textContent: focus.customerSaid }), " −" + rupees(focus.lost)) : null,
-    el("div", { className: "practice-next" },
+    !focus && game.turns.length < 3 ? null : el("div", { className: "practice-next" },
       el("b", { textContent: t("practiceNext") }),
       focus ? el("q", { lang: state.visitLang, textContent: focus.sellerSaid }) : null,
       el("p", { textContent: t(game.turns.length < 3 && !focus ? "k_firm" : "coach_" + advice) })),
@@ -1840,6 +1840,7 @@ function rehearsal(who, turn, better, controls) {
         use.querySelector("q").lang = lang;
         feedback.replaceChildren(el("small", { textContent: t("liveTurn") + " · Sarvam 105B" }), quote,
           el("p", { lang, textContent: result.effect }), use);
+        feedback.scrollIntoView({ block: "nearest" });
       } catch {
         askCoach.disabled = false;
         askCoach.textContent = t("dropped") + " · " + t("try_again");
@@ -2368,7 +2369,9 @@ function showCard(sum) {
   const report = lesson(game, who, sum.worst);
   const metrics = reportMetrics(game);
   const big = scenery().ends[ENDS.indexOf(sum.title)];
-  const small = t("e_" + sum.title);
+  const short = game.turns.length < ROUNDS.length;
+  const roundLabel = i => short ? `${i + 1} / ${game.turns.length}` : t("round", { n: i + 1 });
+  const small = short ? t("k_firm") + " · " + t("latch_held") : t("e_" + sum.title);
   const card = $("card");
   card.className = "card " + (sum.kept === START_MONEY ? "won" : sum.trapped || sum.kept < START_MONEY / 2 ? "lost" : "part");
   const btn = (text, fn, main) => {
@@ -2397,11 +2400,19 @@ function showCard(sum) {
           btn(t("share"), () => share(sum, metrics)),
         ];
 
-  const turns = el("ol", { className: "turns" }, ...game.turns.map((x) => {
+  const turns = el("ol", { className: "turns" }, ...game.turns.map((x, index) => {
     const q = el("q", { textContent: x.customerSaid, lang: state.lang });
     const ok = x.door === "shut";
     const why = signedTrap(x) ? t("means_yes", { trap: state.own ? x.sellerSaid : state.questions?.trap?.en || x.sellerSaid }) : ok ? t("latch_held") : t("opened", { kind: kind(feedbackKind(x)), n: Math.round(x.open * 100) });
-    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why + " · " + t(x.recorded ? "recorded" : "liveTurn") + " · " + judgeName(x) }), decisions(x));
+    const retry = el("button", { className: "link turn-retry", type: "button", textContent: t("try_again") + " ↻" });
+    retry.onclick = () => openRewind(who, x, lesson(game, who, x).alternative);
+    return el("li", { className: ok ? "turn-held" : "turn-open" },
+      el("small", { className: "turn-kicker", textContent: roundLabel(index) + " · " + t(x.recorded ? "recorded" : "liveTurn") + " · " + judgeName(x) }),
+      el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }),
+      el("div", { className: "exchange" },
+        el("span", { textContent: x.sellerSaid, lang: spoke }), q),
+      el("span", { className: "why", textContent: why }),
+      x.lost && state.ready !== false ? retry : null, index + 1 < game.turns.length ? decisions(x) : null);
   }));
 
   const fact = FACTS[who.id];
@@ -2411,11 +2422,12 @@ function showCard(sum) {
   const primaryActs = [retry, ...actions].filter(Boolean);
   card.replaceChildren(
     el("div", { className: "verdict" },
+      el("div", { className: "receipt-label", textContent: t("simulated") }),
       el("h2", { textContent: big, lang: state.lang, tabIndex: -1 }),
       el("p", { className: "sub", textContent: small }),
       el("div", { className: "kept" }, el("b", { textContent: rupees(sum.kept) }), el("span", { textContent: t("kept_of", { money: rupees(START_MONEY) }) })),
       el("dl", { className: "debits" }, ...game.turns.map((turn, i) =>
-        el("div", {}, el("dt", { textContent: t("round", { n: i + 1 }) }),
+        el("div", { className: turn.lost ? "spent" : "kept-turn" }, el("dt", { textContent: roundLabel(i) }),
           el("dd", { textContent: (turn.lost ? "−" : "") + rupees(turn.lost) })))),
       el("dl", { className: "metrics" }, ...metrics.map(([label, score]) =>
         el("div", {}, el("dt", { textContent: label }), el("dd", { textContent: score })))),
@@ -2423,8 +2435,9 @@ function showCard(sum) {
     ),
     el("div", { className: "tale" },
       el("div", { className: "tale-block" },
+        decisions(game.turns.at(-1)),
         coaching(game, report, progress),
-        turns,
+        el("details", { className: "turn-history", open: true }, el("summary", { textContent: t("decisions") }), turns),
         who.paper ? smallPrint(who.paper.found) : null,
       ),
       shieldCard(who),

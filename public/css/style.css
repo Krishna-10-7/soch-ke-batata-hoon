@@ -886,3 +886,51 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
 .line-coach { display: grid; gap: .6rem; }
 .line-coach mark { color: #422007; background: #ffda83; }
 .line-coach q { overflow-wrap: anywhere; }
+
+/* The receipt reads in two passes: outcome first, then the exact exchange. */
+.card .verdict { background: radial-gradient(ellipse at 100% 0,#236d5b 0,transparent 65%), #073b37; gap: 6px; }
+.card.part .verdict { background: radial-gradient(ellipse at 100% 0,#31686a,transparent 68%),#123c44; }
+.card.lost .verdict { background: radial-gradient(ellipse at 100% 0,#944431,transparent 70%),#532126; }
+.receipt-label { font-weight: 800; font-size: .86rem; color: var(--gold); letter-spacing: .04em; }
+.card .debits { display: flex; border: none; gap: 6px; margin-top: 6px; padding: 6px 0; }
+.debits > div { flex: 1; display: grid; gap: 3px; border-top: 4px solid #85dfb6; padding-top: 6px; min-width: 0; }
+.debits .spent { border-color: #ff9e77; }
+.debits dt { font-size: .9rem; }
+.card .metrics { margin: 3px 0 14px; }
+.card .metrics div { border: none; padding: 3px 0; }
+.card .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.card .acts .main { flex-basis: 100%; min-height: 48px; }
+.card .acts > button { flex: 1; min-width: 0; padding: 9px 12px; height: auto; }
+.card .coaching { margin: 0; padding: 16px 18px 23px; }
+.turn-history { margin-block: 4px 6px; }
+.turn-history summary { color: var(--night); cursor: pointer; font-weight: 800; font-size: 18px; padding: 10px 0; }
+.turns { margin-top: .5rem; border: 0; }
+.turns li, .turns li:first-child { position: relative; border: 0; margin: 0 0 0 7px; padding: 0 0 18px 21px; gap: 5px 12px; }
+.turns li::before { content: ""; position: absolute; height: 100%; border-left: 2px solid #dbcbae; top: .6rem; left: 0; }
+.turns li:last-child::before { display: none; }
+.turns li::after { content: ""; position: absolute; left: -5px; top: .42rem; width: 12px; height: 12px; border-radius: 100%; background: #b85232; }
+.turns .turn-held::after { background: #197356; }
+.turn-kicker { color: var(--soft); font-size: 14px; font-weight: 700; }
+.turns .exchange { grid-column: 1 / -1; display: grid; gap: 3px; }
+.exchange span { color: #61594d; font-size: 15px; }
+.exchange q { line-height: 1.35; }
+.turn-retry { min-height: 40px; align-self: center; }
+.turns .why { align-self: center; }
+.line-coach:not(:has(.ask-coach)) { background: #fff1c9; border-inline-start: 4px solid #ba6d11; border-radius: 9px; padding: 12px; }
+.line-coach small { font-weight: 800; color: #175343; }
+.line-coach .try-line { background: #f7ffeb; }
+@media(max-width: 480px) {
+  .card .verdict { padding: 18px; gap: 3px; }
+  .card .metrics { margin-bottom: 4px; }
+  .card .metrics dd { font-size: 21px; }
+  .card .kept { margin-top: 3px; padding-top: 6px; }
+  .card .debits { gap: 9px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .turns li, .verdict *, .card * { animation: none !important; transition: none !important; }
+}
+
+#rewind:has(.line-coach mark) { max-height: min(78dvh, 660px); }
+@media (min-width:861px) and (min-height:520px) and (min-aspect-ratio: 85/100) {
+  .card { top: 48px; }
+}
