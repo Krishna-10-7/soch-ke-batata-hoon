@@ -187,7 +187,7 @@ export function setSpeechRate(rate) {
   speechRate = next;
 }
 
-const GUIDE_AUDIO = false; // Flip to true once public/voice/guide/*.mp3 clips are generated.
+const GUIDE_AUDIO = true; // Serve pre-generated Bulbul v4 Flash clips in public/voice/guide/*.mp3.
 
 export function stopGuide() {
   if (!guideAudio) return;
