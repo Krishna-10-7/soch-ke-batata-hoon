@@ -2,6 +2,15 @@
 // /words/<lang>.json, made by scripts/words.mjs. {curly} parts are filled in by t().
 
 export const EN = {
+  offerQuestions: "Three questions to ask before you agree",
+  decisions: "How your reply sounded",
+  otherHelp: "Other help",
+  infoOnly: "Information or verification",
+  charger: "Charger",
+  choiceMaybe: "Unconfirmed",
+  choiceNo: "Declined",
+  choiceYes: "Accepted",
+  coachMe: "Coach my reply",
   draftOpt: "Send offer text to Sarvam 105B for personalised replies",
   draftFallback: "Local template",
   myDraft: "Your edit",

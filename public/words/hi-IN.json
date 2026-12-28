@@ -1,4 +1,13 @@
 {
+ "offerQuestions": "हाँ कहने से पहले तीन सवाल",
+ "decisions": "आपके जवाब का मतलब",
+ "otherHelp": "दूसरी मदद",
+ "infoOnly": "जानकारी या पहचान की जाँच",
+ "charger": "चार्जर",
+ "choiceMaybe": "तय नहीं",
+ "choiceNo": "मना किया",
+ "choiceYes": "स्वीकार किया",
+ "coachMe": "मेरे जवाब पर सलाह दें",
  "quick": "तुरंत जवाब",
  "type_short": "लिखें",
  "protect": "₹50,000 बचाइए",

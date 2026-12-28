@@ -23,6 +23,7 @@ export const FARES = {
   live: { hold: 0.15, often: 45, atOnce: 2 },
   call: { hold: 2, often: 3, perMinute: 12 }, // live Sarvam Voice Agents callback drill
   clone: { hold: 2, often: 4, perMinute: 12 }, // Content Studio instant voice cloning
+  practice: { hold: 0.25, often: 18, perMinute: 30, atOnce: 2 },
   drafts: { hold: 0.15, often: 15, perMinute: 30, atOnce: 2 }, // one 105B request per offer
   translate: { hold: 0.3, often: 30, perMinute: 60 }, // Mayura translation of refusal/cancellation drafts
   mcp: { hold: 0.5, often: 30, perMinute: 60 }, // Indus Cowork MCP tool calls

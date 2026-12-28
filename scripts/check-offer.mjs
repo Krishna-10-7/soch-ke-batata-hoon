@@ -100,6 +100,26 @@ export async function checkOffer(browser, origin) {
     assert.match(await page.innerText(".draft-source"), /Sarvam 105B/);
   }
   assert.equal(draftCalls, 2, "one failed call and one successful batch, no calls on switch");
+  let analysis;
+  await page.route("**/api/practice", route => {
+    analysis = route.request().postDataJSON();
+    return route.fulfill({ json: { questions: ["Is there a fee?", "Can I cancel?", "What is included?"],
+      negotiate: "Send the terms in writing." } });
+  });
+  await page.click(".worksheet summary");
+  await page.fill("[name=fee]", "500");
+  await page.click(".alternative summary");
+  await page.fill("[name=alternative]", "799");
+  assert.equal(analysis, undefined);
+  await page.click(".analyse-terms");
+  await page.waitForSelector(".offer-questions li");
+  assert.equal(analysis.task, "offer");
+  assert.match(analysis.offer, /500/);
+  assert.doesNotMatch(JSON.stringify(analysis), /799|999/);
+  assert.equal(await page.locator(".offer-questions li").count(), 3);
+  await page.fill("[name=fee]", "250");
+  assert.equal(await page.locator(".offer-questions li").count(), 0);
+  assert.ok(await page.isEnabled(".analyse-terms"));
   await page.route("**/api/translate", async r => {
     assert.equal(r.request().postDataJSON().text, "Declining ₹500");
     await new Promise(resolve => setTimeout(resolve, 180));
@@ -139,18 +159,26 @@ export async function checkOffer(browser, origin) {
   const confirm = page.locator(".worksheet input[type=checkbox]");
   await confirm.check();
   assert.equal(await page.innerText(".estimate"), "₹19,68,420.60");
+  const rehearsals = [];
+  await page.route("**/api/invent", r => {
+    rehearsals.push(r.request().postDataJSON());
+    return r.fulfill({ status: 503, json: { message: "Try again" } });
+  });
+  await page.click("#invite > .solid");
+  await page.waitForSelector("#invite .hint.bad");
+  assert.equal(rehearsals[0].who, "");
+  assert.equal(rehearsals[0].paper, "signed-example");
   await page.fill("[name=growth]", "0");
   assert.doesNotMatch(await page.innerText(".estimate"), /₹/);
   await confirm.check();
   assert.equal(await page.innerText(".estimate"), "₹6,11,500");
   await noOverflow();
-  await page.route("**/api/invent", r => {
-    const data = r.request().postDataJSON();
-    assert.equal(data.who, "");
-    assert.equal(data.paper, "signed-example");
-    return r.fulfill({ status: 503, json: { message: "Try again" } });
-  });
-  await page.click("#invite > .solid");
+  await page.click(".alternative summary");
+  await page.fill("[name=alternative]", "799");
+  await Promise.all([page.waitForResponse("**/api/invent"), page.click("#invite > .solid")]);
+  assert.equal(rehearsals[1].paper, undefined);
+  assert.match(rehearsals[1].who, /₹6,11,500/);
+  assert.doesNotMatch(rehearsals[1].who, /signed-example|799|10%/);
   await page.waitForSelector("#invite .hint.bad");
   assert.equal(await page.innerText(".estimate"), "₹6,11,500");
   assert.deepEqual(errors, []);

@@ -1,5 +1,6 @@
 // One reply, one verdict.
-import { QUESTIONS, promptState, verdict } from "../public/shared/door.js";
+import { questionsFor, readConsent } from "../public/shared/consent.js";
+import { promptState, verdict } from "../public/shared/door.js";
 import { SarvamError } from "./sarvam.js";
 
 /**
@@ -8,15 +9,17 @@ import { SarvamError } from "./sarvam.js";
  */
 export async function judge(sarvam, sellerSaid, customerSaid, scene) {
   const state = promptState({ sellerSaid, customerSaid, scene });
+  const questions = questionsFor(scene);
   const started = Date.now();
   let model = "sarvam-prism";
   let answers;
   try {
-    answers = await sarvam.decide(state, QUESTIONS, { model });
+    answers = await sarvam.decide(state, questions, { model });
   } catch (err) {
     if (!(err instanceof SarvamError) || (err.status !== 429 && err.status < 500)) throw err;
     model = "clef";
-    answers = await sarvam.decide(state, QUESTIONS, { model });
+    answers = await sarvam.decide(state, questions, { model });
   }
-  return { ...verdict(answers), model, ms: Date.now() - started };
+  const consent = readConsent(answers);
+  return { ...verdict(answers), ...(consent && { consent }), model, ms: Date.now() - started };
 }

@@ -851,6 +851,7 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
   // ---- the camera has a mind of its own: it leans in for the trap, and glances at the money when it goes ------------------
   const SHOTS = {
     wide: { x: 0, y: 0, z: 0, lx: 0, ly: 0 },
+    listen: { x: .018, y: .012, z: -.18, lx: .01, ly: .045 },
     lean: { x: 0.05, y: 0.0, z: -0.42, lx: 0.02, ly: 0.09 },
     close: { x: -0.02, y: 0.03, z: -0.62, lx: 0.04, ly: 0.12 },
     money: { x: 0.12, y: -0.07, z: -0.3, lx: 0.16, ly: -0.1 },
@@ -933,7 +934,7 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
     person.root.visible = !(walk.gone && far < 0.25);
     shadow.position.set(p.x, 0.006, p.z);
     shadow.visible = person.root.visible;
-    person.update(dt, t);
+    person.update(dt, t, calm);
 
     // left alone at the glass, he passes the time
     if (idle && !calm && !walk.gone && !person.acting && pace < 0.1) {
@@ -1148,6 +1149,8 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
     view.wantFov = (Math.atan(Math.max(needH / 2, needW / 2 / aspect) / view.z) * 360) / Math.PI;
     view.wantX = side ? side * 0.4 : titleSide ? -0.19 - view.lx / Math.max(needW, needH * aspect) : 0;
     view.wantY = titleSide ? 0.008 : aside ? Math.min(0.14, 0.01 + covered * 0.28) : 0.03 + covered * (portrait ? 0.15 : 0.3);
+    // Leave space below the mobile caption for the visitor's eyes in the peephole.
+    if (portrait && !aside && !side) view.wantY -= .11 * Math.max(0, Math.min(1, (810 - h) / 170));
     if (instant || view.fov === 36) Object.assign(view, { ox: view.wantX, oy: view.wantY, fov: view.wantFov });
     stool.position.set(portrait ? (aside ? 0.48 : 0.52) : side ? 0.82 : titleSide ? 0.82 : 1.02, 0, portrait ? 0.98 : 0.72);
     stool.scale.setScalar(aside && portrait ? 1.32 : 1);

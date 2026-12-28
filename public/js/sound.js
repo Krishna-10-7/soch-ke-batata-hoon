@@ -200,7 +200,7 @@ export async function speak(url) {
     const src = ac.createBufferSource();
     src.buffer = buf;
     src.connect(voiceIn);
-    const me = { src, done };
+    const me = { src, done, url, started: ac.currentTime };
     current = me;
     src.onended = () => {
       if (current === me) current = null;
@@ -230,6 +230,13 @@ export function playRaw(int16, rate) {
   };
   src.start();
   return src;
+}
+
+export function speechProgress(url) {
+  if (!current || current.url !== url || muted) return null;
+  const dur = current.src?.buffer?.duration;
+  if (!dur) return null;
+  return Math.max(0, Math.min(1, (ac.currentTime - current.started) / dur));
 }
 
 const wave = new Uint8Array(512);

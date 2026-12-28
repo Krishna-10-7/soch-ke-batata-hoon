@@ -1,9 +1,10 @@
 import { Sarvam, SarvamError, callAddress, hasAgent } from "./sarvam.js";
-import { KINDS, ROUNDS } from "../public/shared/door.js";
+import { KINDS, LATCH, ROUNDS } from "../public/shared/door.js";
 import { LANGS, pitchOf, seller } from "../public/shared/sellers.js";
 import { CALLBACK_SCHEMA, COMEBACK_SCHEMA, INVENT_SCHEMA, REFLEX_NO, SPARE_TRAP, checkInvented, comebackMessages, fitToSay, honestGrab, inventMessages, isEnglish, speakable, usableTraps } from "./voice.js";
 import { issue, open } from "./ticket.js";
 import { hearReply } from "./hear.js";
+import { generatePractice, practiceRequest } from "./practice.js";
 import { judge } from "./judge.js";
 import { PAPER_SCHEMA, SMALL_PRINT, describe, estimateTotal, findings, imageType } from "./paper.js";
 import { DRAFT_MODEL, generateDrafts } from "./drafts.js";
@@ -76,6 +77,23 @@ async function route(request, env, ctx, path) {
     if (path === "comeback") return comeback(request, env, ctx);
     if (path === "invent") return invent(request, env, ctx);
     if (path === "read") return readPaper(request, env, ctx);
+    if (path === "practice") {
+      const body = await readJson(request);
+      const job = practiceRequest(body);
+      if (!job) throw new Refusal("bad_practice", "Check the practice input.");
+      const { sarvam, settle } = await sarvamFor(request, env, ctx, "practice");
+      try {
+        const result = await generatePractice(sarvam, job);
+        if (!result) throw new Refusal("bad_output", "Try the practice example instead.", 502);
+        if (body.task === "coach") {
+          const v = await judge(sarvam, job.input.question, result.alternative, body.scene);
+          if (v.kind !== "firm" || v.open >= LATCH) throw new Refusal("uncertain_reply", "Use the practice example.", 502);
+        }
+        return json({ ...result, model: DRAFT_MODEL });
+      } finally {
+        settle();
+      }
+    }
     if (path === "drafts") return offerDrafts(request, env, ctx);
     if (path === "translate") return translateText(request, env, ctx);
     if (path === "clone-refusal") return cloneRefusal(request, env, ctx);
@@ -431,14 +449,17 @@ async function comeback(request, env, ctx) {
   if (!said || !persona) throw new Refusal("bad_request", "Something is missing from that reply.");
   const role = known ? known.id : voiceRoleFor(guest.gender, guest.age);
   const speaker = LANGS[lang].voices[role];
-  // After a soft answer to his first question, his second one is made out of it.
+  // Only bounded dialogue from this attempt belongs in the seller prompt.
+  const history = Array.isArray(body.history) ? body.history.slice(-2)
+    .map(pair => ({ seller: clean(pair?.seller, 220), reply: clean(pair?.reply, MAX_SAID) }))
+    .filter(pair => pair.seller && pair.reply) : [];
   const next = body.next === true && ["later", "excuse", "curious", "yes"].includes(kind);
   const { sarvam, settle } = await sarvamFor(request, env, ctx, "comeback");
   try {
     for (let i = 0; i < 2; i++) {
       try {
         const started = Date.now();
-        const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind, next }), { schema: next ? CALLBACK_SCHEMA : COMEBACK_SCHEMA, temperature: 0.8, maxTokens: next ? 420 : 260, timeoutMs: 8000, retries: 0 });
+        const r = await sarvam.chat(comebackMessages({ persona, lang, sellerSaid, said, kind, next, history, closing: body.closing === true }), { schema: next ? CALLBACK_SCHEMA : COMEBACK_SCHEMA, temperature: 0.8, maxTokens: next ? 420 : 260, timeoutMs: 8000, retries: 0 });
         const chatMs = Date.now() - started;
         const text = speakable(r.say ?? "");
         if (!text || !LANGS[lang].script.test(text) || !fitToSay(text)) continue;
