@@ -3,7 +3,7 @@ import { exerciseFor } from "../shared/situations.js";
 import { questionsFor } from "../shared/consent.js";
 import { transferResult } from "../shared/practice.js";
 import { isCallerCheck, guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
-import { worksheet, sampleOffer } from "./offer.js";
+import { worksheet, sampleOffer, offerQuestions, reviewedOfferText } from "./offer.js";
 import { draftBook } from "../shared/drafts.js";
 import { PLAYBOOK_URL, followUpIcs, localDay, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
@@ -1923,15 +1923,6 @@ function tabKeys(list) {
   };
 }
 
-function reviewedOfferText(basePitch, rev) {
-  if (!rev?.edited) return basePitch;
-  if (rev.result?.breakdown) return `Reviewed amounts: ${rev.result.breakdown}\n${basePitch}`;
-  const parts = Object.entries(rev.values || {})
-    .filter(([, v]) => String(v ?? "").trim())
-    .map(([k, v]) => `${k} ${String(v).trim()}`);
-  return parts.length ? `Reviewed amounts (incomplete): ${parts.join(", ")}\n${basePitch}` : basePitch;
-}
-
 function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
   const r = rightsFor(who.id);
   const live = state.ready !== false;
@@ -1947,6 +1938,8 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
       .map(([key, item]) => key + " " + item.text).join(". ")
     : pitch || who.offerText || [who.name?.en, who.role, who.wants, who.lines?.pitch?.en || who.lines?.pitch?.text].filter(Boolean).join(". ");
   const onlineDrafts = !!(personalise && live && offer);
+  const originalOffer = offer;
+  const questions = pitch && live ? offerQuestions(el, post, () => offer, draftLang, () => markTried("105b")) : null;
   section.ariaLabel = t("draftTab");
 
   // Tabs inside the Real-Life Shield
@@ -1981,6 +1974,7 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
   let lastCloneBlob = null;
   stopShield = () => {
     disposed = true;
+    questions?.invalidate();
     draftVer++;
     draftCtl?.abort();
     book.invalidate();
@@ -2180,8 +2174,9 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
     if (onlineDrafts) writeReplies();
     else renderDraft();
   };
-  section.markOfferChanged = (nextOffer, rev) => {
-    offer = nextOffer;
+  section.markOfferChanged = rev => {
+    questions?.invalidate();
+    offer = reviewedOfferText(originalOffer, rev);
     reviewedSummary = rev?.result?.breakdown ? `Reviewed: ${rev.result.breakdown}` : "";
     staleBar.hidden = !rev?.edited;
   };
@@ -2373,6 +2368,7 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
   tabKeys(tabList);
   pick(tDraft);
 
+  if (questions) section.append(questions.panel);
   section.append(tabList, pDraft, pVoice, pMcp);
   return section;
 }
@@ -2765,7 +2761,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
     const panel = shieldCard({ id: "yours", paper }, pitch, personalise.checked);
     const sheet = worksheet(source, el, (rev) => {
       reviewed = rev;
-      panel.markOfferChanged?.(reviewedOfferText(pitch, rev), rev);
+      panel.markOfferChanged?.(rev);
       rehearseNote.hidden = !(paper && rev?.edited);
     });
     go.textContent = t("rehearse");

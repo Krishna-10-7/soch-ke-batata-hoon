@@ -42,3 +42,21 @@ test("transfer generation excludes transcript data and rejects a hint or a missi
   const question = "Shall I activate your gym membership?";
   assert.deepEqual(await simulate(b, { question }), { question, scene: "custom" });
 });
+
+import { reviewedOfferText } from "../public/js/offer.js";
+test("request uses the corrected estimate and omits both stale figures and the private comparison", () => {
+  const original = "Phone at ₹3,000/mo. ₹999 fee. Today only!";
+  const revised = reviewedOfferText(original, { edited:true, result:{ breakdown:"₹3,000 × 12 + ₹500 = ₹36,500" }, alternative:"799" });
+  assert.doesNotMatch(revised, /999|799/);
+  assert.match(revised, /36,500/);
+  assert.match(revised, /Today only/);
+  assert.equal(reviewedOfferText(original, null), original);
+});
+test("offer questions reject invented prices and never show fabricated evidence", async () => {
+  const job = { task: "offer", offer:"Membership. Today only!" };
+  const r = { first:"What is included?", second:"Can I cancel?", third:"Are there fees?", evidence:"No refunds", concern:"You may be locked in.", negotiate:"Send me the terms in writing." };
+  assert.equal((await simulate(job,r)).evidence,"");
+  assert.equal((await simulate(job,{ ...r, evidence:"Today only" })).evidence,"Today only");
+  assert.equal(await simulate(job,{ ...r, third:"Can I pay ₹100?" }),null);
+  assert.equal(await simulate(job,{ ...r, third:r.first }),null);
+});

@@ -26,7 +26,27 @@ function coachSchema({ reply }) {
   return schemaFor({ phrase: { ...text, enum: candidates.length ? candidates : [reply] }, effect: text, alternative: text });
 }
 
+// The model can select an actual line of the offer. Calculations stay with the worksheet.
+function offerLines(offer) {
+  return offer.replace(/^Reviewed amounts[^]*?(?:Original terms: |$)/, "")
+    .split(/[;!?।]+|\.\s+/u).map(s => s.trim()).filter(s => s.length > 2 && s.length <= 140 && !s.includes("…")).slice(0, 12);
+}
 const tasks = {
+  offer: {
+    schema: ({ offer }) => schemaFor({ evidence: { ...text, enum: ["", ...new Set(offerLines(offer))] },
+      concern: text, first: text, second: text, third: text, negotiate: text }),
+    prompt: `Help a shopper understand a quoted offer. For evidence select ONE original line showing a deadline, urgency, fees or a restriction. Prefer urgency. If absent use an empty string. Do not assume ownership, rental, legal status or omitted terms. Explain that phrase cautiously in concern. Give three different short direct questions to ask the seller in first, second and third, ending each with a question mark. Ask about missing terms rather than assume. For negotiate write one first-person line requesting a better term or written quote before deciding. No digits or money amounts except exact evidence. Do not calculate, predict savings, advise on law or commit to purchase.`,
+    input: b => ({ offer: clean(b.offer, 1600) }),
+    parse(r, input, valid) {
+      const questions = [r.first, r.second, r.third];
+      if (!valid(r.negotiate) || new Set(questions).size !== 3 ||
+          !questions.every(q => valid(q, 190) && /[?？]$/.test(q.trim()))) return null;
+      const quote = clean(r.evidence, 140);
+      const supported = quote.length >= 3 && input.offer.includes(quote) && valid(r.concern);
+      return { questions, negotiate: r.negotiate,
+        evidence: supported ? quote : "", concern: supported ? r.concern : "" };
+    },
+  },
   challenge: {
     schema: schemaFor({ question: text }),
     prompt: `Write a fresh sales pitch matching setting and tactic. Speak as the seller. Mention the concrete purchase. End in a direct question asking for permission to go ahead. No hints, prices, advice, character names or stage directions. Use at most 24 words.`,

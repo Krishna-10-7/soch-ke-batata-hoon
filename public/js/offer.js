@@ -59,3 +59,56 @@ export function worksheet(source, el, onChange) {
       el("summary", { textContent: t("compareOther") }),
       el("label", {}, el("span", { className: "sr", textContent: t("compareOther") + " (₹)" }), other), gap));
 }
+
+export function reviewedOfferText(original, rev) {
+  if (!rev?.edited) return original;
+  // Do not supply the original figures alongside their corrections.
+  const context = original.replace(/(?:₹\s*)?\p{N}[\p{N}.,]*/gu, "…");
+  const fields = Object.entries(rev.values ?? {}).filter(([, value]) => /^(?:\d+\.?\d*)$/.test(value))
+    .map(([key, value]) => key + " " + value).join(", ");
+  const reviewed = rev.result?.breakdown || "(incomplete) " + fields;
+  return "Reviewed amounts: " + reviewed + "\nOriginal terms: " + context;
+}
+
+export function offerQuestions(el, post, current, lang, tried) {
+  const label = t("offerQuestions") + " · Sarvam 105B";
+  const analyse = el("button", { type: "button", className: "ghost analyse-terms", textContent: label });
+  const result = el("div", { className: "term-result", ariaLive: "polite" });
+  const panel = el("section", { className: "offer-questions" }, analyse, result);
+  let job;
+  const invalidate = () => {
+    job?.abort();
+    result.replaceChildren();
+    analyse.disabled = false;
+    analyse.textContent = label;
+  };
+  analyse.onclick = async () => {
+    const ctrl = job = new AbortController();
+    analyse.disabled = true;
+    analyse.textContent = t("checking");
+    try {
+      const data = await post("practice", { task: "offer", offer: current(), lang }, ctrl.signal);
+      if (ctrl.signal.aborted || !panel.isConnected) return;
+      tried();
+      const copy = el("button", { className: "link", type: "button", textContent: t("copyNote") });
+      const line = el("q", { textContent: data.negotiate, lang });
+      copy.onclick = async () => {
+        try { await navigator.clipboard.writeText(line.textContent); copy.textContent = t("copiedReply"); }
+        catch { window.getSelection()?.selectAllChildren(line); }
+      };
+      result.replaceChildren(el("small", { textContent: t("liveTurn") + " · Sarvam 105B" }),
+        data.evidence ? el("div", { className: "source-phrase" }, el("mark", { textContent: data.evidence }),
+          el("p", { textContent: data.concern, lang })) : el("p", { textContent: t("noMatch") }),
+        el("ol", { lang }, ...data.questions.map(textContent => el("li", { textContent }))),
+        el("div", { className: "counteroffer" }, line, copy));
+      analyse.textContent = t("offerQuestions");
+    } catch {
+      if (!ctrl.signal.aborted) {
+        result.textContent = t("dropped");
+        analyse.textContent = label;
+        analyse.disabled = false;
+      }
+    }
+  };
+  return { panel, invalidate };
+}

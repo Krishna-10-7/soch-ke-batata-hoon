@@ -934,3 +934,14 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
 @media (min-width:861px) and (min-height:520px) and (min-aspect-ratio: 85/100) {
   .card { top: 48px; }
 }
+.offer-questions { margin-bottom: 12px; }
+.analyse-terms { white-space: normal; text-wrap: balance; width: 100%; min-height: 44px; }
+.analyse-terms:disabled { opacity: 1; color: #17493e; }
+.term-result:not(:empty) { padding: 12px 14px; background: #fff9e8; font-size: 16px; border-radius: 12px; overflow-wrap: anywhere; }
+.term-result small { color: #255545; font-weight: 800; }
+.term-result ol { padding-left: 24px; margin-block: 12px; }
+.term-result li { padding-block: 4px; }
+.term-result li::marker { color: #196554; font-weight: 800; }
+.source-phrase { margin-top: 8px; }
+.source-phrase mark { color: #5d2f19; background: #ffde8f; }
+.counteroffer { display: grid; gap: 6px; justify-items: start; padding: 12px; background: #e1f3e8; border-radius: 10px; }

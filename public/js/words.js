@@ -2,6 +2,7 @@
 // /words/<lang>.json, made by scripts/words.mjs. {curly} parts are filled in by t().
 
 export const EN = {
+  offerQuestions: "Three questions to ask before you agree",
   decisions: "How your reply sounded",
   otherHelp: "Other help",
   infoOnly: "Information or verification",
