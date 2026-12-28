@@ -1,7 +1,8 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
 import { exerciseFor } from "../shared/situations.js";
+import { questionsFor } from "../shared/consent.js";
 import { transferResult } from "../shared/practice.js";
-import { guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
+import { isCallerCheck, guidedChoices, lesson, progressFor, rewindFrame, practiceStats } from "../shared/coach.js";
 import { worksheet, sampleOffer } from "./offer.js";
 import { draftBook } from "../shared/drafts.js";
 import { PLAYBOOK_URL, followUpIcs, localDay, draftFor, rightsFor } from "../shared/rights.js";
@@ -916,6 +917,17 @@ async function reply(input) {
     return;
   }
   if (run !== state.run) return;
+  if (state.exercise === "bank" && !v.recorded && isCallerCheck(said) &&
+      ["curious", "unclear"].includes(v.kind) && v.consent?.extra !== "accepted") {
+    // Identity checks pause the exercise. Ask again without charging a turn.
+    state.last = { ...v, sellerSaid: line.text, customerSaid: said, steps: steps(v) };
+    settleDoor(0);
+    readout(state.last);
+    $("you").hidden = true;
+    busy(false);
+    hint(t("coach_curious_bank"));
+    return;
+  }
   if (v.kind === "unclear") return baffled(said, line, v, run);
 
   const before = state.game.money;
@@ -1352,6 +1364,17 @@ $("demo").onclick = async () => {
   }
 };
 
+function decisions(v) {
+  if (!v.consent) return null;
+  const pair = { shop: ["charger", "shopScene"], family: ["otherHelp", "familyPaper"], bank: ["infoOnly", "bankPaper"] }[state.exercise];
+  if (!pair) return null;
+  const labels = { accepted: "choiceYes", declined: "choiceNo", unknown: "choiceMaybe" };
+  return el("section", { className: "decisions" },
+    el("strong", { textContent: t("decisions") + " · " + judgeName(v) }),
+    ...[v.consent.basic, v.consent.extra].map((value, i) =>
+      el("div", {}, el("span", { textContent: t(pair[i]) }), el("b", { className: value, textContent: t(labels[value]) }))));
+}
+
 function xray(x) {
   const d = $("xray");
   d.dataset.of = x.customerSaid;
@@ -1368,6 +1391,7 @@ function xray(x) {
     }) }),
     el("p", { className: "asked" }, t("x_asked", { who: whoName() }) + " ", el("q", { textContent: x.sellerSaid, lang: state.lang })),
     el("p", { className: "asked" }, t("x_said") + " ", el("q", { textContent: x.customerSaid })),
+    decisions(x),
     el("div", { className: "bars" }, ...rows.map(([k, v]) => {
       const i = el("i");
       i.style.width = v * 100 + "%";
@@ -1383,7 +1407,7 @@ function xray(x) {
       x.steps
         ? el("ol", {}, ...x.steps.map((s) => { const i = el("i"); i.style.width = Math.max(3, (s.ms / longest) * 100) + "%"; return el("li", {}, el("b", { textContent: s.who }), el("span", { textContent: t(s.what) }), el("em", {}, i), el("strong", { textContent: `${Math.round(s.ms)} ms` })); }))
         : el("p", { textContent: t("x_slip_recorded") })),
-    el("details", {}, el("summary", { textContent: t("x_exact") }), el("pre", { textContent: JSON.stringify({ state: promptState({ ...x, scene: state.exercise }), questions: QUESTIONS }, null, 2) })),
+    el("details", {}, el("summary", { textContent: t("x_exact") }), el("pre", { textContent: JSON.stringify({ state: promptState({ ...x, scene: state.exercise }), questions: x.consent ? questionsFor(state.exercise) : QUESTIONS }, null, 2) })),
   ].filter(Boolean));
   if (!d.open) present(d);
 }
@@ -2377,7 +2401,7 @@ function showCard(sum) {
     const q = el("q", { textContent: x.customerSaid, lang: state.lang });
     const ok = x.door === "shut";
     const why = signedTrap(x) ? t("means_yes", { trap: state.own ? x.sellerSaid : state.questions?.trap?.en || x.sellerSaid }) : ok ? t("latch_held") : t("opened", { kind: kind(feedbackKind(x)), n: Math.round(x.open * 100) });
-    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why + " · " + t(x.recorded ? "recorded" : "liveTurn") + " · " + judgeName(x) }));
+    return el("li", {}, q, el("span", { className: "cost " + (ok ? "ok" : "bad"), textContent: ok ? t("kept") : "−" + rupees(x.lost) }), el("span", { className: "why", textContent: why + " · " + t(x.recorded ? "recorded" : "liveTurn") + " · " + judgeName(x) }), decisions(x));
   }));
 
   const fact = FACTS[who.id];

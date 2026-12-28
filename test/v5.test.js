@@ -23,3 +23,13 @@ test("coach only highlights a real phrase and rejects wrong-language, numerical 
   assert.equal(practiceRequest({ ...body, lang: "constructor" }), null);
   assert.equal(practiceRequest({ ...body, lang: "en-IN", task: "__proto__" }), null);
 });
+
+import { readConsent, questionsFor } from "../public/shared/consent.js";
+test("a mixed reply separates the requested item from permission to buy an upsell", () => {
+  assert.ok(questionsFor("bank").extra);
+  assert.equal(questionsFor("custom").extra, undefined);
+  assert.equal(readConsent({}), null);
+  const basic = { probabilities: { accepted: .86 } };
+  assert.deepEqual(readConsent({ basic, extra: { probabilities: { declined: .92 } } }), { basic:"accepted", extra:"declined" });
+  assert.equal(readConsent({ basic, extra: { probabilities: { accepted: .53 } } }).extra, "unknown");
+});

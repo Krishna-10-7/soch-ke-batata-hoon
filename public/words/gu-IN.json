@@ -1,4 +1,11 @@
 {
+ "decisions": "તમારા જવાબનો અર્થ",
+ "otherHelp": "બીજી મદદ",
+ "infoOnly": "માહિતી અથવા ચકાસણી",
+ "charger": "ચાર્જર",
+ "choiceMaybe": "નક્કી નથી",
+ "choiceNo": "ઇનકાર કર્યો",
+ "choiceYes": "સ્વીકાર્યું",
  "coachMe": "મારા જવાબ પર સલાહ આપો",
  "quick": "ઝડપી જવાબો",
  "type_short": "લખો",

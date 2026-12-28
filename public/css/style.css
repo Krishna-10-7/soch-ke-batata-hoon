@@ -877,3 +877,12 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
   .offer-pill { margin-top: 4px; padding: 2px 9px; min-height: 26px; font-size: 13px; }
   .dock { max-height: 50dvh; }
 }
+
+/* A decision on one item does not imply a decision on another. */
+.decisions { grid-column: 1 / -1; width: 100%; font-size: .94rem; padding: .75rem; background: #fff8e6; color: #3f2c22; border: 1px solid #cbb797; border-radius: 12px; }
+.decisions > div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin-top: .35rem; }
+.decisions .unknown { color: #76500b; }
+.decisions b { text-align: end; }
+.line-coach { display: grid; gap: .6rem; }
+.line-coach mark { color: #422007; background: #ffda83; }
+.line-coach q { overflow-wrap: anywhere; }
