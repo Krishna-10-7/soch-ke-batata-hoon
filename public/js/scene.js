@@ -840,6 +840,7 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
   let cash = 50000;
   const fraction = i => Math.min(1, Math.max(0, cash / NOTES_PER_BUNDLE - i));
   let sway = 0;
+  let pressureZoom = 0;
   let calm = false;
   let idle = false;
   let idleWait = 0.6;
@@ -1000,10 +1001,13 @@ export function createScene(canvas, { onSlam, onCreak, onKnock } = {}) {
     eyes.x += (eyes.wx - eyes.x) * (1 - Math.exp(-dt * 4));
     eyes.y += (eyes.wy - eyes.y) * (1 - Math.exp(-dt * 4));
     const zoom = punch.to(0, dt);
+    const easy = document.body.classList.contains("easy-read");
+    const targetZoom = !calm && !easy && door.angle > 0.35 ? Math.min(0.24, (door.angle - 0.35) * 0.45) : 0;
+    pressureZoom += (targetZoom - pressureZoom) * Math.min(1, dt * 3.5);
     if (Math.abs(view.wantX - view.ox) + Math.abs(view.wantY - view.oy) + Math.abs(view.wantFov - view.fov) + Math.abs(zoom) > 0.0005 || film) frameUp(calm ? 1 : 1 - Math.exp(-dt * 5), zoom);
     const sx = calm ? 0 : Math.sin(sway * 0.35) * 0.018 + (Math.random() - 0.5) * shake * 0.045 + eyes.x * 0.085;
     const sy = calm ? 0 : Math.sin(sway * 0.5) * 0.009 + (Math.random() - 0.5) * shake * 0.045 - eyes.y * 0.04;
-    camera.position.set(view.x + cam.x.p + sx, view.y + cam.y.p + sy, view.z + cam.z.p);
+    camera.position.set(view.x + cam.x.p + sx, view.y + cam.y.p + sy, view.z + cam.z.p - pressureZoom);
     look.set(view.lx + cam.lx.p + (calm ? 0 : eyes.x * .02), view.ly + cam.ly.p, 0);
     if (film) stepFilm(dt, t);
     camera.lookAt(look);

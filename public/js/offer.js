@@ -49,9 +49,12 @@ export function worksheet(source, el, onChange) {
   // Private comparison stays strictly local: never notify offer change on alternative edits.
   other.oninput = () => recalculate(false);
   recalculate(false);
+  const rawText = typeof source === "string" ? source : Object.values(source ?? {}).map((v) => v?.text ?? "").join(" ");
+  const hasUrgency = /(?:today only|limited time|last chance|expires|offer ends|आज ही|सिर्फ आज)/i.test(rawText);
   return el("section", { className: "worksheet" },
     el("div", { className: "quote-total" },
       el("b", { textContent: t("estimate") }), output, formula),
+    hasUrgency ? el("p", { className: "pressure-alert", role: "note", textContent: t("pressureAlert") }) : null,
     el("details", { open: !initial || review }, el("summary", { textContent: t("editCosts") }), fields,
       review ? el("label", { className: "consent-row" }, confirm, t("confirmTerms")) : null),
     el("p", { className: "tiny", textContent: t("costNote") }),
@@ -73,7 +76,7 @@ export function reviewedOfferText(original, rev) {
 }
 
 export function offerQuestions(el, post, current, lang, tried) {
-  const label = t("offerQuestions") + " · Sarvam 105B";
+  const label = t("offerQuestions");
   const analyse = el("button", { type: "button", className: "ghost analyse-terms", textContent: label });
   const result = el("div", { className: "term-result", ariaLive: "polite" });
   const panel = el("section", { className: "offer-questions" }, analyse, result);

@@ -7,7 +7,7 @@ import { worksheet, sampleOffer, offerQuestions, reviewedOfferText } from "./off
 import { draftBook } from "../shared/drafts.js";
 import { PLAYBOOK_URL, followUpIcs, localDay, draftFor, rightsFor } from "../shared/rights.js";
 import { flatRoom } from "./flat.js";
-import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playRaw, preload, speak, unlock, voiceNow, speechProgress } from "./sound.js";
+import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playGuide, playRaw, preload, setSpeechRate, speak, stopGuide, unlock, voiceNow, speechProgress } from "./sound.js";
 import { canRecord, listen, release } from "./mic.js";
 import { wavBytes, wavData } from "./ear.js";
 import { FACTS } from "./facts.js";
@@ -48,6 +48,11 @@ const state = {
 };
 const MCP_URL = "https://soch-ke-batata-hoon.pages.dev/api/mcp";
 const tried = new Set();
+const setLatency = (id, ms) => {
+  if (!id || !Number.isFinite(Number(ms)) || Number(ms) <= 0) return;
+  state.latencies = state.latencies || {};
+  state.latencies[id] = Math.round(Number(ms));
+};
 const syncProductsPill = () => {
   const label = $("products")?.querySelector("span");
   if (!label) return;
@@ -263,6 +268,10 @@ async function chrome() {
   $("tongue").setAttribute("aria-pressed", String(state.own));
   $("tongue").title = state.own ? `Switch buttons to English (${ownName} active)` : `Switch buttons to ${ownName} (English active)`;
   $("tongue").setAttribute("aria-label", state.own ? `Show buttons and hints in English instead of ${ownName}` : `Show buttons and hints in ${ownName} instead of English`);
+  $("easyRead").title = $("easyRead").setAttribute("aria-label", t("easyRead")) || t("easyRead");
+  const guideOn = $("readScreen").getAttribute("aria-pressed") === "true";
+  $("readScreen").title = t(guideOn ? "stopGuide" : "readScreen");
+  $("readScreen").setAttribute("aria-label", t(guideOn ? "stopGuide" : "readScreen"));
   document.body.dataset.own = state.own ? "yes" : "no";
   if (document.body.dataset.screen === "play") { readout(state.last); progress(); setMeter(state.game.turns.length && state.open ? state.game.turns.at(-1).open : 0); }
   if (state.guided && !state.busy && !state.game.over) instructions();
@@ -275,6 +284,7 @@ greet();
 
 $("lang").value = state.lang;
 $("lang").onchange = () => {
+  stopGuide();
   state.lang = $("lang").value;
   try { localStorage.setItem("lang", state.lang); } catch {}
   book(state.lang);
@@ -416,6 +426,7 @@ async function checkConnection() {
 $("retryOnline").onclick = checkConnection;
 checkConnection();
 
+$("invite").addEventListener("close", () => stopGuide());
 const modes = $("modes");
 $("more").disabled = false;
 $("more").onclick = () => {
@@ -432,12 +443,45 @@ $("intro").onclick = () => { unlock(); opening(); };
 $("products").disabled = false;
 $("products").onclick = productGuide;
 
+// V6 Easy Read (A+): larger text, stronger contrast, calmer pacing, 0.85x seller audio.
+function applyEasyRead(on) {
+  document.body.classList.toggle("easy-read", on);
+  $("easyRead").setAttribute("aria-pressed", String(on));
+  setSpeechRate(on ? 0.85 : 1);
+  try { localStorage.setItem("easyRead", on ? "1" : "0"); } catch {}
+}
+applyEasyRead((() => { try { return localStorage.getItem("easyRead") === "1"; } catch { return false; } })());
+$("easyRead").onclick = () => applyEasyRead(!document.body.classList.contains("easy-read"));
+
+// V6 Spoken Guidance ("Read this screen to me"): pre-generated Bulbul v4 Flash MP3s.
+function currentGuideScreen() {
+  if ($("invite")?.open) return "offer";
+  if (document.body.dataset.screen === "play") return "play";
+  return "home";
+}
+$("readScreen").onclick = () => {
+  const btn = $("readScreen");
+  const scr = currentGuideScreen();
+  const lang = screenLang();
+  const url = `/voice/guide/${lang}-${scr}.mp3`;
+  const key = scr === "offer" ? "guideOffer" : scr === "play" ? "guidePlay" : "guideHome";
+  const started = playGuide(url, t(key), lang, () => {
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", t("readScreen"));
+  });
+  btn.setAttribute("aria-pressed", String(started));
+  const label = t(started ? "stopGuide" : "readScreen");
+  btn.setAttribute("aria-label", label);
+  btn.title = label;
+};
+
 // Group the integrations by the action that exercises them. Viewing the guide
 // never opens a microphone or spends from the purse.
 function productGuide() {
   const d = $("guide");
+  const lat = state.latencies || {};
   const entry = (id, name, role) => el("span", { className: tried.has(id) ? "is-tried" : "" },
-    el("b", {}, name, tried.has(id) ? el("i", { className: "tried-badge", textContent: "✓ Tried" }) : null),
+    el("b", {}, name, tried.has(id) ? el("i", { className: "tried-badge", textContent: "✓ Tried" + (lat[id] ? ` · ${lat[id]} ms` : "") }) : null),
     el("span", { textContent: typeof role === "string" && role.includes(" ") ? role : t(role) }));
   const group = (target, label, entries, available = true) => {
     const button = el("button", { type: "button", disabled: !available, className: "route" },
@@ -470,10 +514,13 @@ function productGuide() {
       testMcp.disabled = !live || !state.mcp;
     }
   };
+  const usedCount = tried.size;
   d.replaceChildren(
     closer(d),
-    el("h2", { id: "guideTitle", textContent: `${t("products")} · ${tried.size}/11 tried` }),
-    el("p", { textContent: t(live ? "fine" : "offline") }),
+    el("h2", { id: "guideTitle", textContent: t("underHoodTitle") }),
+    el("p", { className: "tiny", textContent: t("underHoodCount", { used: usedCount, total: 11 }) }),
+    el("div", { className: "hood-bar", role: "progressbar", ariaValueMin: "0", ariaValueMax: "11", ariaValueNow: String(usedCount) },
+      el("i", { style: `width:${Math.round((usedCount / 11) * 100)}%` })),
     group("checkOffer", "checkOffer", [
       ["docai", "Document AI", "ai_read"],
       ["105b", "Sarvam 105B", "4 personalised reply styles directly from home"],
@@ -486,11 +533,13 @@ function productGuide() {
     group("real", "real", [["dictate", "Dictate", "ai_dictate"], ["gemma", "Token Factory · Gemma 4", "ai_seller"]], live),
     group("callBtn", "callback", [["agents", "Voice Agents", "ai_call"]], state.calls),
     el("div", { className: "route route-static" },
-      el("strong", { textContent: "Your Real-Life Shield (from Check a real offer or any receipt)" }),
+      el("strong", { textContent: "Your Real-Life Shield" }),
       entry("studio", "Content Studio", "Clone your voice (with consent) to send a firm refusal clip"),
       entry("cowork", "Indus Cowork (MCP)", "Live JSON-RPC 2.0 server with 3 Save-More-Money tools"),
-      el("div", { className: "mcp-inline" }, el("code", { textContent: MCP_URL }), copyMcp, testMcp, mcpStatus),
-      mcpOut),
+      el("details", { className: "tech-drawer" },
+        el("summary", { textContent: "ⓘ " + t("techDetails") }),
+        el("div", { className: "mcp-inline" }, el("code", { textContent: MCP_URL }), copyMcp, testMcp, mcpStatus),
+        mcpOut)),
   );
 
   if (!d.open) present(d);
@@ -527,10 +576,13 @@ function setPlace(place) {
 }
 
 function goHome() {
+  stopGuide();
   clearDraft();
   setPlace("door");
   stopRehearsal();
   state.guided = false;
+  state.lineUrl = "";
+  $("replaySay").hidden = true;
   state.run++;
   hush();
   stopListening();
@@ -545,6 +597,7 @@ function goHome() {
 $("mute").onclick = () => {
   const on = $("mute").getAttribute("aria-pressed") !== "true";
   $("mute").setAttribute("aria-pressed", String(on));
+  $("replaySay").hidden = on || !state.lineUrl;
   mute(on);
   if (on) $("card").querySelector("audio")?.pause();
 };
@@ -687,6 +740,9 @@ async function ask(n, run) {
 let speechSequence = 0;
 async function say(line) {
   const url = sound(line);
+  state.lineUrl = url || "";
+  const mutedNow = $("mute").getAttribute("aria-pressed") === "true";
+  $("replaySay").hidden = !url || mutedNow;
   const bubble = $("say");
   const active = ++speechSequence;
   const update = () => {
@@ -704,6 +760,11 @@ async function say(line) {
   if (played === null) await wait(900 + line.text.length * 45);
   return played;
 }
+$("replaySay").onclick = () => {
+  if (!state.lineUrl) return;
+  unlock();
+  speak(state.lineUrl);
+};
 
 /** Which round it is, and what it can cost. */
 function progress() {
@@ -829,6 +890,10 @@ function offer(round) {
     }),
   );
   $("chips").hidden = $("quick").hidden = !list.length;
+  $("tourPause").hidden = true;
+  const showMicGuide = !state.guided && state.ready !== false && canRecord();
+  $("micGuide").hidden = !showMicGuide;
+  if (showMicGuide) $("micGuide").textContent = t("micStepIdle");
   replyMode(state.typed ? "type" : canRecord() ? "voice" : list.length ? "quick" : "type");
   $("demo").hidden = state.guided || state.ready === false || round !== "pitch" || !list.length;
   layout();
@@ -921,6 +986,8 @@ async function reply(input) {
       activity(input.wav ? "Saaras…" : "Sarvam…");
       v = await post("hear", body);
       markTried("prism", input.wav || v.hearMs != null ? "saaras" : "");
+      setLatency("prism", v.ms);
+      setLatency("saaras", v.hearMs);
       said = v.said;
       if (run !== state.run) return;
       you(said);
@@ -984,7 +1051,26 @@ async function reply(input) {
   $("you").hidden = true;
   $("stamp").hidden = true;
   if (state.game.over) finish(run);
-  else ask(state.game.round, run);
+  else {
+    if (state.guided && !still && now.round !== "trap") {
+      const pauseBox = $("tourPause");
+      const msg = now.round === "pitch"
+        ? t("tourPause1", { cost: rupees(now.lost) })
+        : t("tourPause2");
+      $("tourPauseText").textContent = msg;
+      pauseBox.hidden = false;
+      $("dock").classList.add("tour-pausing");
+      const ms = document.body.classList.contains("easy-read") ? 3800 : 2400;
+      await new Promise((resolve) => {
+        const timer = setTimeout(resolve, ms);
+        $("tourNext").onclick = () => { clearTimeout(timer); resolve(); };
+      });
+      pauseBox.hidden = true;
+      $("dock").classList.remove("tour-pausing");
+      if (run !== state.run) return;
+    }
+    ask(state.game.round, run);
+  }
 }
 
 /** That was not an answer. He says so, and asks to hear it again. Nothing is lost. */
@@ -1024,7 +1110,7 @@ async function answerBack(said, line, v, round) {
     if (!r.text) return null;
     markTried("105b");
     note("Sarvam 105B", "s_write", r.chatMs);
-    if (r.translateMs != null) { markTried("mayura"); note("Mayura", "s_translate", r.translateMs); }
+    if (r.translateMs != null) { markTried("mayura"); setLatency("mayura", r.translateMs); note("Mayura", "s_translate", r.translateMs); }
     preload(sound(r)).then((audio) => {
       if (audio && madeIn(sound(r)) > 0) { markTried("bulbul"); note("Bulbul v4 Flash", "s_say", madeIn(sound(r))); }
     });
@@ -1326,6 +1412,7 @@ function micFace(text) {
     levels.forEach(bar => bar.style.height = "4px");
   }
   $("mic").classList.toggle("on", !!text);
+  if (!$("micGuide").hidden) $("micGuide").textContent = t(text ? "micStepLive" : "micStepIdle");
   $("micText").textContent = text ?? t("speak");
 }
 
@@ -1884,7 +1971,7 @@ function rehearsal(who, turn, better, controls) {
     });
   }
   if (live) {
-    const askCoach = el("button", { type: "button", className: "ghost ask-coach", textContent: t("coachMe") + " · 105B" });
+    const askCoach = el("button", { type: "button", className: "ghost ask-coach", textContent: t("coachMe") });
     const feedback = el("section", { className: "line-coach", ariaLive: "polite" }, askCoach);
     guide.append(feedback);
     askCoach.onclick = async () => {
@@ -2185,6 +2272,7 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
         generated = result.drafts;
         elapsed = result.ms;
         markTried("105b");
+        setLatency("105b", result.ms);
       }
     } catch { /* A local reply is still usable when the service is busy or offline. */ }
     if (!disposed && ver === draftVer && book.resolve(generated, elapsed)) renderDraft();
@@ -2339,8 +2427,8 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
     el("option", { value: "test_refusal", textContent: t("auditReply") }));
   const mcpStatus = el("p", { className: "tiny", role: "status" });
   const mcpOut = el("pre", { hidden: true, className: "mcp-out" });
-  const copyMcp = el("button", { type: "button", className: "ghost", textContent: "Copy MCP URL" });
-  const runMcp = el("button", { type: "button", className: "solid", disabled: !live || !state.mcp, textContent: t("auditTab") });
+  const copyMcp = el("button", { type: "button", className: "ghost", textContent: "Copy connector URL" });
+  const runMcp = el("button", { type: "button", className: "solid", disabled: !live || !state.mcp, textContent: t("mcpAction") });
   copyMcp.onclick = async () => {
     try { await navigator.clipboard.writeText(MCP_URL); mcpStatus.textContent = "Copied connector URL."; }
     catch { mcpStatus.textContent = MCP_URL; }
@@ -2376,9 +2464,10 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
     }
   };
   pMcp.append(
-    el("p", { className: "tiny", textContent: pitch || summary(state.game).worst?.sellerSaid || state.game.turns.at(-1)?.sellerSaid }),
+    el("p", { className: "tiny", textContent: t("mcpPlain") }),
     mcpTool, runMcp, mcpStatus, mcpOut,
-    el("details", {}, el("summary", { textContent: "Cowork · MCP" }),
+    el("details", { className: "tech-drawer" }, el("summary", { textContent: "ⓘ " + t("techDetails") }),
+      el("p", { className: "tiny", textContent: "Powered by Indus Cowork (MCP) · JSON-RPC 2.0 · 3 tools" }),
       el("code", { className: "mcp-url", textContent: MCP_URL }), copyMcp),
   );
 
@@ -2496,18 +2585,22 @@ function showCard(sum) {
     el("div", { className: "tale" },
       el("div", { className: "tale-block" },
         decisions(game.turns.at(-1)),
+        el("h3", { className: "improve-label", textContent: t("resultImprove") }),
         coaching(game, report, progress),
-        el("details", { className: "turn-history", open: true }, el("summary", { textContent: t("decisions") }), turns),
+        el("details", { className: "turn-history", open: true }, el("summary", { textContent: t("resultDetails") }), turns),
         who.paper ? smallPrint(who.paper.found) : null,
       ),
-      shieldCard(who),
-      el("div", { className: "tale-block" },
-        street(),
-        state.guided ? tourOffer() : null,
-        el("div", { className: "cut" },
-          el("p", {},
-            state.ready === false ? null : (() => { const b = el("button", { type: "button", className: "link", textContent: t("real") + " / " + t("scan") }); b.onclick = () => invite(); return b; })())),
-        el("div", { className: "fact" }, el("p", {}, state.own ? t("fact_" + who.id) : fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
+      el("details", { className: "real-life-drawer" },
+        el("summary", { textContent: t("resultRealLife") }),
+        shieldCard(who),
+        el("div", { className: "tale-block" },
+          street(),
+          state.guided ? tourOffer() : null,
+          el("div", { className: "cut" },
+            el("p", {},
+              state.ready === false ? null : (() => { const b = el("button", { type: "button", className: "link", textContent: t("real") + " / " + t("scan") }); b.onclick = () => invite(); return b; })())),
+          el("div", { className: "fact" }, el("p", {}, state.own ? t("fact_" + who.id) : fact.text, " ", fact.url ? el("a", { href: fact.url, target: "_blank", rel: "noopener", textContent: fact.source }) : null)),
+        ),
       ),
     ),
   );
@@ -2799,7 +2892,12 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
       rehearseNote.hidden = !(paper && rev?.edited);
     });
     go.textContent = t("rehearse");
-    d.replaceChildren(closer(d), title, back, evidence, sheet, panel, note);
+    d.replaceChildren(
+      closer(d), title, back,
+      el("p", { className: "step-head", textContent: t("offerStep2") }),
+      evidence, sheet,
+      el("p", { className: "step-head", textContent: t("offerStep3") }),
+      panel, note);
     if (state.ready !== false) d.append(rehearseNote, go);
     title.focus();
     d.scrollTop = 0;
@@ -2837,6 +2935,7 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
     d.replaceChildren(...[
       closer(d),
       el("h2", { id: "inviteTitle", textContent: t(check ? "checkOffer" : shop ? "shopScene" : "i_title") }),
+      check ? el("p", { className: "step-head", textContent: t("offerStep1") }) : null,
       check ? el("p", { className: "tiny", textContent: t("redact") }) : null,
       check && state.ready !== false ? el("label", { className: "consent-row draft-opt" }, personalise, t("draftOpt")) : null,
       tabBar, pDescribe, pScan,

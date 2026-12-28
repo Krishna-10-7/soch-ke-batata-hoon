@@ -278,6 +278,8 @@ try {
     await page.click("#tour");
     for(let i=0;i<3;i++) await page.locator(".chip:enabled").first().click();
     const balance = await page.innerText(".kept b");
+    await page.waitForSelector("#card:visible");
+    if (await page.locator("#card .real-life-drawer").count()) await page.click("#card .real-life-drawer summary");
     await page.waitForSelector("#card .draft-source[data-origin=live]");
     assert.equal(await page.inputValue("#card #sp-draft textarea"), "I decline the Chamak plan.");
     await page.click(".acts .main");

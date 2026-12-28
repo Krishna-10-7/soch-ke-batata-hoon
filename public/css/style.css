@@ -356,7 +356,7 @@ dialog.has-paper > p { margin-top: 5px; font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 /* short phones: smaller type, tighter controls, so there is still somebody to look at */
 @media (max-height: 720px) and (max-width: 860px) {
-  .say { padding: 6px 12px 7px; top: calc(max(8px, env(safe-area-inset-top)) + 44px); max-height: 24dvh; }
+  .say { padding: 6px 12px 7px; top: calc(max(8px, env(safe-area-inset-top)) + 52px); max-height: 29dvh; }
   .who { font-size: 13px; line-height: 1.3; } .who i { display: none; }
   .words { font-size: 17px; line-height: 1.28; } .en { font-size: 15px; line-height: 1.32; margin-top: 2px; }
   .say[data-size=m] .words { font-size: 17px; line-height: 1.28; } .say[data-size=s] .words { font-size: 17px; line-height: 1.28; }
@@ -969,3 +969,72 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
   #say .words { min-height: 2.6em; }
   #sayEn:not([hidden]):not(:empty) { max-height: 5.5dvh; }
 }
+
+/* Remap V6: Easy Read (A+), spoken guidance, paced tour, 3-step offer, calm drawers */
+.easy-btn { font-weight: 800; font-size: 14px; letter-spacing: -.02em; }
+.easy-btn[aria-pressed=true], .guide-voice-btn[aria-pressed=true] { background: var(--gold); color: var(--night); border-color: var(--gold); }
+/* Ensure desktop English hero headline ("Let me think") never clips on 1280x720 */
+@media (min-width: 861px) {
+  .title { width: 46vw; overflow-x: visible; }
+  body[data-film=off] .title h1 { overflow: visible; }
+  .title h1:lang(en) { font-size: min(7.4vw, 14.5dvh, 126px); }
+}
+/* Scope 2-row header wrap strictly to title screen so play #say is never covered */
+@media (max-width: 480px) {
+  body[data-screen=title] .top { flex-wrap: wrap; gap: 6px; padding-inline: 8px; }
+  body[data-screen=title] .top-right { gap: 5px; margin-left: auto; flex-wrap: nowrap; }
+  .top .round { width: 44px; height: 44px; flex: none; }
+  .top .round.tongue { padding: 0 6px; width: auto; }
+  body[data-screen=title] .products { max-width: 52vw; font-size: 13.5px; padding: 6px 10px; }
+}
+@media (max-width: 420px) {
+  body[data-screen=title] .top { justify-content: space-between; }
+  body[data-screen=title] .top-right { width: 100%; justify-content: flex-end; gap: 4px; }
+  body[data-screen=title] .lang { margin-right: auto; }
+  .lang select { max-width: 30vw; padding: 0 5px; font-size: 13px; }
+  body[data-screen=title] .products { max-width: 100%; font-size: 13.5px; }
+}
+
+.scene-diff { display: inline-block; font-style: normal; font-size: 12px; font-weight: 800; color: var(--night); background: #ffdc76; padding: 1px 8px; border-radius: 999px; margin-top: 2px; }
+.scene-desc { display: block; font-size: 12.5px; line-height: 1.25; color: #dbece5; padding-inline: 6px; }
+.modes button:enabled small.scene-desc { display: block; }
+
+.dock.busy:has(#tourPause:not([hidden])) #lesson, .dock.tour-pausing #lesson { display: block; }
+.tour-pause { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: #fff3d1; color: var(--ink); border-left: 4px solid var(--brass); }
+.tour-pause p { margin: 0; font-size: 15px; font-weight: 600; flex: 1 1 180px; }
+.mic-guide { font-size: 15px; font-weight: 700; color: var(--cream); margin: 4px 0 2px; text-align: center; }
+.dock:has(.mic.on) .mic-guide { color: #ffda7a; }
+
+.replay-say { align-self: flex-end; margin-top: 2px; padding: 2px 9px; min-height: 28px; border-radius: 999px; border: 1px solid #c9b987; background: #fffaf0; color: var(--blue-deep); font-size: 13px; font-weight: 700; }
+.replay-say:hover { background: #fff0c7; }
+
+.hood-bar { height: 8px; border-radius: 999px; background: var(--mint); overflow: hidden; margin: 8px 0 12px; }
+.hood-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--good), var(--brass)); }
+
+.step-head { font-size: 14px; font-weight: 800; letter-spacing: .03em; color: var(--blue-deep); text-transform: uppercase; margin: 14px 0 4px; }
+.pressure-alert { margin: 8px 0 0; padding: 9px 12px; border-radius: 10px; background: #fff1cf; border-left: 4px solid #c96f28; color: #54280e; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.tech-drawer { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 6px; min-width: 0; max-width: 100%; }
+.tech-drawer summary { font-size: 14px; color: var(--blue-deep); font-weight: 700; cursor: pointer; min-height: 40px; display: flex; align-items: center; overflow-wrap: anywhere; }
+.tech-drawer code, #sp-mcp, .mcp-out, .mcp-inline { min-width: 0; max-width: 100%; overflow-wrap: anywhere; box-sizing: border-box; }
+#sp-mcp > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 420px) {
+  .shield-tabs button { font-size: 13px; padding: 6px 4px; line-height: 1.2; }
+}
+.improve-label { font-size: 16px; font-weight: 800; color: var(--blue-deep); margin-top: 6px; }
+.real-life-drawer { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
+.real-life-drawer > summary { color: var(--night); cursor: pointer; font-weight: 800; font-size: 18px; padding: 10px 0; min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mic.on { animation: mic-pulse 1.2s ease-in-out infinite; }
+  @keyframes mic-pulse { 50% { box-shadow: 0 0 0 8px rgba(185, 44, 38, .28); } }
+}
+
+/* Easy Read (A+) placed last so specificity cleanly overrides smaller mobile/data-size rules */
+body.easy-read { font-size: 19px; line-height: 1.58; }
+body.easy-read .lead { font-size: clamp(20px, 5vw, 31px); }
+body.easy-read .say .words, body.easy-read .say[data-size=m] .words, body.easy-read .say[data-size=s] .words { font-size: clamp(21px, 2vw, 26px); line-height: 1.44; }
+body.easy-read .say .en, body.easy-read .say[data-size=m] .en, body.easy-read .say[data-size=s] .en,
+body.easy-read .read, body.easy-read .hint, body.easy-read .tiny, body.easy-read #invite .tiny, body.easy-read .shield .tiny { font-size: 17px; line-height: 1.44; }
+body.easy-read .chip b { font-size: 19px; }
+body.easy-read .chip span { font-size: 16px; }
+body.easy-read button, body.easy-read input, body.easy-read select { border-width: 2px; }
+body.easy-read *, body.easy-read *::before, body.easy-read *::after { animation: none !important; transition: none !important; }

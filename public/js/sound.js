@@ -5,6 +5,8 @@ let out, voiceIn, wood, voiceGain, meter, street, streetGain, creakGain, creakTo
 let muted = false;
 let current = null;
 let rawSrc = null;
+let guideAudio = null;
+let speechRate = 1;
 let birdTimer = 0;
 let turn = 0; // goes up whenever somebody is told to be quiet, so a line still loading knows it is too late
 const decoded = new Map();
@@ -144,7 +146,7 @@ export function creak(speed, open) {
 export function mute(v) {
   muted = v;
   if (out) out.gain.setTargetAtTime(v ? 0 : 1, ac.currentTime, 0.02);
-  if (v) stopBirds();
+  if (v) { stopBirds(); stopGuide(); }
   else scheduleBirds();
 }
 
@@ -174,8 +176,75 @@ const made = new Map();
 /** How long Bulbul took over a live line, in ms. */
 export const madeIn = (url) => made.get(url) ?? 0;
 
+export function setSpeechRate(rate) {
+  const next = Math.max(0.7, Math.min(1.25, Number(rate) || 1));
+  if (current?.src && ac) {
+    current.offset = (current.offset || 0) + (ac.currentTime - current.started) * (current.rate || 1);
+    current.started = ac.currentTime;
+    current.rate = next;
+    try { current.src.playbackRate.value = next; } catch {}
+  }
+  speechRate = next;
+}
+
+const GUIDE_AUDIO = true; // Serve pre-generated Bulbul v4 Flash clips in public/voice/guide/*.mp3.
+
+export function stopGuide() {
+  if (!guideAudio) return;
+  const g = guideAudio;
+  guideAudio = null;
+  try { g.audio?.pause(); if (g.audio) g.audio.currentTime = 0; } catch {}
+  try { if (g.utter) window.speechSynthesis?.cancel(); } catch {}
+  g.onEnd?.();
+}
+
+export function playGuide(url, fallbackText, lang, onEnd) {
+  if (muted) { onEnd?.(); return false; }
+  if (guideAudio?.url === url) { stopGuide(); return false; }
+  stopGuide();
+  hush();
+  const speakFallback = () => {
+    if (!fallbackText || !("speechSynthesis" in window)) { onEnd?.(); return false; }
+    try {
+      const utter = new SpeechSynthesisUtterance(fallbackText);
+      utter.lang = lang === "od-IN" ? "or-IN" : lang || "en-IN";
+      utter.rate = speechRate;
+      const entry = { url, utter, onEnd };
+      guideAudio = entry;
+      const done = () => {
+        if (guideAudio === entry) { guideAudio = null; onEnd?.(); }
+      };
+      utter.onend = done;
+      utter.onerror = done;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+      return true;
+    } catch {
+      onEnd?.();
+      return false;
+    }
+  };
+  if (!GUIDE_AUDIO) return speakFallback();
+  const audio = new Audio(url);
+  audio.playbackRate = speechRate;
+  const entry = { url, audio, onEnd };
+  guideAudio = entry;
+  const done = () => {
+    if (guideAudio === entry) { guideAudio = null; onEnd?.(); }
+  };
+  audio.onended = done;
+  audio.onerror = () => {
+    if (guideAudio === entry) { guideAudio = null; speakFallback(); }
+  };
+  audio.play().catch(() => {
+    if (guideAudio === entry) { guideAudio = null; speakFallback(); }
+  });
+  return true;
+}
+
 export function hush() {
   turn++;
+  stopGuide();
   if (current) {
     const c = current;
     current = null;
@@ -199,8 +268,9 @@ export async function speak(url) {
   return new Promise((done) => {
     const src = ac.createBufferSource();
     src.buffer = buf;
+    src.playbackRate.value = speechRate;
     src.connect(voiceIn);
-    const me = { src, done, url, started: ac.currentTime };
+    const me = { src, done, url, started: ac.currentTime, offset: 0, rate: speechRate };
     current = me;
     src.onended = () => {
       if (current === me) current = null;
@@ -236,7 +306,8 @@ export function speechProgress(url) {
   if (!current || current.url !== url || muted) return null;
   const dur = current.src?.buffer?.duration;
   if (!dur) return null;
-  return Math.max(0, Math.min(1, (ac.currentTime - current.started) / dur));
+  const played = (current.offset || 0) + (ac.currentTime - current.started) * (current.rate || 1);
+  return Math.max(0, Math.min(1, played / dur));
 }
 
 const wave = new Uint8Array(512);
