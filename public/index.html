@@ -43,6 +43,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
     <span data-t="productLink">Under the hood</span>
   </button>
+  <button type="button" id="hearStory" aria-haspopup="dialog" aria-controls="welcome">Hear the story</button>
   <button class="wordmark" id="home" type="button" aria-label="Back to the start"><span id="small" lang="hi">सोच के बताता हूँ</span></button>
   <button class="wordmark exit-scene" id="exitScene" type="button" data-t="choose">Choose a scene</button>
   <div class="top-right">
@@ -58,7 +59,7 @@
   <p class="sr" id="announce" role="status"></p>
   <section class="title" id="title">
     <h1 id="big" lang="hi"><span>सोच के</span><span>बताता हूँ</span></h1>
-    <div id="tagline" data-t="tagline">India’s most expensive sentence</div>
+    <div id="tagline" data-t="purpose">Practise saying no. Check what an offer costs.</div>
     <p class="lead" id="lead">A seller is at your door.<br>Can you say no and keep <strong>₹50,000</strong>?</p>
     <div class="starts">
       <button class="go" id="answer" type="button" disabled>Protect ₹50,000</button>
@@ -125,6 +126,35 @@
 
 <button type="button" class="skip" id="skip" data-t="skip" tabindex="-1">Skip</button>
 
+<dialog id="welcome" aria-labelledby="languageTitle">
+  <div class="story-art" aria-hidden="true"><div id="bikeStage"></div></div>
+  <div class="story-body">
+    <div class="story-nav">
+      <button type="button" id="storyLanguage" hidden></button>
+      <button type="button" id="storySkip">Skip</button>
+    </div>
+    <section id="languagePage">
+      <h2 id="languageTitle" tabindex="-1">Choose your language</h2>
+      <p lang="hi" class="story-hindi">अपनी भाषा चुनें</p>
+      <label class="story-option"><input id="storySound" type="checkbox" checked> Play story with sound</label>
+      <div id="languageGrid"></div>
+    </section>
+    <section id="dialoguePage" hidden>
+      <div id="storyBars" aria-hidden="true"></div>
+      <h2 id="storyKicker" tabindex="-1"></h2>
+      <div id="storyText" aria-live="polite" aria-atomic="true">
+        <strong id="storySpeaker"></strong>
+        <p id="storyLine"></p>
+        <a id="studyLink" lang="en" target="_blank" rel="noopener noreferrer" href="https://anon.org.in/wp-content/uploads/2023/08/Anon-YWCA-Rep-2020-21.pdf#page=188" hidden>YWCA India × ANON · 2020–21 · p. 188 ↗</a>
+      </div>
+      <div id="storyPlayer"></div>
+      <div class="story-steps">
+        <button id="storyPrev" type="button">←</button>
+        <button id="storyNext" type="button"></button>
+      </div>
+    </section>
+  </div>
+</dialog>
 <dialog id="modes" aria-labelledby="modeTitle">
   <h2 id="modeTitle" data-t="choose">Choose a scene</h2>
   <button class="link" type="button" id="retryOnline" data-t="retryOnline" hidden>Retry connection</button>

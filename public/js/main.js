@@ -1,4 +1,5 @@
 // The evening's entertainment: who is at the door, what they say, and what you say back.
+import { welcome } from "./welcome.js";
 import { exerciseFor } from "../shared/situations.js";
 import { questionsFor } from "../shared/consent.js";
 import { transferResult } from "../shared/practice.js";
@@ -252,6 +253,7 @@ function fitTitle() {
 addEventListener("resize", fitTitle);
 
 /** Buttons, labels and hints. */
+let updateStoryLabel;
 async function chrome() {
   const lang = screenLang();
   await useWords(lang);
@@ -259,6 +261,7 @@ async function chrome() {
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll("[data-t]")) n.textContent = t(n.dataset.t);
   syncProductsPill();
+  updateStoryLabel?.();
   const [first, second = ""] = parts("challenge", "break");
   const [before, after = ""] = second.split("{money}");
   $("lead").replaceChildren(first, el("br"), before, el("strong", { textContent: rupees(START_MONEY) }), after);
@@ -3243,6 +3246,16 @@ async function picture(sum, metrics) {
 
 
 addEventListener("pagehide", () => { release(); clearCloneUrl(); });
+
+updateStoryLabel = welcome({
+  present, stopGuide, screenLang, challenge: named >= 0,
+  choose(lang) {
+    state.own = true;
+    try { localStorage.setItem("own", "yes"); } catch {}
+    $("lang").value = lang;
+    $("lang").onchange();
+  },
+});
 
 // Paint the controls and accept input before the first GPU work.
 requestAnimationFrame(() => setTimeout(loadRoom, 0));

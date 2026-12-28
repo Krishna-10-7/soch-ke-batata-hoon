@@ -1,5 +1,6 @@
 // Run after build:front. Use a local, offline health response so these checks
 // never spend money or call a model. Only the real Pages output is served.
+import { checkStory } from "./check-story.mjs";
 import { checkOffer } from "./check-offer.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
@@ -31,7 +32,18 @@ const server = createServer((req, res) => {
     res.setHeader("Content-Type", mime[ext] ?? "application/octet-stream");
     if (compress) res.setHeader("Content-Encoding", "br");
     if (path.startsWith("/assets/")) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
-    res.end(cache.get(path));
+    // Audio controls can seek on Pages. Honour Chrome's single byte range here too.
+    const bytes = cache.get(path);
+    const range = ext === "mp3" && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range);
+    if (ext === "mp3") res.setHeader("Accept-Ranges", "bytes");
+    if (range) {
+      const from = Number(range[1]);
+      const to = range[2] ? Math.min(Number(range[2]), bytes.length - 1) : bytes.length - 1;
+      if (from > to) return res.writeHead(416, { "Content-Range": "bytes */" + bytes.length }).end();
+      res.writeHead(206, { "Content-Range": `bytes ${from}-${to}/${bytes.length}`, "Content-Length": to - from + 1 });
+      return res.end(bytes.subarray(from, to + 1));
+    }
+    res.end(bytes);
   } catch {
     failures.push(path);
     res.writeHead(404).end();
@@ -45,7 +57,9 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
   console.log("Chromium", browser.version());
-  if (!benchmark) await checkOffer(browser, origin);
+  const storyOnly = process.argv.includes("--story");
+  if (!benchmark && !process.argv.includes("--offer")) await checkStory(browser, origin);
+  if (!benchmark && !storyOnly) await checkOffer(browser, origin);
   if (benchmark) {
     const results = [];
     for (let i = 0; i < 5; i++) {
@@ -98,11 +112,13 @@ try {
       const values = results.map((r) => r[key]).sort((a, b) => a - b);
       console.log(key, "median", values[2], "worst", values[4]);
     }
-  } else if (!process.argv.includes("--offer")) {
+  } else if (!storyOnly && !process.argv.includes("--offer")) {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     page.on("pageerror", (e) => failures.push(e.message));
     await page.goto(origin + "/?who=uncle&lang=ta-IN");
     await page.waitForSelector(".flat #answer:enabled");
+    assert.ok(await page.isHidden("#welcome"), "seller links go straight to the requested challenge");
+    await page.addInitScript(() => localStorage.setItem("door.story.v1", "seen"));
     assert.equal(await page.inputValue("#lang"), "ta-IN");
     for (const [width, height] of [[320,568],[390,844],[844,390],[768,1024],[1366,768]]) {
       await page.setViewportSize({ width, height });
@@ -302,6 +318,7 @@ try {
     await page.waitForSelector('.solo-summary[data-held="true"]');
     await page.keyboard.press("Escape");
     assert.equal(await page.innerText(".kept b"),balance);
+    await page.waitForFunction(() => !history.state?.doorPanel);
     await page.addInitScript(() => Object.defineProperty(window, "AudioWorkletNode", { value: undefined }));
     await page.reload();
     await page.click("#answer");

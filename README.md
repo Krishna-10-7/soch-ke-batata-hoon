@@ -36,6 +36,14 @@ We tried both replies against the same live Sarvam Prism question on 28 December
 
 The badges above update automatically. The table records individual checks. Dictate returned a transcript without fallback in 15.1 seconds in this run. The health endpoint reports configuration. The [full report](docs/live-proof.md) shows which services actually answered.
 
+## Your first visit
+
+Pick your language and a short animated conversation starts. Ravi offers Aman his bike for ₹40,000. Aman says “Soch ke batata hoon.” Ravi hears a possible sale. Aman starts figuring out where to find the money for a bike he doesn't want. Hear him try again, then choose **Protect ₹50,000** on the home screen to practise your own reply to a salesperson with play money.
+
+In an online survey of 200 people, 28.5% answered yes and 52% answered sometimes when asked about difficulty saying no. The story's **161 out of 200** describes those respondents only. The bike is a fictional example. [YWCA India and ANON Global Foundation, 2020–21, p. 188, question 2](https://anon.org.in/wp-content/uploads/2023/08/Anon-YWCA-Rep-2020-21.pdf#page=188)
+
+All 11 versions use Sarvam Bulbul voices with timed captions and gestures. Playback needs no microphone, API key or live generation. Turn off sound to read at your own pace. **A+** enlarges text, slows the audio and waits for you to continue at the end. Use **Hear the story** on the home screen to replay it. The browser remembers completion or Skip. Direct seller challenge links bypass the story.
+
 ## Try it in a minute
 
 Choose English to follow these button labels. **Show me how** runs a guided example without a microphone or API key. **A+** enlarges text, and the headphones button reads the screen aloud.
@@ -109,9 +117,13 @@ npm run build:front
 npm run check:ui
 ```
 
-Set `CHROMIUM` to a local Chromium executable if necessary. The UI suite uses offline or mocked services. Run `node scripts/check-ui.mjs --offer` after building for the focused offer checks.
+Set `CHROMIUM` to a local Chromium executable if necessary. Run `node scripts/check-ui.mjs --story` after building the site to test first visits. The UI suite uses offline or mocked services. Run `node scripts/check-ui.mjs --offer` after building for the focused offer checks.
 
 To repeat the production checks, run `npm run verify:live`. This uses fictional offers and bundled samples, calls live services, consumes deployment quota and rewrites [the report](docs/live-proof.md).
+
+### Optional voice regeneration
+
+Edit the [seven lines in each language](scripts/story-script.mjs). With ffmpeg on PATH, `node scripts/build-stories.mjs --cached` rebuilds MP3s, captions and mouth movements from previously cached audio, failing if a recording is missing. To synthesize missing lines, set `SARVAM_API_KEY` locally and run `node scripts/build-stories.mjs`. This makes paid Sarvam requests. Normal builds use the checked-in audio.
 
 ## Privacy and limits
 
