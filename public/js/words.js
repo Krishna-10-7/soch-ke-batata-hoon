@@ -51,6 +51,9 @@ export const EN = {
   importCalendar: "Import the file into your calendar",
   practiceNext: "Next practice",
   confirmTerms: "I checked these amounts and periods against the original.",
+  amountsChanged: "Amounts changed. Replies still reflect the earlier offer.",
+  updateReplies: "Update replies",
+  rehearseReviewed: "Rehearsal uses your reviewed amounts. Your original scan stays separate.",
   // title
   quick: "Quick replies",
   type_short: "Type",

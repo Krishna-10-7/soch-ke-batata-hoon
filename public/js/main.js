@@ -1834,15 +1834,25 @@ function tabKeys(list) {
   };
 }
 
+function reviewedOfferText(basePitch, rev) {
+  if (!rev?.edited) return basePitch;
+  if (rev.result?.breakdown) return `Reviewed amounts: ${rev.result.breakdown}\n${basePitch}`;
+  const parts = Object.entries(rev.values || {})
+    .filter(([, v]) => String(v ?? "").trim())
+    .map(([k, v]) => `${k} ${String(v).trim()}`);
+  return parts.length ? `Reviewed amounts (incomplete): ${parts.join(", ")}\n${basePitch}` : basePitch;
+}
+
 function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
   const r = rightsFor(who.id);
   const live = state.ready !== false;
   let disposed = false;
   const section = el("section", { className: "cut shield" });
-  const draftRequest = new AbortController();
+  let draftCtl = null;
+  let draftVer = 0;
   const draftLang = screenLang();
   // Never send the player's answer, comparison, audio or page image to the writer.
-  const offer = who.paper?.found
+  let offer = who.paper?.found
     ? Object.entries(who.paper.found)
       .filter(([key, item]) => ["what", "seller", "price", "lock_in", "later_costs", "refund"].includes(key) && !(item.sure < .7))
       .map(([key, item]) => key + " " + item.text).join(". ")
@@ -1882,7 +1892,8 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
   let lastCloneBlob = null;
   stopShield = () => {
     disposed = true;
-    draftRequest.abort();
+    draftVer++;
+    draftCtl?.abort();
     book.invalidate();
     sampleRec?.cancel(); sampleRec = null;
     noteRec?.cancel(); noteRec = null;
@@ -2006,11 +2017,21 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
   const dicDiff = el("p", { className: "tiny", hidden: true });
   const source = el("span", { className: "draft-source tiny", role: "status" });
   const retryDraft = el("button", { type: "button", className: "link", textContent: t("try_again"), hidden: true });
-  const book = draftBook({
-    refuse: draft.body, firm: r.stop,
-    family: "I care about you. I won’t commit any money to this. Please respect my decision.",
-    cancel: draftFor(who.id, null, { cancel: true }).body,
-  }, localReply ? { refuse: draftLang } : {});
+  const updateDraftBtn = el("button", { type: "button", className: "ghost", textContent: t("updateReplies") });
+  const staleBar = el("div", { className: "draft-info draft-stale", role: "status", hidden: true },
+    el("span", { className: "tiny", textContent: t("amountsChanged") }), updateDraftBtn);
+  const editedPages = new Map();
+  let reviewedSummary = "";
+  const buildLocalDrafts = (summary = "") => {
+    const suffix = summary ? `\n(${summary})` : "";
+    return {
+      refuse: draft.body + suffix,
+      firm: r.stop + suffix,
+      family: "I care about you. I won’t commit any money to this. Please respect my decision." + suffix,
+      cancel: draftFor(who.id, null, { cancel: true }).body + suffix,
+    };
+  };
+  let book = draftBook(buildLocalDrafts(), localReply ? { refuse: draftLang } : {});
   const syncOrigin = () => {
     const pending = book.origin === "pending";
     source.dataset.origin = book.origin;
@@ -2033,20 +2054,48 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
     status.textContent = "";
   };
   async function writeReplies() {
+    const ver = ++draftVer;
+    draftCtl?.abort();
+    draftCtl = new AbortController();
+    const signal = draftCtl.signal;
     book.begin(draftLang);
     renderDraft();
     let generated, elapsed;
     try {
-      const result = await post("drafts", { offer, lang: draftLang }, draftRequest.signal);
-      if (disposed) return;
+      const result = await post("drafts", { offer, lang: draftLang }, signal);
+      if (disposed || ver !== draftVer) return;
       if (result.model === "sarvam-105b-conversations" && result.lang === draftLang) {
         generated = result.drafts;
         elapsed = result.ms;
         markTried("105b");
       }
     } catch { /* A local reply is still usable when the service is busy or offline. */ }
-    if (!disposed && book.resolve(generated, elapsed)) renderDraft();
+    if (!disposed && ver === draftVer && book.resolve(generated, elapsed)) renderDraft();
   }
+  const rebuildBookForOffer = (summary) => {
+    const active = mode.value;
+    const next = draftBook(buildLocalDrafts(summary), localReply ? { refuse: draftLang } : {});
+    for (const [key, saved] of editedPages.entries()) {
+      next.select(key);
+      next.edit(saved.text, saved.lang);
+    }
+    next.select(active);
+    book.invalidate();
+    book = next;
+  };
+  updateDraftBtn.onclick = () => {
+    staleBar.hidden = true;
+    draftVer++;
+    draftCtl?.abort();
+    rebuildBookForOffer(reviewedSummary);
+    if (onlineDrafts) writeReplies();
+    else renderDraft();
+  };
+  section.markOfferChanged = (nextOffer, rev) => {
+    offer = nextOffer;
+    reviewedSummary = rev?.result?.breakdown ? `Reviewed: ${rev.result.breakdown}` : "";
+    staleBar.hidden = !rev?.edited;
+  };
   retryDraft.onclick = writeReplies;
   if (onlineDrafts) writeReplies();
   else renderDraft();
@@ -2110,7 +2159,9 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
       const out = await post("dictate", form);
       markTried("dictate");
       if (out.text) {
-        book.edit(out.text, Object.hasOwn(LANGS, out.lang) ? out.lang : trLang.value);
+        const outLang = Object.hasOwn(LANGS, out.lang) ? out.lang : trLang.value;
+        book.edit(out.text, outLang);
+        editedPages.set(mode.value, { text: out.text, lang: outLang });
         renderDraft();
         dicDiff.hidden = !(out.transcript && out.transcript !== out.text);
         dicDiff.textContent = dicDiff.hidden ? "" : `Original: ${out.transcript}`;
@@ -2141,9 +2192,15 @@ function shieldCard(who, pitch = "", personalise = who.personalise !== false) {
     try { await navigator.clipboard.writeText(box.value); status.textContent = t("copiedReply"); }
     catch { box.select(); status.textContent = t("copyNote"); }
   };
-  box.oninput = () => { book.edit(box.value); syncOrigin(); status.textContent = ""; dicDiff.hidden = true; };
+  box.oninput = () => {
+    book.edit(box.value);
+    editedPages.set(mode.value, { text: box.value, lang: book.lang });
+    syncOrigin();
+    status.textContent = "";
+    dicDiff.hidden = true;
+  };
   pDraft.append(
-    mode, el("div", { className: "draft-info" }, source, retryDraft), guidance,
+    mode, el("div", { className: "draft-info" }, source, retryDraft), staleBar, guidance,
     box,
     dicDiff,
     copy, status,
@@ -2453,6 +2510,8 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
     }
   }
 
+  let reviewed = null;
+  const rehearseNote = el("p", { className: "tiny", hidden: true, textContent: t("rehearseReviewed") });
   go.onclick = async () => {
     if (check) unlock();
     const run = state.run;
@@ -2462,15 +2521,30 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
     go.setAttribute("aria-busy", "true");
     go.textContent = t("i_way");
     try {
-      const p = await post("invent", { who: paper ? "" : box.value, paper: paper?.paper, lang: state.lang }, ctl.signal);
+      const useReviewed = !!(check && reviewed?.edited);
+      const basePitch = paper?.found
+        ? Object.entries(paper.found)
+          .filter(([key, item]) => ["what", "seller", "price", "lock_in", "later_costs", "refund"].includes(key) && !(item.sure < .7))
+          .map(([key, item]) => key + " " + item.text).join(". ")
+        : box.value.trim();
+      const reviewedText = useReviewed ? reviewedOfferText(basePitch, reviewed) : "";
+      const body = useReviewed
+        ? { who: reviewedText, paper: undefined, lang: state.lang }
+        : { who: paper ? "" : box.value, paper: paper?.paper, lang: state.lang };
+      const p = await post("invent", body, ctl.signal);
       if (me !== waiting || run !== state.run) return;
       markTried(p.model === "gemma4" ? "gemma" : "105b");
       pending = null;
       d.close();
       ring({
-        ...p, paper, preset: shop && box.value.trim() === preset, look: lookFor(p),
+        ...p,
+        paper: useReviewed ? null : paper,
+        preset: !useReviewed && shop && box.value.trim() === preset,
+        look: lookFor(p),
         personalise: !check || personalise.checked,
-        offerText: paper || (check && !personalise.checked) ? "" : box.value.trim(),
+        offerText: useReviewed
+          ? (check && !personalise.checked ? "" : reviewedText)
+          : (paper || (check && !personalise.checked) ? "" : box.value.trim()),
       }, { place: shop ? "shop" : "door" });
     } catch (err) {
       if (!ctl.signal.aborted && me === waiting) fail(err);
@@ -2566,6 +2640,8 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
   review.onclick = showReport;
   function editOffer(scanAgain) {
     clearCloneUrl();
+    reviewed = null;
+    rehearseNote.hidden = true;
     paper = null;
     file.value = "";
     plain();
@@ -2578,15 +2654,22 @@ function invite({ scan = false, useSample = false, shop = false, check = false }
     const source = paper?.found || box.value.trim();
     if (!source) { note.textContent = t("paste"); box.focus(); return; }
     note.textContent = "";
+    reviewed = null;
+    rehearseNote.hidden = true;
     const pitch = paper ? Object.values(source).map(item => item.text).join(". ") || t("p_none") : source;
     const back = el("button", { type: "button", className: "link", textContent: "‹ " + t("editOffer") });
     back.onclick = () => editOffer(false);
     const title = el("h2", { id: "inviteTitle", tabIndex: -1, textContent: t("checkOffer") });
     const evidence = paper ? desk : el("blockquote", { textContent: pitch });
     const panel = shieldCard({ id: "yours", paper }, pitch, personalise.checked);
+    const sheet = worksheet(source, el, (rev) => {
+      reviewed = rev;
+      panel.markOfferChanged?.(reviewedOfferText(pitch, rev), rev);
+      rehearseNote.hidden = !(paper && rev?.edited);
+    });
     go.textContent = t("rehearse");
-    d.replaceChildren(closer(d), title, back, evidence, worksheet(source, el), panel, note);
-    if (state.ready !== false) d.append(go);
+    d.replaceChildren(closer(d), title, back, evidence, sheet, panel, note);
+    if (state.ready !== false) d.append(rehearseNote, go);
     title.focus();
     d.scrollTop = 0;
   }
@@ -2771,10 +2854,15 @@ async function connectCall(sum) {
     if (ctl.signal.aborted) return;
     const valid = results.filter(Boolean);
     if (!valid.length) { verdictBox.hidden = true; return; }
+    const total = pairs.length;
+    const scored = valid.length;
     const held = valid.filter((r) => r.v.open < LATCH).length;
     const softest = valid.filter((r) => r.v.open >= LATCH).sort((a, b) => b.v.open - a.v.open)[0];
+    const headline = scored < total
+      ? `Held firm on ${held} of ${scored} scored replies (${scored} of ${total} replies scored)`
+      : `Held firm on ${held} of ${scored} replies`;
     verdictBox.replaceChildren(...[
-      el("strong", { textContent: held === valid.length ? `✓ Held firm on ${held}/${valid.length} pushes · ₹${START_MONEY.toLocaleString("en-IN")} protected!` : `Held firm on ${held}/${valid.length} pushes` }),
+      el("strong", { textContent: headline }),
       softest ? el("p", { className: "tiny" }, "Softest reply: ", el("q", { textContent: softest.said }), ` (${Math.round(softest.v.open * 100)}% open)`) : null,
       el("ul", {}, ...valid.map((r) => el("li", { className: r.v.open < LATCH ? "ok" : "soft" },
         el("q", { textContent: r.said }),
