@@ -395,7 +395,7 @@ async function checkConnection() {
   const retry = $("retryOnline");
   retry.disabled = true;
   for (const id of onlineActions) {
-    const label = $(id).querySelector("small");
+    const label = $(id).querySelector("small:not(.scene-desc)");
     label.dataset.t = "checking";
     label.textContent = t("checking");
   }
@@ -409,7 +409,7 @@ async function checkConnection() {
   state.clone = !!h?.clone;
   state.mcp = state.ready && h.mcp !== false;
   for (const id of onlineActions) {
-    const button = $(id), label = button.querySelector("small");
+    const button = $(id), label = button.querySelector("small:not(.scene-desc)");
     button.disabled = !(id === "callBtn" ? state.calls : state.ready);
     label.dataset.t = "unavailable";
     label.textContent = t("unavailable");
