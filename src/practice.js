@@ -95,7 +95,12 @@ export async function generatePractice(sarvam, { task, input, lang }) {
     language.script.test(s) && fitToSay(s, max) && !/[<>]|https?:|www\.|\p{N}/iu.test(s);
   // Retry a formatting error once, without sending the invalid completion back.
   for (const temperature of [0.4, 0.1]) {
-    const result = await sarvam.chat(messages, { schema: typeof task.schema === "function" ? task.schema(input) : task.schema, temperature, maxTokens: 600, retries: 0, timeoutMs: 6500 });
+    let result = null;
+    try {
+      result = await sarvam.chat(messages, { schema: typeof task.schema === "function" ? task.schema(input) : task.schema, temperature, maxTokens: 600, retries: 0, timeoutMs: 6500 });
+    } catch {
+      continue;
+    }
     const parsed = result && task.parse(result, input, valid);
     if (parsed) return parsed;
   }

@@ -1894,11 +1894,12 @@ function rehearsal(who, turn, better, controls) {
       try {
         const result = await post("practice", { task: "coach", lang, scene: state.exercise, question: turn.sellerSaid, reply: turn.customerSaid }, coachRequest.signal);
         if (!feedback.isConnected || solo || coachRequest.signal.aborted) return;
-        const at = turn.customerSaid.indexOf(result.phrase);
+        const said = turn.customerSaid.replace(/\s+/g, " ").trim();
+        const at = said.indexOf(result.phrase);
         if (at < 0 || !result.alternative) throw new Error();
         markTried("105b");
-        const quote = el("q", { lang }, turn.customerSaid.slice(0, at), el("mark", { textContent: result.phrase }),
-          turn.customerSaid.slice(at + result.phrase.length));
+        const quote = el("q", { lang }, said.slice(0, at), el("mark", { textContent: result.phrase }),
+          said.slice(at + result.phrase.length));
         const use = suggestion(t("or_try"), result.alternative);
         use.querySelector("q").lang = lang;
         feedback.replaceChildren(el("small", { textContent: t("liveTurn") + " · Sarvam 105B" }), quote,

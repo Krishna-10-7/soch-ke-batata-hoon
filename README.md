@@ -10,7 +10,7 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 ## Try it in a minute
 
-[Walk through Remap V5 locally](docs/v5-demo.md) to try live coaching, separate decisions and a fresh pitch. The linked videos show the earlier practice experience. The sample and guided demo work without an API key or microphone.
+[Walk through the V5 adaptive practice flow](docs/v5-demo.md) to try live coaching, separate decisions and a fresh pitch. The linked videos show the earlier practice experience. The sample and guided demo work without an API key or microphone.
 
 1. Choose **Check a real offer → Try a phone offer**. The sample includes a ₹999 processing fee.
 2. Open **Check or change the amounts**. Change the fee and watch the total update.

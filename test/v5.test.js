@@ -61,3 +61,20 @@ test("offer questions reject invented prices and never show fabricated evidence"
   assert.equal(await simulate(job,{ ...r, third:"Can I pay ₹100?" }),null);
   assert.equal(await simulate(job,{ ...r, third:r.first }),null);
 });
+test("practice retries after a chat parse error and incomplete offer fields are trimmed", async () => {
+  let calls = 0;
+  const question = "Shall I activate your gym membership?";
+  const res = await generatePractice({
+    chat: async (_m, opts) => {
+      calls++;
+      if (calls === 1) { assert.equal(opts.temperature, 0.4); throw new SyntaxError("bad json"); }
+      assert.equal(opts.temperature, 0.1);
+      return { question };
+    },
+  }, practiceRequest({ task: "challenge", setting: "gym", reason: "excuse", lang: "en-IN" }));
+  assert.deepEqual(res, { question, scene: "custom" });
+  assert.equal(calls, 2);
+  const inc = reviewedOfferText("Phone ₹3,000/mo", { edited: true, values: { fee: " 500 ", upfront: "0", monthly: "" } });
+  assert.match(inc, /fee 500/);
+  assert.doesNotMatch(inc, /upfront 0/);
+});

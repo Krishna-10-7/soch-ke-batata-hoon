@@ -1,6 +1,6 @@
 # Remap V5 walkthrough
 
-Use the [local setup](../README.md#run-it-locally) with live services configured. Choose English to match these labels. The screenshots show scripted, fictional inputs on the local build with live Sarvam responses. Generated wording and verdicts can vary. These examples measure the software path. Human testing is a separate step.
+Try this on the [live app](https://soch-ke-batata-hoon.pages.dev) or using the [local setup](../README.md#run-it-locally) with live services configured. Choose English to match these labels. The screenshots show scripted, fictional inputs on the local build with live Sarvam responses. Generated wording and verdicts can vary. These examples measure the software path. Human testing is a separate step.
 
 ## From hesitation to an independent answer
 

@@ -914,7 +914,7 @@ body:has(#rewind[open]) :is(.card, .shade, .top) { visibility: hidden; }
 .turns .exchange { grid-column: 1 / -1; display: grid; gap: 3px; }
 .exchange span { color: #61594d; font-size: 15px; }
 .exchange q { line-height: 1.35; }
-.turn-retry { min-height: 40px; align-self: center; }
+.turn-retry { min-height: 44px; align-self: center; }
 .turns .why { align-self: center; }
 .line-coach:not(:has(.ask-coach)) { background: #fff1c9; border-inline-start: 4px solid #ba6d11; border-radius: 9px; padding: 12px; }
 .line-coach small { font-weight: 800; color: #175343; }

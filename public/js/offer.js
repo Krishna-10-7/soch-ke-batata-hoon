@@ -64,7 +64,9 @@ export function reviewedOfferText(original, rev) {
   if (!rev?.edited) return original;
   // Do not supply the original figures alongside their corrections.
   const context = original.replace(/(?:₹\s*)?\p{N}[\p{N}.,]*/gu, "…");
-  const fields = Object.entries(rev.values ?? {}).filter(([, value]) => /^(?:\d+\.?\d*)$/.test(value))
+  const fields = Object.entries(rev.values ?? {})
+    .map(([key, value]) => [key, String(value ?? "").trim()])
+    .filter(([, value]) => /^(?:\d+\.?\d*)$/.test(value) && Number(value) > 0)
     .map(([key, value]) => key + " " + value).join(", ");
   const reviewed = rev.result?.breakdown || "(incomplete) " + fields;
   return "Reviewed amounts: " + reviewed + "\nOriginal terms: " + context;

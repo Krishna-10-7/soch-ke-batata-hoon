@@ -234,7 +234,9 @@ export function playRaw(int16, rate) {
 
 export function speechProgress(url) {
   if (!current || current.url !== url || muted) return null;
-  return Math.min(1, (ac.currentTime - current.started) / current.src.buffer.duration);
+  const dur = current.src?.buffer?.duration;
+  if (!dur) return null;
+  return Math.max(0, Math.min(1, (ac.currentTime - current.started) / dur));
 }
 
 const wave = new Uint8Array(512);
