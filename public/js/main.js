@@ -1091,12 +1091,25 @@ async function reply(input) {
   }
 }
 
+$("lossDetails").addEventListener("toggle", () => {
+  if ($("lossDetails").open) $("lossMath").scrollIntoView({ block: "nearest" });
+});
+
+const waitForClose = dialog => new Promise(resolve => dialog.addEventListener("close", resolve, { once: true }));
+
 async function explainDeduction(turn, run) {
   // Let the balance settle. Use the seller's language even with English controls.
   const [words] = await Promise.all([
     Promise.race([state.visitWords, wait(1500).then(() => EN)]),
     wait(still ? 0 : 900),
   ]);
+  // A player can open Why? while the money is counting down. Let them finish
+  // reading it before taking focus, without starting the next seller line.
+  while (run === state.run) {
+    const panel = document.querySelector("dialog[open]");
+    if (!panel) break;
+    await waitForClose(panel);
+  }
   if (run !== state.run) return;
   const d = $("deduction");
   const { advice, alternative } = lesson(state.game, state.who, turn);
@@ -1110,7 +1123,7 @@ async function explainDeduction(turn, run) {
   $("lossTry").textContent = label("lossTry");
   $("lossLine").textContent = turn.kind === "curious" ? label("lossInfo") : alternative?.text ?? label("declineBank");
   $("lossDetails").open = false;
-  $("lossSummary").textContent = label("lossSummary") + "  ·  " + rupees(before) + " → " + rupees(after);
+  $("lossSummary").replaceChildren(label("lossSummary") + " ", el("span", { textContent: rupees(before) + " → " + rupees(after) }));
   $("lossMath").textContent = label("lossMath")
     .replace("{stake}", rupees(stake)).replace("{open}", +(turn.open * 100).toFixed(2))
     .replace("{loss}", rupees(turn.lost));
@@ -1120,8 +1133,8 @@ async function explainDeduction(turn, run) {
   mute(true);
   try {
     present(d);
-    d.scrollTop = 0;
-    await new Promise(resolve => d.addEventListener("close", resolve, { once: true }));
+    $("lossBody").scrollTop = 0;
+    await waitForClose(d);
   } finally {
     mute($("mute").getAttribute("aria-pressed") === "true");
     if (!document.hidden) room.start();
