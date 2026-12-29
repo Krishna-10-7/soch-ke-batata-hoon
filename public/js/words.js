@@ -2,6 +2,13 @@
 // /words/<lang>.json, made by scripts/words.mjs. {curly} parts are filled in by t().
 
 export const EN = {
+  lossTitle: "Why did you lose {loss}?",
+  lossRule: "Only your game score changed. You’re practising a clear refusal.",
+  lossQuestion: "Asking about an offer is sensible. It doesn’t mean yes. Mehul still has room to keep selling because he hasn’t heard a clear no.",
+  lossTry: "If you want to decline, try",
+  lossInfo: "I’m just asking. Don’t start a policy.",
+  lossSummary: "See the score",
+  lossMath: "The door opened {open}%. The game takes that share of this round’s {stake}, rounded to the nearest ₹500. That comes to {loss}.",
   savedResult: "Saved this session",
   saverWait: "Try again in {n} min. You can still practise with quick replies.",
   quietWarning: "Still there? Speak now to keep the call going.",

@@ -2,6 +2,7 @@
 // never spend money or call a model. Only the real Pages output is served.
 import { checkStory } from "./check-story.mjs";
 import { checkOffer } from "./check-offer.mjs";
+import { checkDeduction } from "./check-deduction.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -58,6 +59,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
   console.log("Chromium", browser.version());
   const storyOnly = process.argv.includes("--story");
+  if (!benchmark && !storyOnly && !process.argv.includes("--offer")) await checkDeduction(browser, origin);
   if (!benchmark && !process.argv.includes("--offer")) await checkStory(browser, origin);
   if (!benchmark && !storyOnly) await checkOffer(browser, origin);
   if (benchmark) {
@@ -187,6 +189,12 @@ try {
         await page.keyboard.press("Escape");
       }
       await page.locator(".chip").first().click();
+      if (n === 0) {
+        await page.waitForSelector("#deduction[open]");
+        assert.equal(await page.getAttribute("#deduction", "lang"), "hi-IN");
+        assert.equal(await page.innerText("#money"), "₹40,000");
+        await page.click("#lossNext");
+      }
     }
     await page.waitForSelector("#card:visible");
     assert.equal(await page.innerText(".kept b"), "₹40,000");
@@ -294,7 +302,10 @@ try {
       return route.fulfill({json:{kind:"firm",open:.01,ms:90}});
     });
     await page.click("#tour");
-    for(let i=0;i<3;i++) await page.locator(".chip:enabled").first().click();
+    for (let i = 0; i < 3; i++) {
+      await page.locator(".chip:enabled").first().click();
+      if (i === 0) await page.click("#lossNext");
+    }
     const balance = await page.innerText(".kept b");
     await page.waitForSelector("#card:visible");
     if (await page.locator("#card .real-life-drawer").count()) await page.click("#card .real-life-drawer summary");

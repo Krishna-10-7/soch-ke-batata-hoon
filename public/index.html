@@ -351,6 +351,20 @@
 </dialog>
 <dialog id="requestSlip" aria-labelledby="requestTitle"></dialog>
 <dialog id="story" aria-label="Story card"></dialog>
+<dialog id="deduction" aria-labelledby="lossTitle" aria-describedby="lossRule lossReason">
+  <div id="lossBody">
+    <h2 id="lossTitle" tabindex="-1" autofocus></h2>
+    <p id="lossRule"></p>
+    <q id="lossReply" dir="auto"></q>
+    <p id="lossReason"></p>
+    <div class="loss-example"><strong id="lossTry"></strong><q id="lossLine"></q></div>
+    <details id="lossDetails">
+      <summary id="lossSummary"></summary>
+      <p id="lossMath"></p>
+    </details>
+  </div>
+  <form method="dialog"><button class="solid" id="lossNext" type="submit"></button></form>
+</dialog>
 <dialog id="rewind" aria-labelledby="rewindTitle"></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"></dialog>
 <dialog id="xray" aria-labelledby="xrayTitle"></dialog>
