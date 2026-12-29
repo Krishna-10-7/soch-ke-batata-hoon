@@ -13,7 +13,7 @@ import { awake, doorAcoustics, creak, fx, hush, madeIn, mute, pass, playGuide, p
 import { canRecord, listen, release } from "./mic.js";
 import { wavBytes, wavData } from "./ear.js";
 import { FACTS } from "./facts.js";
-import { ENDS, SCENERY, parts, t, useWords, visitWords } from "./words.js";
+import { EN, ENDS, SCENERY, parts, t, useWords, visitWords } from "./words.js";
 import { readPage, ringed } from "./paper.js";
 import { LANGS, SELLERS } from "../shared/sellers.js";
 import { LATCH, QUESTIONS, ROUNDS, START_MONEY, feedbackKind, signedTrap, doorState, moneyLost, newGame, play, promptState, summary } from "../shared/door.js";
@@ -174,7 +174,7 @@ function onFrame() {
 room.start();
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) room.stop();
-  else { upgradeRoom(); room.start(); }
+  else if (!$("deduction").open) { upgradeRoom(); room.start(); }
 });
 
 if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", (e) => room.pointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
@@ -1036,7 +1036,6 @@ async function reply(input) {
   state.last = { ...v, sellerSaid: line.text, customerSaid: said, door: now.door, steps: steps(v) };
   readout(state.last);
   if (back) preload(back.audio);
-  else if (!state.guided && !(v.kind === "firm" && now.door === "shut")) back = answerBack(said, line, v, round);
   setMeter(v.open);
   moveDoor(now, round);
   consequence(now);
@@ -1045,6 +1044,13 @@ async function reply(input) {
     rupees(state.game.money), t("kept_of", { money: rupees(START_MONEY) })].join(" "));
   if (signedTrap(now)) stampIt();
 
+  // Keep the next pitch, its audio and the final receipt behind the same pause.
+  const explained = now.lost > 0 && state.who.id === "mehul";
+  if (explained) {
+    await explainDeduction(now, run);
+    if (run !== state.run) return;
+  }
+  if (!back && !state.guided && !(v.kind === "firm" && now.door === "shut")) back = answerBack(said, line, v, round);
   const slow = setTimeout(() => run === state.run && hint(t("thinking", { who: whoName() })), 1600);
   back = await Promise.race([back, wait(8000)]);
   clearTimeout(slow);
@@ -1064,7 +1070,7 @@ async function reply(input) {
   $("stamp").hidden = true;
   if (state.game.over) finish(run);
   else {
-    if (state.guided && !still && now.round !== "trap") {
+    if (state.guided && !explained && !still && now.round !== "trap") {
       const pauseBox = $("tourPause");
       const msg = now.round === "pitch"
         ? t("tourPause1", { cost: rupees(now.lost) })
@@ -1082,6 +1088,43 @@ async function reply(input) {
       if (run !== state.run) return;
     }
     ask(state.game.round, run);
+  }
+}
+
+async function explainDeduction(turn, run) {
+  // Let the balance settle. Use the seller's language even with English controls.
+  const [words] = await Promise.all([
+    Promise.race([state.visitWords, wait(1500).then(() => EN)]),
+    wait(still ? 0 : 900),
+  ]);
+  if (run !== state.run) return;
+  const d = $("deduction");
+  const { advice, alternative } = lesson(state.game, state.who, turn);
+  const { before, after, stake } = rewindFrame(state.game, turn);
+  const label = (key) => words[key] ?? EN[key];
+  d.lang = words === EN ? "en-IN" : state.visitLang;
+  $("lossTitle").textContent = label("lossTitle").replace("{loss}", rupees(turn.lost));
+  $("lossRule").textContent = label("lossRule");
+  $("lossReply").textContent = turn.customerSaid;
+  $("lossReason").textContent = label(turn.kind === "curious" ? "lossQuestion" : "coach_" + advice);
+  $("lossTry").textContent = label("lossTry");
+  $("lossLine").textContent = turn.kind === "curious" ? label("lossInfo") : alternative?.text ?? label("declineBank");
+  $("lossDetails").open = false;
+  $("lossSummary").textContent = label("lossSummary") + "  ·  " + rupees(before) + " → " + rupees(after);
+  $("lossMath").textContent = label("lossMath")
+    .replace("{stake}", rupees(stake)).replace("{open}", +(turn.open * 100).toFixed(2))
+    .replace("{loss}", rupees(turn.lost));
+  $("lossNext").textContent = label("tourNext");
+  hush();
+  room.stop();
+  mute(true);
+  try {
+    present(d);
+    d.scrollTop = 0;
+    await new Promise(resolve => d.addEventListener("close", resolve, { once: true }));
+  } finally {
+    mute($("mute").getAttribute("aria-pressed") === "true");
+    if (!document.hidden) room.start();
   }
 }
 

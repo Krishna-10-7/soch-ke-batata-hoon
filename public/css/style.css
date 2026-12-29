@@ -291,6 +291,18 @@ dialog { margin: auto; border: 0; border-radius: 18px; padding: 24px 26px; width
 dialog::backdrop { background: rgba(10,30,28,.6); }
 dialog h2 { font: 400 32px/1.15 var(--loud); padding-right: 40px; }
 dialog p { margin-top: 9px; }
+#deduction { width: min(490px, 100vw - 24px); padding: clamp(16px, 4vw, 26px); font: 500 18px/1.45 var(--body); overflow-wrap: anywhere; }
+#deduction::backdrop { background: rgba(3, 26, 25, .74); }
+#lossTitle { padding: 0; font: 800 1.52em/1.25 var(--body); color: var(--night); }
+#lossRule { color: var(--soft); margin: 5px 0 15px; }
+#lossReply { display: block; font-weight: 700; border-left: 4px solid var(--brass); padding-left: 12px; }
+#deduction .loss-example { background: var(--mint); color: var(--blue-deep); border-radius: 13px; padding: 12px 15px; margin: 14px 0 3px; }
+#lossLine { display: block; }
+#lossSummary { padding: 12px 0; cursor: pointer; color: var(--blue-deep); font-weight: 700; }
+#lossMath { margin: 0 0 10px; }
+#lossNext { margin: 0; width: 100%; min-height: 52px; height: auto; padding: 9px; }
+body.easy-read #deduction { font-size: 21px; }
+body.easy-read #lossTitle { font-size: 1.32em; }
 .close { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: var(--mint); font-size: 22px; line-height: 1; }
 .bars { margin: 14px 0; display: grid; gap: 7px; }
 .bar { display: grid; grid-template-columns: 176px 1fr 54px; gap: 11px; align-items: center; font-size: 15px; }
