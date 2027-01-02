@@ -16,7 +16,7 @@
   // Optional secrets: GUEST_PASS opens a separate daily allowance for people you invite with
   // /?guest=..., and OWNER_PASS opens /api/spend?guest=... to see what has been spent.
   "vars": {
-    "CREDIT_SAVER_MODE": "true", "CREDIT_SAVER_UNTIL": "2026-12-29T21:00:00+05:30",
+    "CREDIT_SAVER_MODE": "always",
     "DAILY_RUPEES": "110", "VISITOR_RUPEES": "25", "GUEST_RUPEES": "60", "TOTAL_RUPEES": "500" },
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

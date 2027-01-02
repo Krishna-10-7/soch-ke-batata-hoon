@@ -93,13 +93,15 @@ Use Node 22 or later. A [Sarvam API key](https://indus.sarvam.ai/key-management)
 
 Without a key you can play the guided demo and use recorded replies in all 11 languages. A key enables live judging, the independent challenge, Dictate, custom sellers and Document AI. Keep `.dev.vars` out of version control.
 
-### Temporary credit saver
+### Credit saver
 
-On the Worker, `CREDIT_SAVER_MODE=true` applies only before `CREDIT_SAVER_UNTIL` (29 December 2026 at 21:00 IST). Set the mode to `false` to end it sooner. No deployment is needed at the scheduled cutoff. A call already in progress keeps the timer it started with.
+The Worker runs with `CREDIT_SAVER_MODE="always"` until someone changes it. This setting ignores any old cutoff. To turn the saver off, set the mode to `"false"` in `wrangler.jsonc` and deploy. To schedule an automatic stop, use `"true"` with a future `CREDIT_SAVER_UNTIL` timestamp including a time zone. A call already in progress keeps its original timer.
 
-During this period the health response issues a signed, HttpOnly, 30-minute browser cookie. The Purse reserves quotas atomically before calling Sarvam. Clients without cookies share a network-based quota. The original IP, daily and rolling budgets stay in force. Recorded scenarios, the story and regular gameplay keep their existing limits.
+Check `GET /api/health` after deployment. Active manual mode returns `saver.manual=true` and `saver.callMs=50000`. The numeric `until` stays at the largest JavaScript timestamp for compatibility with existing clients. The cookie and cache use `expires`, which is at most 30 minutes away. When disabled, the response omits `saver`. Refresh an open tab to pick up a policy change immediately.
 
-| Feature | Temporary allowance per session |
+While active, the health response issues a signed, HttpOnly, 30-minute browser cookie. The Purse reserves quotas atomically before calling Sarvam. Clients without cookies share a network-based quota. The original IP, daily and rolling budgets stay in force. Recorded scenarios, the story and regular gameplay keep their existing limits.
+
+| Feature | Allowance per session |
 |---|---|
 | Live callback | 1 per 15 minutes, 50 seconds maximum |
 | Voice cloning | 1 |
