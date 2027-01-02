@@ -2,12 +2,38 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { build } from "esbuild";
 import { Miniflare, Response, WebSocketPair, convertV4MiniflareOptions } from "miniflare";
-import { saverUntil, relayAgent, CALL_MS, SESSION, QUOTAS } from "../src/saver.js";
+import { saverUntil, saverHealth, saverQuota, relayAgent, CALL_MS, SESSION, QUOTAS } from "../src/saver.js";
 import { makeSaver } from "../public/js/saver.js";
 
 const cutoff = "2026-12-29T21:00:00+05:30";
 const end = Date.parse("2026-12-29T15:30:00Z");
 const enabled = { CREDIT_SAVER_MODE: "true", CREDIT_SAVER_UNTIL: cutoff };
+const manual = { CREDIT_SAVER_MODE: "always" };
+
+test("manual saver survives a stale cutoff without extending session or call limits", async t => {
+  const env = { ...enabled, ...manual };
+  const now = end + 365 * 24 * 3600_000;
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const req = new Request("https://game.test/api/health");
+  const health = () => saverHealth(req, env, {}, data => Response.json(data));
+  const { saver } = await (await health()).json();
+  assert.equal(saver.manual, true);
+  assert.ok(Number.isSafeInteger(saver.until) && saver.until > now + SESSION);
+  assert.equal(saver.expires, now + SESSION);
+  const client = makeSaver();
+  t.after(() => client.clear());
+  client.configure(saver);
+  assert.equal(client.callMs, CALL_MS);
+  const quota = await saverQuota(req, env, "network", "call");
+  assert.equal(quota.expires, now + SESSION / 2);
+  assert.equal(quota.id, "network");
+  env.CREDIT_SAVER_MODE = "false";
+  const off = await (await health()).json();
+  assert.equal(off.saver, undefined);
+  assert.equal(await saverQuota(req, env, "network", "call"), null);
+  client.configure(off.saver);
+  assert.equal(client.callMs, 0);
+});
 
 test("IST cutoff is exclusive and missing or disabled config leaves normal behavior", () => {
   assert.equal(saverUntil(enabled, end - 1), end);
@@ -68,7 +94,7 @@ test("Worker session, live relay, retry headers and per-feature quotas", { timeo
   let started = 0, translated = 0;
   const mf = new Miniflare(convertV4MiniflareOptions({
     modules: true, script: outputFiles[0].text, compatibilityDate: "2026-11-11",
-    bindings: { ...enabled, CREDIT_SAVER_UNTIL: new Date(Date.now()+7200_000).toISOString(),
+    bindings: { ...manual,
       SARVAM_API_KEY: "mock", SARVAM_AGENTS_KEY: "mock", SARVAM_ORG_ID: "org", SARVAM_WORKSPACE_ID: "work",
       SARVAM_AGENT_ID: "agent", DAILY_RUPEES: "100", VISITOR_RUPEES: "25", TOTAL_RUPEES: "500" },
     durableObjects: { PURSE: { className: "Purse", useSQLite: true } },
@@ -92,6 +118,8 @@ test("Worker session, live relay, retry headers and per-feature quotas", { timeo
   const health = await mf.dispatchFetch(base + "health");
   const cookie = health.headers.get("set-cookie").split(";")[0];
   const { saver } = await health.json();
+  assert.equal(saver.manual, true);
+  assert.ok(Number.isFinite(saver.until) && saver.until > saver.expires);
   assert.equal(saver.expires - saver.now, SESSION);
   assert.equal(saver.callMs, 50000);
   const again = await mf.dispatchFetch(base+"health", {headers:{cookie}});
